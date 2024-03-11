@@ -1,0 +1,225 @@
+{
+  "common": {
+    "add": "Dodaj",
+    "back": "Cofnij",
+    "cancel": "Anuluj",
+    "email_label": "E-mail",
+    "email_placeholder": "john@doe.com",
+    "empty_list": "Lista jest pusta",
+    "go_back": "Cofnij",
+    "log_in": "Login",
+    "phone_label": "Telefon",
+    "remove": "Usuń",
+    "save": "Zapisz",
+    "search": "Szukaj",
+    "send_again": "Wyślij ponownie",
+    "show_on_map": "Pokaż na mapie",
+    "sign_in": "Zaloguj",
+    "sign_up": "Zarejestruj",
+    "try_again_later": "Proszę spróbuj ponownie później",
+    "try_again": "Spróbuj ponownie",
+    "user_label": "Użytkownik",
+    "user_placeholder": "Użytkownik"
+  },
+  "errors": {
+    "missing_auth": "Brak autoryzacji",
+    "screen_not_found": "NotFound screen",
+    "something_went_wrong": "Coś poszło nie tak",
+    "token_expired": "Token wygasł"
+  },
+  "form": {
+    "invalid_email_format": "Zły adres e-mail",
+    "invalid_password_format": "Hasło musi zawierać minimum: 8 znaków, jedną wielką literę, jedną malą literę, jedną cyfrę i jeden znak specjalny",
+    "invalid_password": "Niepoprawne hasło",
+    "required": "Pole wymagane"
+  },
+  "navigation": {
+    "prevent_go_back_alert": {
+      "description": "Masz niezapisane zmiany. Jesteś pewny, że chcesz je porzucić i wyjść?",
+      "discard": "Porzuć",
+      "do_not_leave": "Nie wychodź",
+      "title": "Anulować zmiany?"
+    },
+    "screen_titles": {
+      "application_info": "ApplicationInfo",
+      "colors": "Colors",
+      "components": "Components",
+      "data_from_be_screen_example": "Dane z backend-u",
+      "details": "Details",
+      "examples_stack": "Examples",
+      "examples": "Examples",
+      "home_stack": "Home",
+      "home": "Home",
+      "main_tab": "MainTab",
+      "not_found": "NotFound",
+      "settings": "Settings",
+      "sign_in": "Sign in",
+      "sign_up": "Sign up",
+      "typography": "Typography",
+      "test_form": "Formularz testowy",
+      "blog": "Blog"
+    }
+  },
+  "update": {
+    "alert_message": "Będziesz musiał zrestartować aplikację, żeby mieć lepsze doświadczenia podczas jej używania",
+    "alert_title": "Aktualizacja",
+    "restart": "Zrestartuj"
+  },
+  "examples_component": {
+    "example": "Przykład"
+  },
+  "landing_screen": {
+    "login_cta": "Zaloguj się",
+    "sign_up": "Zarejestruj się",
+    "go_to_blog": "Otwórz blog",
+    "go_to_form": "Otwórz pełno ekranowy formularz full"
+  },
+  "application_info_screen": {
+    "navigation_info": "Kiedy będziesz próbował cofnąć to zostaniesz podwójnie zapytany, czy na pewno tego chcesz \n"
+  },
+  "colors_screen": {
+    "colors_label": "Kolory"
+  },
+  "components_screen": {
+    "test_notification": "Test notification",
+    "typography": {
+      "label": "Typography",
+      "xs": "xs",
+      "sm": "sm",
+      "md": "md",
+      "lg": "lg",
+      "xl": "xl",
+      "2xl": "2xl",
+      "3xl": "3xl",
+      "4xl": "4xl"
+    },
+    "button_variants": {
+      "disabled": "Button disabled",
+      "ghost": "Button ghost",
+      "header": "Button variants",
+      "link": "Button link",
+      "loading": "Button loading",
+      "outline": "Button outline",
+      "primary": "Button primary",
+      "secondary": "Button secondary",
+      "with_icons": "Button with icons"
+    },
+    "loader_variants": {
+      "bricks": "Bricks loader",
+      "bubbles": "Bubbles loader",
+      "circle": "Circle loader",
+      "default": "Default loader",
+      "disk": "Disk loader",
+      "header": "Loader variants"
+    },
+    "notification": {
+      "description": "by react-native-notificated 🎉",
+      "title": "In-app notification example"
+    }
+  },
+  "details_screen": {
+    "title": "To jest przykładowy widok",
+    "open_bottom_sheet": "Otwórz BottomSheetModal",
+    "screen_params": "Parametry widoku: {{params}}",
+    "awesome": "Wspaniale 🎉"
+  },
+  "examples_screen": {
+    "header": "To jest przykładowy widok",
+    "go_to_application_info": "Idź do ApplicationInfo",
+    "go_to_colors": "Idź do Kolorów",
+    "go_to_components": "Idź do Komponentów",
+    "go_to_typography": "Idź do Typografii",
+    "go_to_home_stack_details": "Idź do HomeStackDetails",
+    "go_to_settings": "Idź do Ustawień",
+    "go_to_screen_with_BEdata": "Idź do widoku z danymi z backend-u",
+    "go_to_screen_test_form": "Idź do formularza testowego"
+  },
+  "home_screen": {
+    "details": "Detale"
+  },
+  "settings_screen": {
+    "current_theme": "Current theme: {{theme}}",
+    "selected": " - wybrano",
+    "sign_out": "Wyloguj!"
+  },
+  "sign_in_screen": {
+    "do_not_have_an_account": "Nie masz konta?",
+    "email_helper_text": "Email",
+    "forgot_password": "Zapomniałeś hasła?",
+    "or_pass": "lub wprowadź:",
+    "password_helper_text": "Hasła muszą być takie same",
+    "password_label": "Hasło",
+    "password_placeholder": "hasło",
+    "remember_me": "Zapamiętaj mnie",
+    "sign_in": "Zaloguj",
+    "sign_up": "Zarejestruj"
+  },
+  "sign_up_screen": {
+    "created_new_account": "Nowe konto zostało stworzone. Email z linkiem weryfikacyjnym został wysłany na {{userEmail}}.",
+    "newsletter_label": "Subskrybuj nasz newsletter",
+    "sign_up": "Zarejestruj",
+    "email_label": "E-mail",
+    "email_placeholder": "Podaj swój e-mail",
+    "first_name_label": "Imię",
+    "first_name_placeholder": "Wprowadź imię",
+    "last_name_label": "Nazwisko",
+    "last_name_placeholder": "Wprowadź nazwisko",
+    "password_placeholder": "Nowe hasło",
+    "password_label": "Hasło",
+    "privacy_policy_label": "Zapoznałem się i akceptuję politykę prywatności",
+    "trail_descirption": "Rozpocznij darmowy 30 dniowy okres próbny.",
+    "terms_accepted_label": "Zgadzam się z warunkami użytkowania"
+  },
+  "test_form": {
+    "additional_comment": "Dodatkowy komentarz",
+    "age": "Wiek",
+    "city_placeholder": "Miasto",
+    "classic_music": "Muzyka klasyczna",
+    "comment": "Komentarz",
+    "contact_data": "Dane kontaktowe",
+    "cooking": "Gotowanie",
+    "dancing": "Taniec",
+    "education": "Wykształcenie",
+    "email_placeholder": "E-mail",
+    "errors": {
+      "age": "Wiek jest wymagany",
+      "city": "Miasto jest wymagane",
+      "education": "Wykształcenie jest wymagane",
+      "email": "Email jest wymagany",
+      "interests": "Zaznacz przynajmniej 1 zainteresowanie",
+      "music": "Zaznacz przynajmniej 1 rodzaj muzyki",
+      "name": "Imie jest wymagane",
+      "phone_format": "Numer telefonu musi byc w formacie 000-000-000",
+      "phone": "Number telefonu jest wymagany",
+      "postalCode_format": "Kod pocztowy musi byc w formacie 00-000",
+      "postalCode": "Kod pocztowy jest wymagany",
+      "sex": "Płeć jest wymagana",
+      "shoeSize": "Rozmiar buta jest wymagany",
+      "surname": "Nazwisko jest wymagane"
+    },
+    "female": "Kobieta",
+    "games": "Gry",
+    "interests": "Zainteresowania",
+    "male": "Mezczyzna",
+    "middle": "Gimnazjalne",
+    "name_placeholder": "Imie",
+    "phone_placeholder": "Telefon",
+    "postalCode_placeholder": "Kod pocztowy",
+    "postsecondary": "Wyższe",
+    "primary": "Podstawowe",
+    "secondary": "Zawodowe",
+    "sex": "Płeć",
+    "shoe_size": "Rozmiar buta",
+    "sport": "Sport",
+    "submit": "Zatwierdź",
+    "surname_placeholder": "Nazwisko",
+    "which_music": "Jakiej muzyki słuchasz ?"
+  },
+  "typography_screen": {
+    "text_font_size": "Text.fontSize: ",
+    "heading_size": "Heading.size: "
+  },
+  "hello": "Witaj",
+  "thanks": "Dzięki za używanie najlepszej templatki dla aplikacji expo",
+  "app_information": "Potrząśnij swoim urządzeniem, by otworzyć menu dewelopera"
+}

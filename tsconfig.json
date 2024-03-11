@@ -1,0 +1,31 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@app/*": ["src/*"],
+      "@app/assets": ["assets"]
+    },
+    "allowSyntheticDefaultImports": true,
+    // sets types for project using src/types folder
+    "typeRoots": ["node_modules/@types", "src/types"],
+    "jsx": "react-native",
+    "lib": ["es6", "dom", "esnext"],
+    "module": "ESNext",
+    "target": "esnext",
+    "skipLibCheck": true
+  },
+  "exclude": [
+    "node_modules",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js",
+    ".eslint.config.js",
+    "node_modules",
+    "webpack.config.js",
+    "**/*.spec.ts",
+    "dist",
+    "docs"
+  ]
+}

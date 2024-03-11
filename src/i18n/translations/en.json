@@ -1,0 +1,226 @@
+{
+  "common": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "email_label": "E-mail",
+    "email_placeholder": "john@doe.com",
+    "empty_list": "The list is empty",
+    "go_back": "Go back",
+    "log_in": "Login",
+    "phone_label": "Telephone",
+    "remove": "Remove",
+    "save": "Save",
+    "search": "Search",
+    "send_again": "Send again",
+    "show_on_map": "Show on map",
+    "sign_in": "Sign in",
+    "sign_up": "Register",
+    "try_again_later": "Please try again later",
+    "try_again": "Try again",
+    "user_label": "User",
+    "user_placeholder": "user"
+  },
+  "errors": {
+    "screen_not_found": "NotFound screen",
+    "something_went_wrong": "Something went wrong",
+    "token_expired": "Token expired",
+    "missing_auth": "Missing auth"
+  },
+  "form": {
+    "invalid_email_format": "Incorrect e-mail address",
+    "invalid_password_format": "Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+    "invalid_password": "Incorrect password",
+    "required": "This field is required"
+  },
+  "navigation": {
+    "prevent_go_back_alert": {
+      "title": "Discard changes?",
+      "description": "You have unsaved changes. Are you sure to discard them and leave the screen?",
+      "do_not_leave": "Don't leave",
+      "discard": "Discard"
+    },
+    "screen_titles": {
+      "application_info": "ApplicationInfo",
+      "colors": "Colors",
+      "components": "Components",
+      "data_from_be_screen_example": "Data from BE",
+      "details": "Details",
+      "examples_stack": "Examples",
+      "examples": "Examples",
+      "home_stack": "Home",
+      "home": "Home",
+      "main_tab": "MainTab",
+      "not_found": "Not Found",
+      "settings": "Settings",
+      "sign_in": "Sign in",
+      "sign_up": "Sign up",
+      "typography": "Typography",
+      "test_form": "Test form",
+      "blog": "Blog"
+    }
+  },
+  "update": {
+    "alert_title": "New version available",
+    "alert_message": "You will have to restart the application to have better experiences while using it",
+    "restart": "Restart"
+  },
+  "examples_component": {
+    "example": "Example"
+  },
+  "landing_screen": {
+    "go_to_blog": "Open blog",
+    "go_to_form": "Open full screen form",
+    "login_cta": "Log in",
+    "sign_up": "Sign up"
+  },
+  "application_info_screen": {
+    "navigation_info": "When you will try to go back it will double ask if you really want to leave \n"
+  },
+  "colors_screen": {
+    "colors_label": "Colors"
+  },
+  "components_screen": {
+    "test_notification": "Test notification",
+    "typography": {
+      "label": "Typography",
+      "xs": "xs",
+      "sm": "sm",
+      "md": "md",
+      "lg": "lg",
+      "xl": "xl",
+      "2xl": "2xl",
+      "3xl": "3xl",
+      "4xl": "4xl"
+    },
+    "button_variants": {
+      "disabled": "Button disabled",
+      "ghost": "Button ghost",
+      "header": "Button variants",
+      "link": "Button link",
+      "loading": "Button loading",
+      "outline": "Button outline",
+      "primary": "Button primary",
+      "secondary": "Button secondary",
+      "with_icons": "Button with icons"
+    },
+    "loader_variants": {
+      "bricks": "Bricks loader",
+      "bubbles": "Bubbles loader",
+      "circle": "Circle loader",
+      "default": "Default loader",
+      "disk": "Disk loader",
+      "header": "Loader variants"
+    },
+    "notification": {
+      "description": "by react-native-notificated 🎉",
+      "title": "In-app notification example"
+    }
+  },
+  "details_screen": {
+    "awesome": "Awesome 🎉",
+    "open_bottom_sheet": "Open BottomSheetModal",
+    "screen_params": "Screen params: {{params}}",
+    "title": "This is details screen"
+  },
+  "examples_screen": {
+    "go_to_application_info": "Go to ApplicationInfo",
+    "go_to_colors": "Go to Colors",
+    "go_to_components": "Go to Components",
+    "go_to_home_stack_details": "Go to HomeStackDetails",
+    "go_to_screen_test_form": "Go to test form",
+    "go_to_screen_with_BEdata": "Go to screen with data from BE",
+    "go_to_settings": "Go to Settings",
+    "go_to_typography": "Go to Typography",
+    "header": "This is Example screen"
+  },
+  "home_screen": {
+    "details": "Details"
+  },
+  "settings_screen": {
+    "copy_push_token": "Copy push token",
+    "current_theme": "Current theme: {{theme}}",
+    "sign_out": "Sign out!",
+    "selected": " - selected"
+  },
+  "sign_in_screen": {
+    "do_not_have_an_account": "Don't have an account?",
+    "email_helper_text": "Email must be here",
+    "forgot_password": "Forgot your password?",
+    "or_pass": "or enter:",
+    "password_helper_text": "Password must be here",
+    "password_label": "Password",
+    "password_placeholder": "password",
+    "remember_me": "Remember me",
+    "sign_in": "Sign in",
+    "sign_up": "Sign up"
+  },
+  "sign_up_screen": {
+    "created_new_account": "A new account has been created. An email with an activation link was sent to {{userEmail}}.",
+    "email_label": "Email",
+    "email_placeholder": "Enter your email",
+    "first_name_label": "First name",
+    "first_name_placeholder": "Enter your first name",
+    "last_name_label": "Last name",
+    "last_name_placeholder": "Enter your last name",
+    "newsletter_label": "Subscribe to our newsletter",
+    "password_placeholder": "Create a password",
+    "password_label": "Password",
+    "privacy_policy_label": "I’ve read and accept Privacy Policy",
+    "sign_up": "Sign up",
+    "trail_descirption": "Start your 30-day free trial.",
+    "terms_accepted_label": "I agree to the Terms and Conditions"
+  },
+  "test_form": {
+    "additional_comment": "Additional comment",
+    "age": "Age",
+    "city_placeholder": "City",
+    "classic_music": "Classic music",
+    "comment": "Comment",
+    "contact_data": "Contact data",
+    "cooking": "Cooking",
+    "dancing": "Dancing",
+    "education": "Education",
+    "email_placeholder": "E-mail",
+    "errors": {
+      "age": "Age is required",
+      "city": "City is required",
+      "education": "Education is required",
+      "email": "Email is required",
+      "interests": "At least 1 interest is needed",
+      "music": "At least 1 music is needed",
+      "name": "Name is required",
+      "phone_format": "Phone number must be in form 000-000-000",
+      "phone": "Phone is required",
+      "postalCode_format": "Postal code must be in form 00-000",
+      "postalCode": "Postal code is required",
+      "sex": "Sex is is required",
+      "shoeSize": "Shoe size is required",
+      "surname": "Surname is required"
+    },
+    "female": "Female",
+    "games": "Games",
+    "interests": "Interests",
+    "male": "Male",
+    "middle": "Middle",
+    "name_placeholder": "Name",
+    "phone_placeholder": "Phone number",
+    "postalCode_placeholder": "Postal code",
+    "postsecondary": "Postsecondary",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "sex": "Sex",
+    "shoe_size": "Shoe size",
+    "sport": "Sport",
+    "submit": "Submit",
+    "surname_placeholder": "Surname",
+    "which_music": "what kind of music do you listen ?"
+  },
+  "typography_screen": {
+    "heading_size": "Heading.size: ",
+    "text_font_size": "Text.fontSize: "
+  },
+  "hello": "Welcome",
+  "thanks": "Thank you for using the best template for expo apps",
+  "app_information": "Shake your device to open developer menu"
+}
