@@ -1,4 +1,4 @@
-import { useNavigationTheme } from '@app/hooks'
+import { useNavigationTheme } from '@Evolui/hooks'
 import { forwardRef, useMemo } from 'react'
 import { Platform, StyleProp, ViewStyle } from 'react-native'
 import {

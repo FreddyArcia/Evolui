@@ -1,12 +1,12 @@
-import { isExpoGo } from '@app/constants'
-import { Box, Button, Text } from '@app/design-system'
+import { isExpoGo } from '@Evolui/constants'
+import { Box, Button, Text } from '@Evolui/design-system'
 import {
   useCallback,
   usePreventGoBack,
   useSafeAreaInsets,
   useScreenOptions,
   useTranslation,
-} from '@app/hooks'
+} from '@Evolui/hooks'
 // TODO: there are tons of more interesting methods there!
 import * as Application from 'expo-application'
 import * as Clipboard from 'expo-clipboard'

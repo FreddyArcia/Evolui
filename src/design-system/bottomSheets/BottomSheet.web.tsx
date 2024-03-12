@@ -1,5 +1,5 @@
-import { Modal } from '@app/components/Modal'
-import { useBoolean, useWeb } from '@app/hooks'
+import { Modal } from '@Evolui/components/Modal'
+import { useBoolean, useWeb } from '@Evolui/hooks'
 import { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { RefObject, useCallback, useImperativeHandle } from 'react'
 import { ScrollView } from 'react-native'

@@ -1,7 +1,7 @@
 // custom-instance.ts
 
-import { ENV, SECOND_IN_MS } from '@app/constants'
-import { getApiError } from '@app/utils'
+import { ENV, SECOND_IN_MS } from '@Evolui/constants'
+import { getApiError } from '@Evolui/utils'
 import Axios, { AxiosError, AxiosRequestConfig } from 'axios'
 import i18n from 'i18next'
 import qs from 'qs'

@@ -6,8 +6,8 @@ import {
   useCallback,
   useImperativeHandle,
   useMemo,
-} from '@app/hooks'
-import { convertEmToNumber, getColorValue, getFontWeight } from '@app/utils'
+} from '@Evolui/hooks'
+import { convertEmToNumber, getColorValue, getFontWeight } from '@Evolui/utils'
 import { forwardRef } from 'react'
 import {
   NativeSyntheticEvent,

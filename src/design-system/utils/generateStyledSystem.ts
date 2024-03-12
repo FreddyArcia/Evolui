@@ -1,4 +1,4 @@
-import { hex2rgba, getColorValue, removeFalsyProperties } from '@app/utils'
+import { hex2rgba, getColorValue, removeFalsyProperties } from '@Evolui/utils'
 import { ImageStyle, StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { generateSize } from './generateSize'

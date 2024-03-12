@@ -1,4 +1,4 @@
-import { TestFormValues } from '@app/types/testForm'
+import { TestFormValues } from '@Evolui/types/testForm'
 import { isError } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FieldPath, useForm } from 'react-hook-form'

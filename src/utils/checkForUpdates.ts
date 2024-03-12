@@ -1,4 +1,4 @@
-import { isDevelopment } from '@app/constants'
+import { isDevelopment } from '@Evolui/constants'
 import * as Updates from 'expo-updates'
 import i18n from 'i18next'
 

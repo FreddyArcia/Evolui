@@ -1,5 +1,5 @@
-import { colorSchemesList } from '@app/constants'
-import createGenericContext from '@app/utils/createGenericContext'
+import { colorSchemesList } from '@Evolui/constants'
+import createGenericContext from '@Evolui/utils/createGenericContext'
 
 export type SettingColorSchemeName = (typeof colorSchemesList)[number]
 export type ColorSchemeName = Exclude<SettingColorSchemeName, 'system'>

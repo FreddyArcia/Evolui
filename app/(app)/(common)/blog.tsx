@@ -1,3 +1,3 @@
-import { BlogScreen } from '@app/screens/BlogScreen'
+import { BlogScreen } from '@Evolui/screens/BlogScreen'
 
 export default BlogScreen

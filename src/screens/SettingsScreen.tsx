@@ -1,10 +1,10 @@
-import { Version } from '@app/components'
-import { colorSchemesList } from '@app/constants'
-import { useColorScheme } from '@app/contexts'
-import { Spacer, Button, Center, Text, ScrollView } from '@app/design-system'
-import { useCallback, useScreenOptions, useTranslation } from '@app/hooks'
-import { signOut } from '@app/store/auth'
-import { noop } from '@app/utils'
+import { Version } from '@Evolui/components'
+import { colorSchemesList } from '@Evolui/constants'
+import { useColorScheme } from '@Evolui/contexts'
+import { Spacer, Button, Center, Text, ScrollView } from '@Evolui/design-system'
+import { useCallback, useScreenOptions, useTranslation } from '@Evolui/hooks'
+import { signOut } from '@Evolui/store/auth'
+import { noop } from '@Evolui/utils'
 
 export const SettingsScreen = (): JSX.Element => {
   const { t } = useTranslation()

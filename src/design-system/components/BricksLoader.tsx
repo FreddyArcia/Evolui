@@ -1,4 +1,4 @@
-import { useBricksLoader } from '@app/hooks/loaders'
+import { useBricksLoader } from '@Evolui/hooks/loaders'
 import React from 'react'
 import Animated from 'react-native-reanimated'
 

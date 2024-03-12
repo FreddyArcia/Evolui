@@ -1,5 +1,5 @@
-import { SizingValue } from '@app/design-system'
-import { scale, size } from '@app/design-system/config'
+import { SizingValue } from '@Evolui/design-system'
+import { scale, size } from '@Evolui/design-system/config'
 import { ViewStyle, DimensionValue, Animated } from 'react-native'
 
 const isDimensionValue = (value?: DimensionValue) => {

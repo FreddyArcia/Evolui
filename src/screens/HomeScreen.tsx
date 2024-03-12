@@ -1,8 +1,8 @@
-import { useArticlesControllerFindAll } from '@app/api/query/articles/articles'
-import { darkLogo, lightLogo } from '@app/constants'
-import { useColorScheme } from '@app/contexts'
-import { Button, Center, Text } from '@app/design-system'
-import { useCallback, useScreenOptions, useTranslation } from '@app/hooks'
+import { useArticlesControllerFindAll } from '@Evolui/api/query/articles/articles'
+import { darkLogo, lightLogo } from '@Evolui/constants'
+import { useColorScheme } from '@Evolui/contexts'
+import { Button, Center, Text } from '@Evolui/design-system'
+import { useCallback, useScreenOptions, useTranslation } from '@Evolui/hooks'
 import { router } from 'expo-router'
 import { Image, StyleSheet } from 'react-native'
 

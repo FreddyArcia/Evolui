@@ -1,5 +1,5 @@
-import { _appTheme } from '@app/design-system'
-import { IconNames } from '@app/types/icon'
+import { _appTheme } from '@Evolui/design-system'
+import { IconNames } from '@Evolui/types/icon'
 import { DimensionValue, TextStyle, ViewProps, ViewStyle, TextInputProps } from 'react-native'
 
 import { BoxProps } from './Box'

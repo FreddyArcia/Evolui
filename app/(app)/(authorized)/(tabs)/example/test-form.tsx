@@ -1,3 +1,3 @@
-import { TestFormScreen } from '@app/screens'
+import { TestFormScreen } from '@Evolui/screens'
 
 export default TestFormScreen

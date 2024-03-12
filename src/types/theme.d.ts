@@ -1,4 +1,4 @@
-import { theme, themeColors } from '@app/design-system'
+import { theme, themeColors } from '@Evolui/design-system'
 
 declare global {
   // THEME

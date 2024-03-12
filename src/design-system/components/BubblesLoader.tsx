@@ -1,4 +1,4 @@
-import { useBubblesLoader } from '@app/hooks/loaders'
+import { useBubblesLoader } from '@Evolui/hooks/loaders'
 import React from 'react'
 import Animated from 'react-native-reanimated'
 

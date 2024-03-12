@@ -1,6 +1,6 @@
-import { ControlledField, KeyboardAwareScrollView, TextArea } from '@app/components'
-import { Button, Text } from '@app/design-system'
-import { useMemo, useScreenOptions, useTestForm, useTranslation } from '@app/hooks'
+import { ControlledField, KeyboardAwareScrollView, TextArea } from '@Evolui/components'
+import { Button, Text } from '@Evolui/design-system'
+import { useMemo, useScreenOptions, useTestForm, useTranslation } from '@Evolui/hooks'
 import { Controller } from 'react-hook-form'
 import { StyleSheet } from 'react-native'
 

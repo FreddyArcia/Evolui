@@ -1,4 +1,4 @@
-import { useCallback } from '@app/hooks'
+import { useCallback } from '@Evolui/hooks'
 import { Controller, get, ControllerProps } from 'react-hook-form'
 
 import type { ControlledRadioProps } from './types'

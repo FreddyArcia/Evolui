@@ -1,3 +1,3 @@
-import { TypographyScreen } from '@app/screens'
+import { TypographyScreen } from '@Evolui/screens'
 
 export default TypographyScreen

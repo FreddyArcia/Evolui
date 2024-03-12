@@ -1,3 +1,3 @@
-import { ProfileScreen } from '@app/screens'
+import { ProfileScreen } from '@Evolui/screens'
 
 export default ProfileScreen

@@ -1,4 +1,4 @@
-import { useColorScheme } from '@app/contexts'
+import { useColorScheme } from '@Evolui/contexts'
 import { StatusBar as ExpoStatusBar, StatusBarProps } from 'expo-status-bar'
 
 export const StatusBar = (props: StatusBarProps): JSX.Element => {

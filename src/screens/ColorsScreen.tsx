@@ -1,5 +1,5 @@
-import { Text, Center, ScrollView } from '@app/design-system'
-import { useScreenOptions, useTranslation } from '@app/hooks'
+import { Text, Center, ScrollView } from '@Evolui/design-system'
+import { useScreenOptions, useTranslation } from '@Evolui/hooks'
 
 const colorsVariants: NestedKeys<Colors>[] = [
   'utility.success.500',

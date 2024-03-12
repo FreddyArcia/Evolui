@@ -1,5 +1,5 @@
-import i18n from '@app/i18n/i18nForTests'
-import { ColorSchemeProvider } from '@app/providers/ColorSchemeProvider'
+import i18n from '@Evolui/i18n/i18nForTests'
+import { ColorSchemeProvider } from '@Evolui/providers/ColorSchemeProvider'
 import { PortalProvider } from '@gorhom/portal'
 import { render, RenderAPI } from '@testing-library/react-native'
 import { PropsWithChildren, ReactElement } from 'react'

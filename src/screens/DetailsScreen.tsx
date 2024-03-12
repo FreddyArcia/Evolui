@@ -1,5 +1,6 @@
-import { useBottomSheet, Center, Text, Button, Box } from '@app/design-system'
-import { useScreenOptions, useState, useTranslation } from '@app/hooks'
+/* eslint-disable react/jsx-no-bind */
+import { useBottomSheet, Center, Text, Button, Box } from '@Evolui/design-system'
+import { useScreenOptions, useState, useTranslation } from '@Evolui/hooks'
 import { useLocalSearchParams } from 'expo-router'
 
 export const DetailsScreen = (): JSX.Element => {
@@ -19,7 +20,7 @@ export const DetailsScreen = (): JSX.Element => {
     <Box px={4} py={10}>
       <Text color="text.brand.primary">{t('details_screen.awesome')}</Text>
       {items.map((item, index) => (
-        <Text key={index} color="text.brand.primary">
+        <Text key={`${index + 1}`} color="text.brand.primary">
           {item}
         </Text>
       ))}

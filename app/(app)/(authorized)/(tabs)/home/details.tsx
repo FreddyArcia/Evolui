@@ -1,3 +1,3 @@
-import { DetailsScreen } from '@app/screens'
+import { DetailsScreen } from '@Evolui/screens'
 
 export default DetailsScreen

@@ -1,10 +1,10 @@
-import { colorSchemes, ASYNC_STORAGE_KEYS } from '@app/constants'
+import { colorSchemes, ASYNC_STORAGE_KEYS } from '@Evolui/constants'
 import {
   ColorSchemeContextProvider,
   ColorSchemeContextType,
   SettingColorSchemeName,
-} from '@app/contexts'
-import { useState, useMemo, useCallback } from '@app/hooks'
+} from '@Evolui/contexts'
+import { useState, useMemo, useCallback } from '@Evolui/hooks'
 import { useAsyncStorage } from '@react-native-async-storage/async-storage'
 import { FC, PropsWithChildren, useEffect } from 'react'
 import { useColorScheme as useRNColorScheme } from 'react-native'

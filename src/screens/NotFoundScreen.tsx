@@ -1,5 +1,5 @@
-import { Center, Text } from '@app/design-system'
-import { useScreenOptions, useTranslation } from '@app/hooks'
+import { Center, Text } from '@Evolui/design-system'
+import { useScreenOptions, useTranslation } from '@Evolui/hooks'
 
 export const NotFoundScreen = (): JSX.Element => {
   const { t } = useTranslation()

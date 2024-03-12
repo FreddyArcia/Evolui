@@ -1,4 +1,4 @@
-import { breakpoints } from '@app/design-system/config'
+import { breakpoints } from '@Evolui/design-system/config'
 import { useState, useEffect } from 'react'
 import { Dimensions } from 'react-native'
 

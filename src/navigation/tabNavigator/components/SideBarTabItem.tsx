@@ -1,7 +1,7 @@
-import { useColorScheme } from '@app/contexts'
-import { Icon } from '@app/design-system'
-import cssStyles from '@app/styles'
-import { IconNames } from '@app/types/icon'
+import { useColorScheme } from '@Evolui/contexts'
+import { Icon } from '@Evolui/design-system'
+import cssStyles from '@Evolui/styles'
+import { IconNames } from '@Evolui/types/icon'
 import { Text } from '@bacons/react-views'
 import { Platform, StyleSheet, View } from 'react-native'
 

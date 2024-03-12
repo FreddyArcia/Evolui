@@ -1,6 +1,6 @@
-import { palette } from '@app/design-system'
-import { IconNames } from '@app/types/icon'
-import { hex2rgba } from '@app/utils'
+import { palette } from '@Evolui/design-system'
+import { IconNames } from '@Evolui/types/icon'
+import { hex2rgba } from '@Evolui/utils'
 
 type Tab = {
   displayedName: string

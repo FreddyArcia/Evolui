@@ -1,6 +1,6 @@
-import { Icon, Row, Text } from '@app/design-system/components'
-import { Touchable, TouchableProps } from '@app/design-system/components/Touchables/Touchable'
-import { useCallback, useTranslation, useTheme } from '@app/hooks'
+import { Icon, Row, Text } from '@Evolui/design-system/components'
+import { Touchable, TouchableProps } from '@Evolui/design-system/components/Touchables/Touchable'
+import { useCallback, useTranslation, useTheme } from '@Evolui/hooks'
 import { StyleSheet } from 'react-native'
 import Animated, {
   useAnimatedStyle,

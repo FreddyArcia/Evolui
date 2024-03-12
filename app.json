@@ -15,10 +15,10 @@
       "supportsTablet": true,
       "googleServicesFile": "./GoogleService-Info.plist"
     },
-    "name": "Template",
+    "name": "Evolui Fitness",
     "orientation": "portrait",
-    "owner": "binarapps",
-    "slug": "expo-typescript-template",
+    "owner": "automacaoraceland",
+    "slug": "evolui",
     "splash": {
       "backgroundColor": "#ffffff",
       "image": "./assets/splash.png",

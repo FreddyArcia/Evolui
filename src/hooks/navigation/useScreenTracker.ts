@@ -1,4 +1,4 @@
-import { navigationRef } from '@app/utils'
+import { navigationRef } from '@Evolui/utils'
 import { NavigationContainerRefWithCurrent } from '@react-navigation/core'
 import { useCallback, useRef } from 'react'
 

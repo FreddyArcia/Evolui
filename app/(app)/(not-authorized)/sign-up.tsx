@@ -1,3 +1,3 @@
-import { SignUpScreen } from '@app/screens'
+import { SignUpScreen } from '@Evolui/screens'
 
 export default SignUpScreen

@@ -1,6 +1,6 @@
-import { ControlledField, KeyboardAwareScrollView } from '@app/components'
-import { Button, Center, Spacer } from '@app/design-system'
-import { useScreenOptions, useSignUpForm, useTranslation } from '@app/hooks'
+import { ControlledField, KeyboardAwareScrollView } from '@Evolui/components'
+import { Button, Center, Spacer } from '@Evolui/design-system'
+import { useScreenOptions, useSignUpForm, useTranslation } from '@Evolui/hooks'
 import { useCallback, useEffect } from 'react'
 
 export const SignUpScreen = () => {

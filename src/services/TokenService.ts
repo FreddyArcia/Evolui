@@ -1,16 +1,15 @@
-import { ASYNC_STORAGE_KEYS } from '@app/constants'
-import { secureStore } from '@app/utils'
+import { ASYNC_STORAGE_KEYS } from '@Evolui/constants'
+import { secureStore } from '@Evolui/utils'
 
 const { USER_TOKEN } = ASYNC_STORAGE_KEYS
 
 // TODO: Modify this type with token value that is accepted by your backend
-export type Token = string
 
-export function setToken(token: Token) {
+export function setToken(token: string) {
   return secureStore.setItem(USER_TOKEN, token)
 }
 
-export async function getToken(): Promise<Token | undefined> {
+export async function getToken(): Promise<string | undefined> {
   const token = await secureStore.getItem(USER_TOKEN)
 
   if (!token) {

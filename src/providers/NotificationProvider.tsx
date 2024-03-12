@@ -1,10 +1,10 @@
-import { NotificationContextProvider, NotificationContextType } from '@app/contexts'
-import { useState, useMemo, useEffect } from '@app/hooks'
+import { NotificationContextProvider, NotificationContextType } from '@Evolui/contexts'
+import { useState, useMemo, useEffect } from '@Evolui/hooks'
 import {
   disableAndroidBackgroundNotificationListener,
   getNotificationFromStack,
   getNotificationStackLength,
-} from '@app/services'
+} from '@Evolui/services'
 import * as Notifications from 'expo-notifications'
 import { PropsWithChildren, FC } from 'react'
 

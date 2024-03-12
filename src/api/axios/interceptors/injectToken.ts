@@ -1,4 +1,4 @@
-import { getToken } from '@app/services'
+import { getToken } from '@Evolui/services'
 import { InternalAxiosRequestConfig } from 'axios'
 
 export const injectTokenToRequest = async (

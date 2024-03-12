@@ -1,4 +1,4 @@
-import { useTheme } from '@app/hooks'
+import { useTheme } from '@Evolui/hooks'
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
 

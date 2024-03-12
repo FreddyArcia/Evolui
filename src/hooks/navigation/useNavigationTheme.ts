@@ -1,5 +1,5 @@
-import { useColorScheme } from '@app/contexts'
-import { darkNavigationTheme, lightNavigationTheme } from '@app/design-system/config'
+import { useColorScheme } from '@Evolui/contexts'
+import { darkNavigationTheme, lightNavigationTheme } from '@Evolui/design-system/config'
 import { useMemo } from 'react'
 
 import { useTheme } from '../useTheme'

@@ -1,5 +1,5 @@
-import { Button, Center, Text } from '@app/design-system'
-import { useCallback, useTranslation } from '@app/hooks'
+import { Button, Center, Text } from '@Evolui/design-system'
+import { useCallback, useTranslation } from '@Evolui/hooks'
 
 // @ts-expect-error: it's a template and will be removed
 export const _NAME_Screen = (props: _NAME_ScreenProps): JSX.Element => {

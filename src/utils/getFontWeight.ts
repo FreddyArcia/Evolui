@@ -1,4 +1,4 @@
-import { _appTheme } from '@app/design-system'
+import { _appTheme } from '@Evolui/design-system'
 import { TextStyle } from 'react-native'
 
 type FontWeights = NonNullable<keyof (typeof _appTheme)['fontWeights'] | TextStyle['fontWeight']>

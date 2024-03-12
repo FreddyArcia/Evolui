@@ -1,7 +1,7 @@
-import { useArticlesControllerFindAll } from '@app/api/query/articles/articles'
-import { ArticleEntity } from '@app/api/types'
-import { Loader, Center, Text, Box, Spacer } from '@app/design-system'
-import { useScreenOptions, useTranslation } from '@app/hooks'
+import { useArticlesControllerFindAll } from '@Evolui/api/query/articles/articles'
+import { ArticleEntity } from '@Evolui/api/types'
+import { Loader, Center, Text, Box, Spacer } from '@Evolui/design-system'
+import { useScreenOptions, useTranslation } from '@Evolui/hooks'
 import { useCallback } from 'react'
 import { ListRenderItem, FlatList } from 'react-native'
 

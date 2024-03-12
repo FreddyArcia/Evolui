@@ -1,5 +1,5 @@
-import { Button, ScrollView } from '@app/design-system'
-import { useCallback, useTranslation, useScreenOptions } from '@app/hooks'
+import { Button, ScrollView } from '@Evolui/design-system'
+import { useCallback, useTranslation, useScreenOptions } from '@Evolui/hooks'
 import { useRouter } from 'expo-router'
 
 export const ExamplesScreen = () => {

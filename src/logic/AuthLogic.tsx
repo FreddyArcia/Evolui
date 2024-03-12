@@ -1,6 +1,6 @@
-import { useEffect } from '@app/hooks'
-import { getToken } from '@app/services'
-import { isSignedInAtom } from '@app/store/auth'
+import { useEffect } from '@Evolui/hooks'
+import { getToken } from '@Evolui/services'
+import { isSignedInAtom } from '@Evolui/store/auth'
 import { useSetAtom } from 'jotai'
 import { FC } from 'react'
 

@@ -151,9 +151,9 @@ export const authControllerRegister = (
     options
   )
 }
-
+type ErrorsTypes = void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity
 export const getAuthControllerRegisterMutationOptions = <
-  TError = ErrorType<void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity>,
+  TError = ErrorType<ErrorsTypes>,
   TContext = unknown
 >(options?: {
   mutation?: UseMutationOptions<
@@ -187,15 +187,13 @@ export type AuthControllerRegisterMutationResult = NonNullable<
   Awaited<ReturnType<typeof authControllerRegister>>
 >
 export type AuthControllerRegisterMutationBody = BodyType<AuthRegisterLoginDto>
-export type AuthControllerRegisterMutationError = ErrorType<
-  void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity
->
+export type AuthControllerRegisterMutationError = ErrorType<ErrorsTypes>
 
 /**
  * @summary User Registration
  */
 export const useAuthControllerRegister = <
-  TError = ErrorType<void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity>,
+  TError = ErrorType<ErrorsTypes>,
   TContext = unknown
 >(options?: {
   mutation?: UseMutationOptions<
@@ -230,7 +228,7 @@ export const authControllerConfirmEmail = (
 }
 
 export const getAuthControllerConfirmEmailMutationOptions = <
-  TError = ErrorType<void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity>,
+  TError = ErrorType<ErrorsTypes>,
   TContext = unknown
 >(options?: {
   mutation?: UseMutationOptions<
@@ -264,15 +262,13 @@ export type AuthControllerConfirmEmailMutationResult = NonNullable<
   Awaited<ReturnType<typeof authControllerConfirmEmail>>
 >
 export type AuthControllerConfirmEmailMutationBody = BodyType<AuthConfirmEmailDto>
-export type AuthControllerConfirmEmailMutationError = ErrorType<
-  void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity
->
+export type AuthControllerConfirmEmailMutationError = ErrorType<ErrorsTypes>
 
 /**
  * @summary Confirm Email
  */
 export const useAuthControllerConfirmEmail = <
-  TError = ErrorType<void | ErrorValidationEntity | ErrorTooManyRequestsEntity | ErrorServerEntity>,
+  TError = ErrorType<ErrorsTypes>,
   TContext = unknown
 >(options?: {
   mutation?: UseMutationOptions<

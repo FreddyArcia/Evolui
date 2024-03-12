@@ -1,4 +1,4 @@
-import { useTheme } from '@app/hooks'
+import { useTheme } from '@Evolui/hooks'
 import { forwardRef, useCallback, useMemo } from 'react'
 import { View, Pressable, StyleSheet } from 'react-native'
 

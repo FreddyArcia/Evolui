@@ -1,4 +1,4 @@
-import { IconNames } from '@app/types/icon'
+import { IconNames } from '@Evolui/types/icon'
 import { useCallback, useState } from 'react'
 
 export const useSecurePassword = (type?: 'text' | 'password') => {

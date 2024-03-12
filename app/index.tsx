@@ -1,5 +1,5 @@
-import { LandingScreen } from '@app/screens/LandingScreen'
-import { isSignedInAtom } from '@app/store/auth'
+import { LandingScreen } from '@Evolui/screens/LandingScreen'
+import { isSignedInAtom } from '@Evolui/store/auth'
 import { Redirect } from 'expo-router'
 import { useAtomValue } from 'jotai'
 import { Platform } from 'react-native'

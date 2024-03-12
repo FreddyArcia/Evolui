@@ -1,5 +1,5 @@
-import { Icon, Loader, Box, Text, Button, Center, ScrollView } from '@app/design-system'
-import { useCallback, useNotifications, useScreenOptions, useTranslation } from '@app/hooks'
+import { Icon, Loader, Box, Text, Button, Center, ScrollView } from '@Evolui/design-system'
+import { useCallback, useNotifications, useScreenOptions, useTranslation } from '@Evolui/hooks'
 import * as Linking from 'expo-linking'
 
 const headingSizes = ['xs', 'sm', 'md', 'lg', '2xl', '3xl', '4xl'] as const

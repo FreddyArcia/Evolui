@@ -1,5 +1,5 @@
-import { AbsoluteFullFill, Box, TouchableProps, ScrollView } from '@app/design-system/components'
-import { useRef, useState, useMemo, useTheme, useCallback } from '@app/hooks'
+import { AbsoluteFullFill, Box, TouchableProps, ScrollView } from '@Evolui/design-system/components'
+import { useRef, useState, useMemo, useTheme, useCallback } from '@Evolui/hooks'
 import { Portal } from '@gorhom/portal'
 import React, { NamedExoticComponent, PropsWithChildren, memo } from 'react'
 import { View, Modal, TouchableWithoutFeedback } from 'react-native'

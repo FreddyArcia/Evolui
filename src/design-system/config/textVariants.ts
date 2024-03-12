@@ -1,4 +1,4 @@
-import { TextVariant } from '@app/design-system'
+import { TextVariant } from '@Evolui/design-system'
 
 type VariantStyle = {
   fontFamily: Fonts

@@ -1,8 +1,8 @@
-import { getArticlesMock } from '@app/api/query/articles/articles.msw'
-import { getAuthMock } from '@app/api/query/auth/auth.msw'
-import { getAuthSocialMock } from '@app/api/query/auth-social/auth-social.msw'
-import { getFilesMock } from '@app/api/query/files/files.msw'
-import { getUsersMock } from '@app/api/query/users/users.msw'
+import { getArticlesMock } from '@Evolui/api/query/articles/articles.msw'
+import { getAuthMock } from '@Evolui/api/query/auth/auth.msw'
+import { getAuthSocialMock } from '@Evolui/api/query/auth-social/auth-social.msw'
+import { getFilesMock } from '@Evolui/api/query/files/files.msw'
+import { getUsersMock } from '@Evolui/api/query/users/users.msw'
 import { setupServer } from 'msw/native'
 
 export const startMockedServer = (): void => {

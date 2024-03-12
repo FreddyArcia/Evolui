@@ -1,7 +1,7 @@
-import { darkLogo, lightLogo } from '@app/constants'
-import { useColorScheme } from '@app/contexts'
-import { Center, Text } from '@app/design-system'
-import { useScreenOptions } from '@app/hooks'
+import { darkLogo, lightLogo } from '@Evolui/constants'
+import { useColorScheme } from '@Evolui/contexts'
+import { Center, Text } from '@Evolui/design-system'
+import { useScreenOptions } from '@Evolui/hooks'
 import { Image, StyleSheet } from 'react-native'
 
 export const ProfileScreen = () => {

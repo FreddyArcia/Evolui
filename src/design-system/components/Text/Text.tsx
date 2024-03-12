@@ -1,5 +1,5 @@
-import { useTheme } from '@app/hooks'
-import { getColorValue, convertEmToNumber } from '@app/utils'
+import { useTheme } from '@Evolui/hooks'
+import { getColorValue, convertEmToNumber } from '@Evolui/utils'
 import { useMemo, memo, forwardRef, PropsWithoutRef, RefAttributes } from 'react'
 import { TextProps as BaseTextProps, Text as BaseText, TextStyle } from 'react-native'
 

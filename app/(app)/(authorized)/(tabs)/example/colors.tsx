@@ -1,3 +1,3 @@
-import { ColorsScreen } from '@app/screens'
+import { ColorsScreen } from '@Evolui/screens'
 
 export default ColorsScreen

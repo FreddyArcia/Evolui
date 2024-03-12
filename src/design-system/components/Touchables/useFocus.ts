@@ -1,4 +1,4 @@
-import { useState } from '@app/hooks'
+import { useState } from '@Evolui/hooks'
 
 export const useFocus = () => {
   const [isFocused, setFocused] = useState(false)

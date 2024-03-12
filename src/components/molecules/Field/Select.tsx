@@ -4,8 +4,8 @@ import {
   FormErrorMessage,
   FormLabel,
   SelectKey,
-} from '@app/design-system/components'
-import { useMemo } from '@app/hooks'
+} from '@Evolui/design-system/components'
+import { useMemo } from '@Evolui/hooks'
 import React from 'react'
 import { Pressable } from 'react-native'
 

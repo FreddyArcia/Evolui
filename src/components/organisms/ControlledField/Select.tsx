@@ -1,4 +1,4 @@
-import { SelectKey } from '@app/design-system'
+import { SelectKey } from '@Evolui/design-system'
 import { useCallback } from 'react'
 import { Controller, get, ControllerProps } from 'react-hook-form'
 

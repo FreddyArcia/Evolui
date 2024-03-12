@@ -1,4 +1,4 @@
-import { ASYNC_STORAGE_KEYS, isProduction } from '@app/constants'
+import { ASYNC_STORAGE_KEYS, isProduction } from '@Evolui/constants'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { InitialState, NavigationState } from '@react-navigation/native'
 import { getInitialURL } from 'expo-linking'

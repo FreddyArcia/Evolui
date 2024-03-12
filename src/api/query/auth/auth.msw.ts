@@ -138,7 +138,7 @@ export const getAuthControllerLoginMockHandler = (overrideResponse?: AuthEntity)
   return http.post('*/api/v1/auth/email/login', async () => {
     await delay(1000)
     return new HttpResponse(
-      JSON.stringify(overrideResponse ? overrideResponse : getAuthControllerLoginResponseMock()),
+      JSON.stringify(overrideResponse ?? getAuthControllerLoginResponseMock()),
       {
         status: 200,
         headers: {
@@ -153,7 +153,7 @@ export const getAuthControllerRegisterMockHandler = (overrideResponse?: UserEnti
   return http.post('*/api/v1/auth/email/register', async () => {
     await delay(1000)
     return new HttpResponse(
-      JSON.stringify(overrideResponse ? overrideResponse : getAuthControllerRegisterResponseMock()),
+      JSON.stringify(overrideResponse ?? getAuthControllerRegisterResponseMock()),
       {
         status: 200,
         headers: {
@@ -239,15 +239,12 @@ export const getAuthControllerConfirmEmailChangeMockHandler = () => {
 export const getAuthControllerMeMockHandler = (overrideResponse?: UserEntity) => {
   return http.get('*/api/v1/auth/me', async () => {
     await delay(1000)
-    return new HttpResponse(
-      JSON.stringify(overrideResponse ? overrideResponse : getAuthControllerMeResponseMock()),
-      {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }
-    )
+    return new HttpResponse(JSON.stringify(overrideResponse ?? getAuthControllerMeResponseMock()), {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
   })
 }
 
@@ -279,7 +276,7 @@ export const getAuthControllerRefreshMockHandler = (overrideResponse?: RefreshEn
   return http.post('*/api/v1/auth/refresh', async () => {
     await delay(1000)
     return new HttpResponse(
-      JSON.stringify(overrideResponse ? overrideResponse : getAuthControllerRefreshResponseMock()),
+      JSON.stringify(overrideResponse ?? getAuthControllerRefreshResponseMock()),
       {
         status: 200,
         headers: {

@@ -1,4 +1,4 @@
-import cssStyles from '@app/styles'
+import cssStyles from '@Evolui/styles'
 import { StyleSheet } from '@bacons/react-views'
 import React from 'react'
 import { Platform, View } from 'react-native'

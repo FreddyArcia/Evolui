@@ -3,7 +3,7 @@ import {
   FormLabel,
   Input as BaseInput,
   Box,
-} from '@app/design-system/components'
+} from '@Evolui/design-system/components'
 import { forwardRef, useCallback, useImperativeHandle, useRef, useMemo } from 'react'
 import { NativeSyntheticEvent, Pressable, TextInput, TextInputFocusEventData } from 'react-native'
 

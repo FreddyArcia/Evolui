@@ -1,5 +1,5 @@
-import { Center, Text } from '@app/design-system'
-import { useTranslation } from '@app/hooks'
+import { Center, Text } from '@Evolui/design-system'
+import { useTranslation } from '@Evolui/hooks'
 import { FC } from 'react'
 
 type _NAME_Props = {

@@ -1,3 +1,3 @@
-import { SignInScreen } from '@app/screens'
+import { SignInScreen } from '@Evolui/screens'
 
 export default SignInScreen

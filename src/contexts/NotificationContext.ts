@@ -1,4 +1,4 @@
-import createGenericContext from '@app/utils/createGenericContext'
+import createGenericContext from '@Evolui/utils/createGenericContext'
 import { PermissionStatus } from 'expo-modules-core'
 import * as Notifications from 'expo-notifications'
 import { Dispatch, SetStateAction } from 'react'

@@ -1,5 +1,5 @@
-import { LandingHeader } from '@app/components/LandingHeader'
-import { Center, Text } from '@app/design-system'
+import { LandingHeader } from '@Evolui/components/LandingHeader'
+import { Center, Text } from '@Evolui/design-system'
 
 export const BlogScreen = () => {
   return (

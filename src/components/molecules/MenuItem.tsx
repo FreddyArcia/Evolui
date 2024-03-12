@@ -1,4 +1,4 @@
-import { Box, Touchable, Text } from '@app/design-system/components'
+import { Box, Touchable, Text } from '@Evolui/design-system/components'
 
 type MenuItemProps = {
   onPress: () => void

@@ -4,7 +4,7 @@ import {
   FormErrorMessage,
   FormLabel,
   Spacer,
-} from '@app/design-system/components'
+} from '@Evolui/design-system/components'
 import { Fragment, useMemo } from 'react'
 
 import { FieldCheckboxProps } from './types'

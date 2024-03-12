@@ -18,11 +18,11 @@ const faviconPath = './assets/icons/web/favicon-'
 
 // APP_CONFIG_START
 export const APP_CONFIG = {
-  androidPackageName: 'online.binarapps', // CONFIG: Add your android package name here
-  appName: 'Template', // CONFIG: Add your app name here
-  easProjectId: 'ac562c27-4a4e-4532-869f-fe6f9447bee6', // CONFIG: Add your eas project ID here
-  iosBundleIdentifier: 'online.binarapps', // CONFIG: Add your ios bundle identifier here
-  scheme: 'yourUrlScheme', // CONFIG: Add your url scheme to link to your app
+  androidPackageName: 'com.evolui.fitness', // CONFIG: Add your android package name here
+  appName: 'Evolui Fitness', // CONFIG: Add your app name here
+  easProjectId: '1ad37d1d-7a72-4d52-afa0-fba0ed958b12', // CONFIG: Add your eas project ID here
+  iosBundleIdentifier: 'com.evolui.fitness', // CONFIG: Add your ios bundle identifier here
+  scheme: 'https://app.evolui.com', // CONFIG: Add your url scheme to link to your app
   adaptiveIconBackgroundColor: '#2E7AF0CC', // CONFIG: Add your android adaptive icon background color here
 } as const
 // APP_CONFIG_END
@@ -105,7 +105,7 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
       bundleIdentifier: EAS_ENV_CONFIG.iosBundleIdentifier[ENVIRONMENT],
     },
     name: EAS_ENV_CONFIG.appName[ENVIRONMENT],
-    owner: config.owner || 'binarapps',
+    owner: config.owner || 'automacaoraceland',
     runtimeVersion,
     scheme: EAS_ENV_CONFIG.scheme[ENVIRONMENT],
     updates: { url: `https://u.expo.dev/${APP_CONFIG.easProjectId}` },

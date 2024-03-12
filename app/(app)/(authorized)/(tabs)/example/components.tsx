@@ -1,3 +1,3 @@
-import { ComponentsScreen } from '@app/screens'
+import { ComponentsScreen } from '@Evolui/screens'
 
 export default ComponentsScreen

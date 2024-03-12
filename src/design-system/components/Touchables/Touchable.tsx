@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import { useTheme, useCallback } from '@app/hooks'
+import { useTheme, useCallback } from '@Evolui/hooks'
 import { forwardRef, useImperativeHandle, useRef } from 'react'
 import {
   GestureResponderEvent,

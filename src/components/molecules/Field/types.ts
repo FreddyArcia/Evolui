@@ -4,7 +4,7 @@ import {
   InputProps,
   RadioProps,
   SelectProps,
-} from '@app/design-system'
+} from '@Evolui/design-system'
 
 export type FieldInputProps = InputProps &
   FormLabelProps & {

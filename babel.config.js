@@ -18,8 +18,8 @@ module.exports = function (api) {
             /**
              * Regular expression is used to match all files inside `./src` directory and map each `.src/folder/[..]` to `~folder/[..]` path
              */
-            '@app/assets': './assets',
-            '^@app/(.+)': './src/\\1',
+            '@Evolui/assets': './assets',
+            '^@Evolui/(.+)': './src/\\1',
           },
           extensions: [
             '.ios.js',

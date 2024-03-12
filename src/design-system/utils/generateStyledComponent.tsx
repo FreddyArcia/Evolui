@@ -1,4 +1,4 @@
-import { useTheme } from '@app/hooks'
+import { useTheme } from '@Evolui/hooks'
 import React, { forwardRef, ComponentType } from 'react'
 
 import { generateStyledSystem } from './generateStyledSystem'
@@ -15,7 +15,7 @@ type StylePropKeys = 'style' | 'contentContainerStyle'
  * @returns {FunctionComponent<P>} A styled component with styled-system props.
  * @example
  * import { Text } from 'react-native'
- * import { generateStyledComponent } from '@app/components/utils'
+ * import { generateStyledComponent } from '@Evolui/components/utils'
  *
  * const StyledText = generateStyledComponent(Text)
  *

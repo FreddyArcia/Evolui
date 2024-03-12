@@ -1,5 +1,5 @@
-import { darkLogoFull, lightLogoFull } from '@app/constants'
-import { useColorScheme } from '@app/contexts'
+import { darkLogoFull, lightLogoFull } from '@Evolui/constants'
+import { useColorScheme } from '@Evolui/contexts'
 import { Image, Platform, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 

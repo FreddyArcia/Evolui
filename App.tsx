@@ -9,8 +9,8 @@ import 'fast-text-encoding'
 import 'react-native-url-polyfill/auto'
 
 // Rest imports
-import '@app/i18n'
-import { enableAndroidBackgroundNotificationListener, startMockedServer } from '@app/services'
+import '@Evolui/i18n'
+import { enableAndroidBackgroundNotificationListener, startMockedServer } from '@Evolui/services'
 import * as Device from 'expo-device'
 import 'expo-router/entry'
 

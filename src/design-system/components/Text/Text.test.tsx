@@ -1,5 +1,5 @@
-import { theme } from '@app/design-system'
-import { cleanup, render } from '@app/utils/testUtils'
+import { theme } from '@Evolui/design-system'
+import { cleanup, render } from '@Evolui/utils/testUtils'
 
 import { Text } from './Text'
 

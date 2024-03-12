@@ -1,5 +1,5 @@
-import { useColorScheme } from '@app/contexts'
-import { getColorValue } from '@app/utils'
+import { useColorScheme } from '@Evolui/contexts'
+import { getColorValue } from '@Evolui/utils'
 import {
   useMemo,
   memo,

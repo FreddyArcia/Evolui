@@ -1,4 +1,4 @@
-import { noop } from '@app/utils'
+import { noop } from '@Evolui/utils'
 import { useCallback, useEffect, useRef } from 'react'
 import { AppState, AppStateStatus } from 'react-native'
 

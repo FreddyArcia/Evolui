@@ -1,4 +1,4 @@
-import { Input, InputProps } from '@app/design-system/components'
+import { Input, InputProps } from '@Evolui/design-system/components'
 import { forwardRef } from 'react'
 import { TextInput } from 'react-native'
 

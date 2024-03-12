@@ -1,5 +1,5 @@
-import { theme } from '@app/design-system'
-import { cleanup, render, fireEvent, act } from '@app/utils/testUtils'
+import { theme } from '@Evolui/design-system'
+import { cleanup, render, fireEvent, act } from '@Evolui/utils/testUtils'
 import { StyleSheet } from 'react-native'
 
 import { Button } from './Button'

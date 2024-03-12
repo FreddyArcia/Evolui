@@ -1,7 +1,7 @@
-import { useCircleLoader } from '@app/hooks/loaders'
+import { useCircleLoader } from '@Evolui/hooks/loaders'
 import React from 'react'
 import Animated, {
-  Extrapolate,
+  Extrapolation,
   interpolate,
   SharedValue,
   useAnimatedStyle,
@@ -44,7 +44,7 @@ const HalfCircle = ({
         progress.value,
         isFlipped ? [1, 1.5] : [1.5, 2],
         isFlipped ? [0, -180] : [0, 180],
-        Extrapolate.CLAMP
+        Extrapolation.CLAMP
       )
       return {
         transform: [
@@ -58,7 +58,7 @@ const HalfCircle = ({
       progress.value,
       isFlipped ? [0, 0.5] : [0.5, 1],
       isFlipped ? [180, 0] : [-180, 0],
-      Extrapolate.CLAMP
+      Extrapolation.CLAMP
     )
     return {
       transform: [
@@ -70,7 +70,6 @@ const HalfCircle = ({
   })
   return (
     <Box
-      pointerEvents="none"
       style={{
         ...halfCircleContainerStyle,
         transform: [{ scaleX: isFlipped ? -1 : 1 }],

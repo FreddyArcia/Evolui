@@ -4,8 +4,8 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@app/*": ["src/*"],
-      "@app/assets": ["assets"]
+      "@Evolui/*": ["src/*"],
+      "@Evolui/assets": ["assets"]
     },
     "allowSyntheticDefaultImports": true,
     // sets types for project using src/types folder

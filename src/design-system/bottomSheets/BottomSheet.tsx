@@ -1,5 +1,5 @@
-import { Box } from '@app/design-system/components/Box'
-import { useSafeAreaInsets } from '@app/hooks'
+import { Box } from '@Evolui/design-system/components/Box'
+import { useSafeAreaInsets } from '@Evolui/hooks'
 import {
   BottomSheetModal,
   BottomSheetScrollView,

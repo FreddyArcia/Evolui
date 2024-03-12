@@ -1,4 +1,4 @@
-import { useCallback } from '@app/hooks'
+import { useCallback } from '@Evolui/hooks'
 import { Controller, ControllerProps, get } from 'react-hook-form'
 
 import type { ControlledCheckboxProps } from './types'

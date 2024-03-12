@@ -1,4 +1,4 @@
-import { useTheme } from '@app/hooks'
+import { useTheme } from '@Evolui/hooks'
 import { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { useCallback, useMemo, useRef } from 'react'
 import { Keyboard, StyleSheet, Dimensions } from 'react-native'

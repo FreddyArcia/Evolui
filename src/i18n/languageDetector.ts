@@ -1,4 +1,4 @@
-import { ASYNC_STORAGE_KEYS } from '@app/constants'
+import { ASYNC_STORAGE_KEYS } from '@Evolui/constants'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Localization from 'expo-localization'
 import { LanguageDetectorAsyncModule } from 'i18next'

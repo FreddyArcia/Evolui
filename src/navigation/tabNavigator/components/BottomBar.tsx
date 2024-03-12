@@ -1,6 +1,6 @@
-import { useColorScheme } from '@app/contexts'
-import { Icon } from '@app/design-system'
-import cssStyles from '@app/styles'
+import { useColorScheme } from '@Evolui/contexts'
+import { Icon } from '@Evolui/design-system'
+import cssStyles from '@Evolui/styles'
 import { Platform, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 

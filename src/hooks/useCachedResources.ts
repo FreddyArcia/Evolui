@@ -1,4 +1,4 @@
-import { checkForUpdates } from '@app/utils'
+import { checkForUpdates } from '@Evolui/utils'
 import { useEffect, useState } from 'react'
 
 export const useCachedResources = (): boolean => {

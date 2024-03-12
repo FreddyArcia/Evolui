@@ -1,5 +1,5 @@
 import 'i18next'
-import english from '@app/i18n/translations/en.json'
+import english from '@Evolui/i18n/translations/en.json'
 
 type EN = typeof english
 

@@ -5,7 +5,7 @@ import {
   Touchable,
   Text,
   TouchableRef,
-} from '@app/design-system/components'
+} from '@Evolui/design-system/components'
 import { forwardRef, useCallback, useMemo } from 'react'
 
 import { FieldRadioProps } from './types'

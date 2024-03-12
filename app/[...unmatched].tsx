@@ -1,3 +1,3 @@
-import { NotFoundScreen } from '@app/screens'
+import { NotFoundScreen } from '@Evolui/screens'
 
 export default NotFoundScreen

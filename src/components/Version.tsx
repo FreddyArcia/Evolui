@@ -1,4 +1,4 @@
-import { Spacer, Text } from '@app/design-system/components'
+import { Spacer, Text } from '@Evolui/design-system/components'
 import * as Application from 'expo-application'
 import * as Clipboard from 'expo-clipboard'
 import Constants from 'expo-constants'

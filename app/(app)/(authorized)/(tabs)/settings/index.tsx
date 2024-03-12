@@ -1,3 +1,3 @@
-import { SettingsScreen } from '@app/screens'
+import { SettingsScreen } from '@Evolui/screens'
 
 export default SettingsScreen

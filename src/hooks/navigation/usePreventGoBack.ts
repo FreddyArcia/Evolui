@@ -1,4 +1,4 @@
-import { alert } from '@app/utils'
+import { alert } from '@Evolui/utils'
 import {
   EventListenerCallback,
   EventMapCore,

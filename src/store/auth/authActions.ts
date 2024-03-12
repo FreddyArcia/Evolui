@@ -1,5 +1,5 @@
-import { deleteToken } from '@app/services'
-import { store } from '@app/store/store'
+import { deleteToken } from '@Evolui/services'
+import { store } from '@Evolui/store/store'
 
 import { isSignedInAtom } from './authState'
 

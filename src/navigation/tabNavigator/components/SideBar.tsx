@@ -1,5 +1,5 @@
-import { signOut } from '@app/store/auth'
-import cssStyles from '@app/styles'
+import { signOut } from '@Evolui/store/auth'
+import cssStyles from '@Evolui/styles'
 import { Platform, StyleSheet, View } from 'react-native'
 
 import { HeaderLogo } from './HeaderLogo'

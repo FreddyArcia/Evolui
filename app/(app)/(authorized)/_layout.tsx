@@ -1,4 +1,4 @@
-import { isSignedInAtom } from '@app/store/auth'
+import { isSignedInAtom } from '@Evolui/store/auth'
 import { Redirect, Stack } from 'expo-router'
 import { useAtomValue } from 'jotai'
 

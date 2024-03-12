@@ -1,5 +1,5 @@
-import { useScreenOptions } from '@app/hooks'
-import { ResponsiveNavigator } from '@app/navigation/tabNavigator/navigator'
+import { useScreenOptions } from '@Evolui/hooks'
+import { ResponsiveNavigator } from '@Evolui/navigation/tabNavigator/navigator'
 
 export const unstable_settings = {
   initialRouteName: 'home',

@@ -1,6 +1,6 @@
-import { useColorScheme } from '@app/contexts'
-import { Column, Row, Box, Text } from '@app/design-system'
-import { useTranslation } from '@app/hooks'
+import { useColorScheme } from '@Evolui/contexts'
+import { Column, Row, Box, Text } from '@Evolui/design-system'
+import { useTranslation } from '@Evolui/hooks'
 import { ScrollView, Switch, Platform } from 'react-native'
 
 export const fontSizes = [

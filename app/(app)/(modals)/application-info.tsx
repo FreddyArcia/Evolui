@@ -1,3 +1,3 @@
-import { ApplicationInfoScreen } from '@app/screens'
+import { ApplicationInfoScreen } from '@Evolui/screens'
 
 export default ApplicationInfoScreen
