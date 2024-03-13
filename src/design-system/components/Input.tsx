@@ -53,9 +53,9 @@ const layoutPropsKeys = [
 const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
   const { colors, fontSizes, fontWeights, fonts, lineHeights } = useTheme()
 
-  const fontSize = fontSizes[props.fontSize || 'xs']
-  const fontWeight = fontWeights[props.fontWeight || 'normal']
-  const fontFamily = fonts[props.fontFamily || 'regular']
+  const fontSize = fontSizes[props.fontSize ?? 'xs']
+  const fontWeight = fontWeights[props.fontWeight ?? 'normal']
+  const fontFamily = fonts[props.fontFamily ?? 'regular']
 
   const lineHeightStyle = useMemo<TextStyle>(
     () => ({

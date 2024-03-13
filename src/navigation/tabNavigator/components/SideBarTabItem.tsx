@@ -17,14 +17,14 @@ export function SideBarTabItem({
   name,
   onPress,
   params,
-}: {
+}: Readonly<{
   children: string
   icon: IconNames
   iconFocused: IconNames
   name: string
   onPress?(): void
   params?: Record<string, string>
-}) {
+}>) {
   const isLarge = useWidth(1264)
   const { colorScheme } = useColorScheme()
 

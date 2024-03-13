@@ -32,14 +32,14 @@ export const useTestForm = () => {
     phone: {
       required: t('test_form.errors.phone'),
       pattern: {
-        value: /[0-9]{3}-[0-9]{3}-[0-9]{3}/,
+        value: /\d{3}-\d{3}-\d{3}/,
         message: t('test_form.errors.phone_format'),
       },
     },
     postalCode: {
       required: t('test_form.errors.postalCode'),
       pattern: {
-        value: /[0-9]{2}-[0-9]{3}/,
+        value: /\d{2}-\d{3}/,
         message: t('test_form.errors.postalCode_format'),
       },
     },

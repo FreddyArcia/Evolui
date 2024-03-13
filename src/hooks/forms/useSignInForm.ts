@@ -6,11 +6,14 @@ import { SignInFormValues } from '@Evolui/types/authForms'
 import { useAtom } from 'jotai'
 import { useForm } from 'react-hook-form'
 // import { notify } from 'react-native-notificated'
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth, firestore } from '../../firebase/config'
+import { setDoc, doc } from 'firebase/firestore';
 
 const defaultValues: SignInFormValues = {
   // TODO: Reset this values when building production app
-  email: 'l.jeziorski+user@binarapps.com',
-  password: 'Qwerty1!',
+  email: 'admin@evolui.com',
+  password: 'Arepa.3000!',
   confirm: false,
 }
 
@@ -33,7 +36,24 @@ export const useSignInForm = () => {
 
   const onSubmit = async (data: SignInFormValues) => {
     console.log('[onSubmit data]', data)
-    setIsSignedIn(true)
+
+    try {
+      const response = await createUserWithEmailAndPassword(auth, data.email, data.password)
+      console.log("[response]", response);
+      const uid = 'rI6RqVOi6cbmUKlEeU3WJ7UsgE42'
+      const user_data = {
+        id: uid,
+        email: data.email,
+        fullName: 'Teste',
+        avatar: '',
+        pero: 'dobby',
+      };
+      const usersRef = doc(firestore, 'persons', uid);
+      await setDoc(usersRef, user_data)
+      setIsSignedIn(true)
+    } catch(e) {
+      alert(e)
+    }
 
     // Errors are handled on UI side
     // if you want to stop this function with error just throw new Error.
