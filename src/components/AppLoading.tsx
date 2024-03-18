@@ -1,8 +1,8 @@
 import { AbsoluteFullFill, Loader, Center } from '@Evolui/design-system/components'
 import { useBoolean, useCachedResources, useFonts } from '@Evolui/hooks'
-import { isSignedInAtom } from '@Evolui/store/auth'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 import * as SplashScreen from 'expo-splash-screen'
-import { useAtomValue } from 'jotai'
+import { useAtom } from 'jotai'
 import { FC, PropsWithChildren, useCallback, useEffect } from 'react'
 import { View, StyleSheet } from 'react-native'
 
@@ -21,8 +21,8 @@ export const AppLoading: FC<PropsWithChildren> = ({ children }) => {
 
   // Delay loading logic was made to prevent displaying empty screen after splash screen will hide
   const [isDelayLoading, setIsDelayLoading] = useBoolean(true)
-
-  const isSignedIn = useAtomValue(isSignedInAtom)
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const isSignedIn = appStore?.user?.is_signed_in
 
   useEffect(() => {
     async function prepare() {

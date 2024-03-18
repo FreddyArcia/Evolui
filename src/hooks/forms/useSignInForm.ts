@@ -1,14 +1,12 @@
-// import { useAuthControllerLogin } from '@Evolui/api/query/auth/auth'
-// import { setToken } from '@Evolui/services'
-import { isSignedInAtom } from '@Evolui/store/auth'
 import { SignInFormValues } from '@Evolui/types/authForms'
-// import { hapticImpact } from '@Evolui/utils'
 import { useAtom } from 'jotai'
 import { useForm } from 'react-hook-form'
-// import { notify } from 'react-native-notificated'
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth, firestore } from '../../firebase/config'
-import { setDoc, doc } from 'firebase/firestore';
+import { notify } from 'react-native-notificated'
+import { UserCredential, signInWithEmailAndPassword } from 'firebase/auth'
+import { auth, firestore } from '@Evolui/firebase/config'
+import { doc, getDoc } from 'firebase/firestore'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { t } from 'i18next'
 
 const defaultValues: SignInFormValues = {
   // TODO: Reset this values when building production app
@@ -18,11 +16,7 @@ const defaultValues: SignInFormValues = {
 }
 
 export const useSignInForm = () => {
-  const [isSignedIn, setIsSignedIn] = useAtom(isSignedInAtom)
-
-  // const { mutate: loginMutate, isLoading: isSubmitting } = useAuthControllerLogin<{
-  //   message: string
-  // }>()
+  const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
 
   const {
     control,
@@ -35,57 +29,39 @@ export const useSignInForm = () => {
   })
 
   const onSubmit = async (data: SignInFormValues) => {
-    console.log('[onSubmit data]', data)
-
     try {
-      const response = await createUserWithEmailAndPassword(auth, data.email, data.password)
-      console.log("[response]", response);
-      const uid = 'rI6RqVOi6cbmUKlEeU3WJ7UsgE42'
+      const userCredential: UserCredential = await signInWithEmailAndPassword(
+        auth,
+        data.email,
+        data.password
+      )
+      const user = userCredential.user
+      const usersRef = doc(firestore, 'persons', user.uid)
+      const personSnap = await getDoc(usersRef)
+      const personData: any = personSnap.data()
+
       const user_data = {
-        id: uid,
-        email: data.email,
-        fullName: 'Teste',
-        avatar: '',
-        pero: 'dobby',
-      };
-      const usersRef = doc(firestore, 'persons', uid);
-      await setDoc(usersRef, user_data)
-      setIsSignedIn(true)
-    } catch(e) {
-      alert(e)
+        uid: user.uid,
+        email: personData.email,
+        firstName: personData.firstName,
+        lastName: personData.lastName,
+        locale: personData.locale,
+        termsAccepted: personData.termsAccepted,
+        privacyPolicyAccepted: personData.privacyPolicyAccepted,
+        is_signed_in: true,
+      }
+      setAppStore({
+        ...appStore,
+        user: { ...appStore?.user, ...user_data },
+      })
+    } catch (error: any) {
+      notify('info', { params: { title: 'ERROR', description: t('form.invalid_mail_or_password') } })
+      console.error('[',t('form.invalid_mail_or_password'),']', error)
     }
-
-    // Errors are handled on UI side
-    // if you want to stop this function with error just throw new Error.
-    // Remember to pass readable error message for user, because this error will be displayed for him
-    // loginMutate(
-    //   { data },
-    //   {
-    //     onError: (e) => {
-    //       console.log('[onSubmit onError e]', e)
-
-    //       notify('error', { params: { title: 'ERROR', description: e?.message } })
-    //       hapticImpact()
-    //     },
-    //     onSuccess: (response) => {
-    //       console.log('[onSubmit onSuccess response]', response)
-    //       const result = response.accessToken
-    //       setToken(result)
-    //         .then(() => {
-    //           console.log('[onSubmit onSuccess setToken result]', result)
-    //           setIsSignedIn(true)
-    //         })
-    //         .catch((error) => {
-    //           console.error('Error setting token:', error)
-    //         })
-    //     },
-    //   }
-    // )
   }
 
   return {
     submit: handleSubmit(onSubmit),
-    isSignedIn,
     control,
     errors,
     setFocus,

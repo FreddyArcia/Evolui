@@ -3,9 +3,9 @@ import { useColorScheme } from '@Evolui/contexts'
 import { Box, Button, Icon, Pressable, Spacer } from '@Evolui/design-system'
 import { useCallback, useTranslation } from '@Evolui/hooks'
 import { TabColorsStrings } from '@Evolui/navigation/tabNavigator/navigation-config'
-import { isSignedInAtom } from '@Evolui/store/auth'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
-import { useAtomValue } from 'jotai'
+import { useAtom } from 'jotai'
 import { Image, StyleSheet, Platform, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 export function LandingHeader() {
@@ -13,8 +13,8 @@ export function LandingHeader() {
   const { top } = useSafeAreaInsets()
   const { t } = useTranslation()
   const { push, canGoBack, back } = useRouter()
-
-  const isSignedIn = useAtomValue(isSignedInAtom)
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const isSignedIn = appStore?.user?.is_signed_in
 
   const navigateToLogin = useCallback(() => push('/sign-in'), [push])
   const navigateToSignUp = useCallback(() => push('/sign-up'), [push])

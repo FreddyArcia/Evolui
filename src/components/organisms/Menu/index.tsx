@@ -129,7 +129,7 @@ const Menu = memo<MenuProps>(
                 top={triggerPosition?.y}
                 left={triggerPosition?.x}
                 p={2}
-                backgroundColor="fg.white"
+                backgroundColor="bg.active"
                 borderRadius={4}
                 {...shadows['4']}
               >

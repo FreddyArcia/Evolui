@@ -15,6 +15,7 @@
     "send_again": "Wyślij ponownie",
     "show_on_map": "Pokaż na mapie",
     "sign_in": "Zaloguj",
+    "sign_in_google": "Google",
     "sign_up": "Zarejestruj",
     "try_again_later": "Proszę spróbuj ponownie później",
     "try_again": "Spróbuj ponownie",
@@ -31,7 +32,8 @@
     "invalid_email_format": "Zły adres e-mail",
     "invalid_password_format": "Hasło musi zawierać minimum: 8 znaków, jedną wielką literę, jedną malą literę, jedną cyfrę i jeden znak specjalny",
     "invalid_password": "Niepoprawne hasło",
-    "required": "Pole wymagane"
+    "required": "Pole wymagane",
+    "invalid_mail_or_password": "Nieprawidłowy adres e-mail lub hasło"
   },
   "navigation": {
     "prevent_go_back_alert": {
@@ -152,7 +154,8 @@
     "password_placeholder": "hasło",
     "remember_me": "Zapamiętaj mnie",
     "sign_in": "Zaloguj",
-    "sign_up": "Zarejestruj"
+    "sign_up": "Zarejestruj",
+    "sign_in_google": "Google"
   },
   "sign_up_screen": {
     "created_new_account": "Nowe konto zostało stworzone. Email z linkiem weryfikacyjnym został wysłany na {{userEmail}}.",

@@ -75,7 +75,7 @@ export const useTestForm = () => {
       if (isError(e)) {
         setError(e.message)
       } else {
-        setError(t('errors.something_went_wrong'))
+        setError('useTestForm onSubmit unexpected')
       }
     } finally {
       setIsSubmitting(false)

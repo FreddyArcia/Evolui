@@ -107,7 +107,7 @@ b)your app name (staging)
 
 c)your app name
 
-2)Choose your primary language (English, Polish, or some other).
+2)Choose your primary language (Portugues, English, Polish, or some other).
 
 3)Confirm Developer Programme Polices and US export laws
 

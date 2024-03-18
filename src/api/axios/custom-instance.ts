@@ -3,7 +3,6 @@
 import { ENV, SECOND_IN_MS } from '@Evolui/constants'
 import { getApiError } from '@Evolui/utils'
 import Axios, { AxiosError, AxiosRequestConfig } from 'axios'
-import i18n from 'i18next'
 import qs from 'qs'
 import { notify } from 'react-native-notificated'
 
@@ -46,7 +45,7 @@ AXIOS_INSTANCE.interceptors.response.use(
     // TODO: we should handle certain error type
     if (errorMessage) {
       notify('error', {
-        params: { title: 'ERROR', description: i18n.t('errors.something_went_wrong') },
+        params: { title: 'ERROR', description: errorMessage },
       })
       //CONFIG: Add errors in getApiError
       const api_error = getApiError(errorMessage)
@@ -59,7 +58,12 @@ AXIOS_INSTANCE.interceptors.response.use(
       return Promise.reject(new Error('BE: ' + errorMessage))
     }
 
-    return Promise.reject(new Error(i18n.t('errors.something_went_wrong')))
+    return Promise.reject(
+      new Error(
+        `${error.name} Message: ${error.message}`
+        // `\nCause: ${error.cause} \nCode: ${error.code} \nAll Error:${JSON.stringify(error)}`
+      )
+    )
   }
 )
 

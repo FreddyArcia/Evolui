@@ -1,13 +1,14 @@
-import { isSignedInAtom } from '@Evolui/store/auth'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 import { Redirect, Stack } from 'expo-router'
-import { useAtomValue } from 'jotai'
+import { useAtom } from 'jotai'
 
 export const unstable_settings = {
   initialRouteName: 'sign-in',
 }
 
 export default function NotAuthorizedLayout() {
-  const isSignedIn = useAtomValue(isSignedInAtom)
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const isSignedIn = appStore?.user?.is_signed_in
 
   if (isSignedIn === true) {
     return <Redirect href="/home" />

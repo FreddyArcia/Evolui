@@ -77,7 +77,7 @@ export const EAS_ENV_CONFIG: { [key: string]: Setup } = {
 
 // CONFIG: Add your eas build config here !! More details about the following parameters, and other available configs -> https://docs.expo.dev/build-reference/eas-json/
 export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
-  const ENVIRONMENT = (process.env.ENVIRONMENT || 'qa') as Environments
+  const ENVIRONMENT = (process.env.ENVIRONMENT ?? 'qa') as Environments
 
   if (!envValues.includes(ENVIRONMENT)) {
     throw Error(`${ENVIRONMENT} setup missing`)
@@ -105,7 +105,7 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
       bundleIdentifier: EAS_ENV_CONFIG.iosBundleIdentifier[ENVIRONMENT],
     },
     name: EAS_ENV_CONFIG.appName[ENVIRONMENT],
-    owner: config.owner || 'automacaoraceland',
+    owner: config.owner ?? 'automacaoraceland',
     runtimeVersion,
     scheme: EAS_ENV_CONFIG.scheme[ENVIRONMENT],
     updates: { url: `https://u.expo.dev/${APP_CONFIG.easProjectId}` },

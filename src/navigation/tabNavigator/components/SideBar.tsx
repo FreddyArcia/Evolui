@@ -10,7 +10,7 @@ import { cns } from '../utils'
 
 const NAV_MEDIUM_WIDTH = 244
 
-export function SideBar({ visible }: { visible: boolean }) {
+export function SideBar({ visible }: Readonly<{ visible: boolean }>) {
   const isLarge = useWidth(1264)
 
   return (

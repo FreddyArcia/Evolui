@@ -12,15 +12,15 @@ import { getStorage } from "firebase/storage";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyDVChEs14dYQ8IBb-d-OzJ64eTU_uWGqLA",
-  authDomain: "evolui-446c3.firebaseapp.com",
-  projectId: "evolui-446c3",
-  storageBucket: "evolui-446c3.appspot.com",
-  messagingSenderId: "12419751937",
-  appId: "1:12419751937:web:8aa791ec9ee0cf4d0c2000",
-  measurementId: "G-KC4Y16LEP4"
+  apiKey: process.env.EXPO_PUBLIC_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_PROJECT_ID,
+  storageBucket:process.env.EXPO_PUBLIC_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_APP_ID,
+  measurementId: process.env.EXPO_PUBLIC_MEASUREMENT_ID
 };
-
+console.log('[firebaseConfig]', firebaseConfig)
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),
@@ -28,9 +28,7 @@ const auth = initializeAuth(app, {
 const firestore = getFirestore();
 const storage = getStorage();
 
-
-const loginMethods = {
-  apple: 'https://evolui-446c3.firebaseapp.com/__/auth/handler'
-}
-
+export const expoClientId = '12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com';
+export const iosClientId = '12419751937-88epqtgut39hmo56l0nirvpm7qbnq490.apps.googleusercontent.com';
+export const androidClientId = '12419751937-88epqtgut39hmo56l0nirvpm7qbnq490.apps.googleusercontent.com';
 export { auth, firestore, storage };

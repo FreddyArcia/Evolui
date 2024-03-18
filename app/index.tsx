@@ -1,19 +1,24 @@
 import { LandingScreen } from '@Evolui/screens/LandingScreen'
-import { isSignedInAtom } from '@Evolui/store/auth'
+import { appStoreAtom } from '@Evolui/store'
+
 import { Redirect } from 'expo-router'
-import { useAtomValue } from 'jotai'
+import { useAtom } from 'jotai'
+import { useMemo } from 'react'
 import { Platform } from 'react-native'
 
 export default function Root() {
-  const isSignedIn = useAtomValue(isSignedInAtom)
+  const [appStore] = useAtom(appStoreAtom)
+  const isSignedIn = useMemo(()=> { return appStore?.user?.is_signed_in}, [appStore])
 
-  if (isSignedIn === true) {
-    return <Redirect href="/home" />
+
+  if (!isSignedIn) {
+    return <Redirect href="/sign-in" />
   }
 
   if (Platform.OS === 'web') {
     return <LandingScreen />
   }
-
-  return <Redirect href="/sign-in" />
+  
+  return <Redirect href="/home" />
+  
 }

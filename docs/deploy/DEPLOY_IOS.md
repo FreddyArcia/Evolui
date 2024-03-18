@@ -91,7 +91,7 @@ b)your app name (staging)
 
 c)your app name
 
-3)Choose your primary language (English, Polish, or some other).
+3)Choose your primary language (Portugues, English, Polish, or some other).
 
 4)Choose your bundle id.
 

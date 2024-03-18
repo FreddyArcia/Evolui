@@ -12,10 +12,17 @@ import {
   useEffect,
   useScreenOptions,
 } from '@Evolui/hooks'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
+import { useAtom } from 'jotai'
 import { StyleSheet, Image } from 'react-native'
+import { useIdTokenAuthRequest as useGoogleIdTokenAuthRequest } from 'expo-auth-session/providers/google'
+import { GoogleAuthProvider, OAuthCredential, signInWithCredential } from 'firebase/auth'
+import { androidClientId, auth, expoClientId, iosClientId } from '@Evolui/firebase/config'
 
-export const SignInScreen = (): JSX.Element => {
+export const SignInScreen = () => {
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+
   const { push } = useRouter()
   const { t } = useTranslation()
   const { colorScheme } = useColorScheme()
@@ -37,18 +44,50 @@ export const SignInScreen = (): JSX.Element => {
   const navigateToAppInfo = useCallback(() => push('/application-info'), [push])
   const focusPasswordInput = useCallback(() => setFocus('password'), [setFocus])
 
+  const [, googleResponse, promptAsyncGoogle] = useGoogleIdTokenAuthRequest({
+    selectAccount: true,
+    expoClientId,
+    iosClientId,
+    androidClientId,
+  })
+
+  // Function that logs into firebase using the credentials from an OAuth provider
+  const loginToFirebase = useCallback(async (credentials: OAuthCredential) => {
+    const signInResponse = await signInWithCredential(auth, credentials)
+    console.log('[signInResponse]', signInResponse)
+  }, [])
+
+  useEffect(() => {
+    if (googleResponse?.type === 'success') {
+      const credentials = GoogleAuthProvider.credential(googleResponse.params.id_token)
+      loginToFirebase(credentials)
+    }
+  }, [googleResponse])
+
+  const googleSignIn = async () => {
+    await promptAsyncGoogle()
+  }
+
+  // Handles the logout using Google Provider
+  const handleLogoutGoogle = useCallback(() => {
+    auth.signOut()
+  }, [])
+
   return (
     <KeyboardAwareScrollView>
       <Box alignItems="flex-end" pr={8}>
         <LanguagePicker />
       </Box>
-      <Center p={16}>
+      <Center p={8}>
         <Image
           style={styles.logo}
           resizeMethod="resize"
           resizeMode="contain"
           source={colorScheme === 'light' ? lightLogo : darkLogo}
         />
+        <Box alignItems="flex-end" pr={8}>
+          <Text>{appStore?.user?.firstName}</Text>
+        </Box>
         <Spacer y="8" />
         <ControlledField.Input
           {...{ control, errors }}
@@ -85,15 +124,15 @@ export const SignInScreen = (): JSX.Element => {
           type="password"
         />
         <Center mt={8}>
-          <ControlledField.Checkbox
+          {/*<ControlledField.Checkbox
             {...{ control, errors }}
             checkboxText={t('sign_in_screen.remember_me')}
             name="confirm"
             size={18}
             testID="confirmCheckbox"
-          />
+        />*/}
           <Button
-            // disabled={isSubmitting}
+            disabled={appStore?.user?.is_signed_in}
             // loading={isSubmitting}
             my={8}
             onPress={submit}
@@ -101,6 +140,13 @@ export const SignInScreen = (): JSX.Element => {
           >
             {t('sign_in_screen.sign_in')}
           </Button>
+          <Button
+            disabled={appStore?.user?.is_signed_in}
+            title={t('sign_in_screen.sign_in_google')}
+            onPress={googleSignIn}
+          />
+          <Spacer y="8" />
+
           <Text bold mb={4}>
             {t('sign_in_screen.do_not_have_an_account')}
           </Text>
@@ -108,11 +154,6 @@ export const SignInScreen = (): JSX.Element => {
         </Center>
 
         <Box mt={12} />
-        {/* TODO: Remove this after implementing signing in with backend  */}
-        <Text bold>Correct credentials</Text>
-        <Text color="text.primary" textAlign="center">
-          Email: test@example.com{'\n'}Password: 123456
-        </Text>
         <Version onPress={navigateToAppInfo} />
       </Center>
     </KeyboardAwareScrollView>

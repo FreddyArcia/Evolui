@@ -1,10 +1,13 @@
 {
   "expo": {
+    "scheme": [
+      "myapp"
+    ],
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 10,
+      "versionCode": 30,
       "softwareKeyboardLayoutMode": "pan",
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "/home/racelandpc3/Documents/RACELANDGitProjects/Evolui/google-services.json"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -13,7 +16,7 @@
       "jsEngine": "hermes",
       "buildNumber": "10",
       "supportsTablet": true,
-      "googleServicesFile": "./GoogleService-Info.plist"
+      "googleServicesFile": "/home/racelandpc3/Documents/RACELANDGitProjects/Evolui/GoogleService-Info.plist"
     },
     "name": "Evolui Fitness",
     "orientation": "portrait",
@@ -34,8 +37,7 @@
       "expo-font",
       "expo-localization",
       "expo-secure-store",
-      "expo-router",
-      "./plugin/withDebugKeystore.js"
+      "expo-router"
     ],
     "web": {
       "bundler": "metro"
