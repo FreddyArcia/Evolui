@@ -1,15 +1,19 @@
 import { darkLogo, lightLogo } from '@Evolui/constants'
 import { useColorScheme } from '@Evolui/contexts'
-import { Center, Text } from '@Evolui/design-system'
-import { useScreenOptions } from '@Evolui/hooks'
+import { Button, Center, Spacer, Text } from '@Evolui/design-system'
+import { useCallback, useScreenOptions } from '@Evolui/hooks'
+import { useRouter } from 'expo-router'
 import { Image, StyleSheet } from 'react-native'
 
 export const ProfileScreen = () => {
+  const { push } = useRouter()
   useScreenOptions({
     title: 'Profile',
   })
 
   const { colorScheme } = useColorScheme()
+  const navigateToEditProfile = useCallback(() => push('profile/edit-profile'), [push])
+
 
   return (
     <Center flex={1} px={4}>
@@ -20,6 +24,8 @@ export const ProfileScreen = () => {
         style={styles.logo}
       />
       <Text.H1Bold textAlign="center">Profile screen</Text.H1Bold>
+      <Spacer y="8" />
+      <Button onPress={navigateToEditProfile}>Editar mi perfil</Button>
     </Center>
   )
 }
