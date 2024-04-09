@@ -1,5 +1,4 @@
 import { useArticlesControllerFindAll } from '@Evolui/api/query/articles/articles'
-import { darkLogo, lightLogo } from '@Evolui/constants'
 import { useColorScheme } from '@Evolui/contexts'
 import { Button, Center, Text } from '@Evolui/design-system'
 import { useCallback, useEffect, useScreenOptions, useTranslation } from '@Evolui/hooks'
@@ -7,11 +6,10 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 
 import { router } from 'expo-router'
 import { useAtom } from 'jotai'
-import { Image, StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native'
 
 export const HomeScreen = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
-
   const { t } = useTranslation()
 
   useScreenOptions({
@@ -46,12 +44,6 @@ export const HomeScreen = () => {
   }, [appStore])
   return (
     <Center flex={1} px={4}>
-      <Image
-        resizeMethod="resize"
-        resizeMode="contain"
-        source={colorScheme === 'light' ? lightLogo : darkLogo}
-        style={styles.logo}
-      />
       <Text.H3Bold textAlign="center" style={{ marginBottom: 16 }}>
         {t('hello')} {appStore?.user?.firstName} {appStore?.user?.lastName}
       </Text.H3Bold>

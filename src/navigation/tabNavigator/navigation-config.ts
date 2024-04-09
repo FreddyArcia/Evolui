@@ -2,6 +2,7 @@ import { palette } from '@Evolui/design-system'
 import { IconNames } from '@Evolui/types/icon'
 import { hex2rgba } from '@Evolui/utils'
 
+
 type Tab = {
   displayedName: string
   icon: IconNames
@@ -22,19 +23,26 @@ export const upperSideTabs: Tabs = [
     name: 'home',
   },
   {
-    displayedName: 'Categories',
-    icon: 'stack-line',
-    iconFocused: 'stack-fill',
-    id: 'categories',
-    name: 'categories',
+    displayedName: 'Training',
+    icon: 'timer-flash-line',
+    iconFocused: 'timer-flash-fill',
+    id: 'training',
+    name: 'training',
   },
-  {
-    displayedName: 'Example',
-    icon: 'aliens-line',
-    iconFocused: 'aliens-fill',
-    id: 'example',
-    name: 'example',
-  },
+  // {
+  //   displayedName: 'Categories',
+  //   icon: 'stack-line',
+  //   iconFocused: 'stack-fill',
+  //   id: 'categories',
+  //   name: 'categories',
+  // },
+  // {
+  //   displayedName: 'Example',
+  //   icon: 'aliens-line',
+  //   iconFocused: 'aliens-fill',
+  //   id: 'example',
+  //   name: 'example',
+  // },
   {
     displayedName: 'Settings',
     icon: 'settings-2-line',
@@ -42,13 +50,13 @@ export const upperSideTabs: Tabs = [
     id: 'settings',
     name: 'settings',
   },
-  {
-    displayedName: 'Profile',
-    icon: 'user-3-line',
-    iconFocused: 'user-3-fill',
-    id: 'profile',
-    name: 'profile',
-  },
+  // {
+  //   displayedName: 'Profile',
+  //   icon: 'user-3-line',
+  //   iconFocused: 'user-3-fill',
+  //   id: 'profile',
+  //   name: 'profile',
+  // },
 
   // In case you want to navigate to screen with params you can do this like this
   // {
@@ -71,9 +79,11 @@ export const TabColors: Record<string, ColorNames> = {
 } as const
 
 export const TabColorsStrings = {
-  lightGray: palette.gray['300'],
+  backgroundColor: palette.white,
+  lightGray: palette.transparent,
   lightGray50: hex2rgba(palette.gray['50'], 0.5),
   tabTextDark: palette.gray['700'],
   tabTextLight: palette.gray['300'],
   transparent: 'transparent',
+  elevation: 20,
 } as const

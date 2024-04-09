@@ -10,3 +10,5 @@ export const lightLogoFull = require('@Evolui/assets/logo/logo-full-light.png')
 
 export const darkLogoSygnet = require('@Evolui/assets/logo/logo-sygnet-dark.png')
 export const lightLogoSygnet = require('@Evolui/assets/logo/logo-sygnet-light.png')
+
+export const testImg = require('@Evolui/assets/test/testImg.png')

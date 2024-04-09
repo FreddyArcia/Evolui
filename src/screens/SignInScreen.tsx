@@ -1,9 +1,6 @@
 import { KeyboardAwareScrollView } from '@Evolui/components/KeyboardAwareScrollView'
-import { LanguagePicker } from '@Evolui/components/LanguagePicker'
-import { Version } from '@Evolui/components/Version'
 import { ControlledField } from '@Evolui/components/organisms/ControlledField'
-import { REGEX, darkLogo, lightLogo } from '@Evolui/constants'
-import { useColorScheme } from '@Evolui/contexts'
+import { REGEX } from '@Evolui/constants'
 import { Box, Button, Center, Spacer, Text } from '@Evolui/design-system'
 import {
   useCallback,
@@ -15,7 +12,7 @@ import {
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
 import { useAtom } from 'jotai'
-import { StyleSheet, Image } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { useIdTokenAuthRequest as useGoogleIdTokenAuthRequest } from 'expo-auth-session/providers/google'
 import { GoogleAuthProvider, OAuthCredential, signInWithCredential } from 'firebase/auth'
 import { androidClientId, auth, expoClientId, iosClientId } from '@Evolui/firebase/config'
@@ -25,7 +22,6 @@ export const SignInScreen = () => {
 
   const { push } = useRouter()
   const { t } = useTranslation()
-  const { colorScheme } = useColorScheme()
 
   useScreenOptions({
     title: t('navigation.screen_titles.sign_in'),
@@ -68,27 +64,13 @@ export const SignInScreen = () => {
     await promptAsyncGoogle()
   }
 
-  // Handles the logout using Google Provider
-  const handleLogoutGoogle = useCallback(() => {
-    auth.signOut()
-  }, [])
-
   return (
     <KeyboardAwareScrollView>
-      <Box alignItems="flex-end" pr={8}>
+      {/* <Box alignItems="flex-end" pr={8}>
         <LanguagePicker />
-      </Box>
+      </Box> */}
       <Center p={8}>
-        <Image
-          style={styles.logo}
-          resizeMethod="resize"
-          resizeMode="contain"
-          source={colorScheme === 'light' ? lightLogo : darkLogo}
-        />
-        <Box alignItems="flex-end" pr={8}>
-          <Text>{appStore?.user?.firstName}</Text>
-        </Box>
-        <Spacer y="8" />
+        <Spacer y="4" />
         <ControlledField.Input
           {...{ control, errors }}
           autoCapitalize="none"
@@ -140,21 +122,20 @@ export const SignInScreen = () => {
           >
             {t('sign_in_screen.sign_in')}
           </Button>
-          <Button
+          {/* <Button
             disabled={appStore?.user?.is_signed_in}
             title={t('sign_in_screen.sign_in_google')}
             onPress={googleSignIn}
-          />
-          <Spacer y="8" />
+          /> */}
+          {/* <Spacer y="8" /> */}
 
           <Text bold mb={4}>
             {t('sign_in_screen.do_not_have_an_account')}
           </Text>
-          <Button.Link onPress={navigateToSignUp}>{t('sign_in_screen.sign_up')}</Button.Link>
+          <Button onPress={navigateToSignUp}>{t('sign_in_screen.sign_up')}</Button>
         </Center>
 
         <Box mt={12} />
-        <Version onPress={navigateToAppInfo} />
       </Center>
     </KeyboardAwareScrollView>
   )

@@ -8,27 +8,27 @@ type VariantStyle = {
 export const textVariants: { [key in TextVariant]: VariantStyle } = {
   H1: {
     fontFamily: 'regular',
-    fontSize: '5xl',
+    fontSize: '3xl',
   },
   H1Bold: {
     fontFamily: 'bold',
-    fontSize: '5xl',
+    fontSize: '3xl',
   },
   H2: {
     fontFamily: 'regular',
-    fontSize: '4xl',
+    fontSize: '2xl',
   },
   H2Bold: {
     fontFamily: 'bold',
-    fontSize: '4xl',
+    fontSize: '2xl',
   },
   H3: {
     fontFamily: 'regular',
-    fontSize: '3xl',
+    fontSize: 'lg',
   },
   H3Bold: {
     fontFamily: 'bold',
-    fontSize: '3xl',
+    fontSize: 'lg',
   },
   H4: {
     fontFamily: 'regular',

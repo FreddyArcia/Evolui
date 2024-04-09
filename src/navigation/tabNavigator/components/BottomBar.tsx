@@ -8,7 +8,7 @@ import { TabBarItemWrapper } from './TabBarItemWrapper'
 import { bottomTabs, TabColors, TabColorsStrings } from '../navigation-config'
 import { cns } from '../utils'
 
-export function BottomBar({ visible }: { visible: boolean }) {
+export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
   const { colorScheme } = useColorScheme()
   return (
     <View
@@ -26,11 +26,11 @@ export function BottomBar({ visible }: { visible: boolean }) {
     >
       <View style={jsStyles.nav}>
         {bottomTabs.map((tab, i) => (
-          <TabBarItemWrapper key={i} name={tab.name} id={tab.id} params={tab.params}>
+          <TabBarItemWrapper key={i + 1} name={tab.name} id={tab.id} params={tab.params}>
             {({ focused, pressed, hovered }) => (
               <Icon
                 name={focused ? tab.iconFocused : tab.icon}
-                size={40}
+                size={30}
                 color={colorScheme === 'light' ? TabColors.tabIconDark : TabColors.tabIconLight}
                 style={[
                   jsStyles.tabIcon,
@@ -53,13 +53,15 @@ export function BottomBar({ visible }: { visible: boolean }) {
 
 const jsStyles = StyleSheet.create({
   nav: {
+    backgroundColor: TabColorsStrings.backgroundColor,
     alignItems: 'center',
     borderTopColor: TabColorsStrings.lightGray,
     borderTopWidth: 1,
     flexDirection: 'row',
-    height: 49,
+    height: 50,
     justifyContent: 'space-around',
     paddingHorizontal: 16,
+    elevation: TabColorsStrings.elevation
   },
 
   tabIcon: {

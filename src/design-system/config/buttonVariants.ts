@@ -73,7 +73,7 @@ export const buttonVariants: { [key in ButtonVariant]: VariantStyle } = {
   },
   Ghost: {
     pressedStyle: {
-      backgroundColor: 'button.primary.bg',
+      backgroundColor: 'button.tertiary.bg_hover',
       color: 'text.primary',
     },
     notPressedStyle: {
@@ -81,18 +81,18 @@ export const buttonVariants: { [key in ButtonVariant]: VariantStyle } = {
       color: 'text.primary',
     },
     disabledStyle: {
-      backgroundColor: 'button.tertiary.fg',
+      backgroundColor: 'button.tertiary.bg_hover',
       color: 'text.brand.secondary',
     },
   },
   Link: {
     pressedStyle: {
       backgroundColor: 'button.tertiary.fg',
-      color: 'text.brand.primary',
+      color: 'text.primary',
     },
     notPressedStyle: {
       backgroundColor: 'button.tertiary.fg',
-      color: 'text.brand.secondary',
+      color: 'text.primary',
     },
     disabledStyle: {
       backgroundColor: 'button.tertiary.fg',

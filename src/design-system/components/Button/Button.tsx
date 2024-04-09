@@ -174,8 +174,8 @@ const RawButton = memo(
 
       const buttonSizeStyle = useMemo<ViewStyle>(
         () => ({
-          paddingHorizontal: size === 'sm' ? 12 : size === 'md' ? 24 : 48,
-          minWidth: size === 'sm' ? 64 : size === 'md' ? 128 : 256,
+          paddingHorizontal: size === 'sm' ? 8 : size === 'md' ? 24 : 48,
+          minWidth: size === 'sm' ? 40 : size === 'md' ? 128 : 256,
         }),
         [size]
       )

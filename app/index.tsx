@@ -19,6 +19,8 @@ export default function Root() {
     return <LandingScreen />
   }
   
-  return <Redirect href="/home" />
+  // return <Redirect href="/home" />
+
+  return <Redirect href={'/training'} />
   
 }

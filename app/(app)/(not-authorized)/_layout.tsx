@@ -11,7 +11,8 @@ export default function NotAuthorizedLayout() {
   const isSignedIn = appStore?.user?.is_signed_in
 
   if (isSignedIn === true) {
-    return <Redirect href="/home" />
+    // return <Redirect href="/home" />
+    return <Redirect href="/training" />
   }
 
   return <Stack />

@@ -1,0 +1,102 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "last_updated": "2024-04-07",
+      "title": "Título do treino 12",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in",
+      "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203",
+      "program_name": "Nome do programa",
+      "trainer_name": "Nome da treinadora",
+      "training_data": {
+        "days": "1",
+        "difficulty_level": 2,
+        "time": 25,
+        "weeks": "2"
+      },
+      "warm_ups": [
+        {
+          "id": 1,
+          "title": "Titulo do warm_ups",
+          "steps": 2,
+          "repeats": "30 vezes (15 de cada lado) ",
+          "resource": ""
+        },
+        {
+          "id": 2,
+          "title": "Titulo do exercício",
+          "steps": 2,
+          "repeats": "30 vezes (15 de cada lado)",
+          "resource": ""
+        },
+        {
+          "id": 3,
+          "title": "Titulo do exercício",
+          "steps": 2,
+          "repeats": "30 vezes (15 de cada lado)",
+          "resource": ""
+        },
+        {
+          "id": 4,
+          "title": "Titulo do exercício",
+          "steps": 2,
+          "repeats": "30 vezes (15 de cada lado)",
+          "resource": ""
+        }
+      ],
+      "equipments": [
+        {
+          "id": 1,
+          "title": "Barbell",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest01.webp?alt=media&token=ad3f5942-0c9c-43b0-978e-ae4058ee5c90"
+        },
+        {
+          "id": 2,
+          "title": "Leg Press Machine",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest02.webp?alt=media&token=969f644d-9d46-4de8-b317-573df7403adf"
+        },
+        {
+          "id": 3,
+          "title": "Dumbbells",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest03.webp?alt=media&token=90190e5d-ffc7-4170-acf7-13b0c4e3241e"
+        },
+        {
+          "id": 4,
+          "title": "Cable Machine ",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest04.webp?alt=media&token=480331cd-47a8-4b22-8b93-acf05a7ddf38"
+        },
+        {
+          "id": 5,
+          "title": "Resistance Bands",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest05.webp?alt=media&token=ea1a0519-7c6b-4210-a6e5-676553dbde69"
+        }
+      ],
+      "muscles": [
+        {
+          "id": 1,
+          "name": "Hamstrings"
+        },
+        {
+          "id": 2,
+          "name": "Quadriceps Femoris"
+        },
+        {
+          "id": 3,
+          "name": "Calves"
+        },
+        {
+          "id": 4,
+          "name": "Tibialis Anterior"
+        },
+        {
+          "id": 5,
+          "name": "Quadriceps Femoris"
+        },
+        {
+          "id": 6,
+          "name": "Adductors"
+        }
+      ]
+    }
+  ]
+}

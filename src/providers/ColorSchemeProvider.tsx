@@ -15,30 +15,31 @@ export const ColorSchemeProvider: FC<PropsWithChildren> = ({ children }) => {
   const { setItem, getItem } = useAsyncStorage(ASYNC_STORAGE_KEYS.COLOR_SCHEME)
   const systemColorScheme = useRNColorScheme()
 
+  // ACA colorSchemes
   const [colorSchemeSetting, setColorSchemeSetting] = useState<SettingColorSchemeName>(
-    colorSchemes.SYSTEM
+    colorSchemes.LIGHT
   )
 
   const colorScheme =
     (colorSchemeSetting === 'system' ? systemColorScheme : colorSchemeSetting) || defaultColorScheme
 
-  useEffect(() => {
-    const getInitialColorScheme = async () => {
-      getItem((error, savedColorScheme) => {
-        if (!error && savedColorScheme) {
-          setColorSchemeSetting(savedColorScheme as SettingColorSchemeName)
-        } else if (systemColorScheme) {
-          // For old devices it's possible that system color scheme name is null or undefined
-          setColorSchemeSetting(systemColorScheme)
-        } else {
-          setColorSchemeSetting(defaultColorScheme)
-        }
-      })
-    }
+  // useEffect(() => {
+  //   const getInitialColorScheme = async () => {
+  //     getItem((error, savedColorScheme) => {
+  //       if (!error && savedColorScheme) {
+  //         // setColorSchemeSetting(savedColorScheme as SettingColorSchemeName)
+  //       } else if (systemColorScheme) {
+  //         // For old devices it's possible that system color scheme name is null or undefined
+  //         setColorSchemeSetting(systemColorScheme)
+  //       } else {
+  //         setColorSchemeSetting(defaultColorScheme)
+  //       }
+  //     })
+  //   }
 
-    getInitialColorScheme()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  //   getInitialColorScheme()
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [])
 
   const setNewColorSchemeSetting = useCallback(
     (newColorScheme: SettingColorSchemeName) => {

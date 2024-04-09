@@ -1,15 +1,12 @@
-import { lightBinarLogo, darkBinarLogo } from '@Evolui/constants'
-import { useColorScheme } from '@Evolui/contexts'
 import { Box, Button, Icon, Pressable, Spacer } from '@Evolui/design-system'
 import { useCallback, useTranslation } from '@Evolui/hooks'
-import { TabColorsStrings } from '@Evolui/navigation/tabNavigator/navigation-config'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
 import { useAtom } from 'jotai'
-import { Image, StyleSheet, Platform, View } from 'react-native'
+import { StyleSheet, Platform, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-export function LandingHeader() {
-  const { colorScheme } = useColorScheme()
+
+export function LandingHeader({ tools }: Readonly<{ tools?: JSX.Element }>) {
   const { top } = useSafeAreaInsets()
   const { t } = useTranslation()
   const { push, canGoBack, back } = useRouter()
@@ -28,27 +25,27 @@ export function LandingHeader() {
         Platform.select({ default: {}, web: { display: 'flex' } }),
       ]}
     >
-      {canGoBack() ? (
+      {canGoBack() && (
         <Pressable onPress={back}>
-          <Icon name="arrow-left-line" size={20} />
+          <Box
+            p={2}
+            borderRadius={60}
+            style={{
+              backgroundColor: "white", // aqui themecolor
+            }}
+          >
+            <Icon name="arrow-left-s-line" size={20} />
+          </Box>
         </Pressable>
-      ) : (
-        <Image
-          resizeMethod="resize"
-          resizeMode="contain"
-          source={colorScheme === 'light' ? darkBinarLogo : lightBinarLogo}
-          style={jsStyles.logoWide}
-        />
       )}
-      {!isSignedIn ? (
+      {!isSignedIn && (
         <View style={jsStyles.rowContainer}>
           <Button onPress={navigateToLogin}>{t('landing_screen.login_cta')}</Button>
           <Spacer x="4" />
           <Button onPress={navigateToSignUp}>{t('landing_screen.sign_up')}</Button>
         </View>
-      ) : (
-        <Box />
       )}
+      {tools && <Box p={0}>{tools}</Box>}
     </View>
   )
 }
@@ -56,8 +53,8 @@ export function LandingHeader() {
 const jsStyles = StyleSheet.create({
   appHeader: {
     alignItems: 'center',
-    borderBottomColor: TabColorsStrings.lightGray,
-    borderBottomWidth: 1,
+    borderBottomColor: '#000000', // aqui themecolor
+    borderBottomWidth: 0,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
