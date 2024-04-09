@@ -3,17 +3,15 @@ import { Box, Button, Icon, themeColors } from '@Evolui/design-system'
 export function LandingHeaderTools({
   id,
   offLineMode,
-  onLineMode,
   onCallBack,
 }: Readonly<{
   id: number
   offLineMode?: boolean
-  onLineMode?: boolean
   onCallBack?: (data: any) => void
 }>) {
   return (
     <Box flexDirection="row" style={{ gap: 16 }}>
-      {offLineMode && (
+      {offLineMode ? (
         <Button
           onPress={() => {
             const data = {action: 'offLineMode', id: id}
@@ -29,8 +27,7 @@ export function LandingHeaderTools({
         >
           <Icon name="download-2-line" size={20} />
         </Button>
-      )}
-      {onLineMode && (
+      ): (
         <Button
           onPress={() => {
             const data ={action:  'onLineMode', id: id}

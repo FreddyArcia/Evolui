@@ -26,7 +26,7 @@
     "credentials": "eas credentials",
     "android:dev-client": "IS_DEV=1 npx expo run:android",
     "bootstrap:new_app": "yarn && node ./scripts/bootstrap.js",
-    "build:production:android": "yarn prepare:production && eas build --platform android --profile production",
+    "build:production:android": "yarn prepare:production && ANDROID_HOME=/home/racelandpc3/Android/Sdk eas build --platform android --profile production",
     "build:production:ios": "yarn prepare:production && eas build --platform ios --profile production",
     "build:production": "yarn prepare:production && eas build --platform all --profile production",
     "build:qa:android": "yarn prepare:qa && eas build --platform android --profile qa",
@@ -87,7 +87,11 @@
     "upload": "yarn upload:ios && yarn upload:android",
     "web:build": "expo export:web",
     "web": "cross-env IS_DEV=1 expo start --web",
-    "whoami": "expo whoami"
+    "whoami": "expo whoami",
+    "develop": "ANDROID_HOME=/home/racelandpc3/Android/Sdk yarn expo start",
+    "mobileandroid:qa": "ANDROID_HOME=/home/racelandpc3/Android/Sdk expo run:android -d",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@bacons/react-views": "^1.1.3",

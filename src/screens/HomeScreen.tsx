@@ -1,7 +1,6 @@
 import { useArticlesControllerFindAll } from '@Evolui/api/query/articles/articles'
-import { useColorScheme } from '@Evolui/contexts'
 import { Button, Center, Text } from '@Evolui/design-system'
-import { useCallback, useEffect, useScreenOptions, useTranslation } from '@Evolui/hooks'
+import { useCallback, useEffect, useScreenOptions, useState, useTranslation } from '@Evolui/hooks'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 
 import { router } from 'expo-router'
@@ -9,6 +8,7 @@ import { useAtom } from 'jotai'
 import { StyleSheet } from 'react-native'
 
 export const HomeScreen = () => {
+  const [isAppReady, setIsAppReady] = useState(false);
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
   const { t } = useTranslation()
 
@@ -16,7 +16,6 @@ export const HomeScreen = () => {
     title: t('navigation.screen_titles.home'),
   })
 
-  const { colorScheme } = useColorScheme()
 
   useArticlesControllerFindAll({ page: 1, pageSize: 10 })
 
@@ -26,8 +25,13 @@ export const HomeScreen = () => {
       params: { user: 'example@example.com' },
     })
   }, [])
+
   const navigateToBlog = useCallback(() => {
     router.navigate('/blog')
+  }, [])
+
+  const navigateToSignIn = useCallback(() => {
+    router.navigate('/sign-in')
   }, [])
 
   const navigateToBigForm = useCallback(() => {
@@ -37,11 +41,17 @@ export const HomeScreen = () => {
   const handleLogout = async () => {
     setAppStore({ ...appStore, user: null })
   }
+
   useEffect(() => {
-    if (!appStore?.user?.is_signed_in) {
-      router.navigate('/sign-in')
+    setIsAppReady(true);
+  }, []);
+
+  useEffect(()=>{
+    if (!appStore?.user?.is_signed_in && isAppReady) {
+      navigateToSignIn()
     }
-  }, [appStore])
+  },[appStore, isAppReady])
+  
   return (
     <Center flex={1} px={4}>
       <Text.H3Bold textAlign="center" style={{ marginBottom: 16 }}>

@@ -23,8 +23,11 @@ export const StandardView = ({
       </Box>
       <KeyboardAwareScrollView>
         <Box>{children}</Box>
+        <Box p={8}>
+          <Spacer y={top} />
+        </Box>
       </KeyboardAwareScrollView>
-      <Box style={styles.FloatingBtn} bottom={0} p={2}>
+      <Box style={styles.FloatingBtn} bottom={10} p={2}>
         {cta}
       </Box>
     </View>
@@ -48,7 +51,6 @@ const styles = StyleSheet.create({
   },
   FloatingBtn: {
     position: 'absolute',
-    bottom: 0,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',

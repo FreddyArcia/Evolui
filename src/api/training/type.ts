@@ -4,17 +4,32 @@ export interface TrainingResponse {
 
 export interface TrainingData {
   id: number
-  last_updated: string
   title: string
   description: string
   image: string
-  uriFileKey?: string
   program_name: string
   trainer_name: string
   training_data: TrainingLength
-  warm_ups: WarmUpsType[]
+  training_stages: TrainingStages
   equipments: EquipmentT[]
   muscles: MusclesT[]
+  created_at: string
+  modified_at: string
+}
+export interface TrainingLocalData {
+  id: number
+  title: string
+  description: string
+  image: string
+  program_name: string
+  trainer_name: string
+  training_data: TrainingLength
+  training_stages: TrainingStages
+  equipments: EquipmentT[]
+  muscles: MusclesT[]
+  created_at: string
+  modified_at: string
+  added_local_at: string
 }
 
 export type TrainingLength = {
@@ -24,19 +39,25 @@ export type TrainingLength = {
   weeks: string
 }
 
-export type WarmUpsType = {
+export interface TrainingStages {
+  warm_ups?: TrainingStageType[]
+  stretchings?: TrainingStageType[]
+  trainings?: TrainingStageType[]
+}
+
+export type TrainingStageType = {
   id: number
   title: string
   steps: number
   repeats: string
-  resource: string
+  resource?: string
+  icon?: string
 }
 
 export type EquipmentT = {
   id: number
   title: string
   image: string
-  uriFileKey?: string
 }
 export type MusclesT = {
   id: number

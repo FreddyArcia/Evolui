@@ -20,7 +20,7 @@ export const EquipmentAndMuscles = (data: TrainingData) => {
         gap: 4,
         backgroundColor:
           colorScheme === 'light'
-            ? '#ffffff'
+            ? '#eeeeee'
             : '#000000',
       }}
     >

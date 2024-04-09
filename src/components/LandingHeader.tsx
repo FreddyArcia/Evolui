@@ -1,4 +1,4 @@
-import { Box, Button, Icon, Pressable, Spacer } from '@Evolui/design-system'
+import { Box, Icon, Pressable } from '@Evolui/design-system'
 import { useCallback, useTranslation } from '@Evolui/hooks'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
@@ -37,13 +37,6 @@ export function LandingHeader({ tools }: Readonly<{ tools?: JSX.Element }>) {
             <Icon name="arrow-left-s-line" size={20} />
           </Box>
         </Pressable>
-      )}
-      {!isSignedIn && (
-        <View style={jsStyles.rowContainer}>
-          <Button onPress={navigateToLogin}>{t('landing_screen.login_cta')}</Button>
-          <Spacer x="4" />
-          <Button onPress={navigateToSignUp}>{t('landing_screen.sign_up')}</Button>
-        </View>
       )}
       {tools && <Box p={0}>{tools}</Box>}
     </View>

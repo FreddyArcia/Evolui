@@ -41,8 +41,8 @@ export const checkTraining = (
     return false
   }
 
-  const localUpdatedDate = new Date(localTraining.last_updated)
-  const onlineUpdatedDate = new Date(onLineTrainingData.last_updated)
+  const localUpdatedDate = new Date(localTraining.modified_at)
+  const onlineUpdatedDate = new Date(onLineTrainingData.modified_at)
 
   const isUpToDate = onlineUpdatedDate > localUpdatedDate
   if (!isUpToDate) {

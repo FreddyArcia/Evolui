@@ -1,4 +1,4 @@
-import { TrainingData } from '@Evolui/api/training/type';
+import { TrainingLocalData } from '@Evolui/api/training/type';
 import { atom } from 'jotai';
 
 interface User {
@@ -21,7 +21,7 @@ interface Settings {
 export interface AppStore {
   user?: User | null;
   settings?: Settings;
-  localTraining?: TrainingData[]
+  localTraining?: TrainingLocalData[]
 }
 
 const defaultData: AppStore | null = null;
