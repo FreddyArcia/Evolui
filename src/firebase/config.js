@@ -20,7 +20,7 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_APP_ID,
   measurementId: process.env.EXPO_PUBLIC_MEASUREMENT_ID
 };
-console.log('[firebaseConfig]', firebaseConfig)
+// console.log('[firebaseConfig]', firebaseConfig)
 const app = initializeApp(firebaseConfig);
 const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),

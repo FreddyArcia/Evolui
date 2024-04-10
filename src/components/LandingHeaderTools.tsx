@@ -1,4 +1,5 @@
 import { Box, Button, Icon, themeColors } from '@Evolui/design-system'
+import { HandleOffLineModeData } from '@Evolui/screens/Training/utils'
 
 export function LandingHeaderTools({
   id,
@@ -7,15 +8,14 @@ export function LandingHeaderTools({
 }: Readonly<{
   id: number
   offLineMode?: boolean
-  onCallBack?: (data: any) => void
+  onCallBack?: (data: HandleOffLineModeData) => void
 }>) {
   return (
     <Box flexDirection="row" style={{ gap: 16 }}>
       {offLineMode ? (
         <Button
           onPress={() => {
-            const data = {action: 'offLineMode', id: id}
-            onCallBack && onCallBack(data)
+            onCallBack && onCallBack({action: 'offLineMode', id: id})
           }}
           variant="Link"
           size="sm"
@@ -30,8 +30,7 @@ export function LandingHeaderTools({
       ): (
         <Button
           onPress={() => {
-            const data ={action:  'onLineMode', id: id}
-            onCallBack && onCallBack(data)
+            onCallBack && onCallBack({action:  'onLineMode', id: id})
           }}
           variant="Link"
           size="sm"

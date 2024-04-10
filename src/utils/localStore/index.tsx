@@ -45,7 +45,7 @@ export const removeTrainingById = async (
 }
 
 export const removeTrainingResources = async (trainingData: TrainingData) => {
-  console.info('\n[Data por borrar]', trainingData)
+  console.log('\n[Data por borrar]', trainingData)
   if (trainingData.image) {
     await deleteFile(trainingData.image)
   }
@@ -65,7 +65,7 @@ const deleteFile = async (fileUri: string) => {
       await FileSystem.deleteAsync(fileUri)
       console.log(`File deleted successfully: ${fileUri}`)
     } else {
-      console.log(`File does not exist: ${fileUri}`)
+      console.warn(`File does not exist: ${fileUri}`)
     }
   } catch (error) {
     console.error(`Error deleting file ${fileUri}:`, error)

@@ -21,15 +21,17 @@ export async function downloadImageAndUpdateUri(imageUrl: string): Promise<strin
 }
 
 export async function prepareTrainingDataForOffline(trainingData: TrainingData): Promise<TrainingData> {
-  if (trainingData.image) {
-    trainingData.image = await downloadImageAndUpdateUri(trainingData.image);
+  const trainingDataCopy = JSON.parse(JSON.stringify(trainingData));
+
+  if (trainingDataCopy.image) {
+    trainingDataCopy.image = await downloadImageAndUpdateUri(trainingDataCopy.image);
   }
 
-  for (let equipment of trainingData.equipments) {
+  for (let equipment of trainingDataCopy.equipments) {
     if (equipment.image) {
       equipment.image = await downloadImageAndUpdateUri(equipment.image);
     }
   }
 
-  return trainingData;
+  return trainingDataCopy;
 }
