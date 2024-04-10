@@ -28,7 +28,7 @@ export const TrainingScreen = () => {
   const data_TR = useMemo(() => {
     console.info(
       '\n[localTrainingData]',
-      localTrainingData ? localTrainingData?.image : '[NO HAY DATOS LOCALES]'
+      localTrainingData ?? '[NO HAY DATOS LOCALES]'
     )
     console.info('\n[onLineTrainingData]', onLineTrainingData.image)
     if (!localTrainingData) {

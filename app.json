@@ -5,7 +5,7 @@
     ],
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 31,
+      "versionCode": 32,
       "softwareKeyboardLayoutMode": "pan",
       "googleServicesFile": "/home/racelandpc3/Documents/RACELANDGitProjects/Evolui/google-services.json"
     },
