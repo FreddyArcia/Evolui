@@ -5,18 +5,25 @@
     ],
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 32,
+      "versionCode": 40,
       "softwareKeyboardLayoutMode": "pan",
-      "googleServicesFile": "/home/racelandpc3/Documents/RACELANDGitProjects/Evolui/google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "jsEngine": "hermes",
-      "buildNumber": "10",
+      "buildNumber": "11",
       "supportsTablet": true,
-      "googleServicesFile": "/home/racelandpc3/Documents/RACELANDGitProjects/Evolui/GoogleService-Info.plist"
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "This app requires access to the photo library to upload photos."
+      }
     },
     "name": "Evolui Fitness",
     "orientation": "portrait",

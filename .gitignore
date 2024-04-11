@@ -8,7 +8,9 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
-
+*.apk
+.env copy
+bugreport-laurel_sprout_*
 # webstorm
 .idea/
 

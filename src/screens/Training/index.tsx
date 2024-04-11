@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { LandingHeader, LandingHeaderTools } from '@Evolui/components'
 import { Hero, HeadlineHeader, EquipmentAndMuscles, Exercises, Training } from './components'
 import { TrainingData, TrainingLocalData } from '@Evolui/api/training/type'
@@ -16,43 +16,43 @@ export const TrainingScreen = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
   const isConnected = useInternetConnection()
 
-  const onLineTrainingData = useMemo((): TrainingData => testData?.data[0], [testData])
+  const onLineTrainingData = useMemo((): TrainingData => testData.data[0], [testData])
 
   const localTrainingData = useMemo((): TrainingLocalData | null => {
-    if (appStore?.localTraining?.length === 0) {
+    if (!appStore?.localTraining?.length) {
       return null
     }
-    return appStore?.localTraining![0]!
+    return appStore?.localTraining[0]
   }, [appStore])
+  const [dataTR, setDataTR] = useState<TrainingData | null>(null);
 
-  const data_TR = useMemo(() => {
-    console.info(
-      '\n[localTrainingData]',
-      localTrainingData ?? '[NO HAY DATOS LOCALES]'
-    )
-    console.info('\n[onLineTrainingData]', onLineTrainingData.image)
+  useEffect(() => {
     if (!localTrainingData) {
-      return onLineTrainingData
+      setDataTR(onLineTrainingData);
+    } else {
+      const needUpdateData = checkTraining(onLineTrainingData, isConnected!, appStore?.localTraining!);
+
+      if (!needUpdateData) {
+        setDataTR(localTrainingData);
+      } else {
+        removeTrainingById(localTrainingData.id, appStore!, setAppStore)
+          .then(() => {
+            downloadAndSaveTraining(onLineTrainingData, setAppStore)
+              .then(() => setDataTR(localTrainingData))
+              .catch(error => console.error('[downloadAndSaveTraining]', error));
+          })
+          .catch((error) => {
+            console.error('[removeTrainingById]', error);
+            setDataTR(localTrainingData);
+          });
+      }
     }
+  }, [localTrainingData, onLineTrainingData]);
 
-    const needUpdateData = checkTraining(onLineTrainingData, isConnected!, appStore?.localTraining!)
-    if (!needUpdateData) {
-      return localTrainingData
-    }
-
-    removeTrainingById(localTrainingData.id, appStore!, setAppStore)
-      .then(() => {
-        downloadAndSaveTraining(onLineTrainingData, setAppStore).then(() => {
-          return localTrainingData
-        })
-      })
-      .catch((error) => console.error('[removeTrainingById]', error))
-  }, [onLineTrainingData, localTrainingData])
-
-  if (!data_TR) {
+  if (!dataTR) {
     return (
       <Center height={'100%'}>
-        <Box flexDirection='row' alignItems='center' style={{gap: 16}}>
+        <Box flexDirection="row" alignItems="center" style={{ gap: 16 }}>
           <Text.Subtitle>Atualização de dados</Text.Subtitle>
           <Loader type="circle" />
         </Box>
@@ -65,7 +65,7 @@ export const TrainingScreen = () => {
       <LandingHeader
         tools={
           <LandingHeaderTools
-            id={data_TR.id}
+            id={dataTR.id}
             offLineMode={!localTrainingData}
             onCallBack={(data) => {
               handleOffLineMode(data, onLineTrainingData, appStore!, setAppStore)
@@ -73,11 +73,11 @@ export const TrainingScreen = () => {
           />
         }
       />
-      <Hero {...data_TR} />
-      <HeadlineHeader {...data_TR} />
-      <EquipmentAndMuscles {...data_TR} />
-      <Exercises {...data_TR} />
-      {data_TR.training_stages.trainings && <Training data={data_TR.training_stages.trainings} />}
+      <Hero {...dataTR} />
+      <HeadlineHeader {...dataTR} />
+      <EquipmentAndMuscles {...dataTR} />
+      <Exercises {...dataTR} />
+      {dataTR.training_stages.trainings && <Training data={dataTR.training_stages.trainings} />}
     </StandardView>
   )
 }
