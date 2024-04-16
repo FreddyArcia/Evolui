@@ -8,7 +8,7 @@ import { Platform } from 'react-native'
 
 export default function Root() {
   const [appStore] = useAtom(appStoreAtom)
-  const isSignedIn = useMemo(()=> { return appStore?.user?.is_signed_in}, [appStore])
+  const isSignedIn = useMemo(()=> { return !!appStore?.user?.uid}, [appStore])
 
 
   if (!isSignedIn) {

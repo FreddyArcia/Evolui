@@ -1,15 +1,11 @@
+import { Person } from '@Evolui/api/firestore/persons/type';
 import { TrainingLocalData } from '@Evolui/api/training/type';
 import { atom } from 'jotai';
 
 interface User {
   uid?: string;
   email?: string;
-  firstName?: string;
-  lastName?: string;
-  locale?: string;
-  termsAccepted?: boolean;
-  privacyPolicyAccepted?: boolean;
-  is_signed_in?: boolean;
+  person: Person;
 }
 
 type Team = 'dark' | 'light';
@@ -21,7 +17,7 @@ interface Settings {
 export interface AppStore {
   user?: User | null;
   settings?: Settings;
-  localTraining?: TrainingLocalData[]
+  local_training?: TrainingLocalData[]
 }
 
 const defaultData: AppStore | null = null;

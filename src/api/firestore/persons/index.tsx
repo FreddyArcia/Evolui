@@ -1,0 +1,94 @@
+import { doc, setDoc, getDoc, updateDoc, deleteDoc } from 'firebase/firestore'
+import { Person, UpdatePersonData } from './type'
+import { firestore } from '@Evolui/firebase/config'
+import { notify } from 'react-native-notificated'
+
+// Crear una persona
+export const createPerson = async (personData: Person, userUid: string): Promise<boolean> => {
+  try {
+    const docRef = doc(firestore, 'persons', userUid)
+    await setDoc(docRef, personData)
+
+    notify('success', {
+      params: {
+        style: { multiline: 100 },
+        title: 'SUCCESS',
+        description: `Dados criados!`,
+      },
+    })
+
+    return true
+  } catch (error) {
+    console.error('Error creating person:', error)
+
+    notify('info', {
+      params: {
+        title: 'ERROR',
+        description: 'Os dados da pessoa não foram guardados corretamente!',
+      },
+    })
+
+    return false
+  }
+}
+
+// Leer los datos de una persona
+export const getPerson = async (userUid: string): Promise<Person | null> => {
+  try {
+    const docRef = doc(firestore, 'persons', userUid)
+    const docSnap = await getDoc(docRef)
+    if (docSnap.exists()) {
+      return docSnap.data() as Person
+    } else {
+      return null
+    }
+  } catch (error) {
+    console.error('Error getting person:', error)
+    return null
+  }
+}
+
+// Actualizar datos de una persona
+export const updatePerson = async (
+  updateData: UpdatePersonData,
+  userUid: string
+): Promise<boolean> => {
+  try {
+    const docRef = doc(firestore, 'persons', userUid)
+    await updateDoc(docRef, updateData)
+
+    notify('success', {
+      params: {
+        style: { multiline: 100 },
+        title: 'SUCCESS',
+        description: `Datos actualizados`,
+      },
+    })
+
+    return true
+  } catch (error) {
+    console.error('Error updating person:', error)
+
+    notify('info', {
+      params: {
+        title: 'ERROR',
+        description: 'Os dados da pessoa não foram guardados corretamente!',
+      },
+    })
+    
+    return false
+  }
+}
+
+// Borrar una persona
+export const deletePerson = async (userUid: string): Promise<boolean> => {
+  try {
+    // Aquí debería implementarse la validación de permisos
+    const docRef = doc(firestore, 'persons', userUid)
+    await deleteDoc(docRef)
+    return true
+  } catch (error) {
+    console.error('Error deleting person:', error)
+    return false
+  }
+}

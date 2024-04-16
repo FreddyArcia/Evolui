@@ -50,13 +50,13 @@ export const upperSideTabs: Tabs = [
     id: 'settings',
     name: 'settings',
   },
-  // {
-  //   displayedName: 'Profile',
-  //   icon: 'user-3-line',
-  //   iconFocused: 'user-3-fill',
-  //   id: 'profile',
-  //   name: 'profile',
-  // },
+  {
+    displayedName: 'Profile',
+    icon: 'user-3-line',
+    iconFocused: 'user-3-fill',
+    id: 'profile',
+    name: 'profile',
+  },
 
   // In case you want to navigate to screen with params you can do this like this
   // {

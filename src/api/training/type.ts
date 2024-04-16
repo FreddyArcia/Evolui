@@ -52,6 +52,7 @@ export type TrainingStageType = {
   repeats: string
   resource?: string
   icon?: string
+  done?: boolean
 }
 
 export type EquipmentT = {

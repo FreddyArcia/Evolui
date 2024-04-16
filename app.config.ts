@@ -22,7 +22,7 @@ export const APP_CONFIG = {
   appName: 'Evolui Fitness', // CONFIG: Add your app name here
   easProjectId: '1ad37d1d-7a72-4d52-afa0-fba0ed958b12', // CONFIG: Add your eas project ID here
   iosBundleIdentifier: 'com.evolui.fitness', // CONFIG: Add your ios bundle identifier here
-  scheme: 'https://app.evolui.com', // CONFIG: Add your url scheme to link to your app
+  scheme: 'app.evolui.com', // CONFIG: Add your url scheme to link to your app
   adaptiveIconBackgroundColor: '#2E7AF0CC', // CONFIG: Add your android adaptive icon background color here
 } as const
 // APP_CONFIG_END

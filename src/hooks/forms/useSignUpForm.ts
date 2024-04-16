@@ -1,26 +1,23 @@
+import { createPerson } from '@Evolui/api/firestore/persons'
 import { AuthRegisterLoginDto } from '@Evolui/api/types'
-import { auth, firestore } from '@Evolui/firebase/config'
+import { auth } from '@Evolui/firebase/config'
 import { AppStore, appStoreAtom } from '@Evolui/store'
-import { hapticImpact } from '@Evolui/utils'
-import { handleFormError } from '@Evolui/utils/handleFormErrors'
-import { isError } from '@tanstack/react-query'
-import { UserCredential, createUserWithEmailAndPassword } from 'firebase/auth'
-import { doc, setDoc } from 'firebase/firestore'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
 import { useAtom } from 'jotai'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { notify } from 'react-native-notificated'
+
 
 const defaultValues: AuthRegisterLoginDto = {
   email: 'admin@evolui.com',
   password: 'Arepa.3000!',
-  firstName: 'Freddy',
-  lastName: 'Arcia',
+  first_name: 'Freddy',
+  last_name: 'Arcia',
   // FIXME: hardcoded locale
   locale: 'pt-PT',
-  termsAccepted: true,
-  privacyPolicyAccepted: true,
+  accepted_terms: true,
+  accepted_privacy_policy: true,
 }
 
 export const useSignUpForm = () => {
@@ -40,58 +37,28 @@ export const useSignUpForm = () => {
     mode: 'onTouched',
     defaultValues,
   })
-
   const onSubmit = async (data: AuthRegisterLoginDto) => {
-    try {
-      setIsSubmitting(true)
-      setError('')
-
-      const createUser: UserCredential = await createUserWithEmailAndPassword(
-        auth,
-        data.email,
-        data.password
-      )
-
-      const user_data = {
-        is_signed_in: true,
-        email: data.email,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        locale: data.locale,
-        termsAccepted: data.termsAccepted,
-        privacyPolicyAccepted: data.privacyPolicyAccepted,
-      }
-
-      setAppStore({
-        ...appStore,
-        user: { ...appStore?.user, uid: createUser.user.uid, ...user_data },
-      })
-
-      const usersRef = doc(firestore, 'persons', createUser.user.uid)
-      await setDoc(usersRef, user_data)
-      notify('success', {
-        params: {
-          style: { multiline: 100 },
-          title: 'SUCCESS',
-          description: t('sign_up_screen.created_new_account', { userEmail: data.email }),
-        },
-      })
-    } catch (error: any) {
-      if (isError(error)) {
-        setError(error.message)
-      } else {
-        setError('useSignUpForm onSubmit unexpected')
-      }
-      handleFormError<keyof AuthRegisterLoginDto>(
-        error as keyof AuthRegisterLoginDto,
-        ({ field, description }) => {
-          setFormError(field as keyof AuthRegisterLoginDto, { message: description })
+    console.log('[Data por enviar]', data)
+    if (data.email && data.password) {
+      createUserWithEmailAndPassword(auth, data.email, data.password).then((responseUser) => {
+        console.log('[createUserWithEmailAndPassword]', data, responseUser)
+        const user_data = {
+          uid: responseUser.user.uid,
+          ...data,
         }
-      )
-      hapticImpact()
-      notify('info', { params: { title: 'ERROR', description: error.message } })
-    } finally {
-      setIsSubmitting(false)
+        createPerson(user_data, responseUser.user.uid).then((response) => {
+          if (response) {
+            setAppStore({
+              ...appStore,
+              user: {
+                uid: responseUser.user.uid,
+                email: responseUser.user.email!,
+                person: { ...data, uid: responseUser.user.uid },
+              },
+            })
+          }
+        })
+      })
     }
   }
 

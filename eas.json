@@ -23,7 +23,6 @@
       }
     },
     "qa": {
-      "env": { "ANDROID_SDK_ROOT": "/home/racelandpc3/Android/Sdk" },
       "android": {
         "autoIncrement": true,
         "buildType": "apk"

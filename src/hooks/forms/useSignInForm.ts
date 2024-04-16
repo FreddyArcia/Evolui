@@ -42,12 +42,7 @@ export const useSignInForm = () => {
 
       const user_data = {
         uid: user.uid,
-        email: personData.email,
-        firstName: personData.firstName,
-        lastName: personData.lastName,
-        locale: personData.locale,
-        termsAccepted: personData.termsAccepted,
-        privacyPolicyAccepted: personData.privacyPolicyAccepted,
+        ...personData,
         is_signed_in: true,
       }
       setAppStore({

@@ -1,11 +1,8 @@
 {
   "expo": {
-    "scheme": [
-      "myapp"
-    ],
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 40,
+      "versionCode": 45,
       "softwareKeyboardLayoutMode": "pan",
       "googleServicesFile": "./google-services.json",
       "permissions": [
@@ -18,7 +15,7 @@
     ],
     "ios": {
       "jsEngine": "hermes",
-      "buildNumber": "11",
+      "buildNumber": "15",
       "supportsTablet": true,
       "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {

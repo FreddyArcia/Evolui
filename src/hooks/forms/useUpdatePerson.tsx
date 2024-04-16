@@ -1,28 +1,23 @@
 import { useForm } from 'react-hook-form';
-import { auth, firestore } from '@Evolui/firebase/config';
-import { doc, setDoc, updateDoc } from 'firebase/firestore';
-import { notify } from 'react-native-notificated';
 import { UpdatePerson } from '@Evolui/api/types/updatePerson';
 import { useAtom } from 'jotai';
 import { AppStore, appStoreAtom } from '@Evolui/store';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserCredential, signInWithEmailAndPassword } from 'firebase/auth';
-import { isError } from '@tanstack/react-query';
-import { handleFormError } from '@Evolui/utils/handleFormErrors';
-import { hapticImpact } from '@Evolui/utils';
+import { updatePerson } from '@Evolui/api/firestore/persons';
+import { useAuth } from '../auth/useAuth';
 
 
 export const useUpdatePerson = (userId: string) => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
-
+  const { user, loading } = useAuth();
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { t } = useTranslation()
 
   const defaultValues: UpdatePerson = {
-    firstName: appStore?.user?.firstName!,
-    lastName: appStore?.user?.lastName!,
+    first_name: appStore?.user?.person.first_name!,
+    last_name: appStore?.user?.person.last_name!,
     password: 'Arepa.3000!'
   }
   
@@ -36,54 +31,27 @@ export const useUpdatePerson = (userId: string) => {
     mode: 'onTouched',
     defaultValues,
   })
-
   const onSubmit = async (data: UpdatePerson) => {
-    try {
-      setIsSubmitting(true)
-      setError('')
-
-      const userCredential: UserCredential = await signInWithEmailAndPassword(
-        auth,
-        appStore?.user?.email!,
-        data.password
-      )
-
-      const user_data = {
-        firstName: data.firstName,
-        lastName: data.lastName,
-      }
-
-      setAppStore({
-        ...appStore,
-        user: { ...appStore?.user, ...user_data },
-      })
-
-      const usersRef = doc(firestore, 'persons', userCredential.user.uid)
-      await updateDoc(usersRef, user_data)
-      notify('success', {
-        params: {
-          style: { multiline: 100 },
-          title: 'SUCCESS',
-          description: t('sign_up_screen.created_new_account', { userEmail: appStore?.user?.email }),
-        },
-      })
-    } catch (error: any) {
-      if (isError(error)) {
-        setError(error.message)
-      } else {
-        setError('useSignUpForm onSubmit unexpected')
-      }
-      handleFormError<keyof UpdatePerson>(
-        error as keyof UpdatePerson,
-        ({ field, description }) => {
-          setFormError(field as keyof UpdatePerson, { message: description })
-        }
-      )
-      hapticImpact()
-      notify('info', { params: { title: 'ERROR', description: error.message } })
-    } finally {
-      setIsSubmitting(false)
+    const user_data = {
+      first_name: data.first_name,
+      last_name: data.last_name,
     }
+    console.log('\n[Antes de enviar]', user_data, user?.email)
+    updatePerson(user_data, appStore?.user?.uid!)
+      .then((response) => {
+        if (response) {
+          setAppStore({
+            ...appStore,
+            user: {
+              uid: appStore?.user?.uid,
+              email: appStore?.user?.email,
+              person: { ...data, uid: appStore?.user?.uid! },
+            },
+          })
+        }
+
+        console.log('\n[updatePerson response]', response)
+      })
   }
 
   return {
@@ -94,5 +62,6 @@ export const useUpdatePerson = (userId: string) => {
     setFocus,
     setIsSubmitting,
     updateProfile: handleSubmit(onSubmit),
+    loading,
   }
 };

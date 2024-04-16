@@ -47,7 +47,7 @@ export const HomeScreen = () => {
   }, []);
 
   useEffect(()=>{
-    if (!appStore?.user?.is_signed_in && isAppReady) {
+    if (!appStore?.user?.uid && isAppReady) {
       navigateToSignIn()
     }
   },[appStore, isAppReady])
@@ -55,7 +55,7 @@ export const HomeScreen = () => {
   return (
     <Center flex={1} px={4}>
       <Text.H3Bold textAlign="center" style={{ marginBottom: 16 }}>
-        {t('hello')} {appStore?.user?.firstName} {appStore?.user?.lastName}
+        {t('hello')} {appStore?.user?.person.first_name} {appStore?.user?.person.last_name}
       </Text.H3Bold>
       <Text.Caption textAlign="center">{t('thanks')}</Text.Caption>
       <Text.Caption textAlign="center">{t('app_information')}</Text.Caption>

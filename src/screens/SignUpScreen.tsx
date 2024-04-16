@@ -14,11 +14,11 @@ export const SignUpScreen = () => {
 
   useEffect(() => {
     setTimeout(() => {
-      setFocus('firstName')
+      setFocus('first_name')
     }, 500)
   }, [setFocus])
 
-  const focusLastNameInput = useCallback(() => setFocus('lastName'), [setFocus])
+  const focusLastNameInput = useCallback(() => setFocus('last_name'), [setFocus])
   const focusEmailInput = useCallback(() => setFocus('email'), [setFocus])
   const focusPasswordInput = useCallback(() => setFocus('password'), [setFocus])
 
@@ -32,7 +32,7 @@ export const SignUpScreen = () => {
           isRequired
           label={t('sign_up_screen.first_name_label')}
           mb={2}
-          name="firstName"
+          name="first_name"
           onSubmitEditing={focusLastNameInput}
           placeholder={t('sign_up_screen.first_name_placeholder')}
           rules={{
@@ -46,7 +46,7 @@ export const SignUpScreen = () => {
           isRequired
           label={t('sign_up_screen.last_name_label')}
           mb={2}
-          name="lastName"
+          name="last_name"
           onSubmitEditing={focusEmailInput}
           placeholder={t('sign_up_screen.last_name_placeholder')}
           rules={{
@@ -88,7 +88,7 @@ export const SignUpScreen = () => {
           {...{ control, errors }}
           checkboxText={t('sign_up_screen.privacy_policy_label')}
           isRequired
-          name="privacyPolicyAccepted"
+          name="accepted_privacy_policy"
           rules={{
             required: t('form.required'),
           }}
@@ -98,7 +98,7 @@ export const SignUpScreen = () => {
           {...{ control, errors }}
           checkboxText={t('sign_up_screen.terms_accepted_label')}
           isRequired
-          name="termsAccepted"
+          name="accepted_terms"
           rules={{
             required: t('form.required'),
           }}

@@ -7,7 +7,7 @@ import { t } from 'i18next'
 
 export const UpdatePersonScreen = ({ userId }: { userId: string }) => {
   const { control, errors, updateProfile, isRegisterLoading, setFocus } = useUpdatePerson(userId)
-  const focusLastNameInput = useCallback(() => setFocus('lastName'), [setFocus])
+  const focusLastNameInput = useCallback(() => setFocus('last_name'), [setFocus])
   const focusPasswordInput = useCallback(() => setFocus('password'), [setFocus])
 
   return (
@@ -20,7 +20,7 @@ export const UpdatePersonScreen = ({ userId }: { userId: string }) => {
           isRequired
           label={t('sign_up_screen.first_name_label')}
           mb={2}
-          name="firstName"
+          name="first_name"
           onSubmitEditing={focusLastNameInput}
           placeholder={t('sign_up_screen.first_name_placeholder')}
           rules={{
@@ -34,7 +34,7 @@ export const UpdatePersonScreen = ({ userId }: { userId: string }) => {
           isRequired
           label={t('sign_up_screen.last_name_label')}
           mb={2}
-          name="lastName"
+          name="last_name"
           onSubmitEditing={focusPasswordInput}
           placeholder={t('sign_up_screen.last_name_placeholder')}
           rules={{
