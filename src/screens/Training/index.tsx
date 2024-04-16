@@ -19,10 +19,10 @@ export const TrainingScreen = () => {
   const onLineTrainingData = useMemo((): TrainingData => testData.data[0], [testData])
 
   const localTrainingData = useMemo((): TrainingLocalData | null => {
-    if (!appStore?.localTraining?.length) {
+    if (!appStore?.local_training?.length) {
       return null
     }
-    return appStore?.localTraining[0]
+    return appStore?.local_training[0]
   }, [appStore])
   const [dataTR, setDataTR] = useState<TrainingData | null>(null);
 
@@ -30,7 +30,7 @@ export const TrainingScreen = () => {
     if (!localTrainingData) {
       setDataTR(onLineTrainingData);
     } else {
-      const needUpdateData = checkTraining(onLineTrainingData, isConnected!, appStore?.localTraining!);
+      const needUpdateData = checkTraining(onLineTrainingData, isConnected!, appStore?.local_training!);
 
       if (!needUpdateData) {
         setDataTR(localTrainingData);

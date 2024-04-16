@@ -16,9 +16,11 @@ import { StyleSheet } from 'react-native'
 import { useIdTokenAuthRequest as useGoogleIdTokenAuthRequest } from 'expo-auth-session/providers/google'
 import { GoogleAuthProvider, OAuthCredential, signInWithCredential } from 'firebase/auth'
 import { androidClientId, auth, expoClientId, iosClientId } from '@Evolui/firebase/config'
+import useInternetConnection from '@Evolui/hooks/useInternetConnection'
 
 export const SignInScreen = () => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const isConnected = useInternetConnection()
 
   const { push } = useRouter()
   const { t } = useTranslation()
@@ -63,7 +65,15 @@ export const SignInScreen = () => {
   const googleSignIn = async () => {
     await promptAsyncGoogle()
   }
-
+  if (!isConnected && !appStore?.user?.uid) {
+    return (
+      <Center style={{height: '100%'}}>
+        <Text bold mb={4}>
+          É necessária uma ligação à Internet para iniciar sessão!
+        </Text>
+      </Center>
+    )
+  }
   return (
     <KeyboardAwareScrollView>
       {/* <Box alignItems="flex-end" pr={8}>
@@ -114,7 +124,7 @@ export const SignInScreen = () => {
             testID="confirmCheckbox"
         />*/}
           <Button
-            disabled={appStore?.user?.is_signed_in}
+            disabled={!!appStore?.user?.uid}
             // loading={isSubmitting}
             my={8}
             onPress={submit}
@@ -132,7 +142,9 @@ export const SignInScreen = () => {
           <Text bold mb={4}>
             {t('sign_in_screen.do_not_have_an_account')}
           </Text>
-          <Button onPress={navigateToSignUp}>{t('sign_in_screen.sign_up')}</Button>
+          <Button disabled={!!appStore?.user?.uid} onPress={navigateToSignUp}>
+            {t('sign_in_screen.sign_up')}
+          </Button>
         </Center>
 
         <Box mt={12} />

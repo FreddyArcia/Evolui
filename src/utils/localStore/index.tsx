@@ -14,7 +14,7 @@ export async function downloadAndSaveTraining(
   const localDta = { ...updatedTrainingData, added_local_at: DateToday() }
   setAppStore((prev) => ({
     ...prev!,
-    localTraining: [...(prev?.localTraining || []), localDta],
+    localTraining: [...(prev?.local_training || []), localDta],
   }))
 }
 
@@ -23,24 +23,24 @@ export const removeTrainingById = async (
   appStore: AppStore,
   setAppStore: (update: AppStore | null) => void
 ) => {
-  console.log('\n[removeTrainingById]', appStore.localTraining)
-  if (!appStore ?? !appStore.localTraining) {
+  console.log('\n[removeTrainingById]', appStore.local_training)
+  if (!appStore ?? !appStore.local_training) {
     console.log('No local training data available to remove.')
     return
   }
 
-  const trainingToRemove = appStore.localTraining.find((training) => training.id === trainingId)
+  const trainingToRemove = appStore.local_training.find((training) => training.id === trainingId)
   if (trainingToRemove) {
     await removeTrainingResources(trainingToRemove)
   }
 
-  const updatedLocalTraining = appStore.localTraining.filter(
+  const updatedLocalTraining = appStore.local_training.filter(
     (training) => training.id !== trainingId
   )
 
   setAppStore({
     ...appStore,
-    localTraining: updatedLocalTraining,
+    local_training: updatedLocalTraining,
   })
 }
 

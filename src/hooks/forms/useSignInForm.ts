@@ -7,6 +7,8 @@ import { auth, firestore } from '@Evolui/firebase/config'
 import { doc, getDoc } from 'firebase/firestore'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { t } from 'i18next'
+import { useCallback } from 'react'
+import { useRouter } from 'expo-router'
 
 const defaultValues: SignInFormValues = {
   // TODO: Reset this values when building production app
@@ -17,6 +19,9 @@ const defaultValues: SignInFormValues = {
 
 export const useSignInForm = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { push } = useRouter()
+
+  const navigateToHome = useCallback(() => push('home'), [push])
 
   const {
     control,
@@ -40,15 +45,15 @@ export const useSignInForm = () => {
       const personSnap = await getDoc(usersRef)
       const personData: any = personSnap.data()
 
-      const user_data = {
-        uid: user.uid,
-        ...personData,
-        is_signed_in: true,
-      }
       setAppStore({
         ...appStore,
-        user: { ...appStore?.user, ...user_data },
+        user: {
+          uid: user.uid,
+          email: data.email,
+          person: { ...personData, uid: user.uid },
+        },
       })
+      navigateToHome()
     } catch (error: any) {
       notify('info', { params: { title: 'ERROR', description: t('form.invalid_mail_or_password') } })
       console.error('[',t('form.invalid_mail_or_password'),']', error)

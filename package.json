@@ -89,6 +89,7 @@
     "whoami": "expo whoami",
     "develop": "ANDROID_HOME=/home/racelandpc3/Android/Sdk yarn expo start",
     "mobileandroid:qa": "ANDROID_HOME=/home/racelandpc3/Android/Sdk expo run:android -d",
+    "startMinified": "ANDROID_HOME=/home/racelandpc3/Android/Sdk yarn expo start --no-dev --minify",
     "android": "expo run:android",
     "ios": "expo run:ios"
   },

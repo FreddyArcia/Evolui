@@ -1,11 +1,12 @@
 import { StatusBar } from '@Evolui/components'
 import { AbsoluteFullFill, Loader } from '@Evolui/design-system'
-import { useEffect, useNavigationTheme, useRouterNotifications } from '@Evolui/hooks'
+import { useCallback, useEffect, useNavigationTheme, useRouterNotifications } from '@Evolui/hooks'
+import useFirestoreData from '@Evolui/hooks/firebase/useFirestoreData'
 import { Providers } from '@Evolui/providers'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { ThemeProvider } from '@react-navigation/native'
-import { Slot } from 'expo-router'
+import { Slot, useRouter } from 'expo-router'
 import { useAtom } from 'jotai'
 
 export const unstable_settings = {
@@ -13,38 +14,53 @@ export const unstable_settings = {
 }
 
 const Layout = () => {
+  const { push } = useRouter()
+
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
-  const isSignedIn = appStore?.user?.is_signed_in
+
+  const { firestoreData, loading, error } = useFirestoreData(
+    'document',
+    `users/${appStore?.user?.uid}`
+  )
+  const navigateToSignUp = useCallback(() => push('/sign-up'), [push])
+
+  useEffect(() => {
+    if (firestoreData) {
+      console.log('[firestoreData DONE]')
+    }
+  }, [firestoreData])
 
   useEffect(() => {
     const loadState = async () => {
-      const storedValue = await AsyncStorage.getItem('appStore');
+      const storedValue = await AsyncStorage.getItem('appStore')
       if (storedValue && !appStore) {
-        const asyncStorageData:AppStore = JSON.parse(storedValue)
-        setAppStore(JSON.parse(storedValue));
-        console.log('\n[AsyncStorage user data]\n', asyncStorageData.user);
+        console.log('[AsyncStorage DONE]')
+        const asyncStorageData: AppStore = JSON.parse(storedValue)
+        setAppStore(asyncStorageData)
+      } else {
+        navigateToSignUp()
       }
-    };
+    }
 
-    loadState();
-  }, []);
+    loadState()
+  }, [])
 
   useEffect(() => {
     const saveState = async () => {
       if (appStore) {
-        await AsyncStorage.setItem('appStore', JSON.stringify(appStore));
-        console.log('\n[App Store user data]\n', appStore.user);
+        console.log('[appStoreData DONE]', appStore)
+        await AsyncStorage.setItem('appStore', JSON.stringify(appStore))
       }
-    };
+    }
 
-    saveState();
-  }, [appStore]);
+    saveState()
+  }, [appStore])
 
   const { navigationTheme } = useNavigationTheme()
 
   useRouterNotifications() // TODO: check if handling notification deeplinks works correctly
 
-  if (isSignedIn === null) {
+  if (loading) {
     return (
       <AbsoluteFullFill w="full" h="full" justifyContent="center" alignItems="center">
         <Loader type="bubbles" />
