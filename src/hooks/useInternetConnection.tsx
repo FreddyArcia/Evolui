@@ -6,7 +6,7 @@ export const useInternetConnection = () => {
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
-      console.log('[NetInfo.addEventListener isInternetReachable]',state.isInternetReachable)
+      //console.log('[NetInfo.addEventListener isInternetReachable]',state.isInternetReachable)
       setIsConnected(state.isInternetReachable)
     })
 

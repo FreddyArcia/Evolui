@@ -3,6 +3,7 @@ import { TrainingLocalData } from '@Evolui/api/training/type';
 import { atom } from 'jotai';
 
 interface User {
+  is_signed_in: boolean;
   uid?: string;
   email?: string;
   person: Person;

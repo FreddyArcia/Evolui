@@ -27,6 +27,7 @@ export const SignInScreen = () => {
 
   useScreenOptions({
     title: t('navigation.screen_titles.sign_in'),
+    headerShown: false,
   })
 
   // const { control, errors, submit, isSubmitting, setFocus } = useSignInForm()
