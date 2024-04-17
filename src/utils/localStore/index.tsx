@@ -4,17 +4,18 @@ import { prepareTrainingDataForOffline } from '@Evolui/api/training/util'
 import { AppStore } from '@Evolui/store'
 import { SetStateAction } from 'react'
 import { DateToday } from '../dateToday'
+import { logError } from '../logError'
 
 export async function downloadAndSaveTraining(
   trainingData: TrainingData,
   setAppStore: (args_0: SetStateAction<AppStore | null>) => void
 ) {
   const updatedTrainingData = await prepareTrainingDataForOffline(trainingData)
-  
+
   const localDta = { ...updatedTrainingData, added_local_at: DateToday() }
   setAppStore((prev) => ({
     ...prev!,
-    localTraining: [...(prev?.local_training || []), localDta],
+    local_training: [...(prev?.local_training || []), localDta],
   }))
 }
 
@@ -68,6 +69,7 @@ const deleteFile = async (fileUri: string) => {
       console.warn(`File does not exist: ${fileUri}`)
     }
   } catch (error) {
+    logError(error)
     console.error(`Error deleting file ${fileUri}:`, error)
   }
 }

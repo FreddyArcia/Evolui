@@ -4,6 +4,7 @@ import i18n from 'i18next'
 
 import { alert } from './alert'
 import { wait } from './wait'
+import { logError } from './logError'
 
 let isAlertOpened = false
 
@@ -40,6 +41,7 @@ export const checkForUpdates = async (shouldReload?: boolean) => {
       },
     ])
   } catch (e) {
+    logError(e)
     console.log('There was some error while checking updates', e)
   }
 }

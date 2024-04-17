@@ -1,4 +1,5 @@
 import { ASYNC_STORAGE_KEYS } from '@Evolui/constants'
+import { logError } from '@Evolui/utils/logError'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import * as Localization from 'expo-localization'
 import { LanguageDetectorAsyncModule } from 'i18next'
@@ -29,6 +30,7 @@ const languageDetector: LanguageDetectorAsyncModule = {
     try {
       await AsyncStorage.setItem(USER_LANGUAGE, language)
     } catch {
+      logError('do nothing')
       // TODO: maybe we should handle this somehow?
       console.log('do nothing')
     }

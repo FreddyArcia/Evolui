@@ -1,4 +1,5 @@
 import { TestFormValues } from '@Evolui/types/testForm'
+import { logError } from '@Evolui/utils/logError'
 import { isError } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FieldPath, useForm } from 'react-hook-form'
@@ -71,6 +72,7 @@ export const useTestForm = () => {
       setError('')
       console.log(data)
     } catch (e) {
+      logError(e)
       console.log(e)
       if (isError(e)) {
         setError(e.message)

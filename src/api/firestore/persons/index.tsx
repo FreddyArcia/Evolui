@@ -2,6 +2,7 @@ import { doc, setDoc, getDoc, updateDoc, deleteDoc } from 'firebase/firestore'
 import { Person, UpdatePersonData } from './type'
 import { firestore } from '@Evolui/firebase/config'
 import { notify } from 'react-native-notificated'
+import { logError } from '@Evolui/utils/logError'
 
 // Crear una persona
 export const createPerson = async (personData: Person, userUid: string): Promise<boolean> => {
@@ -19,6 +20,7 @@ export const createPerson = async (personData: Person, userUid: string): Promise
 
     return true
   } catch (error) {
+    logError(error)
     console.error('Error creating person:', error)
 
     notify('info', {
@@ -43,6 +45,7 @@ export const getPerson = async (userUid: string): Promise<Person | null> => {
       return null
     }
   } catch (error) {
+    logError(error)
     console.error('Error getting person:', error)
     return null
   }
@@ -67,6 +70,7 @@ export const updatePerson = async (
 
     return true
   } catch (error) {
+    logError(error)
     console.error('Error updating person:', error)
 
     notify('info', {
@@ -88,6 +92,7 @@ export const deletePerson = async (userUid: string): Promise<boolean> => {
     await deleteDoc(docRef)
     return true
   } catch (error) {
+    logError(error)
     console.error('Error deleting person:', error)
     return false
   }

@@ -92,6 +92,11 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
         foregroundImage: EAS_ENV_CONFIG.adaptiveIcon[ENVIRONMENT],
       },
       package: EAS_ENV_CONFIG.androidPackageName[ENVIRONMENT],
+      googleServicesFile: process.env.SECRET_GOOGLE_SERVICES_FILE_ANDROID,
+      permissions: [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
     },
     extra: {
       eas: { projectId: APP_CONFIG.easProjectId },
@@ -103,6 +108,10 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
     ios: {
       ...config.ios,
       bundleIdentifier: EAS_ENV_CONFIG.iosBundleIdentifier[ENVIRONMENT],
+      googleServicesFile: process.env.SECRET_GOOGLE_SERVICES_FILE_IOS,
+      infoPlist: {
+        NSPhotoLibraryUsageDescription: "This app requires access to the photo library to upload photos."
+      }
     },
     name: EAS_ENV_CONFIG.appName[ENVIRONMENT],
     owner: config.owner ?? 'automacaoraceland',

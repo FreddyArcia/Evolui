@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form'
 import { auth } from '@Evolui/firebase/config'
 import { updatePassword } from 'firebase/auth'
 import { notify } from 'react-native-notificated'
+import { logError } from '@Evolui/utils/logError'
 
 // Define el tipo para los valores del formulario
 interface ChangePasswordFormValues {
@@ -39,6 +40,7 @@ export const useChangePassword = () => {
         })
       }
     } catch (error: any) {
+      logError(error)
       notify('info', { params: { title: 'ERROR', description: error.message } })
     }
   }

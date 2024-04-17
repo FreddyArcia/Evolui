@@ -1,6 +1,7 @@
 import { AbsoluteFullFill, Loader, Center } from '@Evolui/design-system/components'
 import { useBoolean, useCachedResources, useFonts } from '@Evolui/hooks'
 import { AppStore, appStoreAtom } from '@Evolui/store'
+import { logError } from '@Evolui/utils/logError'
 import * as SplashScreen from 'expo-splash-screen'
 import { useAtom } from 'jotai'
 import { FC, PropsWithChildren, useCallback, useEffect } from 'react'
@@ -30,6 +31,7 @@ export const AppLoading: FC<PropsWithChildren> = ({ children }) => {
         // Keep the splash screen visible while we fetch resources
         await SplashScreen.preventAutoHideAsync()
       } catch (e) {
+        logError(e)
         console.warn(e)
       }
     }
@@ -49,6 +51,7 @@ export const AppLoading: FC<PropsWithChildren> = ({ children }) => {
         await SplashScreen.hideAsync()
       }
     } catch {
+      logError('There was some error while hiding splash screen')
       console.log('There was some error while hiding splash screen')
     }
   }, [fontsLoaded, fontError])

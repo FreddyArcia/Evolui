@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { LandingHeader, LandingHeaderTools } from '@Evolui/components'
 import { Hero, HeadlineHeader, EquipmentAndMuscles, Exercises, Training } from './components'
-import { TrainingData, TrainingLocalData } from '@Evolui/api/training/type'
+import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/training/type'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { checkTraining, handleOffLineMode } from './utils'
@@ -11,6 +11,7 @@ import useInternetConnection from '@Evolui/hooks/useInternetConnection'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 
 import testData from '@Evolui/api/training/test/data.json'
+import { logError } from '@Evolui/utils/logError'
 
 export const TrainingScreen = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -19,35 +20,45 @@ export const TrainingScreen = () => {
   const onLineTrainingData = useMemo((): TrainingData => testData.data[0], [testData])
 
   const localTrainingData = useMemo((): TrainingLocalData | null => {
-    if (!appStore?.local_training?.length) {
-      return null
-    }
-    return appStore?.local_training[0]
+    console.log('[localTrainingData]', localTrainingData)
+    return !appStore?.local_training?.length ? null : appStore?.local_training[0]
   }, [appStore])
-  const [dataTR, setDataTR] = useState<TrainingData | null>(null);
 
+  const [dataTR, setDataTR] = useState<TrainingData | null>(null)
+
+  const handleStartTraining = (trainingStages: TrainingStages) => {
+    console.log('[handleStartTraining]', trainingStages)
+  }
   useEffect(() => {
     if (!localTrainingData) {
-      setDataTR(onLineTrainingData);
+      setDataTR(onLineTrainingData)
     } else {
-      const needUpdateData = checkTraining(onLineTrainingData, isConnected!, appStore?.local_training!);
+      const needUpdateData = checkTraining(
+        onLineTrainingData,
+        isConnected!,
+        appStore?.local_training!
+      )
 
       if (!needUpdateData) {
-        setDataTR(localTrainingData);
+        setDataTR(localTrainingData)
       } else {
         removeTrainingById(localTrainingData.id, appStore!, setAppStore)
           .then(() => {
             downloadAndSaveTraining(onLineTrainingData, setAppStore)
               .then(() => setDataTR(localTrainingData))
-              .catch(error => console.error('[downloadAndSaveTraining]', error));
+              .catch((error) => {
+                logError(error)
+                console.error('[downloadAndSaveTraining]', error)
+              })
           })
           .catch((error) => {
-            console.error('[removeTrainingById]', error);
-            setDataTR(localTrainingData);
-          });
+            logError(error)
+            console.error('[removeTrainingById]', error)
+            setDataTR(localTrainingData)
+          })
       }
     }
-  }, [localTrainingData, onLineTrainingData]);
+  }, [localTrainingData, onLineTrainingData])
 
   if (!dataTR) {
     return (
@@ -60,8 +71,31 @@ export const TrainingScreen = () => {
     )
   }
 
+  if (!isConnected && !localTrainingData) {
+    return (
+      <Center height={'100%'}>
+        <Box flexDirection="row" alignItems="center" style={{ gap: 16, padding: 18 }}>
+          <Text.Subtitle>
+            Este exercício não é descarregado para o seu telemóvel, é necessário ter acesso à
+            Internet para o visualizar.
+          </Text.Subtitle>
+        </Box>
+      </Center>
+    )
+  }
+
   return (
-    <StandardView cta={<Button>Começar</Button>}>
+    <StandardView
+      cta={
+        <Button
+          onPress={() => {
+            handleStartTraining(dataTR.training_stages)
+          }}
+        >
+          Começar
+        </Button>
+      }
+    >
       <LandingHeader
         tools={
           <LandingHeaderTools

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { doc, onSnapshot, collection, query } from 'firebase/firestore';
-import { firestore } from '@Evolui/firebase/config';
-import useInternetConnection from '../useInternetConnection';
+import { useEffect, useState } from 'react'
+import { doc, onSnapshot, collection, query } from 'firebase/firestore'
+import { firestore } from '@Evolui/firebase/config'
+import useInternetConnection from '../useInternetConnection'
+import { logError } from '@Evolui/utils/logError'
 
 /**
  * Hook para suscribirse a un documento o colección en Firestore
@@ -12,51 +13,60 @@ import useInternetConnection from '../useInternetConnection';
 function useFirestoreData(type: 'document' | 'collection', path: string) {
   const isConnected = useInternetConnection()
 
-  const [firestoreData, setFirestoreData] = useState<any>(null);
-  const [loading, setLoading] = useState<any>(true);
-  const [error, setError] = useState<any>(null);
+  const [firestoreData, setFirestoreData] = useState<any>(null)
+  const [loading, setLoading] = useState<any>(true)
+  const [error, setError] = useState<any>(null)
 
   useEffect(() => {
-    let unsubscribe: any;
-    if(!isConnected) {
-      setLoading(false);
+    let unsubscribe: any
+    if (!isConnected) {
+      setLoading(false)
     }
 
     try {
       if (type === 'document') {
-        const docRef = doc(firestore, path);
-        unsubscribe = onSnapshot(docRef, (doc) => {
-          setFirestoreData({ id: doc.id, ...doc.data() });
-          setLoading(false);
-        }, (err) => {
-          setError(err);
-          setLoading(false);
-        });
+        const docRef = doc(firestore, path)
+        unsubscribe = onSnapshot(
+          docRef,
+          (doc) => {
+            setFirestoreData({ id: doc.id, ...doc.data() })
+            setLoading(false)
+          },
+          (err) => {
+            setError(err)
+            setLoading(false)
+          }
+        )
       } else if (type === 'collection') {
-        const colRef = query(collection(firestore, path));
-        unsubscribe = onSnapshot(colRef, (snapshot) => {
-          const results = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-          setFirestoreData(results);
-          setLoading(false);
-        }, (err) => {
-          setError(err);
-          setLoading(false);
-        });
+        const colRef = query(collection(firestore, path))
+        unsubscribe = onSnapshot(
+          colRef,
+          (snapshot) => {
+            const results = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
+            setFirestoreData(results)
+            setLoading(false)
+          },
+          (err) => {
+            setError(err)
+            setLoading(false)
+          }
+        )
       }
     } catch (err) {
-      setError(err);
-      setLoading(false);
+      logError(err)
+      setError(err)
+      setLoading(false)
     }
 
     // Cleanup function to unsubscribe from the snapshot listener
     return () => {
       if (unsubscribe) {
-        unsubscribe();
+        unsubscribe()
       }
-    };
-  }, [type, path]);
+    }
+  }, [type, path])
 
-  return { firestoreData, loading, error };
+  return { firestoreData, loading, error }
 }
 
-export default useFirestoreData;
+export default useFirestoreData

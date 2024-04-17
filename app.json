@@ -2,25 +2,16 @@
   "expo": {
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 47,
-      "softwareKeyboardLayoutMode": "pan",
-      "googleServicesFile": "./google-services.json",
-      "permissions": [
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
-      ]
+      "versionCode": 49,
+      "softwareKeyboardLayoutMode": "pan"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "jsEngine": "hermes",
-      "buildNumber": "16",
-      "supportsTablet": true,
-      "googleServicesFile": "./GoogleService-Info.plist",
-      "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "This app requires access to the photo library to upload photos."
-      }
+      "buildNumber": "17",
+      "supportsTablet": true
     },
     "name": "Evolui Fitness",
     "orientation": "portrait",
