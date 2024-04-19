@@ -12,13 +12,13 @@ import { getStorage } from "firebase/storage";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.EXPO_PUBLIC_API_KEY,
-  authDomain: process.env.EXPO_PUBLIC_AUTH_DOMAIN,
-  projectId: process.env.EXPO_PUBLIC_PROJECT_ID,
-  storageBucket:process.env.EXPO_PUBLIC_STORAGE_BUCKET,
-  messagingSenderId: process.env.EXPO_PUBLIC_MESSAGING_SENDER_ID,
-  appId: process.env.EXPO_PUBLIC_APP_ID,
-  measurementId: process.env.EXPO_PUBLIC_MEASUREMENT_ID
+  apiKey: "AIzaSyDVChEs14dYQ8IBb-d-OzJ64eTU_uWGqLA",
+  authDomain: "evolui-446c3.firebaseapp.com",
+  projectId: "evolui-446c3",
+  storageBucket: "evolui-446c3.appspot.com",
+  messagingSenderId: "12419751937",
+  appId: "1:12419751937:web:8aa791ec9ee0cf4d0c2000",
+  measurementId: "G-KC4Y16LEP4"
 };
 // console.log('[firebaseConfig]', firebaseConfig)
 const app = initializeApp(firebaseConfig);

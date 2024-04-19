@@ -14,7 +14,6 @@ export default function NotAuthorizedLayout() {
     headerShown: false,
   })
   if (isSignedIn === true) {
-    // return <Redirect href="/home" />
     return <Redirect href="/training" />
   }
 

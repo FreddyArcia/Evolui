@@ -17,6 +17,7 @@ import { useIdTokenAuthRequest as useGoogleIdTokenAuthRequest } from 'expo-auth-
 import { GoogleAuthProvider, OAuthCredential, signInWithCredential } from 'firebase/auth'
 import { androidClientId, auth, expoClientId, iosClientId } from '@Evolui/firebase/config'
 import useInternetConnection from '@Evolui/hooks/useInternetConnection'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 export const SignInScreen = () => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -53,13 +54,23 @@ export const SignInScreen = () => {
   // Function that logs into firebase using the credentials from an OAuth provider
   const loginToFirebase = useCallback(async (credentials: OAuthCredential) => {
     const signInResponse = await signInWithCredential(auth, credentials)
+    logErrorToFirestore("Login with Google failed", signInResponse)
     console.log('[signInResponse]', signInResponse)
   }, [])
 
   useEffect(() => {
     if (googleResponse?.type === 'success') {
-      const credentials = GoogleAuthProvider.credential(googleResponse.params.id_token)
-      loginToFirebase(credentials)
+      const handleGoogleResponse = async () => {
+        try {
+          const credentials = GoogleAuthProvider.credential(googleResponse.params.id_token);
+          await loginToFirebase(credentials);
+        } catch (error) {
+          logErrorToFirestore("Login with Google failed", error)
+          console.error("Login with Google failed", error);
+          // Considera agregar un mensaje en la UI aquí
+        }
+      }
+      handleGoogleResponse()
     }
   }, [googleResponse])
 

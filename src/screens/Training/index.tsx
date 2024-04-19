@@ -11,7 +11,7 @@ import useInternetConnection from '@Evolui/hooks/useInternetConnection'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 
 import testData from '@Evolui/api/training/test/data.json'
-import { logError } from '@Evolui/utils/logError'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 export const TrainingScreen = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -47,12 +47,12 @@ export const TrainingScreen = () => {
             downloadAndSaveTraining(onLineTrainingData, setAppStore)
               .then(() => setDataTR(localTrainingData))
               .catch((error) => {
-                logError(error)
+                logErrorToFirestore('[removeTrainingById downloadAndSaveTraining]', error)
                 console.error('[downloadAndSaveTraining]', error)
               })
           })
           .catch((error) => {
-            logError(error)
+            logErrorToFirestore('[removeTrainingById]', error)
             console.error('[removeTrainingById]', error)
             setDataTR(localTrainingData)
           })

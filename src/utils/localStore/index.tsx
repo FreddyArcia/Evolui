@@ -4,7 +4,7 @@ import { prepareTrainingDataForOffline } from '@Evolui/api/training/util'
 import { AppStore } from '@Evolui/store'
 import { SetStateAction } from 'react'
 import { DateToday } from '../dateToday'
-import { logError } from '../logError'
+import { logErrorToFirestore } from '../logError'
 
 export async function downloadAndSaveTraining(
   trainingData: TrainingData,
@@ -69,7 +69,7 @@ const deleteFile = async (fileUri: string) => {
       console.warn(`File does not exist: ${fileUri}`)
     }
   } catch (error) {
-    logError(error)
+    logErrorToFirestore('[deleteFile]', error)
     console.error(`Error deleting file ${fileUri}:`, error)
   }
 }

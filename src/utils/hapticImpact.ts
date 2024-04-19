@@ -1,6 +1,7 @@
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics'
 import { Platform } from 'react-native'
-import { logError } from './logError'
+import { logErrorToFirestore } from './logError'
+
 
 export const hapticImpact = async (hapticStyle?: ImpactFeedbackStyle): Promise<void> => {
   try {
@@ -8,7 +9,7 @@ export const hapticImpact = async (hapticStyle?: ImpactFeedbackStyle): Promise<v
 
     await impactAsync(hapticStyle ?? ImpactFeedbackStyle.Medium)
   } catch {
-    logError('hapticImpact')
+    logErrorToFirestore('[hapticImpact]', '')
     // TODO: Handle error somehow
   }
 }

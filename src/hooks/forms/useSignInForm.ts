@@ -9,7 +9,7 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import { t } from 'i18next'
 import { useCallback } from 'react'
 import { useRouter } from 'expo-router'
-import { logError } from '@Evolui/utils/logError'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 const defaultValues: SignInFormValues = {
   // TODO: Reset this values when building production app
@@ -57,7 +57,7 @@ export const useSignInForm = () => {
       })
       navigateToHome()
     } catch (error: any) {
-      logError(error)
+      logErrorToFirestore('[useSignInForm onSubmit]', error)
       notify('info', {
         params: { title: 'ERROR', description: t('form.invalid_mail_or_password') },
       })

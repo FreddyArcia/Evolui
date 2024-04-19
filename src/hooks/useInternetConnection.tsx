@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react'
 import NetInfo from '@react-native-community/netinfo'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 export const useInternetConnection = () => {
   const [isConnected, setIsConnected] = useState<boolean | null>(null)
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
-      //console.log('[NetInfo.addEventListener isInternetReachable]',state.isInternetReachable)
+      if (state.isInternetReachable === null) {
+        logErrorToFirestore('NetInfo returned null for isInternetReachable, which may indicate a problem', {
+          isInternetReachable: state.isInternetReachable,
+        });
+      }
       setIsConnected(state.isInternetReachable)
-    })
+    });
 
     return () => unsubscribe()
   }, [])

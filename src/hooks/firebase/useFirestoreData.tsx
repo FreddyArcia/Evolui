@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { doc, onSnapshot, collection, query } from 'firebase/firestore'
 import { firestore } from '@Evolui/firebase/config'
 import useInternetConnection from '../useInternetConnection'
-import { logError } from '@Evolui/utils/logError'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 /**
  * Hook para suscribirse a un documento o colección en Firestore
@@ -52,9 +52,9 @@ function useFirestoreData(type: 'document' | 'collection', path: string) {
           }
         )
       }
-    } catch (err) {
-      logError(err)
-      setError(err)
+    } catch (error) {
+      logErrorToFirestore('[useFirestoreData]', error)
+      setError(error)
       setLoading(false)
     }
 

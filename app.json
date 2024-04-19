@@ -2,7 +2,7 @@
   "expo": {
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 49,
+      "versionCode": 60,
       "softwareKeyboardLayoutMode": "pan"
     },
     "assetBundlePatterns": [
@@ -10,7 +10,7 @@
     ],
     "ios": {
       "jsEngine": "hermes",
-      "buildNumber": "17",
+      "buildNumber": "19",
       "supportsTablet": true
     },
     "name": "Evolui Fitness",

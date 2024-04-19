@@ -7,7 +7,7 @@ import {
   useScreenOptions,
   useTranslation,
 } from '@Evolui/hooks'
-import { logError } from '@Evolui/utils/logError'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 // TODO: there are tons of more interesting methods there!
 import * as Application from 'expo-application'
 import * as Clipboard from 'expo-clipboard'
@@ -50,7 +50,7 @@ export const ApplicationInfoScreen = (): JSX.Element => {
       await Clipboard.setStringAsync(token)
       alert('Copied push token to clipboard.')
     } catch (error) {
-      logError(error)
+      logErrorToFirestore('[handleCopyPushToken]', error)
       console.log('error', error)
     }
   }, [])

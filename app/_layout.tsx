@@ -3,6 +3,7 @@ import { AbsoluteFullFill, Loader } from '@Evolui/design-system'
 import { useNavigationTheme, useRouterNotifications } from '@Evolui/hooks'
 import useUserData from '@Evolui/hooks/user/useUserData'
 import { Providers } from '@Evolui/providers'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { ThemeProvider } from '@react-navigation/native'
 import { Slot } from 'expo-router'
 
@@ -11,7 +12,11 @@ export const unstable_settings = {
 }
 
 const Layout = () => {
-  const { loading } = useUserData()
+  const { loading, error } = useUserData()
+
+  if (error) {
+    logErrorToFirestore('[app/_Layout.tsx useUserData error]', error);
+  }
 
   const { navigationTheme } = useNavigationTheme()
 

@@ -1,5 +1,5 @@
 import { TestFormValues } from '@Evolui/types/testForm'
-import { logError } from '@Evolui/utils/logError'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { isError } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FieldPath, useForm } from 'react-hook-form'
@@ -71,12 +71,14 @@ export const useTestForm = () => {
       setIsSubmitting(true)
       setError('')
       console.log(data)
-    } catch (e) {
-      logError(e)
-      console.log(e)
-      if (isError(e)) {
-        setError(e.message)
+    } catch (error) {
+      logErrorToFirestore('[useTestForm onSubmit]', error)
+      console.log('[useTestForm onSubmit]', error)
+      if (isError(error)) {
+        logErrorToFirestore('[useTestForm onSubmit isError(error)]', error)
+        setError(error.message)
       } else {
+        logErrorToFirestore('[useTestForm onSubmit !isError(error)]', 'useTestForm onSubmit unexpected')
         setError('useTestForm onSubmit unexpected')
       }
     } finally {
