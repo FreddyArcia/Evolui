@@ -36,8 +36,8 @@ dist/
 /android
 /ios
 
-google-services.json
-GoogleService-Info.plist
+# google-services.json
+# GoogleService-Info.plist
 
 scripts/doppler_variables.sh
 .env
