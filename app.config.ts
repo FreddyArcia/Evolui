@@ -82,8 +82,7 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
   if (!envValues.includes(ENVIRONMENT)) {
     throw Error(`${ENVIRONMENT} setup missing`)
   }
-
-  return {
+  const returnValue = {
     ...config,
     android: {
       ...config.android,
@@ -123,4 +122,6 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
       favicon: EAS_ENV_CONFIG.favicon[ENVIRONMENT],
     },
   }
+  console.warn("[!] App Config returnValue", returnValue)
+  return returnValue
 }

@@ -8,6 +8,7 @@
       "channel": "production",
       "distribution": "store",
       "ios": {
+        "image": "latest",
         "autoIncrement": "buildNumber"
       }
     },
@@ -19,6 +20,7 @@
       "channel": "staging",
       "distribution": "store",
       "ios": {
+        "image": "latest",
         "autoIncrement": "buildNumber"
       }
     },
@@ -30,6 +32,7 @@
       "channel": "qa",
       "distribution": "store",
       "ios": {
+        "image": "latest",
         "autoIncrement": "buildNumber"
       }
     }

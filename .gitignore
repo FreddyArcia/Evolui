@@ -40,5 +40,5 @@ dist/
 # GoogleService-Info.plist
 
 scripts/doppler_variables.sh
-.env
+# .env
 env.json
