@@ -122,6 +122,6 @@ export default ({ config }: ConfigContext): Partial<ExpoConfig> => {
       favicon: EAS_ENV_CONFIG.favicon[ENVIRONMENT],
     },
   }
-  console.warn("[!] App Config returnValue", returnValue)
+  // console.warn("[!] App Config returnValue", returnValue)
   return returnValue
 }
