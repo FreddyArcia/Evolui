@@ -1,4 +1,3 @@
-import { useArticlesControllerFindAll } from '@Evolui/api/query/articles/articles'
 import { Button, Center, Text } from '@Evolui/design-system'
 import { useCallback, useEffect, useScreenOptions, useState, useTranslation } from '@Evolui/hooks'
 import { AppStore, appStoreAtom } from '@Evolui/store'
@@ -15,9 +14,6 @@ export const HomeScreen = () => {
   useScreenOptions({
     title: t('navigation.screen_titles.home'),
   })
-
-
-  useArticlesControllerFindAll({ page: 1, pageSize: 10 })
 
   const navigateToDetails = useCallback(() => {
     router.navigate({
