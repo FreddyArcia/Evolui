@@ -16,7 +16,6 @@ export default function Root() {
         const storedValue = await AsyncStorage.getItem('appStore');
         if (storedValue) {
           const asyncStorageData: AppStore = JSON.parse(storedValue);
-          console.log('\n[asyncStorageData]\n', asyncStorageData);
           setIsSignedIn(asyncStorageData?.user?.is_signed_in!);
         } else {
           setIsSignedIn(false); // Asumir no firmado si no hay datos
@@ -29,9 +28,6 @@ export default function Root() {
     checkSignIn();
   }, []);
 
-  useEffect(() => {
-    console.log('[[[[isSignedIn]]]]', isSignedIn);
-  }, [isSignedIn]);
 
   if (!isSignedIn) {
     return <Redirect href="/sign-in" />

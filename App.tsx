@@ -26,7 +26,6 @@ import { logErrorToFirestore } from '@Evolui/utils/logError'
 if (Device.isDevice) {
   try {
     enableAndroidBackgroundNotificationListener();
-    logErrorToFirestore('[Iniciamos]', 'ESTO NO ES UN ERROR, ES PARA HACER TEST')
   } catch (error) {
     logErrorToFirestore('Failed to initialize background notification listener', error);
   }
