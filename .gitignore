@@ -41,3 +41,5 @@ dist/
 
 scripts/doppler_variables.sh
 env.json
+
+._old
