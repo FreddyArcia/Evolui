@@ -8,6 +8,7 @@ import { Image, Platform, StyleSheet, View } from 'react-native'
 import { useWidth } from '../hooks'
 import { TabColorsStrings } from '../navigation-config'
 import { cns } from '../utils'
+import { themeColors } from '@Evolui/design-system'
 
 export function HeaderLogo() {
   const { colorScheme } = useColorScheme()
@@ -35,8 +36,8 @@ export function HeaderLogo() {
                 jsStyles.headerLogo,
                 {
                   backgroundColor: hovered
-                    ? TabColorsStrings.lightGray50
-                    : TabColorsStrings.transparent,
+                    ? themeColors.gray[200]
+                    : themeColors.transparent,
                 },
               ]}
             >

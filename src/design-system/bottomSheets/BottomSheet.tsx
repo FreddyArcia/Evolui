@@ -57,7 +57,7 @@ export const BottomSheet = ({
           showCloseButton={showCloseButton}
           onClose={handleClose}
         />
-        <Box pb="1px" bg="bg.brand.primary" />
+        <Box pb="1px" />
 
         {children}
       </BottomSheetView>

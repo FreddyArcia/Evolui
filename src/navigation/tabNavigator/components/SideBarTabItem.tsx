@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Icon } from '@Evolui/design-system'
+import { Icon, switchColor } from '@Evolui/design-system'
 import cssStyles from '@Evolui/styles'
 import { IconNames } from '@Evolui/types/icon'
 import { Text } from '@bacons/react-views'
@@ -35,7 +35,7 @@ export function SideBarTabItem({
           style={[
             jsStyles.sidebarItemContainer,
             hovered && {
-              backgroundColor: TabColorsStrings.lightGray50,
+              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
             },
           ]}
         >
@@ -50,7 +50,7 @@ export function SideBarTabItem({
             <Icon
               name={focused ? iconFocused : icon}
               size={30}
-              color={colorScheme === 'light' ? TabColors.tabIconDark : TabColors.tabIconLight}
+              color={switchColor(colorScheme, 'btn_secondary_text')}
             />
           </View>
 
@@ -64,10 +64,7 @@ export function SideBarTabItem({
                 web: cns(cssStyles.sideBarTabItemText),
               }),
               {
-                color:
-                  colorScheme === 'light'
-                    ? TabColorsStrings.tabTextDark
-                    : TabColorsStrings.tabTextLight,
+                color:switchColor(colorScheme, 'btn_secondary_text'),
               },
               focused && jsStyles.fontBold,
             ]}

@@ -1,4 +1,5 @@
-import { Box, Button, Icon, themeColors } from '@Evolui/design-system'
+import { useColorScheme } from '@Evolui/contexts'
+import { Box, Button, Icon, addAlphaToColor, switchColor, themeColors } from '@Evolui/design-system'
 import { HandleOffLineModeData } from '@Evolui/screens/Training/utils'
 
 export function LandingHeaderTools({
@@ -10,38 +11,47 @@ export function LandingHeaderTools({
   offLineMode?: boolean
   onCallBack?: (data: HandleOffLineModeData) => void
 }>) {
+  const { colorScheme } = useColorScheme()
   return (
     <Box flexDirection="row" style={{ gap: 16 }}>
       {offLineMode ? (
-        <Button
+        <Button.Secondary
           onPress={() => {
-            onCallBack && onCallBack({action: 'offLineMode', id: id})
+            onCallBack && onCallBack({ action: 'offLineMode', id: id })
           }}
           variant="Link"
           size="sm"
           borderRadius={60}
           width={'auto'}
           style={{
-            backgroundColor: themeColors.lightMode.bg.white,
+            backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
           }}
         >
-          <Icon name="download-2-line" size={20} />
-        </Button>
-      ): (
-        <Button
+          <Icon
+            name="download-2-line"
+            size={20}
+            color={switchColor(colorScheme, 'btn_secondary_text')}
+          />
+        </Button.Secondary>
+      ) : (
+        <Button.Secondary
           onPress={() => {
-            onCallBack && onCallBack({action:  'onLineMode', id: id})
+            onCallBack && onCallBack({ action: 'onLineMode', id: id })
           }}
           variant="Link"
           size="sm"
           borderRadius={60}
           width={'auto'}
           style={{
-            backgroundColor: themeColors.lightMode.bg.white,
+            backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
           }}
         >
-          <Icon name="delete-bin-line" size={20} />
-        </Button>
+          <Icon
+            name="delete-bin-line"
+            size={20}
+            color={switchColor(colorScheme, 'btn_secondary_text')}
+          />
+        </Button.Secondary>
       )}
     </Box>
   )

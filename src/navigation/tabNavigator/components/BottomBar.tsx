@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Icon } from '@Evolui/design-system'
+import { Icon, switchColor } from '@Evolui/design-system'
 import cssStyles from '@Evolui/styles'
 import { Platform, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -10,6 +10,27 @@ import { cns } from '../utils'
 
 export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
   const { colorScheme } = useColorScheme()
+  const jsStyles = StyleSheet.create({
+    nav: {
+      backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
+      alignItems: 'center',
+      borderTopColor: switchColor(colorScheme, 'btn_secondary_border'),
+      borderTopWidth: 1,
+      flexDirection: 'row',
+      height: 50,
+      justifyContent: 'space-around',
+      paddingHorizontal: 16,
+      elevation: TabColorsStrings.elevation
+    },
+  
+    tabIcon: {
+      paddingHorizontal: 8,
+    },
+    tabIconPressed: {
+      opacity: 0.8,
+      transform: [{ scale: 0.9 }],
+    },
+  })
   return (
     <View
       style={[
@@ -31,7 +52,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
               <Icon
                 name={focused ? tab.iconFocused : tab.icon}
                 size={30}
-                color={colorScheme === 'light' ? TabColors.tabIconDark : TabColors.tabIconLight}
+                color={switchColor(colorScheme, 'btn_secondary_text')}
                 style={[
                   jsStyles.tabIcon,
                   pressed && jsStyles.tabIconPressed,
@@ -51,24 +72,3 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
   )
 }
 
-const jsStyles = StyleSheet.create({
-  nav: {
-    backgroundColor: TabColorsStrings.backgroundColor,
-    alignItems: 'center',
-    borderTopColor: TabColorsStrings.lightGray,
-    borderTopWidth: 1,
-    flexDirection: 'row',
-    height: 50,
-    justifyContent: 'space-around',
-    paddingHorizontal: 16,
-    elevation: TabColorsStrings.elevation
-  },
-
-  tabIcon: {
-    paddingHorizontal: 8,
-  },
-  tabIconPressed: {
-    opacity: 0.8,
-    transform: [{ scale: 0.9 }],
-  },
-})

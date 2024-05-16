@@ -1,1089 +1,183 @@
+type Alpha = 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90
+const alphaChanel = {
+  '10': '1A',
+  '20': '33',
+  '30': '4D',
+  '40': '66',
+  '50': '80',
+  '60': '99',
+  '70': 'B3',
+  '80': 'CC',
+  '90': 'E6',
+}
+
+type CategoryColor = 'body' | 'btn'
+type BodySubCategoryColor = 'primary'
+type BtnSubCategoryColor = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
+type SubCategoryColor = BodySubCategoryColor | BtnSubCategoryColor
+type Atributes = 'bg' | 'title' | 'subtitle' | 'text' | 'icon' | 'border'
+
+type Color =
+  | 'body_primary_bg'
+  | 'body_primary_title'
+  | 'body_primary_subtitle'
+  | 'body_primary_text'
+  | 'body_primary_icon'
+  | 'body_secondary_bg'
+  | 'body_secondary_title'
+  | 'body_secondary_subtitle'
+  | 'body_secondary_text'
+  | 'body_secondary_icon'
+  | 'btn_primary_bg'
+  | 'btn_primary_text'
+  | 'btn_primary_border'
+  | 'btn_secondary_bg'
+  | 'btn_secondary_text'
+  | 'btn_secondary_border'
+  | 'btn_outline_bg'
+  | 'btn_outline_text'
+  | 'btn_outline_border'
+  | 'btn_ghost_bg'
+  | 'btn_ghost_text'
+  | 'btn_ghost_border'
+  | 'btn_link_bg'
+  | 'btn_link_text'
+  | 'btn_link_border'
+
+interface ModeColor {
+  [Category: string]: {
+    [SubCategory: string]: {
+      [Atribute: string]: string
+    }
+  }
+}
+
+export const addAlphaToColor = (hex: string, alpha?: Alpha) => {
+  return !!alpha ? hex + alphaChanel[alpha] : hex
+}
 export const themeColors = {
-  darkMode: {
-    alpha: {
-      black: {
-        '10': '#FFFFFF1A',
-        '20': '#FFFFFF33',
-        '30': '#FFFFFF4D',
-        '40': '#FFFFFF66',
-        '50': '#FFFFFF80',
-        '60': '#FFFFFF99',
-        '70': '#FFFFFFB3',
-        '80': '#FFFFFFCC',
-        '90': '#FFFFFFE6',
-        '100': '#FFFFFF',
-      },
-      white: {
-        '10': '#0C111D1A',
-        '20': '#0C111D33',
-        '30': '#0C111D4D',
-        '40': '#0C111D66',
-        '50': '#0C111D80',
-        '60': '#0C111D99',
-        '70': '#0C111DB3',
-        '80': '#0C111DCC',
-        '90': '#0C111DE6',
-        '100': '#0C111D',
-      },
-    },
-    app: {
-      store: {
-        badge: {
-          border: '#FFFFFF',
-        },
-      },
-    },
-    avatar: {
-      bg: '#1F242F',
-      contrast: {
-        border: '#FFFFFF1F',
-      },
-      focus: {
-        border: '#b3b3b324',
-      },
-      profile: {
-        photo: {
-          border: '#0C111D',
-        },
-      },
-    },
-    bg: {
-      active: '#1F242F',
-      brand: {
-        primary: '#D0D0D0',
-        primary_alt: '#161B26',
-        secondary: '#898888',
-        section: '#161B26',
-        section_subtle: '#0C111D',
-        solid: '#898888',
-        solid_hover: '#D0D0D0',
-      },
-      disabled: '#1F242F',
-      disabled_subtle: '#161B26',
-      error: {
-        primary: '#F04438',
-        secondary: '#D92D20',
-        solid: '#D92D20',
-      },
-      overlay: '#1F242F',
-      primary: '#0C111D',
-      primary_alt: '#161B26',
-      primary_hover: '#1F242F',
-      quaternary: '#333741',
-      secondary: '#161B26',
-      secondary_alt: '#0C111D',
-      secondary_hover: '#1F242F',
-      secondary_subtle: '#161B26',
-      success: {
-        primary: '#17B26A',
-        secondary: '#079455',
-        solid: '#079455',
-      },
-      tertiary: '#1F242F',
-      warning: {
-        primary: '#F79009',
-        secondary: '#DC6803',
-        solid: '#DC6803',
-      },
-    },
-    border: {
-      brand: '#B692F6',
-      disabled: '#333741',
-      disabled_subtle: '#1F242F',
-      error: '#F97066',
-      primary: '#333741',
-      secondary: '#1F242F',
-      tertiary: '#1F242F',
-    },
-    breadcrumb: {
-      bg_hover: '#1F242F',
-      brand: {
-        bg_hover: '#1F242F',
-        fg_hover: '#FFFFFF',
-        icon: {
-          fg_hover: '#FFFFFF',
-        },
-      },
-      fg: '#CECFD2',
-      fg_hover: '#FFFFFF',
-      icon: {
-        fg: '#94969C',
-        fg_hover: '#FFFFFF',
-      },
-    },
-    button: {
-      primary: {
-        bg: '#898888',
-        bg_hover: '#b3b3b3',
-        border: '#898888',
-        border_hover: '#b3b3b3',
-        error: {
-          bg: '#D92D20',
-          bg_hover: '#B42318',
-          border: '#D92D20',
-          border_hover: '#B42318',
-          fg: '#FFFFFF',
-          fg_hover: '#FFFFFF',
-        },
-        fg: '#FFFFFF',
-        fg_hover: '#FFFFFF',
-      },
-      secondary: {
-        bg: '#161B26',
-        bg_hover: '#1F242F',
-        border: '#333741',
-        border_hover: '#333741',
-        color: {
-          bg: '#161B26',
-          bg_hover: '#1F242F',
-          border: '#333741',
-          border_hover: '#333741',
-          fg: '#CECFD2',
-          fg_hover: '#F0F1F1',
-        },
-        error: {
-          bg: '#55160C',
-          bg_hover: '#7A271A',
-          border: '#912018',
-          border_hover: '#B42318',
-          fg: '#FECDCA',
-          fg_hover: '#FEE4E2',
-        },
-        fg: '#CECFD2',
-        fg_hover: '#F0F1F1',
-      },
-      tertiary: {
-        bg_hover: '#1F242F00',
-        color: {
-          bg_hover: '#1F242F00',
-          fg: '#CECFD200',
-          fg_hover: '#F0F1F100',
-        },
-        error: {
-          bg_hover: '#7A271A',
-          fg: '#FDA29B',
-          fg_hover: '#FECDCA',
-        },
-        fg: '#94969C00',
-        fg_hover: '#ECECED00',
-      },
-    },
-    featured: {
-      icon: {
-        dark: {
-          fg: {
-            brand: '#E9D7FE',
-            error: '#FECDCA',
-            gray: '#ECECED',
-            success: '#ABEFC6',
-            warning: '#FEDF89',
-          },
-        },
-        light: {
-          fg: {
-            brand: '#E9D7FE',
-            error: '#FECDCA',
-            gray: '#ECECED',
-            success: '#ABEFC6',
-            warning: '#FEDF89',
-          },
-        },
-        modern: {
-          border: '#333741',
-        },
-      },
-    },
-    fg: {
-      brand: {
-        primary: '#D0D0D0',
-        primary_alt: '#CECFD2',
-        secondary: '#D0D0D0',
-      },
-      disabled: '#85888E',
-      disabled_subtle: '#61646C',
-      error: {
-        primary: '#F04438',
-        secondary: '#F97066',
-      },
-      primary: '#FFFFFF',
-      quarterary: '#94969C',
-      quarterary_hover: '#CECFD2',
-      quinary: '#85888E',
-      quinary_hover: '#94969C',
-      secondary: '#CECFD2',
-      secondary_hover: '#ECECED',
-      senary: '#61646C',
-      success: {
-        primary: '#17B26A',
-        secondary: '#47CD89',
-      },
-      tertiary: '#94969C',
-      tertiary_hover: '#CECFD2',
-      warning: {
-        primary: '#F79009',
-        secondary: '#FDB022',
-      },
-      white: '#FFFFFF',
-    },
-    footer: {
-      badge: {
-        bg: '#FFFFFF1A',
-        border: '#FFFFFF4D',
-        fg: '#FFFFFF',
-      },
-      button: {
-        fg: '#CECFD2',
-        fg_hover: '#F0F1F1',
-      },
-    },
-    header: {
-      abstract: {
-        '50': {
-          bg: '#161B26',
-        },
-        '100': {
-          bg: '#1F242F',
-        },
-        '200': {
-          bg: '#333741',
-        },
-        '300': {
-          bg: '#61646C',
-        },
-      },
-    },
-    icon: {
-      fg: {
-        brand: '#94969C',
-        brand_on: {
-          brand: '#94969C',
-        },
-      },
-    },
-    logo: {
-      blue: '#09BDFF',
-      dodge: '#A1E4FF',
-      text: '#FFFFFF',
-      violet: '#FFFFFF',
-    },
-    mark: {
-      '1': '#FFFFFF',
-      '2': '#A1E4FF',
-      '3': '#09BDFF',
-    },
-    nav: {
-      item: {
-        button: {
-          icon: {
-            fg: '#94969C',
-            fg_active: '#ECECED',
-          },
-        },
-        icon: {
-          fg: '#94969C',
-          fg_active: '#ECECED',
-        },
-      },
-    },
-    screen: {
-      mockup: {
-        border: '#333741',
-      },
-    },
-    slider: {
-      handle: {
-        bg: '#D0D0D0',
-        border: '#0C111D',
-      },
-    },
-    social: {
-      icon: {
-        fg: {
-          angellist: '#FFFFFF',
-          apple: '#FFFFFF',
-          github: '#FFFFFF',
-          instagram: '#FFFFFF',
-          tumblr: '#FFFFFF',
-          x: '#FFFFFF',
-        },
-      },
-    },
-    text: {
-      brand: {
-        primary: '#F5F5F6',
-        secondary: '#CECFD2',
-        tertiary: '#94969C',
-        tertiary_alt: '#F5F5F6',
-      },
-      disabled: '#85888E',
-      error: {
-        primary: '#F97066',
-      },
-      placeholder: '#85888E',
-      placeholder_subtle: '#333741',
-      primary: '#F5F5F6',
-      primary_on: {
-        brand: '#F5F5F6',
-      },
-      quarterary: '#94969C',
-      quarterary_on: {
-        brand: '#94969C',
-      },
-      secondary: '#CECFD2',
-      secondary_hover: '#ECECED',
-      secondary_on: {
-        brand: '#CECFD2',
-      },
-      success: {
-        primary: '#47CD89',
-      },
-      tertiary: '#94969C',
-      tertiary_hover: '#CECFD2',
-      tertiary_on: {
-        brand: '#94969C',
-      },
-      warning: {
-        primary: '#FDB022',
-      },
-      white: '#FFFFFF',
-    },
-    thumbnail: {
-      badge: {
-        brand: {
-          fg: '#CECFD2',
-        },
-        success: {
-          fg: '#CECFD2',
-        },
-      },
-    },
-    toggle: {
-      button: {
-        fg_disabled: '#61646C',
-      },
-    },
-    tooltip: {
-      supporting: {
-        text: '#CECFD2',
-      },
-    },
-    utility: {
-      blue: {
-        '50': '#102A56',
-        '100': '#194185',
-        '200': '#1849A9',
-        '300': '#175CD3',
-        '400': '#1570EF',
-        '500': '#2E90FA',
-        '600': '#53B1FD',
-        '700': '#84CAFF',
-        dark: {
-          '50': '#002266',
-          '100': '#00359E',
-          '200': '#0040C1',
-          '300': '#004EEB',
-          '400': '#155EEF',
-          '500': '#2970FF',
-          '600': '#528BFF',
-          '700': '#84ADFF',
-        },
-        light: {
-          '50': '#062C41',
-          '100': '#0B4A6F',
-          '200': '#065986',
-          '300': '#026AA2',
-          '400': '#0086C9',
-          '500': '#0BA5EC',
-          '600': '#36BFFA',
-          '700': '#7CD4FD',
-        },
-      },
-      brand: {
-        '50': '#2C1C5F',
-        '100': '#424242',
-        '200': '#222222',
-        '300': '#b3b3b3',
-        '400': '#898888',
-        '500': '#D0D0D0',
-        '600': '#B692F6',
-        '700': '#b3b3b3',
-        '800': '#E9D7FE',
-        '900': '#F4EBFF',
-        '100_alt': '#1F242F',
-        '200_alt': '#333741',
-        '300_alt': '#333741',
-        '400_alt': '#61646C',
-        '500_alt': '#85888E',
-        '50_alt': '#161B26',
-        '600_alt': '#94969C',
-        '700_alt': '#CECFD2',
-        '800_alt': '#ECECED',
-        '900_alt': '#F0F1F1',
-      },
-      error: {
-        '50': '#55160C',
-        '100': '#7A271A',
-        '200': '#912018',
-        '300': '#B42318',
-        '400': '#D92D20',
-        '500': '#F04438',
-        '600': '#F97066',
-        '700': '#FDA29B',
-      },
-      fuchsia: {
-        '50': '#47104C',
-        '100': '#6F1877',
-        '200': '#821890',
-        '300': '#9F1AB1',
-        '400': '#BA24D5',
-        '500': '#D444F1',
-        '600': '#E478FA',
-        '700': '#EEAAFD',
-      },
-      gray: {
-        '50': '#161B26',
-        '100': '#1F242F',
-        '200': '#333741',
-        '300': '#333741',
-        '400': '#61646C',
-        '500': '#85888E',
-        '600': '#94969C',
-        '700': '#CECFD2',
-        '800': '#ECECED',
-        '900': '#F0F1F1',
-        blue: {
-          '50': '#101323',
-          '100': '#101323',
-          '200': '#293056',
-          '300': '#363F72',
-          '400': '#3E4784',
-          '500': '#4E5BA6',
-          '600': '#717BBC',
-          '700': '#B3B8DB',
-        },
-      },
-      indigo: {
-        '50': '#1F235B',
-        '100': '#2D3282',
-        '200': '#2D31A6',
-        '300': '#3538CD',
-        '400': '#444CE7',
-        '500': '#6172F3',
-        '600': '#8098F9',
-        '700': '#A4BCFD',
-      },
-      orange: {
-        '50': '#511C10',
-        '100': '#772917',
-        '200': '#932F19',
-        '300': '#B93815',
-        '400': '#E04F16',
-        '500': '#EF6820',
-        '600': '#F38744',
-        '700': '#F7B27A',
-        dark: {
-          '50': '#57130A',
-          '100': '#771A0D',
-          '200': '#97180C',
-          '300': '#BC1B06',
-          '400': '#E62E05',
-          '500': '#FF4405',
-          '600': '#FF692E',
-          '700': '#FF9C66',
-        },
-      },
-      pink: {
-        '50': '#4E0D30',
-        '100': '#851651',
-        '200': '#9E165F',
-        '300': '#C11574',
-        '400': '#DD2590',
-        '500': '#EE46BC',
-        '600': '#F670C7',
-        '700': '#FAA7E0',
-      },
-      purple: {
-        '50': '#27115F',
-        '100': '#3E1C96',
-        '200': '#4A1FB8',
-        '300': '#5925DC',
-        '400': '#6938EF',
-        '500': '#7A5AF8',
-        '600': '#9B8AFB',
-        '700': '#BDB4FE',
-      },
-      success: {
-        '50': '#053321',
-        '100': '#074D31',
-        '200': '#085D3A',
-        '300': '#067647',
-        '400': '#079455',
-        '500': '#17B26A',
-        '600': '#47CD89',
-        '700': '#75E0A7',
-      },
-      warning: {
-        '50': '#4E1D09',
-        '100': '#7A2E0E',
-        '200': '#93370D',
-        '300': '#B54708',
-        '400': '#DC6803',
-        '500': '#F79009',
-        '600': '#FDB022',
-        '700': '#FEC84B',
-      },
-    },
-    wysiwyg: {
-      editor: {
-        icon: {
-          fg: '#94969C',
-          fg_active: '#FFFFFF',
-        },
-      },
+  transparent: 'transparent',
+  white: '#ffffff',
+  black: '#000000',
+  gray: {
+    '100': '#696868',
+    '200': '#797878',
+    '300': '#898888', // General Text
+    '400': '#B3B3B3',
+    '500': '#C9C9C9',
+    '600': '#D9D9D9',
+    '700': '#E9E9E9',
+    '800': '#F2F2F2',
+    '900': '#F7F7F7', // Card n1
+    blue: {
+      '10': '#121416',
+      '20': '#222426',
+      '200': '#C1C7CA',
+      '800': '#f1f3f5',
+      '900': '#f5f7f9',
     },
   },
-  lightMode: {
-    alpha: {
-      black: {
-        '10': '#0000001A',
-        '20': '#00000033',
-        '30': '#0000004D',
-        '40': '#00000066',
-        '50': '#00000080',
-        '60': '#00000099',
-        '70': '#000000B3',
-        '80': '#000000CC',
-        '90': '#000000E6',
-        '100': '#000000',
-      },
-      white: {
-        '10': '#FFFFFF1A',
-        '20': '#FFFFFF33',
-        '30': '#FFFFFF4D',
-        '40': '#FFFFFF66',
-        '50': '#FFFFFF80',
-        '60': '#FFFFFF99',
-        '70': '#FFFFFFB3',
-        '80': '#FFFFFFCC',
-        '90': '#FFFFFFE6',
-        '100': '#FFFFFF',
-      },
+  error: '#ff0000',
+}
+
+export const lightModeColors: ModeColor = {
+  body: {
+    primary: {
+      bg: themeColors.white,
+      title: themeColors.gray[300],
+      subtitle: themeColors.gray[300],
+      text: themeColors.gray[300],
+      icon: themeColors.gray[300],
     },
-    app: {
-      store: {
-        badge: {
-          border: '#A6A6A6',
-        },
-      },
-    },
-    avatar: {
-      bg: '#F2F4F7',
-      contrast: {
-        border: '#00000014',
-      },
-      focus: {
-        border: '#b3b3b324',
-      },
-      profile: {
-        photo: {
-          border: '#FFFFFF',
-        },
-      },
-    },
-    bg: {
-      white: '#ffffff',
-      active: '#F9FAFB',
-      brand: {
-        primary: '#F9F5FF',
-        primary_alt: '#F9F5FF',
-        secondary: '#F4EBFF',
-        section: '#222222',
-        section_subtle: '#b3b3b3',
-        solid: '#898888',
-        solid_hover: '#b3b3b3',
-      },
-      disabled: '#F2F4F7',
-      disabled_subtle: '#F9FAFB',
-      error: {
-        primary: '#FEF3F2',
-        secondary: '#FEE4E2',
-        solid: '#D92D20',
-      },
-      overlay: '#0C111D',
-      primary: '#FFFFFF',
-      primary_alt: '#FFFFFF',
-      primary_hover: '#F9FAFB',
-      quaternary: '#EAECF0',
-      secondary: '#F7F7F7',
-      secondary_alt: '#F9FAFB',
-      secondary_hover: '#F2F4F7',
-      secondary_subtle: '#FCFCFD',
-      success: {
-        primary: '#ECFDF3',
-        secondary: '#DCFAE6',
-        solid: '#079455',
-      },
-      tertiary: '#F2F4F7',
-      warning: {
-        primary: '#FFFAEB',
-        secondary: '#FEF0C7',
-        solid: '#DC6803',
-      },
-    },
-    border: {
-      brand: '#b3b3b3',
-      disabled: '#E4E4E4',
-      disabled_subtle: '#EAECF0',
-      error: '#FDA29B',
-      primary: '#E4E4E4',
-      secondary: '#EAECF0',
-      tertiary: '#F2F4F7',
-    },
-    breadcrumb: {
-      bg_hover: '#F9FAFB',
-      brand: {
-        bg_hover: '#F9F5FF',
-        fg_hover: '#b3b3b3',
-        icon: {
-          fg_hover: '#b3b3b3',
-        },
-      },
-      fg: '#474747',
-      fg_hover: '#343434',
-      icon: {
-        fg: '#666666',
-        fg_hover: '#343434',
-      },
-    },
-    button: {
-      primary: {
-        bg: '#202529',
-        bg_hover: '#b3b3b3',
-        border: '#898888',
-        border_hover: '#b3b3b3',
-        error: {
-          bg: '#D92D20',
-          bg_hover: '#B42318',
-          border: '#D92D20',
-          border_hover: '#B42318',
-          fg: '#F1F1F1',
-          fg_hover: '#F1F1F1',
-        },
-        fg: '#F1F1F1',
-        fg_hover: '#F1F1F1',
-      },
-      secondary: {
-        bg: '#FFFFFF',
-        bg_hover: '#F9FAFB',
-        border: '#b3b3b3',
-        border_hover: '#E4E4E4',
-        color: {
-          bg: '#FFFFFF',
-          bg_hover: '#F9F5FF',
-          border: '#b3b3b3',
-          border_hover: '#b3b3b3',
-          fg: '#b3b3b3',
-          fg_hover: '#222222',
-        },
-        error: {
-          bg: '#FFFFFF',
-          bg_hover: '#FEF3F2',
-          border: '#FDA29B',
-          border_hover: '#FDA29B',
-          fg: '#B42318',
-          fg_hover: '#912018',
-        },
-        fg: '#343434',
-        fg_hover: '#182230',
-      },
-      tertiary: {
-        bg_hover: '#F9FAFB',
-        color: {
-          bg_hover: '#F9F5FF',
-          fg: '#b3b3b3',
-          fg_hover: '#222222',
-        },
-        error: {
-          bg_hover: '#FEF3F2',
-          fg: '#B42318',
-          fg_hover: '#912018',
-        },
-        fg: '',
-        fg_hover: '#343434',
-      },
-    },
-    featured: {
-      icon: {
-        dark: {
-          fg: {
-            brand: '#FFFFFF',
-            error: '#FFFFFF',
-            gray: '#FFFFFF',
-            success: '#FFFFFF',
-            warning: '#FFFFFF',
-          },
-        },
-        light: {
-          fg: {
-            brand: '#898888',
-            error: '#D92D20',
-            gray: '#666666',
-            success: '#079455',
-            warning: '#DC6803',
-          },
-        },
-        modern: {
-          border: '#EAECF0',
-        },
-      },
-    },
-    fg: {
-      brand: {
-        primary: '#313539',
-        primary_alt: '#898888',
-        secondary: '#D0D0D0',
-      },
-      disabled: '#b3b3b3',
-      disabled_subtle: '#E4E4E4',
-      error: {
-        primary: '#D92D20',
-        secondary: '#F04438',
-      },
-      primary: '#101010',
-      quarterary: '#666666',
-      quarterary_hover: '#474747',
-      quinary: '#b3b3b3',
-      quinary_hover: '#666666',
-      secondary: '#343434',
-      secondary_hover: '#182230',
-      senary: '#E4E4E4',
-      success: {
-        primary: '#079455',
-        secondary: '#17B26A',
-      },
-      tertiary: '#474747',
-      tertiary_hover: '#343434',
-      warning: {
-        primary: '#DC6803',
-        secondary: '#F79009',
-      },
-      white: '#FFFFFF',
-    },
-    footer: {
-      badge: {
-        bg: '#ECFDF3',
-        border: '#ABEFC6',
-        fg: '#067647',
-      },
-      button: {
-        fg: '#E9D7FE',
-        fg_hover: '#FFFFFF',
-      },
-    },
-    header: {
-      abstract: {
-        '50': {
-          bg: '#F9F5FF',
-        },
-        '100': {
-          bg: '#F4EBFF',
-        },
-        '200': {
-          bg: '#E9D7FE',
-        },
-        '300': {
-          bg: '#b3b3b3',
-        },
-      },
-    },
-    icon: {
-      fg: {
-        brand: '#898888',
-        brand_on: {
-          brand: '#E9D7FE',
-        },
-      },
-    },
-    logo: {
-      blue: '#24BEFC',
-      dodge: '#2697F7',
-      text: '#290064',
-      violet: '#b3b3b3',
-    },
-    mark: {
-      '1': '#b3b3b3',
-      '2': '#2697F7',
-      '3': '#24BEFC',
-    },
-    nav: {
-      item: {
-        button: {
-          icon: {
-            fg: '#515559',
-            fg_active: '#313539',
-          },
-        },
-        icon: {
-          fg: '#515559',
-          fg_active: '#313539',
-        },
-      },
-    },
-    screen: {
-      mockup: {
-        border: '#101010',
-      },
-    },
-    slider: {
-      handle: {
-        bg: '#FFFFFF',
-        border: '#898888',
-      },
-    },
-    social: {
-      icon: {
-        fg: {
-          angellist: '#000000',
-          apple: '#000000',
-          github: '#000000',
-          instagram: '#000100',
-          tumblr: '#001935',
-          x: '#242E36',
-        },
-      },
-    },
-    text: {
-      brand: {
-        primary: '#898888',
-        secondary: '#b3b3b3',
-        tertiary: '#898888',
-        tertiary_alt: '#898888',
-      },
-      disabled: '#676666',
-      error: {
-        primary: '#D92D20',
-      },
-      placeholder: '#676666',
-      placeholder_subtle: '#E5E4E4',
-      primary: '#898888',
-      primary_on: {
-        brand: '#FFFFFF',
-      },
-      quarterary: '#676666',
-      quarterary_on: {
-        brand: '#b3b3b3',
-      },
-      secondary: '#343434',
-      secondary_hover: '#182230',
-      secondary_on: {
-        brand: '#E9D7FE',
-      },
-      success: {
-        primary: '#079455',
-      },
-      tertiary: '#474747',
-      tertiary_hover: '#343434',
-      tertiary_on: {
-        brand: '#E9D7FE',
-      },
-      warning: {
-        primary: '#DC6803',
-      },
-      white: '#FFFFFF',
-    },
-    thumbnail: {
-      badge: {
-        brand: {
-          fg: '#b3b3b3',
-        },
-        success: {
-          fg: '#067647',
-        },
-      },
-    },
-    toggle: {
-      button: {
-        fg_disabled: '#F9FAFB',
-      },
-    },
-    tooltip: {
-      supporting: {
-        text: '#E4E4E4',
-      },
-    },
-    utility: {
-      blue: {
-        '50': '#EFF8FF',
-        '100': '#D1E9FF',
-        '200': '#B2DDFF',
-        '300': '#84CAFF',
-        '400': '#53B1FD',
-        '500': '#2E90FA',
-        '600': '#1570EF',
-        '700': '#175CD3',
-        dark: {
-          '50': '#EFF4FF',
-          '100': '#D1E0FF',
-          '200': '#B2CCFF',
-          '300': '#84ADFF',
-          '400': '#528BFF',
-          '500': '#2970FF',
-          '600': '#155EEF',
-          '700': '#004EEB',
-        },
-        light: {
-          '50': '#F0F9FF',
-          '100': '#E0F2FE',
-          '200': '#B9E6FE',
-          '300': '#7CD4FD',
-          '400': '#36BFFA',
-          '500': '#0BA5EC',
-          '600': '#0086C9',
-          '700': '#026AA2',
-        },
-      },
-      brand: {
-        '50': '#F9F5FF',
-        '100': '#F4EBFF',
-        '200': '#E9D7FE',
-        '300': '#b3b3b3',
-        '400': '#B692F6',
-        '500': '#D0D0D0',
-        '600': '#898888',
-        '700': '#b3b3b3',
-        '800': '#222222',
-        '900': '#424242',
-        '100_alt': '#F4EBFF',
-        '200_alt': '#E9D7FE',
-        '300_alt': '#b3b3b3',
-        '400_alt': '#B692F6',
-        '500_alt': '#D0D0D0',
-        '50_alt': '#F9F5FF',
-        '600_alt': '#898888',
-        '700_alt': '#b3b3b3',
-        '800_alt': '#222222',
-        '900_alt': '#424242',
-      },
-      error: {
-        '50': '#FEF3F2',
-        '100': '#FEE4E2',
-        '200': '#FECDCA',
-        '300': '#FDA29B',
-        '400': '#F97066',
-        '500': '#F04438',
-        '600': '#D92D20',
-        '700': '#B42318',
-      },
-      fuchsia: {
-        '50': '#FDF4FF',
-        '100': '#FBE8FF',
-        '200': '#F6D0FE',
-        '300': '#EEAAFD',
-        '400': '#E478FA',
-        '500': '#D444F1',
-        '600': '#BA24D5',
-        '700': '#9F1AB1',
-      },
-      gray: {
-        '50': '#F9FAFB',
-        '100': '#F2F4F7',
-        '200': '#EAECF0',
-        '300': '#E4E4E4',
-        '400': '#b3b3b3',
-        '500': '#666666',
-        '600': '#474747',
-        '700': '#343434',
-        '800': '#182230',
-        '900': '#101010',
-        blue: {
-          '50': '#F8F9FC',
-          '100': '#EAECF5',
-          '200': '#D5D9EB',
-          '300': '#B3B8DB',
-          '400': '#717BBC',
-          '500': '#4E5BA6',
-          '600': '#3E4784',
-          '700': '#363F72',
-        },
-      },
-      indigo: {
-        '50': '#EEF4FF',
-        '100': '#E0EAFF',
-        '200': '#C7D7FE',
-        '300': '#A4BCFD',
-        '400': '#8098F9',
-        '500': '#6172F3',
-        '600': '#444CE7',
-        '700': '#3538CD',
-      },
-      orange: {
-        '50': '#FEF6EE',
-        '100': '#FDEAD7',
-        '200': '#F9DBAF',
-        '300': '#F7B27A',
-        '400': '#F38744',
-        '500': '#EF6820',
-        '600': '#E04F16',
-        '700': '#B93815',
-        dark: {
-          '50': '#FFF4ED',
-          '100': '#FFE6D5',
-          '200': '#FFD6AE',
-          '300': '#FF9C66',
-          '400': '#FF692E',
-          '500': '#FF4405',
-          '600': '#E62E05',
-          '700': '#BC1B06',
-        },
-      },
-      pink: {
-        '50': '#FDF2FA',
-        '100': '#FCE7F6',
-        '200': '#FCCEEE',
-        '300': '#FAA7E0',
-        '400': '#F670C7',
-        '500': '#EE46BC',
-        '600': '#DD2590',
-        '700': '#C11574',
-      },
-      purple: {
-        '50': '#F4F3FF',
-        '100': '#EBE9FE',
-        '200': '#D9D6FE',
-        '300': '#BDB4FE',
-        '400': '#9B8AFB',
-        '500': '#7A5AF8',
-        '600': '#6938EF',
-        '700': '#5925DC',
-      },
-      success: {
-        '50': '#ECFDF3',
-        '100': '#DCFAE6',
-        '200': '#ABEFC6',
-        '300': '#75E0A7',
-        '400': '#47CD89',
-        '500': '#17B26A',
-        '600': '#079455',
-        '700': '#067647',
-      },
-      warning: {
-        '50': '#FFFAEB',
-        '100': '#FEF0C7',
-        '200': '#FEDF89',
-        '300': '#FEC84B',
-        '400': '#FDB022',
-        '500': '#F79009',
-        '600': '#DC6803',
-        '700': '#B54708',
-      },
-    },
-    wysiwyg: {
-      editor: {
-        icon: {
-          fg: '#b3b3b3',
-          fg_active: '#666666',
-        },
-      },
+    secondary: {
+      bg: themeColors.gray[900],
+      title: themeColors.gray[300],
+      subtitle: themeColors.gray[300],
+      text: themeColors.gray[300],
+      icon: themeColors.gray[300],
     },
   },
+  btn: {
+    primary: {
+      bg: themeColors.gray[300],
+      text: themeColors.gray.blue[800],
+      border: themeColors.black,
+    },
+    secondary: {
+      bg: themeColors.gray.blue[800],
+      text: themeColors.gray[300],
+      border: themeColors.gray.blue[800],
+    },
+    outline: { bg: themeColors.transparent, text: themeColors.black, border: themeColors.black },
+    ghost: {
+      bg: themeColors.transparent,
+      text: themeColors.black,
+      border: themeColors.transparent,
+    },
+    link: { bg: themeColors.transparent, text: themeColors.black, border: themeColors.transparent },
+  },
+}
+
+export const darkModeColors: ModeColor = {
+  body: {
+    primary: {
+      bg: themeColors.black,
+      title: themeColors.gray[700],
+      subtitle: themeColors.gray[700],
+      text: themeColors.gray[800],
+      icon: themeColors.gray[700],
+    },
+    secondary: {
+      bg: themeColors.gray[900], 
+      title: themeColors.gray[600],
+      subtitle: themeColors.gray[600],
+      text: themeColors.gray[600],
+      icon: themeColors.gray[600],
+    },
+  },
+  btn: {
+    primary: { bg: themeColors.white, text: themeColors.black, border: themeColors.black },
+    secondary: {
+      bg: themeColors.gray.blue[20],
+      text: themeColors.gray.blue[200],
+      border: themeColors.black,
+    },
+    outline: { bg: themeColors.transparent, text: themeColors.white, border: themeColors.white },
+    ghost: {
+      bg: themeColors.transparent,
+      text: themeColors.white,
+      border: themeColors.transparent,
+    },
+    link: { bg: themeColors.transparent, text: themeColors.white, border: themeColors.transparent },
+  },
+}
+
+export const switchColor = (colorS: 'dark' | 'light', color: Color, text?: string): string => {
+  const [category, subCategory, attribute] = color.split('_') as [
+    CategoryColor,
+    SubCategoryColor,
+    Atributes,
+  ]
+  const modeColors = colorS === 'light' ? lightModeColors : darkModeColors
+  const defaultColur = colorS === 'light' ? themeColors.white : themeColors.black
+
+  const categoryColors = modeColors[category]
+  if (!categoryColors) {
+    return defaultColur
+  }
+
+  const subCategoryColors = categoryColors[subCategory]
+  if (!subCategoryColors) {
+    return defaultColur
+  }
+
+  const attributeColor = subCategoryColors[attribute]
+  if (!attributeColor) {
+    return defaultColur
+  }
+  if (text === 'PERRO') {
+    console.log(colorS, color)
+  }
+
+  return attributeColor
 }

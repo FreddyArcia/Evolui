@@ -1,6 +1,6 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView } from '@Evolui/components'
-import { Box, Spacer } from '@Evolui/design-system'
+import { Box, Spacer, switchColor } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
 import { View, StyleSheet } from 'react-native'
@@ -39,14 +39,14 @@ const styles = StyleSheet.create({
     width: '100%',
     position: 'absolute',
     top: 0,
-    backgroundColor: '#ffffff',
+    backgroundColor: switchColor('light', 'body_primary_bg'),
     zIndex: 2,
   },
   TrainingScreenDark: {
     width: '100%',
     position: 'absolute',
     top: 0,
-    backgroundColor: '#000000',
+    backgroundColor: switchColor('dark', 'body_primary_bg'),
     zIndex: 2,
   },
   FloatingBtn: {

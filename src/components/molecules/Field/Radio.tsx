@@ -30,7 +30,7 @@ export const Radio = forwardRef<TouchableRef, FieldRadioProps>(
       [isError, isDisabled]
     )
     const bgColor = useCallback(
-      (item: string): ColorNames => (item === value ? 'bg.brand.primary' : 'bg.tertiary'),
+      (item: string): ColorNames => (item === value ? '' : ''),
       [value]
     )
 

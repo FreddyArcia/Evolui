@@ -55,19 +55,19 @@ export const HomeScreen = () => {
       </Text.H3Bold>
       <Text.Caption textAlign="center">{t('thanks')}</Text.Caption>
       <Text.Caption textAlign="center">{t('app_information')}</Text.Caption>
-      <Button mt={4} onPress={navigateToDetails}>
+      <Button.Primary mt={4} onPress={navigateToDetails}>
         {t('home_screen.details')}
-      </Button>
+      </Button.Primary>
 
-      <Button mt={4} onPress={navigateToBigForm}>
+      <Button.Secondary mt={4} onPress={navigateToBigForm}>
         {t('landing_screen.go_to_form')}
-      </Button>
-      <Button mt={4} onPress={navigateToBlog}>
+      </Button.Secondary>
+      <Button.Outline mt={4} onPress={navigateToBlog}>
         {t('landing_screen.go_to_blog')}
-      </Button>
-      <Button mt={4} onPress={handleLogout}>
+      </Button.Outline>
+      <Button.Ghost mt={4} onPress={handleLogout}>
         {t('landing_screen.logout_cta')}
-      </Button>
+      </Button.Ghost>
     </Center>
   )
 }

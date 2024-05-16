@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 
 import { KeyboardAwareScrollView } from './KeyboardAwareScrollView'
+import { themeColors } from '@Evolui/design-system'
 
 type Props = {
   visible: boolean
@@ -27,7 +28,6 @@ export const Modal = ({
   children,
   ...rest
 }: Props): JSX.Element => {
-  const { colors } = useTheme()
   const ScrollableComponent = scrollable ? KeyboardAwareScrollView : View
 
   return (
@@ -42,13 +42,13 @@ export const Modal = ({
         <SafeAreaView
           style={[
             styles.modal,
-            { backgroundColor: colors.alpha.black[30] },
+            { backgroundColor: themeColors.gray[100] },
             additionalWrapperStyle,
           ]}
         >
           <ScrollableComponent
             style={styles.scroll}
-            contentContainerStyle={[styles.scrollContent, { background: colors.bg.overlay }]}
+            contentContainerStyle={[styles.scrollContent, { background: themeColors.gray[100] }]}
             showsVerticalScrollIndicator={false}
           >
             <TouchableWithoutFeedback>{children}</TouchableWithoutFeedback>

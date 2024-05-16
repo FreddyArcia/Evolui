@@ -19,7 +19,6 @@ export type DiskLoaderType = {
 }
 
 export const DiskLoader = ({
-  circleColor = 'bg.success.primary',
   containerColor = '#b3c430',
   size = 40,
 }: DiskLoaderType): JSX.Element => {
@@ -63,7 +62,6 @@ export const DiskLoader = ({
           height={circleSize}
           borderRadius={999}
           position="absolute"
-          bg={circleColor}
         />
       </Animated.View>
     </Animated.View>

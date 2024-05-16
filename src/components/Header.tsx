@@ -13,7 +13,7 @@ export const Header = ({ options }: NativeStackHeaderProps) => {
         <Box ml={4} width={24}>
           {router.canGoBack() && (
             <Touchable onPress={router.back}>
-              <Icon name="arrow-left-line" size={24} color="text.brand.primary" />
+              <Icon name="arrow-left-line" size={24} />
             </Touchable>
           )}
         </Box>
@@ -21,7 +21,7 @@ export const Header = ({ options }: NativeStackHeaderProps) => {
           <>
             <Box height={logoHeight} />
             <Row ml={8} flex={1}>
-              <Text.H4Bold numberOfLines={1} color="text.brand.primary">
+              <Text.H4Bold numberOfLines={1} >
                 {options.title}
               </Text.H4Bold>
             </Row>

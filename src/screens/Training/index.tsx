@@ -12,8 +12,10 @@ import { StandardView } from '@Evolui/design-system/components/StandardView'
 
 import testData from '@Evolui/api/training/test/data.json'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
+import { useColorScheme } from '@Evolui/contexts'
 
 export const TrainingScreen = () => {
+  const { colorScheme } = useColorScheme()
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
   const isConnected = useInternetConnection()
 
@@ -87,13 +89,13 @@ export const TrainingScreen = () => {
   return (
     <StandardView
       cta={
-        <Button
+        <Button.Primary
           onPress={() => {
             handleStartTraining(dataTR.training_stages)
           }}
         >
           Começar
-        </Button>
+        </Button.Primary>
       }
     >
       <LandingHeader

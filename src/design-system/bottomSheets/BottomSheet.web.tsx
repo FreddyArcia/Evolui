@@ -52,9 +52,7 @@ export const BottomSheet = ({
     <Modal transparent visible={isOpen} onRequestClose={closeModalHandler}>
       <Box
         mx="auto"
-        bg="bg.brand.primary"
         borderRadius={8}
-        borderColor={'border.primary'}
         borderWidth={1}
         maxW={webContentWidth}
       >
@@ -64,7 +62,7 @@ export const BottomSheet = ({
           showCloseButton={showCloseButton}
           onClose={setIsOpen.off}
         />
-        <Box pb="1px" bg="bg.brand.primary" />
+        <Box pb="1px" />
         {children}
       </Box>
     </Modal>

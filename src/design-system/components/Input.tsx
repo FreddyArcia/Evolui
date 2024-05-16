@@ -66,13 +66,6 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
     [lineHeights, props.lineHeight, fontSize]
   )
 
-  const textColorStyle = useMemo<TextStyle>(
-    () => ({
-      color: props.color ? getColorValue({ color: props.color, colors }) : colors.text.primary,
-    }),
-    [colors, props.color]
-  )
-
   const textAlignmentStyle = useMemo<TextStyle>(
     () => ({
       textAlign: props.textAlign,
@@ -138,7 +131,6 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         textDecorationStyle,
         textTransformStyle,
         textAlignmentStyle,
-        textColorStyle,
         lineHeightStyle,
       ]),
     [
@@ -149,7 +141,6 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
       props.bold,
       props.italic,
       textAlignmentStyle,
-      textColorStyle,
       textDecorationStyle,
       textTransformStyle,
     ]
@@ -229,12 +220,8 @@ export const Input = forwardRef<TextInput, InputProps>(
         flexDirection="row"
         alignItems="center"
         overflow="hidden"
-        borderColor={isInvalid ? 'border.error' : isFocused ? 'border.primary' : 'border.brand'}
         borderRadius={4}
         borderWidth={1}
-        backgroundColor={
-          isInvalid ? 'bg.error.primary' : isFocused ? 'bg.brand.primary' : 'bg.active'
-        }
         bgOpacity={isFocused ? 0.1 : 1}
         {...inputShadow}
         {...layoutProps}
@@ -242,8 +229,6 @@ export const Input = forwardRef<TextInput, InputProps>(
         <StyledInput
           ref={_inputRef}
           autoCapitalize="none"
-          color={isInvalid ? 'text.error.primary' : 'text.primary'}
-          cursorColor={colors.text.placeholder}
           {...Platform.select({
             default: { editable: !isDisabled },
             web: { disabled: isDisabled },
@@ -257,7 +242,6 @@ export const Input = forwardRef<TextInput, InputProps>(
           px={3}
           py={2}
           secureTextEntry={securePassword}
-          selectionColor={colors.text.secondary}
           width="100%"
           {...inputProps}
           onFocus={handleFocus}

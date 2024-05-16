@@ -1,93 +1,6 @@
 import type { Theme } from '@react-navigation/native'
 
-import { themeColors } from './colors'
-
-export const palette = {
-  black: '#000000',
-  white: '#ffffff',
-  transparent: 'transparent',
-  red: {
-    50: '#fff1f2',
-    100: '#ffe4e6',
-    200: '#fecdd3',
-    300: '#fda4af',
-    400: '#fb7185',
-    500: '#f43f5e',
-    600: '#e11d48',
-    700: '#be123c',
-    800: '#9f1239',
-    900: '#881337',
-  },
-  green: {
-    50: '#e1ffe1',
-    100: '#b1ffb1',
-    200: '#7fff7f',
-    300: '#4cff4c',
-    400: '#1aff1a',
-    500: '#00e600',
-    600: '#00b400',
-    700: '#008200',
-    800: '#005000',
-    900: '#002100',
-  },
-  blue: {
-    50: '#eff6ff',
-    100: '#dbeafe',
-    200: '#bfdbfe',
-    300: '#93c5fd',
-    400: '#60a5fa',
-    500: '#3b82f6',
-    600: '#2563eb',
-    700: '#1d4ed8',
-    800: '#1e40af',
-    900: '#1e3a8a',
-  },
-  yellow: {
-    50: '#fffde1',
-    100: '#fffbb1',
-    200: '#fff87f',
-    300: '#fff54c',
-    400: '#fff21a',
-    500: '#ffe900',
-    600: '#b4b400',
-    700: '#828200',
-    800: '#505000',
-    900: '#1a1a00',
-  },
-  gray: {
-    50: '#f2f2f2',
-    100: '#e6e6e6',
-    200: '#cccccc',
-    300: '#b3b3b3',
-    400: '#999999',
-    500: '#808080',
-    600: '#666666',
-    700: '#4d4d4d',
-    800: '#333333',
-    900: '#1a1a1a',
-  },
-}
-
-export const colors = {
-  primary: palette.blue['500'],
-  primaryLight: palette.blue['300'],
-  primaryDark: palette.blue['700'],
-  secondary: palette.red['500'],
-  secondaryLight: palette.red['300'],
-  secondaryDark: palette.red['700'],
-  tertiary: palette.green['500'],
-  tertiaryLight: palette.green['100'],
-  tertiaryDark: palette.green['900'],
-  success: palette.green['400'],
-  warning: palette.yellow['500'],
-  danger: palette.red['500'],
-  info: palette.blue['100'],
-  light: palette.gray['50'],
-  dark: palette.black,
-  white: palette.white,
-  black: palette.black,
-  transparent: 'transparent',
-}
+import { switchColor, themeColors } from './colors'
 
 export const ProjectColors = {
   //CONFIG: Add your project specific colors here
@@ -148,10 +61,10 @@ export const fontWeights = {
 } as const
 
 export const fonts = {
-  thin: 'Montserrat_100',
+  thin: 'Montserrat_200',
   light: 'Montserrat_300',
   regular: 'Montserrat_400',
-  bold: 'Montserrat_700',
+  bold: 'Montserrat_600',
   black: 'Montserrat_900',
 } as const
 
@@ -210,7 +123,7 @@ export const breakpoints = {
 
 export const shadows = {
   '0': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 1,
@@ -220,7 +133,7 @@ export const shadows = {
     elevation: 1,
   },
   '1': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 1,
@@ -230,7 +143,7 @@ export const shadows = {
     elevation: 2,
   },
   '2': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 1,
@@ -240,7 +153,7 @@ export const shadows = {
     elevation: 3,
   },
   '3': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -250,7 +163,7 @@ export const shadows = {
     elevation: 4,
   },
   '4': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -260,7 +173,7 @@ export const shadows = {
     elevation: 5,
   },
   '5': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 3,
@@ -270,7 +183,7 @@ export const shadows = {
     elevation: 6,
   },
   '6': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 3,
@@ -280,7 +193,7 @@ export const shadows = {
     elevation: 7,
   },
   '7': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -290,7 +203,7 @@ export const shadows = {
     elevation: 8,
   },
   '8': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 4,
@@ -300,7 +213,7 @@ export const shadows = {
     elevation: 9,
   },
   '9': {
-    shadowColor: '#000000',
+    shadowColor: themeColors.black,
     shadowOffset: {
       width: 0,
       height: 5,
@@ -321,7 +234,7 @@ export const shadows = {
   },
   inputShadow: {
     shadowOffset: { width: 0, height: 2 },
-    shadowColor: colors.primary,
+    shadowColor: themeColors.black,
     shadowOpacity: 0.16,
     elevation: 3,
   },
@@ -345,34 +258,34 @@ export const _appTheme = {
 export const theme = {
   light: {
     ..._appTheme,
-    colors: themeColors.lightMode,
+    colors: themeColors,
   },
   dark: {
     ..._appTheme,
-    colors: themeColors.darkMode,
+    colors: themeColors,
   },
 }
 
 export const lightNavigationTheme: Theme = {
   colors: {
-    background: themeColors.lightMode.bg.primary,
+    background: switchColor('light', 'body_primary_bg'),
     border: 'transparent',
-    card: themeColors.lightMode.bg.primary,
-    text: themeColors.lightMode.alpha.black[70],
-    notification: themeColors.lightMode.avatar.bg,
-    primary: themeColors.lightMode.utility.purple[500],
+    card: switchColor('light', 'body_secondary_bg'),
+    text: switchColor('light', 'body_secondary_text'),
+    notification: switchColor('light', 'body_primary_bg'),
+    primary: switchColor('light', 'body_secondary_text'),
   },
   dark: false,
 }
 
 export const darkNavigationTheme: Theme = {
   colors: {
-    background: themeColors.darkMode.bg.primary,
+    background: switchColor('dark', 'body_primary_bg'),
     border: 'transparent',
-    card: themeColors.darkMode.bg.primary,
-    text: themeColors.darkMode.alpha.black[70],
-    notification: themeColors.darkMode.avatar.bg,
-    primary: themeColors.darkMode.utility.purple[500],
+    card: switchColor('dark', 'body_secondary_bg'),
+    text: switchColor('dark', 'body_primary_text'),
+    notification: switchColor('dark', 'body_primary_bg'),
+    primary: switchColor('dark', 'body_primary_text'),
   },
   dark: true,
 }

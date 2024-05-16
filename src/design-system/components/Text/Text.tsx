@@ -3,9 +3,10 @@ import { getColorValue, convertEmToNumber } from '@Evolui/utils'
 import { useMemo, memo, forwardRef, PropsWithoutRef, RefAttributes } from 'react'
 import { TextProps as BaseTextProps, Text as BaseText, TextStyle } from 'react-native'
 
-import { textVariants } from '../../config'
+import { switchColor, textVariants, themeColors } from '../../config'
 import { generateStyledComponent, generateStyleSheet } from '../../utils'
 import { StyledProps } from '../types'
+import { useColorScheme } from '@Evolui/contexts'
 
 type TypographyProps = {
   fontSize?: FontSizes | number
@@ -35,13 +36,13 @@ const RawText = memo(
       {
         bold,
         capitalize,
-        color = 'text.brand.primary',
         italic,
         letterSpacing,
         lineHeight,
         noOfLines,
         strikeThrough,
         textDecoration,
+        color,
         textTransform,
         underline,
         uppercase,
@@ -53,6 +54,7 @@ const RawText = memo(
       },
       ref
     ) => {
+      const { colorScheme } = useColorScheme()
       const theme = useTheme()
       const { fontFamily: variantFontFamily, fontSize: variantFontSize } =
         (variant && textVariants[variant]) || {}
@@ -84,12 +86,8 @@ const RawText = memo(
       )
 
       const textColor = useMemo<TextStyle>(
-        () => ({
-          color: color
-            ? getColorValue({ color, colors: theme.colors })
-            : theme.colors.text.brand.primary,
-        }),
-        [theme, color]
+        () => {return{color: color ? color : switchColor(colorScheme, 'body_primary_text')}},
+        []
       )
 
       const textAlignmentStyle = useMemo<TextStyle>(

@@ -20,7 +20,7 @@ import {
   View,
 } from 'react-native'
 
-import { buttonVariants, theme } from '../../config'
+import { buttonVariants, theme, themeColors } from '../../config'
 import { generateStyledComponent } from '../../utils'
 import { Box } from '../Box'
 import { Loader } from '../Loader'
@@ -50,7 +50,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   baseText: {
-    color: theme.light.colors.text.primary,
     fontStyle: 'normal',
     fontWeight: '400',
     letterSpacing: 0,
@@ -76,9 +75,10 @@ const RawButton = memo(
       },
       ref
     ) => {
+
       const { colorScheme } = useColorScheme()
       const { pressedStyle, notPressedStyle, disabledStyle } = useMemo(
-        () => buttonVariants[variant],
+        () => buttonVariants(colorScheme, variant),
         [variant]
       )
 
@@ -86,11 +86,11 @@ const RawButton = memo(
         () => ({
           backgroundColor: getColorValue({
             color: pressedStyle.backgroundColor,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
+            colors: colorScheme === 'light' ? themeColors : themeColors,
           }),
           borderColor: getColorValue({
             color: pressedStyle.borderColor!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
+            colors: colorScheme === 'light' ? themeColors : themeColors,
           }),
           borderWidth: pressedStyle.borderWidth,
         }),

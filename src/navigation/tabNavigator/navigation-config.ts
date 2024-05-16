@@ -1,4 +1,4 @@
-import { palette } from '@Evolui/design-system'
+import { switchColor, themeColors } from '@Evolui/design-system'
 import { IconNames } from '@Evolui/types/icon'
 import { hex2rgba } from '@Evolui/utils'
 
@@ -36,13 +36,13 @@ export const upperSideTabs: Tabs = [
   //   id: 'categories',
   //   name: 'categories',
   // },
-  // {
-  //   displayedName: 'Example',
-  //   icon: 'aliens-line',
-  //   iconFocused: 'aliens-fill',
-  //   id: 'example',
-  //   name: 'example',
-  // },
+  {
+    displayedName: 'Example',
+    icon: 'aliens-line',
+    iconFocused: 'aliens-fill',
+    id: 'example',
+    name: 'example',
+  },
   {
     displayedName: 'Settings',
     icon: 'settings-2-line',
@@ -59,14 +59,14 @@ export const upperSideTabs: Tabs = [
   },
 
   // In case you want to navigate to screen with params you can do this like this
-  // {
-  //   displayedName: 'Details',
-  //   icon: 'baidu-line',
-  //   iconFocused: 'baidu-fill',
-  //   id: 'details',
-  //   name: '/home/details',
-  //   params: { user: 'example@test.com' },
-  // },
+  {
+    displayedName: 'Details',
+    icon: 'baidu-line',
+    iconFocused: 'baidu-fill',
+    id: 'details',
+    name: '/home/details',
+    params: { user: 'example@test.com' },
+  },
 ]
 
 export const bottomSideTabs: Tabs = []
@@ -74,16 +74,16 @@ export const bottomSideTabs: Tabs = []
 export const bottomTabs: Tabs = [...upperSideTabs]
 
 export const TabColors: Record<string, ColorNames> = {
-  tabIconDark: 'text.brand.tertiary',
-  tabIconLight: 'text.success.primary',
+  tabIconDark: switchColor('dark', 'btn_primary_text'),
+  tabIconLight: switchColor('light', 'btn_primary_text'),
 } as const
 
 export const TabColorsStrings = {
-  backgroundColor: palette.white,
-  lightGray: palette.transparent,
-  lightGray50: hex2rgba(palette.gray['50'], 0.5),
-  tabTextDark: palette.gray['700'],
-  tabTextLight: palette.gray['300'],
+  backgroundColor: themeColors.white,
+  lightGray: themeColors.transparent,
+  lightGray50: hex2rgba(themeColors.gray['400'], 0.5),
+  tabTextDark: themeColors.gray['100'],
+  tabTextLight: themeColors.gray['400'],
   transparent: 'transparent',
   elevation: 20,
 } as const

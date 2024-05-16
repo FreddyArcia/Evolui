@@ -1,10 +1,11 @@
-import { Box, Button, Icon } from '@Evolui/design-system'
+import { Box, Button, Icon, switchColor, themeColors } from '@Evolui/design-system'
 import { Image } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { TrainingData } from '@Evolui/api/training/type'
+import { useColorScheme } from '@Evolui/contexts'
 
 export const Hero = (data: TrainingData) => {
-
+  const { colorScheme } = useColorScheme()
 
   return (
     <Box
@@ -29,7 +30,6 @@ export const Hero = (data: TrainingData) => {
         width={'100%'}
         justifyContent="flex-end"
       >
-
         <Button
           onPress={() => {}}
           variant="Link"
@@ -37,10 +37,10 @@ export const Hero = (data: TrainingData) => {
           borderRadius={60}
           width={'auto'}
           style={{
-            backgroundColor: '#ffffff',
+            backgroundColor: switchColor(colorScheme, 'btn_secondary_bg', 'PERRO'),
           }}
         >
-          <Icon name="heart-line" size={20} />
+          <Icon name="heart-line" size={20} color={switchColor(colorScheme, 'btn_secondary_text')}  />
         </Button>
         <Button
           onPress={() => {}}
@@ -49,10 +49,10 @@ export const Hero = (data: TrainingData) => {
           borderRadius={60}
           width={'auto'}
           style={{
-            backgroundColor: '#ffffff',
+            backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
           }}
         >
-          <Icon name="calendar-line" size={20} />
+          <Icon name="calendar-line" size={20} color={switchColor(colorScheme, 'btn_secondary_text')} />
         </Button>
       </Box>
     </Box>

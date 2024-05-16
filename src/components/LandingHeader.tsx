@@ -1,4 +1,5 @@
-import { Box, Icon, Pressable } from '@Evolui/design-system'
+import { useColorScheme } from '@Evolui/contexts'
+import { Box, Icon, Pressable, switchColor } from '@Evolui/design-system'
 import { useCallback, useTranslation } from '@Evolui/hooks'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
@@ -11,6 +12,8 @@ export function LandingHeader({ tools }: Readonly<{ tools?: JSX.Element }>) {
   const { t } = useTranslation()
   const { push, canGoBack, back } = useRouter()
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { colorScheme } = useColorScheme()
+
   const isSignedIn = appStore?.user?.is_signed_in
 
   const navigateToLogin = useCallback(() => push('/sign-in'), [push])
@@ -31,10 +34,10 @@ export function LandingHeader({ tools }: Readonly<{ tools?: JSX.Element }>) {
             p={2}
             borderRadius={60}
             style={{
-              backgroundColor: "white", // aqui themecolor
+              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg')
             }}
           >
-            <Icon name="arrow-left-s-line" size={20} />
+            <Icon name="arrow-left-s-line" size={20} color={switchColor(colorScheme, 'btn_secondary_text')} />
           </Box>
         </Pressable>
       )}
