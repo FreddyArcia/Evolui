@@ -16,18 +16,18 @@ type Tabs = Tab[]
 // name with '/' at the begging will not be resolved as 'bottom tab', will be as usual screen
 export const upperSideTabs: Tabs = [
   {
-    displayedName: 'Home',
+    displayedName: 'Training',
+    icon: 'weights-line',
+    iconFocused: 'weights-fill',
+    id: 'training',
+    name: 'training',
+  },
+  {
+    displayedName: 'Início',
     icon: 'home-3-line',
     iconFocused: 'home-3-fill',
     id: 'home',
     name: 'home',
-  },
-  {
-    displayedName: 'Training',
-    icon: 'timer-flash-line',
-    iconFocused: 'timer-flash-fill',
-    id: 'training',
-    name: 'training',
   },
   // {
   //   displayedName: 'Categories',
@@ -36,13 +36,13 @@ export const upperSideTabs: Tabs = [
   //   id: 'categories',
   //   name: 'categories',
   // },
-  {
-    displayedName: 'Example',
-    icon: 'aliens-line',
-    iconFocused: 'aliens-fill',
-    id: 'example',
-    name: 'example',
-  },
+  // {
+  //   displayedName: 'Example',
+  //   icon: 'aliens-line',
+  //   iconFocused: 'aliens-fill',
+  //   id: 'example',
+  //   name: 'example',
+  // },
   {
     displayedName: 'Settings',
     icon: 'settings-2-line',
@@ -59,14 +59,14 @@ export const upperSideTabs: Tabs = [
   },
 
   // In case you want to navigate to screen with params you can do this like this
-  {
-    displayedName: 'Details',
-    icon: 'baidu-line',
-    iconFocused: 'baidu-fill',
-    id: 'details',
-    name: '/home/details',
-    params: { user: 'example@test.com' },
-  },
+  // {
+  //   displayedName: 'Details',
+  //   icon: 'baidu-line',
+  //   iconFocused: 'baidu-fill',
+  //   id: 'details',
+  //   name: '/home/details',
+  //   params: { user: 'example@test.com' },
+  // },
 ]
 
 export const bottomSideTabs: Tabs = []

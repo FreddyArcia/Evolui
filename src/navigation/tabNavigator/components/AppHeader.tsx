@@ -12,7 +12,7 @@ export function AppHeader() {
   const jsStyles = StyleSheet.create({
     appHeader: {
       alignItems: 'center',
-      borderBottomColor: '#ff0000',
+      borderBottomColor: '#00ff90',
       borderBottomWidth: 1,
       flexDirection: 'row',
       justifyContent: 'center',

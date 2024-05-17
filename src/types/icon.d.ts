@@ -2276,3 +2276,5 @@ export type IconNames =
   | 'headphone-fill'
   | 'play-fill'
   | 'camera-lens-line'
+  | 'weights-line'
+  | 'weights-fill'

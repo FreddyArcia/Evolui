@@ -14,7 +14,7 @@ export const HeadlineHeader = (data: TrainingData) => {
     return addAlphaToColor(switchColor(colorScheme, 'body_primary_text'), 40)
   }
   return (
-    <Box px={6} py={8} width={'100%'} style={{ gap: 16 }}>
+    <Box px={16} py={24} width={'100%'} style={{ gap: 16 }}>
       <Box width={'100%'} style={{ gap: 4 }}>
         <Text.H2Bold>{data?.title}</Text.H2Bold>
         <Text.Body>
@@ -33,7 +33,7 @@ export const HeadlineHeader = (data: TrainingData) => {
             backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
             borderRadius: 50,
           }}
-          p={2}
+          p={8}
           flexDirection="row"
           alignItems="center"
         >
@@ -48,7 +48,7 @@ export const HeadlineHeader = (data: TrainingData) => {
             backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
             borderRadius: 50,
           }}
-          p={2}
+          p={8}
           flexDirection="row"
           alignItems="center"
         >

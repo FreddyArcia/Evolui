@@ -11,7 +11,7 @@ export const Exercises = (data: TrainingData) => {
 
   return (
     <Box>
-      <Box px={6} py={8} width={'100%'} style={{ gap: 16 }}>
+      <Box px={16} py={24} width={'100%'} style={{ gap: 16 }}>
       <Box style={{ gap: 8 }}>
         <Text.H5Bold>Exercícios</Text.H5Bold>
       </Box>

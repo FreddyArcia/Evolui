@@ -7,7 +7,10 @@ import { useAtom } from 'jotai'
 import { StyleSheet, Platform, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-export function LandingHeader({ tools }: Readonly<{ tools?: JSX.Element }>) {
+export function LandingHeader({
+  tools,
+  title,
+}: Readonly<{ tools?: JSX.Element; title?: JSX.Element }>) {
   const { top } = useSafeAreaInsets()
   const { t } = useTranslation()
   const { push, canGoBack, back } = useRouter()
@@ -31,17 +34,24 @@ export function LandingHeader({ tools }: Readonly<{ tools?: JSX.Element }>) {
       {canGoBack() && (
         <Pressable onPress={back}>
           <Box
-            p={2}
+            p={8}
             borderRadius={60}
             style={{
-              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg')
+              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
             }}
           >
-            <Icon name="arrow-left-s-line" size={20} color={switchColor(colorScheme, 'btn_secondary_text')} />
+            <Icon
+              name="arrow-left-s-line"
+              size={20}
+              color={switchColor(colorScheme, 'btn_secondary_text')}
+            />
           </Box>
         </Pressable>
       )}
-      {tools && <Box p={0}>{tools}</Box>}
+      {title && <Box p={0}>{title}</Box>}
+      <Box p={0} minW={40} minH={30}>
+        {tools}
+      </Box>
     </View>
   )
 }

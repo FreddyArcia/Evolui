@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { darkNavigationTheme, lightNavigationTheme, themeColors } from '@Evolui/design-system/config'
+import { darkNavigationTheme, lightNavigationTheme, switchColor, themeColors } from '@Evolui/design-system/config'
 import { useMemo } from 'react'
 
 import { useTheme } from '../useTheme'
@@ -9,12 +9,11 @@ export const useNavigationTheme = () => {
 
   const tabBarTheme = useMemo(
     () => ({
-      tabBarActiveTintColor: themeColors.gray[100],
-      tabBarInactiveTintColor: themeColors.gray[200],
+      tabBarActiveTintColor: '#00ffa0',
+      tabBarInactiveTintColor: '#ffa000',
       tabBarStyle: {
-        backgroundColor:
-          colorScheme === 'dark' ? themeColors.black : themeColors.white,
-        paddingTop: 4,
+        backgroundColor:'#00ff00',
+        paddingTop: 16,
       },
       tabBarIconStyle: {
         marginTop: 0,

@@ -1,4 +1,3 @@
-type Alpha = 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90
 const alphaChanel = {
   '10': '1A',
   '20': '33',
@@ -9,47 +8,6 @@ const alphaChanel = {
   '70': 'B3',
   '80': 'CC',
   '90': 'E6',
-}
-
-type CategoryColor = 'body' | 'btn'
-type BodySubCategoryColor = 'primary'
-type BtnSubCategoryColor = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
-type SubCategoryColor = BodySubCategoryColor | BtnSubCategoryColor
-type Atributes = 'bg' | 'title' | 'subtitle' | 'text' | 'icon' | 'border'
-
-type Color =
-  | 'body_primary_bg'
-  | 'body_primary_title'
-  | 'body_primary_subtitle'
-  | 'body_primary_text'
-  | 'body_primary_icon'
-  | 'body_secondary_bg'
-  | 'body_secondary_title'
-  | 'body_secondary_subtitle'
-  | 'body_secondary_text'
-  | 'body_secondary_icon'
-  | 'btn_primary_bg'
-  | 'btn_primary_text'
-  | 'btn_primary_border'
-  | 'btn_secondary_bg'
-  | 'btn_secondary_text'
-  | 'btn_secondary_border'
-  | 'btn_outline_bg'
-  | 'btn_outline_text'
-  | 'btn_outline_border'
-  | 'btn_ghost_bg'
-  | 'btn_ghost_text'
-  | 'btn_ghost_border'
-  | 'btn_link_bg'
-  | 'btn_link_text'
-  | 'btn_link_border'
-
-interface ModeColor {
-  [Category: string]: {
-    [SubCategory: string]: {
-      [Atribute: string]: string
-    }
-  }
 }
 
 export const addAlphaToColor = (hex: string, alpha?: Alpha) => {
@@ -100,21 +58,29 @@ export const lightModeColors: ModeColor = {
   btn: {
     primary: {
       bg: themeColors.gray[300],
-      text: themeColors.gray.blue[800],
+      text: themeColors.white,
       border: themeColors.black,
     },
     secondary: {
-      bg: themeColors.gray.blue[800],
+      bg: themeColors.white,
       text: themeColors.gray[300],
       border: themeColors.gray.blue[800],
     },
-    outline: { bg: themeColors.transparent, text: themeColors.black, border: themeColors.black },
+    outline: {
+      bg: themeColors.transparent,
+      text: themeColors.gray[300],
+      border: themeColors.gray[300],
+    },
     ghost: {
       bg: themeColors.transparent,
-      text: themeColors.black,
+      text: themeColors.gray[300],
       border: themeColors.transparent,
     },
-    link: { bg: themeColors.transparent, text: themeColors.black, border: themeColors.transparent },
+    link: {
+      bg: themeColors.transparent,
+      text: themeColors.gray[300],
+      border: themeColors.transparent,
+    },
   },
 }
 
@@ -128,7 +94,7 @@ export const darkModeColors: ModeColor = {
       icon: themeColors.gray[700],
     },
     secondary: {
-      bg: themeColors.gray[900], 
+      bg: themeColors.gray[900],
       title: themeColors.gray[600],
       subtitle: themeColors.gray[600],
       text: themeColors.gray[600],
@@ -136,7 +102,7 @@ export const darkModeColors: ModeColor = {
     },
   },
   btn: {
-    primary: { bg: themeColors.white, text: themeColors.black, border: themeColors.black },
+    primary: { bg: themeColors.white, text: themeColors.gray[300], border: themeColors.white },
     secondary: {
       bg: themeColors.gray.blue[20],
       text: themeColors.gray.blue[200],
@@ -152,14 +118,14 @@ export const darkModeColors: ModeColor = {
   },
 }
 
-export const switchColor = (colorS: 'dark' | 'light', color: Color, text?: string): string => {
+export const switchColor = (colorScheme: 'dark' | 'light', color: Color, text?: string): string => {
   const [category, subCategory, attribute] = color.split('_') as [
     CategoryColor,
     SubCategoryColor,
     Atributes,
   ]
-  const modeColors = colorS === 'light' ? lightModeColors : darkModeColors
-  const defaultColur = colorS === 'light' ? themeColors.white : themeColors.black
+  const modeColors = colorScheme === 'light' ? lightModeColors : darkModeColors
+  const defaultColur = colorScheme === 'light' ? themeColors.white : themeColors.black
 
   const categoryColors = modeColors[category]
   if (!categoryColors) {
@@ -174,9 +140,6 @@ export const switchColor = (colorS: 'dark' | 'light', color: Color, text?: strin
   const attributeColor = subCategoryColors[attribute]
   if (!attributeColor) {
     return defaultColur
-  }
-  if (text === 'PERRO') {
-    console.log(colorS, color)
   }
 
   return attributeColor

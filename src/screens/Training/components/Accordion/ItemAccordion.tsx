@@ -23,8 +23,8 @@ export const ItemAccordion = ({
       px={6}
       style={{ borderColor: '#B3B3B3', borderStyle: 'solid', borderBottomWidth: !open ? 1 : 0 }}
     >
-      <Button
-        variant="Link"
+      <Button.Ghost
+        variant="Ghost"
         size="sm"
         onPress={() => {
           if (open) {
@@ -70,7 +70,7 @@ export const ItemAccordion = ({
             <Icon name="arrow-down-s-line" size={20} />
           </Box>
         </Box>
-      </Button>
+      </Button.Ghost>
       {open && (
         <Box width={'100%'} height={320}>
           <Image

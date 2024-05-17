@@ -1,5 +1,5 @@
 import { Box, Button, Icon, switchColor, themeColors } from '@Evolui/design-system'
-import { Image } from 'react-native'
+import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { TrainingData } from '@Evolui/api/training/type'
 import { useColorScheme } from '@Evolui/contexts'
@@ -26,34 +26,41 @@ export const Hero = (data: TrainingData) => {
         style={{ gap: 16 }}
         position="absolute"
         bottom={0}
-        p={4}
+        p={16}
         width={'100%'}
         justifyContent="flex-end"
       >
-        <Button
-          onPress={() => {}}
-          variant="Link"
-          size="sm"
-          borderRadius={60}
-          width={'auto'}
-          style={{
-            backgroundColor: switchColor(colorScheme, 'btn_secondary_bg', 'PERRO'),
-          }}
-        >
-          <Icon name="heart-line" size={20} color={switchColor(colorScheme, 'btn_secondary_text')}  />
-        </Button>
-        <Button
-          onPress={() => {}}
-          variant="Link"
-          size="sm"
-          borderRadius={60}
-          width={'auto'}
-          style={{
-            backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
-          }}
-        >
-          <Icon name="calendar-line" size={20} color={switchColor(colorScheme, 'btn_secondary_text')} />
-        </Button>
+        <Pressable onPress={() => {}}>
+          <Box
+            p={8}
+            borderRadius={60}
+            style={{
+              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
+            }}
+          >
+            <Icon
+              name="heart-line"
+              size={20}
+              color={switchColor(colorScheme, 'btn_secondary_text')}
+            />
+          </Box>
+        </Pressable>
+
+        <Pressable onPress={() => {}}>
+          <Box
+            p={8}
+            borderRadius={60}
+            style={{
+              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
+            }}
+          >
+            <Icon
+              name="calendar-line"
+              size={20}
+              color={switchColor(colorScheme, 'btn_secondary_text')}
+            />
+          </Box>
+        </Pressable>
       </Box>
     </Box>
   )

@@ -1,11 +1,11 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Icon, switchColor } from '@Evolui/design-system'
+import { Icon, switchColor, Text } from '@Evolui/design-system'
 import cssStyles from '@Evolui/styles'
 import { Platform, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { TabBarItemWrapper } from './TabBarItemWrapper'
-import { bottomTabs, TabColors, TabColorsStrings } from '../navigation-config'
+import { bottomTabs, TabColorsStrings } from '../navigation-config'
 import { cns } from '../utils'
 
 export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
@@ -17,7 +17,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
       borderTopColor: switchColor(colorScheme, 'btn_secondary_border'),
       borderTopWidth: 1,
       flexDirection: 'row',
-      height: 50,
+      height: 63,
       justifyContent: 'space-around',
       paddingHorizontal: 16,
       elevation: TabColorsStrings.elevation
@@ -49,6 +49,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
         {bottomTabs.map((tab, i) => (
           <TabBarItemWrapper key={i + 1} name={tab.name} id={tab.id} params={tab.params}>
             {({ focused, pressed, hovered }) => (
+              <>
               <Icon
                 name={focused ? tab.iconFocused : tab.icon}
                 size={30}
@@ -64,6 +65,8 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
                   }),
                 ]}
               />
+              {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>}
+            </>
             )}
           </TabBarItemWrapper>
         ))}

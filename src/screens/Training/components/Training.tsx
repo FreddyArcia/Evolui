@@ -4,7 +4,7 @@ import { Accordion } from './Accordion'
 
 export const Training = ({data}:{data: TrainingStageType[]}) => {
   return (
-    <Box py={8} width={'100%'} style={{ gap: 16 }}>
+    <Box py={24} width={'100%'} style={{ gap: 16 }}>
       <Box style={{ gap: 8 }}  px={6}>
         <Text.H5Bold>Treino</Text.H5Bold>
       </Box>

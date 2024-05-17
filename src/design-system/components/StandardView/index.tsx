@@ -3,12 +3,14 @@ import { KeyboardAwareScrollView } from '@Evolui/components'
 import { Box, Spacer, switchColor } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
-import { View, StyleSheet } from 'react-native'
+import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native'
 
 export const StandardView = ({
+  style,
   children,
   cta,
 }: {
+  style?: StyleProp<ViewStyle>
   children?: React.ReactNode
   cta?: React.ReactNode
 }) => {
@@ -17,15 +19,12 @@ export const StandardView = ({
   useScreenOptions({ title: 'Training', headerShown: false })
 
   return (
-    <View>
+    <View style={style}>
       <Box style={colorScheme === 'light' ? styles.TrainingScreenLight : styles.TrainingScreenDark}>
         <Spacer y={top} />
       </Box>
       <KeyboardAwareScrollView>
         <Box>{children}</Box>
-        <Box p={8}>
-          <Spacer y={top} />
-        </Box>
       </KeyboardAwareScrollView>
       <Box style={styles.FloatingBtn} bottom={10} p={2}>
         {cta}
