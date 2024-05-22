@@ -1,4 +1,5 @@
 const alphaChanel = {
+  'transparent': '00',
   '10': '1A',
   '20': '33',
   '30': '4D',
@@ -18,6 +19,9 @@ export const themeColors = {
   white: '#ffffff',
   black: '#000000',
   gray: {
+    '10': '#111111',
+    '20': '#222222',
+    '30': '#333333',
     '100': '#696868',
     '200': '#797878',
     '300': '#898888', // General Text
@@ -26,10 +30,12 @@ export const themeColors = {
     '600': '#D9D9D9',
     '700': '#E9E9E9',
     '800': '#F2F2F2',
-    '900': '#F7F7F7', // Card n1
+    '900': '#F7F7F7', // Card n1 
     blue: {
-      '10': '#121416',
-      '20': '#222426',
+      '0': '#020304',
+      '10': '#121314',
+      '20': '#222324',
+      '30': '#323334',
       '200': '#C1C7CA',
       '800': '#f1f3f5',
       '900': '#f5f7f9',
@@ -46,6 +52,7 @@ export const lightModeColors: ModeColor = {
       subtitle: themeColors.gray[300],
       text: themeColors.gray[300],
       icon: themeColors.gray[300],
+      border: themeColors.gray[600],
     },
     secondary: {
       bg: themeColors.gray[900],
@@ -53,6 +60,7 @@ export const lightModeColors: ModeColor = {
       subtitle: themeColors.gray[300],
       text: themeColors.gray[300],
       icon: themeColors.gray[300],
+      border: themeColors.gray[300],
     },
   },
   btn: {
@@ -87,18 +95,18 @@ export const lightModeColors: ModeColor = {
 export const darkModeColors: ModeColor = {
   body: {
     primary: {
-      bg: themeColors.black,
+      bg: themeColors.gray.blue[0],
       title: themeColors.gray[700],
       subtitle: themeColors.gray[700],
       text: themeColors.gray[800],
       icon: themeColors.gray[700],
     },
     secondary: {
-      bg: themeColors.gray[900],
-      title: themeColors.gray[600],
-      subtitle: themeColors.gray[600],
-      text: themeColors.gray[600],
-      icon: themeColors.gray[600],
+      bg: themeColors.gray.blue[10],
+      title: themeColors.gray[700],
+      subtitle: themeColors.gray[700],
+      text: themeColors.gray[800],
+      icon: themeColors.gray[700],
     },
   },
   btn: {
@@ -118,7 +126,7 @@ export const darkModeColors: ModeColor = {
   },
 }
 
-export const switchColor = (colorScheme: 'dark' | 'light', color: Color, text?: string): string => {
+export const switchColor = (colorScheme: 'dark' | 'light', color: Color): string => {
   const [category, subCategory, attribute] = color.split('_') as [
     CategoryColor,
     SubCategoryColor,

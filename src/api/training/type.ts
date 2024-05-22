@@ -47,14 +47,32 @@ export interface TrainingStages {
 
 export type TrainingStageType = {
   id: number
+  is_done?: boolean
+  is_active?: boolean
   title: string
-  steps: number
-  repeats: string
-  resource?: string
-  icon?: string
-  done?: boolean
+  type: 'time' | 'repeat' | 'rest' | string
+  sets: number
+  repeats_by_sets?: number
+  rest_time?: number
+  time_by_sets?: number
+  resource?: TrainingResource
+  records?: TrainingRecords[];
+  observation?: string;
 }
 
+export type TrainingRecords = {
+  id?: number
+  repeats?: number
+  step?: number
+  weight?: number
+  date?: string 
+  time?: number
+}
+
+export type TrainingResource = {
+  video?: string
+  thumbnail?: string
+}
 export type EquipmentT = {
   id: number
   title: string

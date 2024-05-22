@@ -36,9 +36,7 @@ export function LandingHeader({
           <Box
             p={8}
             borderRadius={60}
-            style={{
-              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
-            }}
+            backgroundColor={switchColor(colorScheme, 'btn_secondary_bg')}
           >
             <Icon
               name="arrow-left-s-line"

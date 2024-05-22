@@ -1,4 +1,4 @@
-type Alpha = 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90
+type Alpha = 'transparent' | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90
 type CategoryColor = 'body' | 'btn'
 type BodySubCategoryColor = 'primary' | 'secondary'
 type BtnSubCategoryColor = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
@@ -11,11 +11,13 @@ type Color =
   | 'body_primary_subtitle'
   | 'body_primary_text'
   | 'body_primary_icon'
+  | 'body_primary_border'
   | 'body_secondary_bg'
   | 'body_secondary_title'
   | 'body_secondary_subtitle'
   | 'body_secondary_text'
   | 'body_secondary_icon'
+  | 'body_secondary_border'
   | 'btn_primary_bg'
   | 'btn_primary_text'
   | 'btn_primary_border'

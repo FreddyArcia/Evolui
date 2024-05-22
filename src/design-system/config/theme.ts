@@ -1,6 +1,6 @@
 import type { Theme } from '@react-navigation/native'
 
-import { switchColor, themeColors } from './colors'
+import { addAlphaToColor, switchColor, themeColors } from './colors'
 
 export const ProjectColors = {
   //CONFIG: Add your project specific colors here
@@ -74,49 +74,101 @@ export const size = {
   '1/4': '25%',
   '1/5': '20%',
   '1/6': '16.666%',
+  '1/7': '14.285%',
+  '1/8': '12.5%',
+  '1/9': '11.111%',
+  '1/10': '10%',
+  '1/11': '9.091%',
+  '1/12': '8.333%',
   '2/3': '66.666%',
   '2/4': '50%',
   '2/5': '40%',
   '2/6': '33.333%',
+  '2/7': '28.57%',
+  '2/8': '25%',
+  '2/9': '22.222%',
+  '2/10': '20%',
+  '2/11': '18.182%',
+  '2/12': '16.666%',
   '3/4': '75%',
   '3/5': '60%',
   '3/6': '50%',
+  '3/7': '42.857%',
+  '3/8': '37.5%',
+  '3/9': '33.333%',
+  '3/10': '30%',
+  '3/11': '27.273%',
+  '3/12': '25%',
   '4/5': '80%',
   '4/6': '66.666%',
+  '4/7': '57.14%',
+  '4/8': '50%',
+  '4/9': '44.444%',
+  '4/10': '40%',
+  '4/11': '36.364%',
+  '4/12': '33.333%',
   '5/6': '83.333%',
+  '5/7': '71.429%',
+  '5/8': '62.5%',
+  '5/9': '55.555%',
+  '5/10': '50%',
+  '5/11': '45.455%',
+  '5/12': '41.666%',
+  '6/7': '85.714%',
+  '6/8': '75%',
+  '6/9': '66.666%',
+  '6/10': '60%',
+  '6/11': '54.545%',
+  '6/12': '50%',
+  '7/8': '87.5%',
+  '7/9': '77.777%',
+  '7/10': '70%',
+  '7/11': '63.636%',
+  '7/12': '58.333%',
+  '8/9': '88.888%',
+  '8/10': '80%',
+  '8/11': '72.727%',
+  '8/12': '66.666%',
+  '9/10': '90%',
+  '9/11': '81.818%',
+  '9/12': '75%',
+  '10/11': '90.909%',
+  '10/12': '83.333%',
+  '11/12': '91.666%',
   full: '100%',
-  px: 1,
-} as const
+} as const;
+
 
 export const breakpoints = {
   mobile: 0,
   tablet: 568,
   desktop: 1024,
 }
+// box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.10);
 
 export const shadows = {
   '0': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 1,
     },
-    shadowOpacity: 0.18,
-    shadowRadius: 1,
+    shadowOpacity: 0.1,
+    shadowRadius: 0,
     elevation: 1,
   },
   '1': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 1,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 1.41,
-    elevation: 2,
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   '2': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 1,
@@ -126,7 +178,7 @@ export const shadows = {
     elevation: 3,
   },
   '3': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 2,
@@ -136,7 +188,7 @@ export const shadows = {
     elevation: 4,
   },
   '4': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 2,
@@ -146,7 +198,7 @@ export const shadows = {
     elevation: 5,
   },
   '5': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 3,
@@ -156,7 +208,7 @@ export const shadows = {
     elevation: 6,
   },
   '6': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 3,
@@ -166,7 +218,7 @@ export const shadows = {
     elevation: 7,
   },
   '7': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 4,
@@ -176,7 +228,7 @@ export const shadows = {
     elevation: 8,
   },
   '8': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 4,
@@ -186,7 +238,7 @@ export const shadows = {
     elevation: 9,
   },
   '9': {
-    shadowColor: themeColors.black,
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 5,

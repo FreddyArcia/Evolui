@@ -11,7 +11,7 @@ export const Muscles = (data: TrainingData) => {
         alignItems="center"
         flexDirection="row"
         style={{ gap: 16 }}
-        px={6}
+        px={12}
       >
         {data?.muscles.map((muscle: MusclesT) => {
           return (
@@ -20,8 +20,8 @@ export const Muscles = (data: TrainingData) => {
               style={{ backgroundColor: '#ffffff' }}
               borderRadius={50}
               width={'auto'}
-              px={3}
-              py={2}
+              px={12}
+              py={4}
             >
               <Text.Body lineHeight="sm" textAlign="center">
                 {muscle.name}

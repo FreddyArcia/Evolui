@@ -9,7 +9,7 @@ export const ActionHeader = ({
 }) => {
   return (
     <Box width={'100%'} flexDirection="row" justifyContent="center">
-      <Box p={0} width={130} alignItems="center" justifyContent="center">
+      <Box p={0} width={140} alignItems="center" justifyContent="center">
         <Button
           variant="Link"
           onPress={() => {
@@ -18,7 +18,7 @@ export const ActionHeader = ({
           size="sm"
         >
           <Box alignItems="center">
-            <Text.Subtitle bold={stateTab === 1} lineHeight="2xs">
+            <Text.Subtitle bold={stateTab === 1}>
               Equipamento
             </Text.Subtitle>
             <Icon name="subtract-fill" size={35} style={{ marginTop: -12 }} />
@@ -34,7 +34,7 @@ export const ActionHeader = ({
           size="sm"
         >
           <Box alignItems="center">
-            <Text.Subtitle bold={stateTab === 2} lineHeight="2xs">
+            <Text.Subtitle bold={stateTab === 2}>
               Músculos
             </Text.Subtitle>
             <Icon name="subtract-fill" size={35} style={{ marginTop: -12 }} />

@@ -14,7 +14,7 @@ export const HeadlineHeader = (data: TrainingData) => {
     return addAlphaToColor(switchColor(colorScheme, 'body_primary_text'), 40)
   }
   return (
-    <Box px={16} py={24} width={'100%'} style={{ gap: 16 }}>
+    <Box px={20 } py={24} width={'100%'} style={{ gap: 16 }}>
       <Box width={'100%'} style={{ gap: 4 }}>
         <Text.H2Bold>{data?.title}</Text.H2Bold>
         <Text.Body>
@@ -59,10 +59,6 @@ export const HeadlineHeader = (data: TrainingData) => {
             <Icon name="checkbox-blank-circle-fill" size={16} color={handleLevelColor(3)} />
           </Box>
         </Box>
-      </Box>
-      <Box width={'100%'} style={{ gap: 4 }}>
-        <Text.H3>Descrição</Text.H3>
-        <Text.Body>{data?.description}</Text.Body>
       </Box>
     </Box>
   )

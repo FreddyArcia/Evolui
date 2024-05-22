@@ -1,3 +1,4 @@
+import { TrainingProvider } from '@Evolui/contexts/TrainingContextProps';
 import { Stack } from 'expo-router'
 
 export const unstable_settings = {
@@ -5,5 +6,9 @@ export const unstable_settings = {
 }
 
 export default function DynamicLayout() {
-  return <Stack />
+  return (
+    <TrainingProvider>
+      <Stack />
+    </TrainingProvider>
+  );
 }

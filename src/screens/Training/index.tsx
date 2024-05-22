@@ -1,6 +1,14 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { LandingHeader, LandingHeaderTools } from '@Evolui/components'
-import { Hero, HeadlineHeader, EquipmentAndMuscles, Exercises, Training } from './components'
+import {
+  Hero,
+  HeadlineHeader,
+  EquipmentAndMuscles,
+  Exercises,
+  AccordionList,
+  AboutTraining,
+  WithoutInternet,
+} from './components'
 import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/training/type'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
@@ -12,26 +20,26 @@ import { StandardView } from '@Evolui/design-system/components/StandardView'
 
 import testData from '@Evolui/api/training/test/data.json'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
-import { useColorScheme } from '@Evolui/contexts'
 import { router } from 'expo-router'
+import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 
 export const TrainingScreen = () => {
-  const { colorScheme } = useColorScheme()
+  const { setTrainingData } = useContext(TrainingContext)
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
+  const [dataTR, setDataTR] = useState<TrainingData | null>(null)
   const isConnected = useInternetConnection()
 
   const onLineTrainingData = useMemo((): TrainingData => testData.data[0], [testData])
-
   const localTrainingData = useMemo((): TrainingLocalData | null => {
     return !appStore?.local_training?.length ? null : appStore?.local_training[0]
   }, [appStore])
 
-  const [dataTR, setDataTR] = useState<TrainingData | null>(null)
   const navigateToDetails = useCallback(() => {
     router.navigate({
       pathname: 'training/training-player',
     })
   }, [])
+
   const handleStartTraining = (trainingStages: TrainingStages) => {
     if (dataTR) {
       if (!localTrainingData) {
@@ -42,10 +50,16 @@ export const TrainingScreen = () => {
           setAppStore
         )
       }
+      setTrainingData({
+        activeTraining: {
+          training_stages: trainingStages,
+        },
+      })
       navigateToDetails()
     }
     console.log('[handleStartTraining]', trainingStages)
   }
+
   useEffect(() => {
     if (!localTrainingData) {
       setDataTR(onLineTrainingData)
@@ -89,16 +103,7 @@ export const TrainingScreen = () => {
   }
 
   if (!isConnected && !localTrainingData) {
-    return (
-      <Center height={'100%'}>
-        <Box flexDirection="row" alignItems="center" style={{ gap: 16, padding: 18 }}>
-          <Text.Subtitle>
-            Este exercício não é descarregado para o seu telemóvel, é necessário ter acesso à
-            Internet para o visualizar.
-          </Text.Subtitle>
-        </Box>
-      </Center>
-    )
+    return <WithoutInternet />
   }
 
   return (
@@ -126,9 +131,12 @@ export const TrainingScreen = () => {
       />
       <Hero {...dataTR} />
       <HeadlineHeader {...dataTR} />
+      <AboutTraining {...dataTR} />
       <EquipmentAndMuscles {...dataTR} />
       <Exercises {...dataTR} />
-      {dataTR.training_stages.trainings && <Training data={dataTR.training_stages.trainings} />}
+      {dataTR.training_stages.trainings && (
+        <AccordionList data={dataTR.training_stages.trainings} title="Treino" />
+      )}
       <Box p={8}>
         <Spacer y={60} />
       </Box>
