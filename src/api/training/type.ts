@@ -15,6 +15,7 @@ export interface TrainingData {
   muscles: MusclesT[]
   created_at: string
   modified_at: string
+  added_local_at?: string
 }
 export interface TrainingLocalData {
   id: number
@@ -40,15 +41,16 @@ export type TrainingLength = {
 }
 
 export interface TrainingStages {
-  warm_ups?: TrainingStageType[]
-  stretchings?: TrainingStageType[]
-  trainings?: TrainingStageType[]
+  warm_ups?: TrainingStageType[] | [] | null
+  stretchings?: TrainingStageType[] | [] | null
+  trainings?: TrainingStageType[] | [] | null
 }
 
 export type TrainingStageType = {
   id: number
   is_done?: boolean
   is_active?: boolean
+  is_open?: boolean
   title: string
   type: 'time' | 'repeat' | 'rest' | string
   sets: number
@@ -56,8 +58,8 @@ export type TrainingStageType = {
   rest_time?: number
   time_by_sets?: number
   resource?: TrainingResource
-  records?: TrainingRecords[];
-  observation?: string;
+  records?: TrainingRecords[]
+  observation?: string
 }
 
 export type TrainingRecords = {
@@ -65,7 +67,7 @@ export type TrainingRecords = {
   repeats?: number
   step?: number
   weight?: number
-  date?: string 
+  date?: string
   time?: number
 }
 

@@ -69,6 +69,26 @@ export const ItemList = ({
                   </Center>
                 </Absolute>
               )}
+              {data?.is_done && (
+                <Absolute zIndex={2} width={'100%'} height={'100%'}>
+                  <Center
+                    h={'100%'}
+                    style={{
+                      backgroundColor: addAlphaToColor(
+                        switchColor(colorScheme, 'body_contrast_bg'),
+                        50
+                      ),
+                      borderRadius: 12,
+                    }}
+                  >
+                    <Icon
+                      size={20}
+                      name="check-fill"
+                      color={switchColor(colorScheme, 'body_primary_bg')}
+                    />
+                  </Center>
+                </Absolute>
+              )}
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
@@ -89,13 +109,15 @@ export const ItemList = ({
             </Column>
           </Row>
         </Column>
-        {needArrowIcon && <Column width="1/6">
-          {isActiveIcon ? (
-            <Icon name="arrow-up-s-line" size={20} />
-          ) : (
-            <Icon name="arrow-down-s-line" size={20} />
-          )}
-        </Column>}
+        {needArrowIcon && (
+          <Column width="1/6">
+            {isActiveIcon ? (
+              <Icon name="arrow-up-s-line" size={20} />
+            ) : (
+              <Icon name="arrow-down-s-line" size={20} />
+            )}
+          </Column>
+        )}
       </Row>
     </Pressable>
   )

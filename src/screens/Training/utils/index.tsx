@@ -1,24 +1,24 @@
-import { TrainingData, TrainingLocalData } from '@Evolui/api/training/type'
+import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/training/type'
 import { AppStore } from '@Evolui/store'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import { SetStateAction } from 'react'
 
 export interface HandleOffLineModeData {
-  action: 'offLineMode' | 'onLineMode'
+  type: 'offLineMode' | 'onLineMode'
   id: number
 }
 
 export const handleOffLineMode = (
-  data: HandleOffLineModeData,
+  action: HandleOffLineModeData,
   onLineData: TrainingData,
   appStore: AppStore,
   setAppStore: (args_0: SetStateAction<AppStore | null>) => void
 ) => {
-  if (data.action === 'offLineMode') {
+  if (action.type === 'offLineMode') {
     downloadAndSaveTraining(onLineData, setAppStore)
   }
-  if (data.action === 'onLineMode') {
-    removeTrainingById(data.id, appStore, setAppStore)
+  if (action.type === 'onLineMode') {
+    removeTrainingById(action.id, appStore, setAppStore)
   }
 }
 
@@ -31,9 +31,7 @@ export const checkTraining = (
     return false
   }
 
-  const localTraining = localTrainingData?.find(
-    (training) => training.id === onLineTrainingData.id
-  )
+  const localTraining = localTrainingData?.find((training) => training.id === onLineTrainingData.id)
 
   if (!localTraining) {
     return false

@@ -1,26 +1,23 @@
-import { Box, Button, Icon, Text } from '@Evolui/design-system'
+import { Box } from '@Evolui/design-system'
 import { testImg } from '@Evolui/constants'
 import { Image } from 'react-native'
-import { Dispatch, SetStateAction, useMemo } from 'react'
 import { TrainingStageType } from '@Evolui/api/training/type'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 
 export const ItemAccordion = ({
   id,
-  accorfionState,
-  setAccorfionState,
+  category,
   data,
+  itemOpen,
+  onCallBack,
 }: {
   id: number
-  accorfionState: number
-  setAccorfionState: Dispatch<SetStateAction<number>>
+  category: string
   data: TrainingStageType
+  itemOpen: {id: number, category: string}
+  onCallBack: (id: number, category: string) => void
 }) => {
-  const open = useMemo(() => {
-    return accorfionState === id
-  }, [accorfionState])
-
   return (
     <Box>
       <Box
@@ -33,20 +30,16 @@ export const ItemAccordion = ({
       >
         <ItemList
           onCallBack={() => {
-            if (open) {
-              setAccorfionState(0)
-            } else {
-              setAccorfionState(id)
-            }
+            onCallBack(id, category)
           }}
           isActiveItem={data.is_active!}
           needArrowIcon
-          isActiveIcon={open}
+          isActiveIcon={data.is_open}
           data={data}
         />
       </Box>
 
-      {open && (!!data.resource?.thumbnail || !!data.resource?.video) && (
+      {itemOpen.id === id && itemOpen.category === category && (!!data.resource?.thumbnail || !!data.resource?.video) && (
         <Box width={'100%'} height={320} p={8}>
           <Box borderRadius={12} overflow="hidden">
             {!!data.resource?.thumbnail && !data.resource?.video && (

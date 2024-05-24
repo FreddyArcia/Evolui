@@ -1,17 +1,27 @@
 import { TrainingStageType } from '@Evolui/api/training/type'
 import { Box, addAlphaToColor, shadows, switchColor } from '@Evolui/design-system'
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { ItemAccordion } from './ItemAccordion'
 import { useColorScheme } from '@Evolui/contexts'
 
-export const Accordion = ({ data }: { data: TrainingStageType[] }) => {
-  const [accorfionState, setAccorfionState] = useState(0)
+export const Accordion = ({
+  data,
+  category,
+  onCallBack,
+  itemOpen,
+}: {
+  data: TrainingStageType[]
+  category: string
+  onCallBack: (id: number, category: string) => void
+  itemOpen: {id: number, category: string}
+}) => {
   const accordionData: TrainingStageType[] | null = useMemo(() => data, [data])
   const { colorScheme } = useColorScheme()
 
   if (!accordionData) {
     return
   }
+
   return (
     <Box
       style={{
@@ -24,25 +34,31 @@ export const Accordion = ({ data }: { data: TrainingStageType[] }) => {
       {...shadows['1']}
     >
       {accordionData.map((item: TrainingStageType, index: number) => {
-        return (
-          <Box key={item.id}>
-            <ItemAccordion
-              id={item.id}
-              setAccorfionState={setAccorfionState}
-              accorfionState={accorfionState}
-              data={item}
-            />
-            {index < accordionData.length - 1 && accordionData.length > 0 && (
-              <Box
-                mx={8}
-                style={{
-                  borderBottomWidth: 1,
-                  borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 30),
-                }}
+        if (item.type !== 'rest') {
+          return (
+            <Box key={item.id}>
+              <ItemAccordion
+                category={category}
+                itemOpen={itemOpen}
+                onCallBack={onCallBack}
+                id={item.id}
+                data={item}
               />
-            )}
-          </Box>
-        )
+              {index < accordionData.length - 1 && accordionData.length > 0 && (
+                <Box
+                  mx={8}
+                  style={{
+                    borderBottomWidth: 1,
+                    borderColor: addAlphaToColor(
+                      switchColor(colorScheme, 'body_primary_border'),
+                      30
+                    ),
+                  }}
+                />
+              )}
+            </Box>
+          )
+        }
       })}
     </Box>
   )

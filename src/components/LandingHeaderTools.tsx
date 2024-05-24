@@ -17,7 +17,7 @@ export function LandingHeaderTools({
       {offLineMode ? (
         <Pressable
           onPress={() => {
-            onCallBack && onCallBack({ action: 'offLineMode', id: id })
+            onCallBack && onCallBack({ type: 'offLineMode', id: id })
           }}
         >
           <Box
@@ -37,7 +37,7 @@ export function LandingHeaderTools({
       ) : (
         <Pressable
           onPress={() => {
-            onCallBack && onCallBack({ action: 'onLineMode', id: id })
+            onCallBack && onCallBack({ type: 'onLineMode', id: id })
           }}
         >
           <Box

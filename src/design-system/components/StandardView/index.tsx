@@ -1,6 +1,6 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView } from '@Evolui/components'
-import { Box, Spacer, switchColor } from '@Evolui/design-system'
+import { Absolute, Box, Spacer, switchColor } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
 import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native'
@@ -10,10 +10,12 @@ export const StandardView = ({
   children,
   cta,
   topColor,
+  hookTop,
 }: {
   style?: StyleProp<ViewStyle>
   children?: React.ReactNode
   cta?: React.ReactNode
+  hookTop?: React.ReactNode
   topColor?: Color
 }) => {
   const { colorScheme } = useColorScheme()
@@ -22,13 +24,14 @@ export const StandardView = ({
 
   return (
     <View style={style}>
-      <Box style={styles(colorScheme, topColor).TrainingScreen}>
+      <Box zIndex={3} style={styles(colorScheme, topColor).TrainingScreen}>
         <Spacer y={top} />
       </Box>
+      {hookTop && <Absolute top={top} left={0} zIndex={2} width={'100%'}>{hookTop}</Absolute>}
       <KeyboardAwareScrollView>
-        <Box>{children}</Box>
+        <Box zIndex={1}>{children}</Box>
       </KeyboardAwareScrollView>
-      <Box style={styles(colorScheme, topColor).FloatingBtn} bottom={10} p={2}>
+      <Box zIndex={3} style={styles(colorScheme, topColor).FloatingBtn} bottom={10} p={2}>
         {cta}
       </Box>
     </View>

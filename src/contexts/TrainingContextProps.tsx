@@ -1,29 +1,36 @@
 import { TrainingStages } from '@Evolui/api/training/type';
-import React, { createContext, useState, ReactNode } from 'react';
+import React, { createContext, useState, ReactNode, useMemo } from 'react';
 
-interface TrainingData {
+export interface TrainingStorePlayer {
   activeTraining: {training_stages?: TrainingStages | null} | null;
+  generalData?: {title?: string | null} | null
 }
 
-interface TrainingContextProps {
-  trainingData: TrainingData;
-  setTrainingData: (data: TrainingData) => void;
+export interface TrainingContextProps {
+  trainingData: TrainingStorePlayer;
+  setTrainingData: (data: TrainingStorePlayer) => void;
 }
 
 const defaultTrainingContext: TrainingContextProps = {
-  trainingData: { activeTraining: null },
-  setTrainingData: () => {} // No hace nada, pero evita errores de TypeScript
+  trainingData: { activeTraining: null, generalData: null },
+  setTrainingData: () => {}
 };
 
 export const TrainingContext = createContext<TrainingContextProps>(defaultTrainingContext);
 
 export const TrainingProvider: React.FC<{children: ReactNode}> = ({ children }) => {
-  const [trainingData, setTrainingData] = useState<TrainingData>({
+  const [trainingData, setTrainingData] = useState<TrainingStorePlayer>({
     activeTraining: {},
+    generalData: {},
   });
 
+  const value = useMemo(() => ({
+    trainingData,
+    setTrainingData
+  }), [trainingData]);
+
   return (
-    <TrainingContext.Provider value={{ trainingData, setTrainingData }}>
+    <TrainingContext.Provider value={value}>
       {children}
     </TrainingContext.Provider>
   );

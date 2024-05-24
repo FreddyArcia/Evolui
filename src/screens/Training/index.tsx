@@ -4,10 +4,10 @@ import {
   Hero,
   HeadlineHeader,
   EquipmentAndMuscles,
-  Exercises,
-  AccordionList,
+  ExercisesSwitch,
   AboutTraining,
   WithoutInternet,
+  TrainingList,
 } from './components'
 import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/training/type'
 import { useAtom } from 'jotai'
@@ -30,7 +30,7 @@ export const TrainingScreen = () => {
   const isConnected = useInternetConnection()
 
   const onLineTrainingData = useMemo((): TrainingData => testData.data[0], [testData])
-  const localTrainingData = useMemo((): TrainingLocalData | null => {
+  const localTrainingData = useMemo((): TrainingData | null => {
     return !appStore?.local_training?.length ? null : appStore?.local_training[0]
   }, [appStore])
 
@@ -43,21 +43,18 @@ export const TrainingScreen = () => {
   const handleStartTraining = (trainingStages: TrainingStages) => {
     if (dataTR) {
       if (!localTrainingData) {
-        handleOffLineMode(
-          { action: 'offLineMode', id: dataTR.id },
-          onLineTrainingData,
-          appStore!,
-          setAppStore
-        )
+        handleOffLineMode({ type: 'offLineMode', id: dataTR.id }, dataTR, appStore!, setAppStore)
       }
       setTrainingData({
         activeTraining: {
           training_stages: trainingStages,
         },
+        generalData: {
+          title: dataTR.title
+        }
       })
       navigateToDetails()
     }
-    console.log('[handleStartTraining]', trainingStages)
   }
 
   useEffect(() => {
@@ -79,17 +76,40 @@ export const TrainingScreen = () => {
               .then(() => setDataTR(localTrainingData))
               .catch((error) => {
                 logErrorToFirestore('[removeTrainingById downloadAndSaveTraining]', error)
-                console.error('[downloadAndSaveTraining]', error)
               })
           })
           .catch((error) => {
             logErrorToFirestore('[removeTrainingById]', error)
-            console.error('[removeTrainingById]', error)
             setDataTR(localTrainingData)
           })
       }
     }
   }, [localTrainingData, onLineTrainingData])
+
+  const handleExercises = (title: 'warm_ups' | 'stretchings' | 'trainings', status: boolean) => {
+    setDataTR((prev: TrainingData | null) => {
+      if (prev && !status) {
+        return {
+          ...prev,
+          training_stages: {
+            ...prev.training_stages,
+            [title]: [],
+          },
+        }
+      } else if (prev && status) {
+        return {
+          ...prev,
+          training_stages: {
+            ...prev.training_stages,
+            [title]: !localTrainingData
+              ? onLineTrainingData.training_stages[title]
+              : localTrainingData.training_stages[title],
+          },
+        }
+      }
+      return prev
+    })
+  }
 
   if (!dataTR) {
     return (
@@ -109,11 +129,7 @@ export const TrainingScreen = () => {
   return (
     <StandardView
       cta={
-        <Button.Primary
-          onPress={() => {
-            handleStartTraining(dataTR.training_stages)
-          }}
-        >
+        <Button.Primary onPress={() => handleStartTraining(dataTR.training_stages)}>
           Começar
         </Button.Primary>
       }
@@ -123,8 +139,8 @@ export const TrainingScreen = () => {
           <LandingHeaderTools
             id={dataTR.id}
             offLineMode={!localTrainingData}
-            onCallBack={(data) => {
-              handleOffLineMode(data, onLineTrainingData, appStore!, setAppStore)
+            onCallBack={(action) => {
+              handleOffLineMode(action, onLineTrainingData, appStore!, setAppStore)
             }}
           />
         }
@@ -133,10 +149,8 @@ export const TrainingScreen = () => {
       <HeadlineHeader {...dataTR} />
       <AboutTraining {...dataTR} />
       <EquipmentAndMuscles {...dataTR} />
-      <Exercises {...dataTR} />
-      {dataTR.training_stages.trainings && (
-        <AccordionList data={dataTR.training_stages.trainings} title="Treino" />
-      )}
+      <ExercisesSwitch data={dataTR} onCallback={handleExercises} />
+      <TrainingList trainingStages={dataTR.training_stages} />
       <Box p={8}>
         <Spacer y={60} />
       </Box>

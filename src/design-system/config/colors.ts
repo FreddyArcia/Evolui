@@ -62,6 +62,14 @@ export const lightModeColors: ModeColor = {
       icon: themeColors.gray[300],
       border: themeColors.gray[300],
     },
+    contrast: {
+      bg: themeColors.black,
+      title: themeColors.gray[900],
+      subtitle: themeColors.gray[900],
+      text: themeColors.gray[900],
+      icon: themeColors.gray[900],
+      border: themeColors.gray[300],
+    }
   },
   btn: {
     primary: {
@@ -108,6 +116,14 @@ export const darkModeColors: ModeColor = {
       text: themeColors.gray[800],
       icon: themeColors.gray[700],
     },
+    contrast: {
+      bg: themeColors.white,
+      title: themeColors.gray[300],
+      subtitle: themeColors.gray[300],
+      text: themeColors.gray[300],
+      icon: themeColors.gray[300],
+      border: themeColors.gray[600],
+    }
   },
   btn: {
     primary: { bg: themeColors.white, text: themeColors.gray[300], border: themeColors.white },
