@@ -24,7 +24,6 @@ export const removeTrainingById = async (
   appStore: AppStore,
   setAppStore: (update: AppStore | null) => void
 ) => {
-  console.log('\n[removeTrainingById]', appStore.local_training)
   if (!appStore ?? !appStore.local_training) {
     console.log('No local training data available to remove.')
     return
@@ -46,7 +45,7 @@ export const removeTrainingById = async (
 }
 
 export const removeTrainingResources = async (trainingData: TrainingData) => {
-  console.log('\n[Data por borrar]', trainingData)
+  console.log('\n[removeTrainingResources]', trainingData)
   if (trainingData.image) {
     await deleteFile(trainingData.image)
   }
@@ -55,6 +54,36 @@ export const removeTrainingResources = async (trainingData: TrainingData) => {
     for (let equipment of trainingData.equipments) {
       if (equipment.image) {
         await deleteFile(equipment.image)
+      }
+    }
+  }
+  if (trainingData.training_stages.warm_ups?.length! > 0) {
+    for (let warm_ups of trainingData.training_stages.warm_ups!) {
+      if (warm_ups.resource?.thumbnail) {
+        await deleteFile(warm_ups.resource?.thumbnail);
+      }
+      if (warm_ups.resource?.video) {
+        await deleteFile(warm_ups.resource?.video);
+      }
+    }
+  }
+  if (trainingData.training_stages.stretchings?.length! > 0) {
+    for (let stretchings of trainingData.training_stages.stretchings!) {
+      if (stretchings.resource?.thumbnail) {
+        await deleteFile(stretchings.resource?.thumbnail);
+      }
+      if (stretchings.resource?.video) {
+        await deleteFile(stretchings.resource?.video);
+      }
+    }
+  }
+  if (trainingData.training_stages.trainings?.length! > 0) {
+    for (let trainings of trainingData.training_stages.trainings!) {
+      if (trainings.resource?.thumbnail) {
+        await deleteFile(trainings.resource?.thumbnail);
+      }
+      if (trainings.resource?.video) {
+        await deleteFile(trainings.resource?.video);
       }
     }
   }

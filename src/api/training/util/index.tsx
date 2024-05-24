@@ -13,9 +13,9 @@ export async function downloadImageAndUpdateUri(imageUrl: string): Promise<strin
     // Crear directorios intermedios si no existen
     await FileSystem.makeDirectoryAsync(fullDirectoryUri, { intermediates: true });
     const fileUri = `${fullDirectoryUri}${fileName}`;
-    console.log('[fileUri]\n', fileUri)
+    console.log('[WEB Uri]\n', imageUrl)
     const { uri } = await FileSystem.downloadAsync(imageUrl, fileUri);
-    console.log('[NEW uri]\n', uri)
+    console.log('[Local Uri]\n', uri)
     return uri;
 
   } catch (error) {

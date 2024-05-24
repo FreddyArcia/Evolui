@@ -13,7 +13,18 @@ import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/tra
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { checkTraining, handleOffLineMode } from './utils'
-import { Box, Button, Center, Loader, Spacer, Text } from '@Evolui/design-system'
+import {
+  Absolute,
+  Box,
+  Button,
+  Center,
+  GradientBox,
+  Loader,
+  Spacer,
+  Text,
+  addAlphaToColor,
+  switchColor,
+} from '@Evolui/design-system'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import useInternetConnection from '@Evolui/hooks/useInternetConnection'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
@@ -22,8 +33,10 @@ import testData from '@Evolui/api/training/test/data.json'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { router } from 'expo-router'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
+import { useColorScheme } from '@Evolui/contexts'
 
 export const TrainingScreen = () => {
+  const { colorScheme } = useColorScheme()
   const { setTrainingData } = useContext(TrainingContext)
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
   const [dataTR, setDataTR] = useState<TrainingData | null>(null)
@@ -42,16 +55,13 @@ export const TrainingScreen = () => {
 
   const handleStartTraining = (trainingStages: TrainingStages) => {
     if (dataTR) {
-      if (!localTrainingData) {
-        handleOffLineMode({ type: 'offLineMode', id: dataTR.id }, dataTR, appStore!, setAppStore)
-      }
       setTrainingData({
         activeTraining: {
           training_stages: trainingStages,
         },
         generalData: {
-          title: dataTR.title
-        }
+          title: dataTR.title,
+        },
       })
       navigateToDetails()
     }
@@ -129,9 +139,27 @@ export const TrainingScreen = () => {
   return (
     <StandardView
       cta={
-        <Button.Primary onPress={() => handleStartTraining(dataTR.training_stages)}>
-          Começar
-        </Button.Primary>
+        <Box width={'100%'}>
+          <Box width={'100%'} px={20} mb={8} zIndex={1}>
+            <Button.Primary
+              onPress={() => handleStartTraining(dataTR.training_stages)}
+              style={{ width: '100%' }}
+            >
+              Começar
+            </Button.Primary>
+          </Box>
+          <Absolute zIndex={0} bottom={-24} left={0} height={'120%'} width={'100%'}>
+            <GradientBox
+              height={'100%'}
+              width={'100%'}
+              colors={[
+                addAlphaToColor(switchColor(colorScheme, 'body_primary_bg'), 'transparent'),
+                addAlphaToColor(switchColor(colorScheme, 'body_primary_bg'), 90),
+                addAlphaToColor(switchColor(colorScheme, 'body_primary_bg')),
+              ]}
+            />
+          </Absolute>
+        </Box>
       }
     >
       <LandingHeader
@@ -151,9 +179,7 @@ export const TrainingScreen = () => {
       <EquipmentAndMuscles {...dataTR} />
       <ExercisesSwitch data={dataTR} onCallback={handleExercises} />
       <TrainingList trainingStages={dataTR.training_stages} />
-      <Box p={8}>
-        <Spacer y={60} />
-      </Box>
+      <Spacer y={60} />
     </StandardView>
   )
 }

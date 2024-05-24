@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 16,
   },
   baseText: {
     fontStyle: 'normal',
@@ -131,7 +131,7 @@ const RawButton = memo(
 
       const buttonSizeStyle = useMemo<ViewStyle>(
         () => ({
-          paddingHorizontal: size === 'sm' ? 8 : size === 'md' ? 24 : 48,
+          paddingHorizontal: size === 'sm' ? 16 : size === 'md' ? 16 : 16,
           minWidth: size === 'sm' ? 40 : size === 'md' ? 128 : 256,
         }),
         [size]

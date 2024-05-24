@@ -46,7 +46,6 @@ export const SignInScreen = () => {
 
   const [, googleResponse, promptAsyncGoogle] = useGoogleIdTokenAuthRequest({
     selectAccount: true,
-    expoClientId,
     iosClientId,
     androidClientId,
   })
@@ -91,8 +90,8 @@ export const SignInScreen = () => {
       {/* <Box alignItems="flex-end" pr={8}>
         <LanguagePicker />
       </Box> */}
-      <Center p={8}>
-        <Spacer y="4" />
+      <Center p={24}>
+        <Spacer y={40} />
         <ControlledField.Input
           {...{ control, errors }}
           autoCapitalize="none"

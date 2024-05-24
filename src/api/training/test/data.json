@@ -20,27 +20,28 @@
             "title": "Titulo do warm_ups 1",
             "type": "repeat",
             "sets": 4,
-            "repeats_by_sets": 0,
+            "sets_done": 0,
+            "repeats_by_sets": 12,
             "time_by_sets": 0,
             "rest_time": 0,
             "observation": "12 vezes ",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
             "id": 2,
             "title": "Titulo do warm_ups 2",
-            "type": "repeat",
+            "type": "time",
             "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
+            "repeats_by_sets": 4,
+            "time_by_sets": 60,
+            "rest_time": 30,
             "observation": "10 vezes (5 de cada lado)",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
@@ -56,49 +57,22 @@
               "video": "",
               "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
             }
-          },
-          {
-            "id": 4,
-            "title": "Titulo do warm_ups 4",
-            "type": "repeat",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "20 vezes",
-            "resource": {
-              "video": "",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
-            }
-          },
-          {
-            "id": 5,
-            "title": "Titulo do warm_ups 5",
-            "type": "repeat",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "12 vezes",
-            "resource": {
-              "video": "",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest02.webp?alt=media&token=969f644d-9d46-4de8-b317-573df7403adf"
-            }
           }
         ],
         "stretchings": [
           {
             "id": 1,
-            "title": "Titulo do warm_ups 1",
+            "title": "Titulo do stretchings 1",
             "type": "repeat",
             "sets": 4,
-            "repeats_by_sets": 0,
+            "sets_done": 0,
+            "repeats_by_sets": 10,
             "time_by_sets": 0,
             "rest_time": 0,
             "observation": "12 vezes ",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
@@ -111,8 +85,8 @@
             "rest_time": 0,
             "observation": "30 vezes (15 de cada lado)",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
@@ -125,24 +99,25 @@
             "rest_time": 0,
             "observation": "30 vezes (5 de cada lado)",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           }
         ],
         "trainings": [
           {
             "id": 1,
-            "title": "Titulo do warm_ups 1",
+            "title": "Titulo do trainings 1",
             "type": "repeat",
             "sets": 4,
-            "repeats_by_sets": 0,
+            "sets_done": 0,
+            "repeats_by_sets": 10,
             "time_by_sets": 0,
             "rest_time": 0,
             "observation": "12 vezes ",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
@@ -155,22 +130,22 @@
             "rest_time": 60,
             "observation": "30 vezes (15 de cada lado)",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
             "id": 3,
             "title": "Titulo do trainings 3",
             "type": "time",
-            "sets": 2,
+            "sets": 3,
             "repeats_by_sets": 8,
-            "time_by_sets": 90,
+            "time_by_sets": 30,
             "rest_time": 40,
             "observation": "30 vezes (5 de cada lado)",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
@@ -178,8 +153,8 @@
             "title": "Rest",
             "type": "rest",
             "sets": 1,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0
+            "repeats_by_sets": 0,
+            "time_by_sets": 30
           },
           {
             "id": 5,
@@ -191,8 +166,8 @@
             "rest_time": 0,
             "observation": "30 vezes",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
@@ -205,23 +180,17 @@
             "rest_time": 0,
             "observation": "30 vezes (15 de cada lado) ",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           },
           {
             "id": 7,
             "title": "Rest",
             "type": "rest",
-            "sets": 2,
+            "sets": 1,
             "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "30 vezes (15 de cada lado)",
-            "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
-            }
+            "time_by_sets": 60
           },
           {
             "id": 8,
@@ -233,78 +202,8 @@
             "rest_time": 0,
             "observation": "30 vezes (5 de cada lado)",
             "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
-            }
-          },
-          {
-            "id": 9,
-            "title": "Rest",
-            "type": "rest",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "30 vezes",
-            "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
-            }
-          },
-          {
-            "id": 10,
-            "title": "Titulo do trainings 7",
-            "type": "repeat",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "30 vezes",
-            "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
-            }
-          },
-          {
-            "id": 11,
-            "title": "Titulo do trainings 8",
-            "type": "repeat",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "30 vezes",
-            "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
-            }
-          },
-          {
-            "id": 12,
-            "title": "Titulo do trainings 9",
-            "type": "repeat",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "30 vezes",
-            "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
-            }
-          },
-          {
-            "id": 13,
-            "title": "Titulo do trainings 10",
-            "type": "repeat",
-            "sets": 2,
-            "repeats_by_sets": 8,
-            "time_by_sets": 0,
-            "rest_time": 0,
-            "observation": "30 vezes",
-            "resource": {
-              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942%2FGrande_Bb_Bulgarian_Split_Squat_65dcc2c942.mp4?alt=media&token=e89b4d4d-a347-4f16-8fe1-4f4746fc05d3",
-              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170%2FPrint_Bb_Bulgarian_Split_Squat_07ee89a170.png?alt=media&token=3c4e7b5a-a379-4e1b-8d00-edf7315bcb8d"
+              "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
             }
           }
         ]

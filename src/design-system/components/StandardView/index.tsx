@@ -1,9 +1,10 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView } from '@Evolui/components'
 import { Absolute, Box, Spacer, switchColor } from '@Evolui/design-system'
-import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
+import { useSafeAreaFrame, useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
-import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native'
+import { View, StyleSheet, StyleProp, ViewStyle, Platform } from 'react-native'
+import { BottomBar } from '@Evolui/navigation/tabNavigator/components'
 
 export const StandardView = ({
   style,
@@ -11,15 +12,17 @@ export const StandardView = ({
   cta,
   topColor,
   hookTop,
+  wethBottomBar
 }: {
   style?: StyleProp<ViewStyle>
   children?: React.ReactNode
   cta?: React.ReactNode
   hookTop?: React.ReactNode
   topColor?: Color
+  wethBottomBar?: boolean
 }) => {
   const { colorScheme } = useColorScheme()
-  const { top } = useSafeAreaInsets()
+  const { top, bottom } = useSafeAreaInsets()
   useScreenOptions({ title: 'Training', headerShown: false })
 
   return (
@@ -27,12 +30,17 @@ export const StandardView = ({
       <Box zIndex={3} style={styles(colorScheme, topColor).TrainingScreen}>
         <Spacer y={top} />
       </Box>
-      {hookTop && <Absolute top={top} left={0} zIndex={2} width={'100%'}>{hookTop}</Absolute>}
+      {hookTop && (
+        <Absolute top={top} left={0} zIndex={2} width={'100%'}>
+          {hookTop}
+        </Absolute>
+      )}
       <KeyboardAwareScrollView>
         <Box zIndex={1}>{children}</Box>
       </KeyboardAwareScrollView>
-      <Box zIndex={3} style={styles(colorScheme, topColor).FloatingBtn} bottom={10} p={2}>
+      <Box zIndex={3} style={styles(colorScheme, topColor).FloatingBtn} bottom={0}>
         {cta}
+        {wethBottomBar && <BottomBar visible={true} />}
       </Box>
     </View>
   )
@@ -52,5 +60,6 @@ const styles = (colorScheme: 'light' | 'dark', topColor?: Color) =>
       width: '100%',
       justifyContent: 'center',
       alignItems: 'center',
+      gap: 8,
     },
   })

@@ -36,6 +36,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
       style={[
         {
           paddingBottom: useSafeAreaInsets().bottom,
+          width: '100%'
         },
         Platform.select({
           default: {

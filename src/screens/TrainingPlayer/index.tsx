@@ -1,6 +1,15 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { useContext } from 'react'
-import { Absolute, Box, Center, GradientBox, Loader, Spacer, Text, switchColor } from '@Evolui/design-system'
+import {
+  Absolute,
+  Box,
+  Center,
+  GradientBox,
+  Loader,
+  Spacer,
+  Text,
+  switchColor,
+} from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
 import { ActionsPlayerCommands } from './components/ActionsPlayer'
@@ -63,14 +72,7 @@ export const TrainingPlayerScreen = () => {
             <TrainingList trainingStages={training_stages!} />
           </Box>
         </Box>
-        <GradientBox
-          colors={[
-            switchColor(colorScheme, 'body_secondary_bg'),
-            switchColor(colorScheme, 'body_primary_bg'),
-          ]}
-        >
-          <Spacer y={174} />
-        </GradientBox>
+        <Spacer y={170} />
       </Box>
     </StandardView>
   )

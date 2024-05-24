@@ -12,7 +12,7 @@ export const CommandsPlayer = ({
 }) => {
   const { colorScheme } = useColorScheme()
   return (
-    <Row justifyContent="space-between" alignItems="center" px={24} py={4}>
+    <Row justifyContent="space-between" alignItems="center" px={20} py={4}>
       <Column>
         <Pressable onPress={() => {}} style={{ opacity: 0.7 }}>
           <Box px={6}>
@@ -31,12 +31,12 @@ export const CommandsPlayer = ({
         </Pressable>
       </Column>
       <Column>
-        <Row justifyContent="space-between" alignItems="center" style={{ gap: 11 }}>
+        <Row justifyContent="space-between" alignItems="center" style={{ gap: 8 }}>
           <Pressable onPress={() => {handlePlayer('back')}}>
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-back-fill"
-                size={30}
+                size={25}
                 color={switchColor(colorScheme, 'btn_secondary_text')}
               />
             </Box>
@@ -50,13 +50,13 @@ export const CommandsPlayer = ({
               {isPlay ? (
                 <Icon
                   name="pause-mini-fill"
-                  size={30}
+                  size={25}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
               ) : (
                 <Icon
                   name="play-mini-fill"
-                  size={30}
+                  size={25}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
               )}
@@ -66,7 +66,7 @@ export const CommandsPlayer = ({
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-forward-fill"
-                size={30}
+                size={25}
                 color={switchColor(colorScheme, 'btn_secondary_text')}
               />
             </Box>

@@ -36,23 +36,29 @@ export const ActionsPlayerCommands = ({
   }, [itemActivated])
 
   return (
-    <Box width={'100%'}>
+    <Box width={'100%'} mb={16}>
       <Box width={'100%'} zIndex={1} px={20}>
         {itemActivated?.data && (
           <Box
             style={{
-              gap: 8,
+              gap: 4,
               overflow: 'hidden',
               borderRadius: 12,
-              borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 30),
+              borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 10),
               backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
               borderWidth: 1,
             }}
-            {...shadows['4']}
+            {...shadows['5']}
             width={'100%'}
             height={160}
+            px={12}
+            py={4}
           >
-            <ItemList data={itemActivated.data} isActiveItem={itemActivated.data?.is_active} />
+            <ItemList
+              data={itemActivated.data}
+              isActiveItem={itemActivated.data?.is_active}
+              isCommandsPlayer
+            />
             <CommandsPlayer
               isPlay={itemActivated.data?.is_active!}
               handlePlayer={(action) => {

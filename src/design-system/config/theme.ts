@@ -198,7 +198,7 @@ export const shadows = {
     elevation: 5,
   },
   '5': {
-    shadowColor: addAlphaToColor(themeColors.black, 20),
+    shadowColor: addAlphaToColor(themeColors.black, 60),
     shadowOffset: {
       width: 0,
       height: 3,

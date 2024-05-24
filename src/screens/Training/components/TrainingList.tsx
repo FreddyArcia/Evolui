@@ -2,7 +2,6 @@ import { TrainingStages } from '@Evolui/api/training/type'
 import { Box, Text } from '@Evolui/design-system'
 import { Accordion } from './Accordion'
 import { useState } from 'react'
-import { wait } from '@Evolui/utils'
 
 export const TrainingList = ({ trainingStages }: { trainingStages: TrainingStages }) => {
   const [itemOpen, setItemOpen] = useState({ id: 0, category: '' })
@@ -11,10 +10,7 @@ export const TrainingList = ({ trainingStages }: { trainingStages: TrainingStage
       if (id === itemOpen.id && category === itemOpen.category) {
         setItemOpen({ id: 0, category: '' })
       } else {
-        setItemOpen({ id: 0, category: '' })
-        wait(1).then(() => {
-          setItemOpen({ id, category })
-        })
+        setItemOpen({ id, category })
       }
     }
   }
