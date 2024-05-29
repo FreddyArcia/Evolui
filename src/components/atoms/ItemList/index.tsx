@@ -12,8 +12,8 @@ import {
 } from '@Evolui/design-system'
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
-import { useState } from 'react'
-import { TrainingStageType } from '@Evolui/api/training/type'
+import { useMemo, useState } from 'react'
+import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/typeV2'
 
 export const ItemList = ({
   onCallBack,
@@ -21,17 +21,30 @@ export const ItemList = ({
   isActiveIcon,
   needArrowIcon,
   isCommandsPlayer,
-  data,
+  round,
+  exercise,
+  restTime,
 }: {
+  round: RoundTraining
   onCallBack?: () => void
   isActiveItem?: boolean
   isActiveIcon?: boolean
   needArrowIcon?: boolean
   isCommandsPlayer?: boolean
-  data?: TrainingStageType
+  exercise: Exercise
+  restTime?: number
 }) => {
   const { colorScheme } = useColorScheme()
   const [activeCountdown] = useState(false)
+
+  const alternativeSelected: AlternativeTraining | undefined = useMemo(
+    () => exercise.alternative?.find((item) => item.is_selected),
+    [exercise.alternative]
+  )
+
+  if (!alternativeSelected) {
+    return
+  }
 
   return (
     <Pressable onPress={onCallBack}>
@@ -49,7 +62,7 @@ export const ItemList = ({
         <Column width="5/6">
           <Row alignItems="center" style={{ gap: 8 }}>
             <Column width={75} height={75} justifyContent="center" alignItems="center">
-              {activeCountdown && (
+              {restTime! > 0 && (
                 <Absolute zIndex={2} width={'100%'} height={'100%'}>
                   <Center
                     h={'100%'}
@@ -66,12 +79,12 @@ export const ItemList = ({
                       fontWeight={500}
                       color={switchColor(colorScheme, 'btn_primary_text')}
                     >
-                      3
+                      {restTime}
                     </Text>
                   </Center>
                 </Absolute>
               )}
-              {data?.is_done && (
+              {exercise.is_done && (
                 <Absolute zIndex={2} width={'100%'} height={'100%'}>
                   <Center
                     h={'100%'}
@@ -91,35 +104,41 @@ export const ItemList = ({
                   </Center>
                 </Absolute>
               )}
-              <Box opacity={data?.is_done ? 0.5 : 1} width={'100%'} height={'100%'}>
+              <Box opacity={exercise?.is_done ? 0.5 : 1} width={'100%'} height={'100%'}>
                 <Image
                   resizeMethod="resize"
                   resizeMode="cover"
-                  source={data?.resource?.thumbnail ? { uri: data?.resource?.thumbnail } : testImg}
+                  source={
+                    alternativeSelected.resource?.thumbnail
+                      ? { uri: alternativeSelected.resource?.thumbnail }
+                      : testImg
+                  }
                   style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12 }}
                 />
               </Box>
             </Column>
-            <Column opacity={data?.is_done ? 0.7 : 1}>
-              <Text.Body>{data?.title}</Text.Body>
+            <Column opacity={exercise.is_done ? 0.7 : 1}>
+              <Text.Body>{alternativeSelected.title}</Text.Body>
               {isCommandsPlayer ? (
                 <Box flexDirection="row" style={{ gap: 4 }}>
-                  {data?.type === 'repeat' ? (
-                    <Text.Caption>{data?.repeats_by_sets} reps</Text.Caption>
+                  {alternativeSelected?.type === 'repeat' ? (
+                    <Text.Caption>{alternativeSelected.repeats_by_sets}</Text.Caption>
                   ) : (
-                    <Text.Caption>{data?.time_by_sets} segundos</Text.Caption>
+                    <Text.Caption>{alternativeSelected.time_by_sets} segundos</Text.Caption>
                   )}
                   <Text.Caption>•</Text.Caption>
-                  <Text.Caption>{data?.sets} sets</Text.Caption>
+                  <Text.Caption>
+                    sets {round.sets_done! + 1}/{round.sets}
+                  </Text.Caption>
                 </Box>
               ) : (
                 <Box flexDirection="row" style={{ gap: 4 }}>
-                  <Text.Caption>{data?.sets} sets</Text.Caption>
+                  <Text.Caption>{round.sets} sets</Text.Caption>
                   <Text.Caption>•</Text.Caption>
-                  {data?.type === 'repeat' ? (
-                    <Text.Caption>{data?.repeats_by_sets} reps</Text.Caption>
+                  {alternativeSelected?.type === 'repeat' ? (
+                    <Text.Caption>{alternativeSelected.repeats_by_sets}</Text.Caption>
                   ) : (
-                    <Text.Caption>{data?.time_by_sets} segundos</Text.Caption>
+                    <Text.Caption>{alternativeSelected.time_by_sets} segundos</Text.Caption>
                   )}
                 </Box>
               )}
@@ -127,7 +146,7 @@ export const ItemList = ({
           </Row>
         </Column>
         {needArrowIcon && (
-          <Column width="1/6" opacity={data?.is_done ? 0.5 : 1}>
+          <Column width="1/6" opacity={exercise.is_done ? 0.5 : 1}>
             {isActiveIcon ? (
               <Icon name="arrow-up-s-line" size={20} />
             ) : (

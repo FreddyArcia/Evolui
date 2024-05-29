@@ -1,4 +1,4 @@
-import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/training/type'
+import { TrainingData, TrainingStages } from '@Evolui/api/training/typeV2'
 import { AppStore } from '@Evolui/store'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import { SetStateAction } from 'react'
@@ -25,7 +25,7 @@ export const handleOffLineMode = (
 export const checkTraining = (
   onLineTrainingData: TrainingData,
   isConnected: boolean,
-  localTrainingData: TrainingLocalData[]
+  localTrainingData: TrainingData[]
 ): boolean => {
   if (!isConnected) {
     return false

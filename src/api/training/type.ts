@@ -46,15 +46,21 @@ export interface TrainingStages {
   trainings?: TrainingStageType[] | [] | null
 }
 
-export type TrainingStageType = {
+export interface TrainingStageType {
   id: number
+  alternative?: Array<AlternativeTraining>
   is_done?: boolean
   is_active?: boolean
   is_open?: boolean
+  sets_done?: number
+}
+
+export interface AlternativeTraining {
+  id: number
+  selected: boolean
   title: string
   type: 'time' | 'repeat' | 'rest' | string
   sets: number
-  sets_done?: number
   repeats_by_sets?: number
   rest_time?: number
   time_by_sets?: number

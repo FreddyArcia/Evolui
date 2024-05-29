@@ -1,58 +1,111 @@
 import { useMemo } from 'react'
 import { TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
-import { CategoryPlayer } from '../type'
-import { TrainingStageType } from '@Evolui/api/training/type'
+import { ItemActivated } from '../type'
 
-const categoryList: Array<CategoryPlayer> = ['warm_ups', 'trainings', 'stretchings']
+export const categoryList: Array<string> = ['warm_ups', 'trainings', 'stretchings']
 
 const useTrainingData = (trainingData: TrainingStorePlayer) => {
-
   const training_stages = useMemo(() => {
-    return trainingData.activeTraining?.training_stages
+    const stages = trainingData.activeTraining?.training_stages
+    if (!stages) {
+      return []
+    }
+    const orderedStages = stages.sort((a, b) => {
+      return categoryList.indexOf(a.category) - categoryList.indexOf(b.category)
+    })
+    return orderedStages
   }, [trainingData.activeTraining?.training_stages])
 
   const warm_ups = useMemo(() => {
-    return trainingData.activeTraining?.training_stages?.warm_ups
-  }, [trainingData.activeTraining?.training_stages?.warm_ups])
+    return trainingData.activeTraining?.training_stages?.filter(
+      (item) => item.category === 'warm_ups'
+    )
+  }, [trainingData.activeTraining?.training_stages])
 
   const trainings = useMemo(() => {
-    return trainingData.activeTraining?.training_stages?.trainings
-  }, [trainingData.activeTraining?.training_stages?.trainings])
+    return trainingData.activeTraining?.training_stages?.filter(
+      (item) => item.category === 'trainings'
+    )
+  }, [trainingData.activeTraining?.training_stages])
 
   const stretchings = useMemo(() => {
-    return trainingData.activeTraining?.training_stages?.stretchings
-  }, [trainingData.activeTraining?.training_stages?.stretchings])
+    return trainingData.activeTraining?.training_stages?.filter(
+      (item) => item.category === 'stretchings'
+    )
+  }, [trainingData.activeTraining?.training_stages])
 
-  const totalTrainingCount = useMemo(() => {
-    return (warm_ups?.length || 0) + (trainings?.length || 0) + (stretchings?.length || 0)
-  }, [warm_ups, trainings, stretchings])
+  const totalExercises = useMemo(() => {
+    let total = 0;
+    training_stages.forEach(stage => {
+      stage.rounds.forEach(round => {
+        const exercisesPerRound = round.exercises ? round.exercises.length : 0;
+        const totalExercisesInRound = exercisesPerRound * round.sets;
+        total += totalExercisesInRound;
+      });
+    });
 
-  const completedTrainingsCount = useMemo(() => {
-    const countDone = (stages: TrainingStageType[]) =>
-      stages?.filter((stage: TrainingStageType) => stage.is_done).length || 0
-    return countDone(warm_ups!) + countDone(trainings!) + countDone(stretchings!)
-  }, [warm_ups, trainings, stretchings])
+    return total;
+  }, [training_stages]);
+
+  const completedExercises = useMemo(() => {
+    let completed = 0;
+
+    training_stages.forEach(stage => {
+      stage.rounds.forEach(round => {
+        const totalExercisesPerRound = round.exercises ? round.exercises.length : 0;
+
+        // Contar ejercicios completados por los sets que ya fueron completados
+        completed += round.sets_done! * totalExercisesPerRound;
+
+        // Contar ejercicios completados en el set actual
+        if (round.exercises) {
+          let currentSetCompleted = 0;
+          round.exercises.forEach(exercise => {
+            if (exercise.is_done) {
+              currentSetCompleted++;
+            }
+          });
+
+          // Si el round no ha terminado aún, sumar los ejercicios completados del set actual
+          if (round.sets_done! < round.sets) {
+            completed += currentSetCompleted;
+          }
+        }
+      });
+    });
+
+    return completed;
+  }, [training_stages]);
 
   const itemActivated = useMemo(() => {
-    let itemData = null
+    let itemData: ItemActivated | null = { round: undefined, exercise: undefined, category: '' }
+
     let fineData = false
-    if (warm_ups?.length! > 0 && !fineData) {
-      itemData = { data: warm_ups?.find((item) => !item.is_done), category: categoryList[0] }
-      fineData = !!itemData.data
+    if (training_stages?.length! > 0) {
+      training_stages?.map((item) => {
+        if (!fineData) {
+          const round = item.rounds.find((round) => round.sets !== round.sets_done)
+          const alternative = round?.exercises!.find((exer) => {
+            if (!exer.is_done) {
+              return exer.alternative
+            }
+          })
+
+          if (alternative) {
+            // console.log('\n[category actual]', item.category, '\n[alternative actual]', alternative)
+            itemData = {
+              round: round,
+              exercise: alternative,
+              category: item.category,
+            }
+            fineData = true
+          }
+        }
+      })
     }
-    if (trainings?.length! > 0 && !fineData) {
-      itemData = { data: trainings?.find((item) => !item.is_done), category: categoryList[1] }
-      fineData = !!itemData.data
-    }
-    if (stretchings?.length! > 0 && !fineData) {
-      itemData = { data: stretchings?.find((item) => !item.is_done), category: categoryList[2] }
-      fineData = !!itemData.data
-    }
-    if (!fineData) {
-      return { data: null, category: null }
-    }
+
     return itemData
-  }, [warm_ups, trainings, stretchings, categoryList])
+  }, [training_stages])
 
   return {
     training_stages,
@@ -60,8 +113,8 @@ const useTrainingData = (trainingData: TrainingStorePlayer) => {
     trainings,
     stretchings,
     itemActivated,
-    totalTrainingCount,
-    completedTrainingsCount,
+    totalExercises,
+    completedExercises,
   }
 }
 

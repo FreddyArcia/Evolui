@@ -1,62 +1,71 @@
-import { TrainingStages } from '@Evolui/api/training/type'
+import { TrainingStages } from '@Evolui/api/training/typeV2'
 import { Box, Text } from '@Evolui/design-system'
 import { Accordion } from './Accordion'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
-export const TrainingList = ({ trainingStages }: { trainingStages: TrainingStages }) => {
-  const [itemOpen, setItemOpen] = useState({ id: 0, category: '' })
-  const handleIsOpenId = (id: number, category: string) => {
-    if (id) {
-      if (id === itemOpen.id && category === itemOpen.category) {
-        setItemOpen({ id: 0, category: '' })
+export interface ItemOpenInt {
+  roundId: number
+  alternativeId: number
+  exerciseId: number
+  category: string
+}
+const itemOpenInt = { roundId: 0, alternativeId: 0, exerciseId: 0, category: '' }
+
+export const TrainingList = ({ trainingStages }: { trainingStages: TrainingStages[] }) => {
+  const [itemOpen, setItemOpen] = useState(itemOpenInt)
+
+  const warm_ups = useMemo(
+    () => trainingStages.filter((item) => item.category === 'warm_ups'),
+    [trainingStages]
+  )
+  const trainings = useMemo(
+    () => trainingStages.filter((item) => item.category === 'trainings'),
+    [trainingStages]
+  )
+  const stretchings = useMemo(
+    () => trainingStages.filter((item) => item.category === 'stretchings'),
+    [trainingStages]
+  )
+
+  const handleIsOpenId = (exerciseId: number, roundId: number, category: string) => {
+    if (exerciseId) {
+      if (exerciseId === itemOpen.exerciseId && roundId === itemOpen.roundId && category === itemOpen.category) {
+        setItemOpen(itemOpenInt)
       } else {
-        setItemOpen({ id, category })
+        setItemOpen({ ...itemOpen, roundId: roundId, exerciseId: exerciseId, category: category })
       }
     }
   }
   if (trainingStages) {
     return (
       <Box>
-        {trainingStages.warm_ups?.length! > 0 && (
+        {warm_ups?.length! > 0 && (
           <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
               <Text.H5Bold>Aquecimento</Text.H5Bold>
             </Box>
             <Box>
-              <Accordion
-                category={'warm_ups'}
-                data={trainingStages.warm_ups!}
-                onCallBack={handleIsOpenId}
-                itemOpen={itemOpen}
-              />
+              <Accordion data={warm_ups!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />
             </Box>
           </Box>
         )}
-        <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
-          <Box style={{ gap: 8 }}>
-            <Text.H5Bold>Treino</Text.H5Bold>
+        {trainings?.length > 0 && (
+          <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
+            <Box style={{ gap: 8 }}>
+              <Text.H5Bold>Treino</Text.H5Bold>
+            </Box>
+            <Box>
+              <Accordion data={trainings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />
+            </Box>
           </Box>
-          <Box>
-            <Accordion
-              category={'trainings'}
-              data={trainingStages.trainings!}
-              onCallBack={handleIsOpenId}
-              itemOpen={itemOpen}
-            />
-          </Box>
-        </Box>
-        {trainingStages.stretchings?.length! > 0 && (
+        )}
+        {stretchings?.length! > 0 && (
           <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
               <Text.H5Bold>Alongamentos</Text.H5Bold>
             </Box>
             <Box>
-              <Accordion
-                category={'stretchings'}
-                data={trainingStages.stretchings!}
-                onCallBack={handleIsOpenId}
-                itemOpen={itemOpen}
-              />
+              <Accordion data={stretchings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />
             </Box>
           </Box>
         )}

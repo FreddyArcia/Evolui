@@ -7,7 +7,7 @@ import {
   switchColor,
 } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
-import { useContext, useEffect, useMemo } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { CommandsPlayer } from './CommandsPlayer'
@@ -24,21 +24,34 @@ export const ActionsPlayerCommands = ({
   const { trainingData, setTrainingData } = useContext(TrainingContext)
   const { itemActivated } = useTrainingData(trainingData)
 
-  useEffect(() => {
-    console.log(
-      '\n[itemActivated]',
-      itemActivated?.data,
-      '\n[is_done?]',
-      itemActivated?.data?.is_done,
-      '\n[category]',
-      itemActivated?.category
-    )
-  }, [itemActivated])
+  const [restTime, setRestTime] = useState(0)
+  const [isResting, setIsResting] = useState(false)
+
+  const manageTrainingProcess = async (action: ActionsPlayer) => {
+    onCallBack(action)
+    handlePlayer(itemActivated, action, trainingData, setTrainingData).then(({ initiateRest }) => {
+      if (initiateRest) {
+        setIsResting(true)
+        setRestTime(itemActivated.round?.rest_round!)
+        const timerId = setInterval(() => {
+          setRestTime((currentRestTime) => {
+            if (currentRestTime > 1) {
+              return currentRestTime - 1
+            } else {
+              clearInterval(timerId)
+              setIsResting(false)
+              return 0
+            }
+          })
+        }, 1000)
+      }
+    })
+  }
 
   return (
     <Box width={'100%'} mb={16}>
       <Box width={'100%'} zIndex={1} px={20}>
-        {itemActivated?.data && (
+        {itemActivated?.exercise && (
           <Box
             style={{
               gap: 4,
@@ -55,16 +68,16 @@ export const ActionsPlayerCommands = ({
             py={4}
           >
             <ItemList
-              data={itemActivated.data}
-              isActiveItem={itemActivated.data?.is_active}
+              restTime={restTime}
+              round={itemActivated.round!}
+              exercise={itemActivated.exercise}
+              isActiveItem={itemActivated.exercise.is_active}
               isCommandsPlayer
             />
             <CommandsPlayer
-              isPlay={itemActivated.data?.is_active!}
-              handlePlayer={(action) => {
-                onCallBack(action)
-                handlePlayer(itemActivated, action, trainingData, setTrainingData)
-              }}
+              isPlay={itemActivated.exercise.is_active!}
+              isResting={isResting}
+              handlePlayer={manageTrainingProcess}
             />
           </Box>
         )}

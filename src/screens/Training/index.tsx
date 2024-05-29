@@ -9,7 +9,7 @@ import {
   WithoutInternet,
   TrainingList,
 } from './components'
-import { TrainingData, TrainingLocalData, TrainingStages } from '@Evolui/api/training/type'
+import { TrainingData } from '@Evolui/api/training/typeV2'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { checkTraining, handleOffLineMode } from './utils'
@@ -29,7 +29,7 @@ import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/local
 import useInternetConnection from '@Evolui/hooks/useInternetConnection'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 
-import testData from '@Evolui/api/training/test/data.json'
+import testData from '@Evolui/api/training/test/dataV2.json'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { router } from 'expo-router'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
@@ -44,7 +44,7 @@ export const TrainingScreen = () => {
 
   const onLineTrainingData = useMemo((): TrainingData => testData.data[0], [testData])
   const localTrainingData = useMemo((): TrainingData | null => {
-    return !appStore?.local_training?.length ? null : appStore?.local_training[0]
+    return appStore?.local_training ? appStore?.local_training[0] : null
   }, [appStore])
 
   const navigateToDetails = useCallback(() => {
@@ -53,14 +53,15 @@ export const TrainingScreen = () => {
     })
   }, [])
 
-  const handleStartTraining = (trainingStages: TrainingStages) => {
-    if (dataTR) {
+  const handleStartTraining = (dataTR: TrainingData) => {
+    const newDataTR = JSON.parse(JSON.stringify(dataTR))
+    if (newDataTR) {
       setTrainingData({
         activeTraining: {
-          training_stages: trainingStages,
+          training_stages: newDataTR.training_stages,
         },
         generalData: {
-          title: dataTR.title,
+          title: newDataTR.title,
         },
       })
       navigateToDetails()
@@ -80,7 +81,7 @@ export const TrainingScreen = () => {
       if (!needUpdateData) {
         setDataTR(localTrainingData)
       } else {
-        removeTrainingById(localTrainingData.id, appStore!, setAppStore)
+        removeTrainingById(localTrainingData.id!, appStore!, setAppStore)
           .then(() => {
             downloadAndSaveTraining(onLineTrainingData, setAppStore)
               .then(() => setDataTR(localTrainingData))
@@ -98,26 +99,47 @@ export const TrainingScreen = () => {
 
   const handleExercises = (title: 'warm_ups' | 'stretchings' | 'trainings', status: boolean) => {
     setDataTR((prev: TrainingData | null) => {
-      if (prev && !status) {
-        return {
-          ...prev,
-          training_stages: {
-            ...prev.training_stages,
-            [title]: [],
-          },
+      if (!prev) return prev
+      const index = prev.training_stages.findIndex((stage) => stage.category === title)
+
+      if (status) {
+        const newTrainingStages = localTrainingData
+          ? localTrainingData.training_stages
+          : onLineTrainingData.training_stages
+        const newStageIndex = newTrainingStages.findIndex((stage) => stage.category === title)
+
+        if (newStageIndex !== -1) {
+          if (index === -1) {
+            return {
+              ...prev,
+              training_stages: [...prev.training_stages, newTrainingStages[newStageIndex]],
+            }
+          } else {
+            return {
+              ...prev,
+              training_stages: [
+                ...prev.training_stages.slice(0, index),
+                newTrainingStages[newStageIndex],
+                ...prev.training_stages.slice(index + 1),
+              ],
+            }
+          }
+        } else {
+          return prev
         }
-      } else if (prev && status) {
-        return {
-          ...prev,
-          training_stages: {
-            ...prev.training_stages,
-            [title]: !localTrainingData
-              ? onLineTrainingData.training_stages[title]
-              : localTrainingData.training_stages[title],
-          },
+      } else {
+        if (index !== -1) {
+          return {
+            ...prev,
+            training_stages: [
+              ...prev.training_stages.slice(0, index),
+              ...prev.training_stages.slice(index + 1),
+            ],
+          }
+        } else {
+          return prev
         }
       }
-      return prev
     })
   }
 
@@ -141,10 +163,7 @@ export const TrainingScreen = () => {
       cta={
         <Box width={'100%'}>
           <Box width={'100%'} px={20} mb={8} zIndex={1}>
-            <Button.Primary
-              onPress={() => handleStartTraining(dataTR.training_stages)}
-              style={{ width: '100%' }}
-            >
+            <Button.Primary onPress={() => handleStartTraining(dataTR)} style={{ width: '100%' }}>
               Começar
             </Button.Primary>
           </Box>
@@ -165,7 +184,7 @@ export const TrainingScreen = () => {
       <LandingHeader
         tools={
           <LandingHeaderTools
-            id={dataTR.id}
+            id={dataTR.id!}
             offLineMode={!localTrainingData}
             onCallBack={(action) => {
               handleOffLineMode(action, onLineTrainingData, appStore!, setAppStore)

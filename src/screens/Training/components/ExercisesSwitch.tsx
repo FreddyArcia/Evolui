@@ -1,8 +1,7 @@
 import { Box, Text, switchColor } from '@Evolui/design-system'
-import { TrainingData } from '@Evolui/api/training/type'
+import { TrainingData } from '@Evolui/api/training/typeV2'
 import { Platform, Switch } from 'react-native'
 import { useState } from 'react'
-import { AccordionList } from './TrainingList'
 import { useColorScheme } from '@Evolui/contexts'
 
 export const ExercisesSwitch = ({
@@ -24,7 +23,7 @@ export const ExercisesSwitch = ({
           <Text.H5Bold>Exercícios</Text.H5Bold>
         </Box>
         <Box style={{ gap: 16 }}>
-          {data.training_stages.warm_ups && (
+          {data.training_stages && (
             <Box flexDirection="row" alignItems="center" justifyContent="space-between">
               <Box style={{ gap: 8 }}>
                 <Text.Body>Incluir aquecimento</Text.Body>
@@ -58,7 +57,7 @@ export const ExercisesSwitch = ({
               </Box>
             </Box>
           )}
-          {data.training_stages.stretchings && (
+          {data.training_stages && (
             <Box flexDirection="row" alignItems="center" justifyContent="space-between">
               <Box style={{ gap: 8 }}>
                 <Text.Body>Incluir alongamentos</Text.Body>

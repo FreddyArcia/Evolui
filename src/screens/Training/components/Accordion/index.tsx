@@ -1,64 +1,39 @@
-import { TrainingStageType } from '@Evolui/api/training/type'
-import { Box, addAlphaToColor, shadows, switchColor } from '@Evolui/design-system'
+import { Box } from '@Evolui/design-system'
 import { useMemo } from 'react'
-import { ItemAccordion } from './ItemAccordion'
-import { useColorScheme } from '@Evolui/contexts'
+import { TrainingStages } from '@Evolui/api/training/typeV2'
+import { ItemGroup } from './itemGroup'
+import { ItemOpenInt } from '../TrainingList'
 
 export const Accordion = ({
   data,
-  category,
   onCallBack,
   itemOpen,
 }: {
-  data: TrainingStageType[]
-  category: string
-  onCallBack: (id: number, category: string) => void
-  itemOpen: {id: number, category: string}
+  data: TrainingStages[]
+  onCallBack: (exerciseId: number, roundId: number, category: string) => void
+  itemOpen: ItemOpenInt
 }) => {
-  const accordionData: TrainingStageType[] | null = useMemo(() => data, [data])
-  const { colorScheme } = useColorScheme()
+  const accordionData: TrainingStages[] | null = useMemo(() => data, [data])
+
 
   if (!accordionData) {
     return
   }
 
   return (
-    <Box
-      style={{
-        overflow: 'hidden',
-        backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
-        borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 30),
-        borderWidth: 1,
-        borderRadius: 12,
-      }}
-      {...shadows['1']}
-    >
-      {accordionData.map((item: TrainingStageType, index: number) => {
-        if (item.type !== 'rest') {
+    <Box style={{gap: 24}}>
+      {accordionData.map((item: TrainingStages) => {
+        return item.rounds.map((round) => {
           return (
-            <Box key={item.id}>
-              <ItemAccordion
-                category={category}
-                itemOpen={itemOpen}
-                onCallBack={onCallBack}
-                id={item.id}
-                data={item}
-              />
-              {index < accordionData.length - 1 && accordionData.length > 0 && (
-                <Box
-                  mx={8}
-                  style={{
-                    borderBottomWidth: 1,
-                    borderColor: addAlphaToColor(
-                      switchColor(colorScheme, 'body_primary_border'),
-                      30
-                    ),
-                  }}
-                />
-              )}
-            </Box>
+            <ItemGroup
+              key={round.id}
+              round={round}
+              category={item.category}
+              itemOpen={itemOpen}
+              onCallBack={onCallBack}
+            />
           )
-        }
+        })
       })}
     </Box>
   )

@@ -2,19 +2,20 @@ import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
 import { ActionsPlayer } from '../type'
 
-
 export const CommandsPlayer = ({
   isPlay,
   handlePlayer,
+  isResting,
 }: {
   isPlay: boolean
   handlePlayer: (action: ActionsPlayer) => void
+  isResting: boolean
 }) => {
   const { colorScheme } = useColorScheme()
   return (
     <Row justifyContent="space-between" alignItems="center" px={20} py={4}>
       <Column>
-        <Pressable onPress={() => {}} style={{ opacity: 0.7 }}>
+        <Pressable disabled={isResting} onPress={() => {}} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}
@@ -32,7 +33,12 @@ export const CommandsPlayer = ({
       </Column>
       <Column>
         <Row justifyContent="space-between" alignItems="center" style={{ gap: 8 }}>
-          <Pressable onPress={() => {handlePlayer('back')}}>
+          <Pressable
+            disabled={isResting}
+            onPress={() => {
+              handlePlayer('back')
+            }}
+          >
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-back-fill"
@@ -42,6 +48,7 @@ export const CommandsPlayer = ({
             </Box>
           </Pressable>
           <Pressable
+            disabled={isResting}
             onPress={() => {
               handlePlayer(isPlay ? 'pause' : 'play')
             }}
@@ -62,7 +69,12 @@ export const CommandsPlayer = ({
               )}
             </Box>
           </Pressable>
-          <Pressable onPress={() => {handlePlayer('forward')}}>
+          <Pressable
+            disabled={isResting}
+            onPress={() => {
+              handlePlayer('forward')
+            }}
+          >
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-forward-fill"
@@ -74,7 +86,7 @@ export const CommandsPlayer = ({
         </Row>
       </Column>
       <Column>
-        <Pressable onPress={() => {}} style={{ opacity: 0.7 }}>
+        <Pressable disabled={isResting} onPress={() => {}} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}

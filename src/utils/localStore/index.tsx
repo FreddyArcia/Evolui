@@ -1,5 +1,5 @@
 import * as FileSystem from 'expo-file-system'
-import { TrainingData } from '@Evolui/api/training/type'
+import { TrainingData } from '@Evolui/api/training/typeV2'
 import { prepareTrainingDataForOffline } from '@Evolui/api/training/util'
 import { AppStore } from '@Evolui/store'
 import { SetStateAction } from 'react'
@@ -57,33 +57,23 @@ export const removeTrainingResources = async (trainingData: TrainingData) => {
       }
     }
   }
-  if (trainingData.training_stages.warm_ups?.length! > 0) {
-    for (let warm_ups of trainingData.training_stages.warm_ups!) {
-      if (warm_ups.resource?.thumbnail) {
-        await deleteFile(warm_ups.resource?.thumbnail);
-      }
-      if (warm_ups.resource?.video) {
-        await deleteFile(warm_ups.resource?.video);
-      }
-    }
-  }
-  if (trainingData.training_stages.stretchings?.length! > 0) {
-    for (let stretchings of trainingData.training_stages.stretchings!) {
-      if (stretchings.resource?.thumbnail) {
-        await deleteFile(stretchings.resource?.thumbnail);
-      }
-      if (stretchings.resource?.video) {
-        await deleteFile(stretchings.resource?.video);
-      }
-    }
-  }
-  if (trainingData.training_stages.trainings?.length! > 0) {
-    for (let trainings of trainingData.training_stages.trainings!) {
-      if (trainings.resource?.thumbnail) {
-        await deleteFile(trainings.resource?.thumbnail);
-      }
-      if (trainings.resource?.video) {
-        await deleteFile(trainings.resource?.video);
+  if (trainingData?.training_stages?.length! > 0) {
+    for (let training_stages of trainingData?.training_stages!) {
+      if (training_stages.rounds) {
+        for (let rounds of training_stages.rounds) {
+          if (rounds.exercises)
+            for (let exercises of rounds.exercises) {
+              if (exercises.alternative)
+                for (let alternative of exercises.alternative) {
+                  if (alternative.resource?.video) {
+                    await deleteFile(alternative.resource?.video)
+                  }
+                  if (alternative.resource?.thumbnail) {
+                    await deleteFile(alternative.resource?.thumbnail)
+                  }
+                }
+            }
+        }
       }
     }
   }

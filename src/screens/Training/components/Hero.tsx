@@ -1,7 +1,7 @@
 import { Box, Button, Icon, switchColor, themeColors } from '@Evolui/design-system'
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
-import { TrainingData } from '@Evolui/api/training/type'
+import { TrainingData } from '@Evolui/api/training/typeV2'
 import { useColorScheme } from '@Evolui/contexts'
 
 export const Hero = (data: TrainingData) => {

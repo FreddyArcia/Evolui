@@ -1,23 +1,35 @@
 import { Box } from '@Evolui/design-system'
 import { testImg } from '@Evolui/constants'
 import { Image } from 'react-native'
-import { TrainingStageType } from '@Evolui/api/training/type'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
+import { useMemo } from 'react'
+import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/typeV2'
+import { ItemOpenInt } from '../TrainingList'
 
 export const ItemAccordion = ({
-  id,
+  exerciseId,
   category,
-  data,
+  exercise,
+  round,
   itemOpen,
   onCallBack,
 }: {
-  id: number
+  exerciseId: number
   category: string
-  data: TrainingStageType
-  itemOpen: {id: number, category: string}
-  onCallBack: (id: number, category: string) => void
+  exercise: Exercise
+  round: RoundTraining
+  itemOpen: ItemOpenInt
+  onCallBack: (exerciseId: number, roundId: number, category: string) => void
 }) => {
+  const alternativeSelected: AlternativeTraining | undefined = useMemo(
+    () => exercise.alternative?.find((item) => item.is_selected),
+    [exercise.alternative]
+  )
+
+  if (!alternativeSelected) {
+    return
+  }
   return (
     <Box>
       <Box
@@ -29,36 +41,45 @@ export const ItemAccordion = ({
         width={'100%'}
       >
         <ItemList
+          round={round}
           onCallBack={() => {
-            onCallBack(id, category)
+            onCallBack(exerciseId, round.id, category)
           }}
-          isActiveItem={data.is_active!}
+          isActiveItem={exercise.is_active!}
           needArrowIcon
-          isActiveIcon={data.is_open}
-          data={data}
+          isActiveIcon={exercise.is_open}
+          exercise={exercise}
         />
       </Box>
 
-      {itemOpen.id === id && itemOpen.category === category && (!!data.resource?.thumbnail || !!data.resource?.video) && (
-        <Box width={'100%'} height={320} p={8}>
-          <Box borderRadius={12} overflow="hidden">
-            {!!data.resource?.thumbnail && !data.resource?.video && (
-              <Image
-                resizeMethod="resize"
-                resizeMode="cover"
-                source={data.resource?.thumbnail ? { uri: data.resource?.thumbnail } : testImg}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            )}
-            {!!data.resource?.video && (
-              <VideoPlayer
-                videoUri={data.resource?.video}
-                thumbnailUri={data.resource?.thumbnail!}
-              />
-            )}
+      {itemOpen.exerciseId === exerciseId &&
+        itemOpen.roundId === round.id &&
+        itemOpen.category === category &&
+        (!!alternativeSelected.resource?.thumbnail || !!alternativeSelected.resource?.video) && (
+          <Box width={'100%'} height={320} p={8}>
+            <Box borderRadius={12} overflow="hidden">
+              {!!alternativeSelected.resource?.thumbnail &&
+                !alternativeSelected.resource?.video && (
+                  <Image
+                    resizeMethod="resize"
+                    resizeMode="cover"
+                    source={
+                      alternativeSelected.resource?.thumbnail
+                        ? { uri: alternativeSelected.resource?.thumbnail }
+                        : testImg
+                    }
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                )}
+              {!!alternativeSelected.resource?.video && (
+                <VideoPlayer
+                  videoUri={alternativeSelected.resource?.video}
+                  thumbnailUri={alternativeSelected.resource?.thumbnail!}
+                />
+              )}
+            </Box>
           </Box>
-        </Box>
-      )}
+        )}
     </Box>
   )
 }

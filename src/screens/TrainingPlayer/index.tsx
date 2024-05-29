@@ -1,15 +1,6 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { useContext } from 'react'
-import {
-  Absolute,
-  Box,
-  Center,
-  GradientBox,
-  Loader,
-  Spacer,
-  Text,
-  switchColor,
-} from '@Evolui/design-system'
+import { Box, Center, Loader, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
 import { ActionsPlayerCommands } from './components/ActionsPlayer'
@@ -23,7 +14,7 @@ export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
   const { trainingData } = useContext(TrainingContext)
 
-  const { training_stages, totalTrainingCount, completedTrainingsCount } =
+  const { training_stages, totalExercises, completedExercises } =
     useTrainingData(trainingData)
 
   const { formattedTime, isPaused, handleStart, handlePause, handleResume } = useTimer()
@@ -61,7 +52,7 @@ export const TrainingPlayerScreen = () => {
           <Box p={20} flexDirection="row" justifyContent="center" style={{ display: 'flex' }}>
             <Box style={{ flex: 1 }}>
               <Text>
-                Exercício {completedTrainingsCount + 1}/{totalTrainingCount}
+                Exercício {completedExercises}/{totalExercises}
               </Text>
             </Box>
             <Box style={{ flex: 1 }} justifyContent="flex-end">

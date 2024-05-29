@@ -2,7 +2,7 @@ import { Box, Text } from '@Evolui/design-system'
 import { Image } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { KeyboardAwareScrollView as KeyboardAwareScroll } from 'react-native-keyboard-aware-scroll-view'
-import { EquipmentT, TrainingData } from '@Evolui/api/training/type'
+import { EquipmentT, TrainingData } from '@Evolui/api/training/typeV2'
 
 export const Equipment = (data: TrainingData) => {
 

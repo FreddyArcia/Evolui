@@ -1,8 +1,11 @@
-import { TrainingStageType } from "@Evolui/api/training/type"
+import { Exercise, RoundTraining } from "@Evolui/api/training/typeV2"
 
 export type ActionsPlayer = 'pause' | 'play' | 'back' | 'forward'
 export type CategoryPlayer = 'warm_ups' | 'trainings' | 'stretchings'
 export interface ItemActivated {
-  data?: TrainingStageType | null
-  category?: CategoryPlayer | null
+  round: RoundTraining | undefined
+  exercise: Exercise | undefined
+  category: string
 }
+
+

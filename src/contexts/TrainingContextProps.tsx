@@ -1,8 +1,8 @@
-import { TrainingStages } from '@Evolui/api/training/type';
+import { TrainingStages } from '@Evolui/api/training/typeV2';
 import React, { createContext, useState, ReactNode, useMemo } from 'react';
 
 export interface TrainingStorePlayer {
-  activeTraining: {training_stages?: TrainingStages | null} | null;
+  activeTraining: {training_stages?: TrainingStages[] | null} | null;
   generalData?: {title?: string | null} | null
 }
 
