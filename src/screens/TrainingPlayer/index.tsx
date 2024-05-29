@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { useContext } from 'react'
+import { useCallback, useContext, useEffect } from 'react'
 import { Box, Center, Loader, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
@@ -9,10 +9,11 @@ import { TrainingList } from '../Training/components'
 import useTrainingData from './hook/useTrainingData'
 import useTimer from '@Evolui/hooks/useTimer'
 import { ActionsPlayer } from './type'
+import { router } from 'expo-router'
 
 export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
-  const { trainingData } = useContext(TrainingContext)
+  const { trainingData, setTrainingData } = useContext(TrainingContext)
 
   const { training_stages, totalExercises, completedExercises } =
     useTrainingData(trainingData)
@@ -28,6 +29,19 @@ export const TrainingPlayerScreen = () => {
       handleResume()
     }
   }
+  const navigateToTrainigEnd = useCallback(() => {
+    router.navigate({
+      pathname: 'training/training-end',
+    })
+  }, [])
+
+  useEffect(() => {
+    if(totalExercises === completedExercises){
+      handlePause()
+      setTrainingData({...trainingData, formattedTime: formattedTime})
+      navigateToTrainigEnd()
+    }
+  }, [completedExercises, totalExercises]);
 
   if (!trainingData) {
     return (

@@ -24,35 +24,35 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
   },
   H3: {
     fontFamily: 'regular',
-    fontSize: 'lg',
+    fontSize: 'xl',
   },
   H3Bold: {
     fontFamily: 'bold',
-    fontSize: 'lg',
+    fontSize: 'xl',
   },
   H4: {
     fontFamily: 'regular',
-    fontSize: '2xl',
+    fontSize: 'lg',
   },
   H4Bold: {
     fontFamily: 'bold',
-    fontSize: '2xl',
+    fontSize: 'lg',
   },
   H5: {
     fontFamily: 'regular',
-    fontSize: 'xl',
+    fontSize: 'md',
   },
   H5Bold: {
     fontFamily: 'bold',
-    fontSize: 'xl',
+    fontSize: 'md',
   },
   H6: {
     fontFamily: 'regular',
-    fontSize: 'lg',
+    fontSize: 'sm',
   },
   H6Bold: {
     fontFamily: 'bold',
-    fontSize: 'lg',
+    fontSize: 'sm',
   },
   Subtitle: {
     fontFamily: 'regular',

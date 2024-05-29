@@ -61,7 +61,7 @@ export const TrainingScreen = () => {
           training_stages: newDataTR.training_stages,
         },
         generalData: {
-          title: newDataTR.title,
+          ...newDataTR
         },
       })
       navigateToDetails()

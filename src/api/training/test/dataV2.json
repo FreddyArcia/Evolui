@@ -20,10 +20,10 @@
           "rounds": [
             {
               "id": 1,
-              "sets": 2,
+              "sets": 1,
               "sets_done": 0,
               "rest_sets": 60,
-              "rest_round": 30,
+              "rest_round": 5,
               "exercises": [
                 {
                   "id": 1,
@@ -161,10 +161,10 @@
           "rounds": [
             {
               "id": 2,
-              "sets": 4,
+              "sets": 2,
               "sets_done": 0,
               "rest_sets": 30,
-              "rest_round": 60,
+              "rest_round": 5,
               "exercises": [
                 {
                   "id": 4,

@@ -1,9 +1,10 @@
-import { TrainingStages } from '@Evolui/api/training/typeV2';
+import { TrainingData, TrainingStages } from '@Evolui/api/training/typeV2';
 import React, { createContext, useState, ReactNode, useMemo } from 'react';
 
 export interface TrainingStorePlayer {
   activeTraining: {training_stages?: TrainingStages[] | null} | null;
-  generalData?: {title?: string | null} | null
+  generalData?: TrainingData | null
+  formattedTime?: string
 }
 
 export interface TrainingContextProps {
@@ -21,7 +22,7 @@ export const TrainingContext = createContext<TrainingContextProps>(defaultTraini
 export const TrainingProvider: React.FC<{children: ReactNode}> = ({ children }) => {
   const [trainingData, setTrainingData] = useState<TrainingStorePlayer>({
     activeTraining: {},
-    generalData: {},
+    generalData: null,
   });
 
   const value = useMemo(() => ({

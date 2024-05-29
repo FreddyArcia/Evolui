@@ -91,7 +91,7 @@ export const SignInScreen = () => {
         <LanguagePicker />
       </Box> */}
       <Center p={24}>
-        <Spacer y={40} />
+        <Spacer y={60} />
         <ControlledField.Input
           {...{ control, errors }}
           autoCapitalize="none"
@@ -135,7 +135,7 @@ export const SignInScreen = () => {
             testID="confirmCheckbox"
         />*/}
           <Button
-            disabled={!!appStore?.user?.uid}
+            // disabled={!!appStore?.user?.uid}
             // loading={isSubmitting}
             my={8}
             onPress={submit}
@@ -153,7 +153,7 @@ export const SignInScreen = () => {
           <Text bold mb={4}>
             {t('sign_in_screen.do_not_have_an_account')}
           </Text>
-          <Button disabled={!!appStore?.user?.uid} onPress={navigateToSignUp}>
+          <Button onPress={navigateToSignUp}>
             {t('sign_in_screen.sign_up')}
           </Button>
         </Center>
