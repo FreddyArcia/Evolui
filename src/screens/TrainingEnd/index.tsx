@@ -11,11 +11,13 @@ export const TrainingEndScreen = () => {
   const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' }
   const newToday = today.toLocaleDateString('en-GB', options)
   const { trainingData } = useContext(TrainingContext)
+
   const navigateToTrainigEnd = useCallback(() => {
     router.navigate({
       pathname: 'training',
     })
   }, [])
+  
   if (!trainingData.generalData) {
     return
   }
@@ -64,14 +66,14 @@ export const TrainingEndScreen = () => {
           </Row>
           <Spacer y={60}></Spacer>
           <Row justifyContent="center">
-            <Column>
+            <Pressable onPress={navigateToTrainigEnd}>
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
                 source={finalTrainingIcons}
                 style={{ width: 110, height: 45, objectFit: 'contain' }}
               />
-            </Column>
+            </Pressable>
           </Row>
           <Spacer y={24}></Spacer>
           <Row justifyContent="center">

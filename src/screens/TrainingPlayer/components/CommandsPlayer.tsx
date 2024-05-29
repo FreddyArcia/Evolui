@@ -1,6 +1,8 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
 import { ActionsPlayer } from '../type'
+import { useCallback } from 'react'
+import { router } from 'expo-router'
 
 export const CommandsPlayer = ({
   isPlay,
@@ -12,10 +14,16 @@ export const CommandsPlayer = ({
   isResting: boolean
 }) => {
   const { colorScheme } = useColorScheme()
+  const navigateToAlternatives = useCallback(() => {
+    console.log('Entro')
+    router.navigate({
+      pathname: 'training/exercise-alternatives',
+    })
+  }, [])
   return (
     <Row justifyContent="space-between" alignItems="center" px={20} py={4}>
       <Column>
-        <Pressable disabled={isResting} onPress={() => {}} style={{ opacity: 0.7 }}>
+        <Pressable  onPress={navigateToAlternatives} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}

@@ -22,6 +22,8 @@ import { Icon } from './Icon'
 import { Touchable } from './Touchables/Touchable'
 import type { InputProps } from './types'
 import { generateStyleSheet, generateStyledSystem } from '../utils'
+import { addAlphaToColor, switchColor } from '../config'
+import { useColorScheme } from '@Evolui/contexts'
 
 const layoutPropsKeys = [
   'm',
@@ -79,10 +81,10 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         props.capitalize || props.textTransform === 'capitalize'
           ? 'capitalize'
           : props.lowercase || props.textTransform === 'lowercase'
-          ? 'lowercase'
-          : props.uppercase || props.textTransform === 'uppercase'
-          ? 'uppercase'
-          : 'none',
+            ? 'lowercase'
+            : props.uppercase || props.textTransform === 'uppercase'
+              ? 'uppercase'
+              : 'none',
     }),
     [props.capitalize, props.lowercase, props.uppercase, props.textTransform]
   )
@@ -93,8 +95,8 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         props.underline || props.textDecoration === 'underline'
           ? 'underline'
           : props.strikeThrough || props.textDecoration === 'line-through'
-          ? 'line-through'
-          : undefined,
+            ? 'line-through'
+            : undefined,
     }),
     [props.underline, props.strikeThrough, props.textDecoration]
   )
@@ -165,6 +167,7 @@ export const Input = forwardRef<TextInput, InputProps>(
     },
     ref
   ) => {
+    const { colorScheme } = useColorScheme()
     const {
       colors,
       shadows: { inputShadow },
@@ -211,19 +214,19 @@ export const Input = forwardRef<TextInput, InputProps>(
           focus: () => handleFocus(),
           blur: () => handleBlur(),
           ..._inputRef.current,
-        } as unknown as TextInput),
+        }) as unknown as TextInput,
       [handleBlur, handleFocus]
     )
 
     return (
       <Box
+        p={8}
         flexDirection="row"
         alignItems="center"
         overflow="hidden"
-        borderRadius={4}
+        borderRadius={12}
         borderWidth={1}
-        bgOpacity={isFocused ? 0.1 : 1}
-        {...inputShadow}
+        borderColor={addAlphaToColor(switchColor(colorScheme, 'btn_primary_border'), 20)}
         {...layoutProps}
       >
         <StyledInput

@@ -150,9 +150,11 @@ export const SignInScreen = () => {
           /> */}
           {/* <Spacer y="8" /> */}
 
+          <Spacer y={20} />
           <Text bold mb={4}>
             {t('sign_in_screen.do_not_have_an_account')}
           </Text>
+          <Spacer y={20} />
           <Button onPress={navigateToSignUp}>
             {t('sign_in_screen.sign_up')}
           </Button>

@@ -7,13 +7,14 @@ import {
   switchColor,
 } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
-import { useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { CommandsPlayer } from './CommandsPlayer'
 import { handlePlayer } from '../lib/handlePlayer'
 import useTrainingData from '../hook/useTrainingData'
 import { ActionsPlayer } from '../type'
+import { router } from 'expo-router'
 
 export const ActionsPlayerCommands = ({
   onCallBack,
@@ -26,7 +27,6 @@ export const ActionsPlayerCommands = ({
 
   const [restTime, setRestTime] = useState(0)
   const [isResting, setIsResting] = useState(false)
-
   const manageTrainingProcess = async (action: ActionsPlayer) => {
     onCallBack(action)
     handlePlayer(itemActivated, action, trainingData, setTrainingData).then(({ initiateRest }) => {
