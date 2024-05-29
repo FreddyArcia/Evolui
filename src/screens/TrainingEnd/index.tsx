@@ -17,7 +17,7 @@ export const TrainingEndScreen = () => {
       pathname: 'training',
     })
   }, [])
-  
+
   if (!trainingData.generalData) {
     return
   }
@@ -31,8 +31,8 @@ export const TrainingEndScreen = () => {
           <Spacer y={8}></Spacer>
           <Text.H4Bold textAlign="center">{trainingData.generalData.title}</Text.H4Bold>
           <Text.H4 textAlign="center">
-            Semana {trainingData.generalData.training_data.weeks} - Dia{' '}
-            {trainingData.generalData.training_data.days}
+            Semana {trainingData.generalData.training_data!.weeks} - Dia{' '}
+            {trainingData.generalData.training_data!.days}
           </Text.H4>
           <Spacer y={60}></Spacer>
           <Box width={'100%'} height={230} alignItems="center" justifyContent="center">

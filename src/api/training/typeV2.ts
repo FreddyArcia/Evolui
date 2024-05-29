@@ -17,7 +17,6 @@ export type TrainingLength = {
 }
 
 
-
 export interface TrainingResponse {
   data: TrainingData[]
 }
@@ -29,12 +28,12 @@ export interface TrainingData {
   image?: string
   program_name?: string
   trainer_name?: string
-  training_data: TrainingLength
-  training_stages: TrainingStages[]
-  equipments: EquipmentT[]
-  muscles: MusclesT[]
+  training_data?: TrainingLength
+  training_stages?: TrainingStages[]
+  equipments?: EquipmentT[]
+  muscles?: MusclesT[]
   created_at?: string
-  modified_at: string
+  modified_at?: string
   added_local_at?: string
 }
 

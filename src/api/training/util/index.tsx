@@ -33,7 +33,7 @@ export async function prepareTrainingDataForOffline(
     trainingDataCopy.image = await downloadImageAndUpdateUri(trainingDataCopy.image)
   }
 
-  for (let equipment of trainingDataCopy.equipments) {
+  for (let equipment of trainingDataCopy.equipments!) {
     if (equipment.image) {
       equipment.image = await downloadImageAndUpdateUri(equipment.image)
     }

@@ -100,27 +100,27 @@ export const TrainingScreen = () => {
   const handleExercises = (title: 'warm_ups' | 'stretchings' | 'trainings', status: boolean) => {
     setDataTR((prev: TrainingData | null) => {
       if (!prev) return prev
-      const index = prev.training_stages.findIndex((stage) => stage.category === title)
+      const index = prev.training_stages?.findIndex((stage) => stage.category === title)
 
       if (status) {
         const newTrainingStages = localTrainingData
           ? localTrainingData.training_stages
           : onLineTrainingData.training_stages
-        const newStageIndex = newTrainingStages.findIndex((stage) => stage.category === title)
+        const newStageIndex = newTrainingStages?.findIndex((stage) => stage.category === title)
 
         if (newStageIndex !== -1) {
           if (index === -1) {
             return {
               ...prev,
-              training_stages: [...prev.training_stages, newTrainingStages[newStageIndex]],
+              training_stages: [...prev.training_stages!, newTrainingStages![newStageIndex!]],
             }
           } else {
             return {
               ...prev,
               training_stages: [
-                ...prev.training_stages.slice(0, index),
-                newTrainingStages[newStageIndex],
-                ...prev.training_stages.slice(index + 1),
+                ...prev.training_stages?.slice(0, index)!,
+                newTrainingStages![newStageIndex!],
+                ...prev.training_stages?.slice(index! + 1)!,
               ],
             }
           }
@@ -132,8 +132,8 @@ export const TrainingScreen = () => {
           return {
             ...prev,
             training_stages: [
-              ...prev.training_stages.slice(0, index),
-              ...prev.training_stages.slice(index + 1),
+              ...prev.training_stages?.slice(0, index)!,
+              ...prev.training_stages?.slice(index! + 1)!,
             ],
           }
         } else {
@@ -197,7 +197,7 @@ export const TrainingScreen = () => {
       <AboutTraining {...dataTR} />
       <EquipmentAndMuscles {...dataTR} />
       <ExercisesSwitch data={dataTR} onCallback={handleExercises} />
-      <TrainingList trainingStages={dataTR.training_stages} />
+      <TrainingList trainingStages={dataTR.training_stages!} />
       <Spacer y={60} />
     </StandardView>
   )

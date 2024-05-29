@@ -82,7 +82,7 @@ export const ExerciseAlternativesScreen = () => {
             {...shadows['1']}
           >
             {itemActivated.exercise?.alternative.map((item) => {
-              return <ItemAccordionV2 alternative={item} onCallBack={handleIsOpenId} />
+              return <ItemAccordionV2 key={item.id} alternative={item} onCallBack={handleIsOpenId} />
             })}
           </Box>
         </Box>
