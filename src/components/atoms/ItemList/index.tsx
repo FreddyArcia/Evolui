@@ -28,7 +28,7 @@ export const ItemList = ({
   exercise,
   restTime,
 }: {
-  round: RoundTraining
+  round?: RoundTraining
   onCallBack?: () => void
   isActiveIcon?: boolean
   needArrowIcon?: boolean
@@ -147,12 +147,12 @@ export const ItemList = ({
                   )}
                   <Text.Caption>•</Text.Caption>
                   <Text.Caption>
-                    sets {round.sets_done! + 1}/{round.sets}
+                    sets {round?.sets_done! + 1}/{round?.sets}
                   </Text.Caption>
                 </Box>
               ) : (
                 <Box flexDirection="row" style={{ gap: 4 }}>
-                  <Text.Caption>{round.sets} sets</Text.Caption>
+                  <Text.Caption>{round?.sets} sets</Text.Caption>
                   <Text.Caption>•</Text.Caption>
                   {alternativeSelected?.type === 'repeat' ? (
                     <Text.Caption>{alternativeSelected.repeats_by_sets}</Text.Caption>

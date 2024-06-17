@@ -88,7 +88,7 @@ export const Input = forwardRef<Partial<TextInput>, FieldInputProps>(
     )
 
     return (
-      <Box {...layoutProps} width="100%" mb="2">
+      <Box {...layoutProps} width="100%" p={8}>
         <Pressable onPress={handleFocus}>
           <FormLabel label={label} isRequired={isRequired} labelStyle={labelStyle} />
           <BaseInput

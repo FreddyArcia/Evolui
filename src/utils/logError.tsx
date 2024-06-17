@@ -22,24 +22,24 @@ export const logErrorToFirestore = async (errorDescription: string, errorInfo: a
 
     await setDoc(docRef, errorData);
 
-    notify('info', {
-      params: {
-        style: { multiline: 100 },
-        title: 'ERROR LOGGED Firestore',
-        description: 'Error registrado: ' + errorDescription,
-      },
-    });
+    // notify('info', {
+    //   params: {
+    //     style: { multiline: 100 },
+    //     title: 'ERROR LOGGED Firestore',
+    //     description: 'Error registrado: ' + errorDescription,
+    //   },
+    // });
     
     console.log('Error logged to Firestore:', errorData);
   } catch (logError) {
     console.error('Failed to log error to Firestore:', logError, errorDescription);
 
-    notify('info', {
-      params: {
-        style: { multiline: 100 },
-        title: 'LOGGING ERROR Firestore',
-        description: 'Error no registrado:' + logError,
-      },
-    });
+    // notify('info', {
+    //   params: {
+    //     style: { multiline: 100 },
+    //     title: 'LOGGING ERROR Firestore',
+    //     description: 'Error no registrado:' + logError,
+    //   },
+    // });
   }
 };

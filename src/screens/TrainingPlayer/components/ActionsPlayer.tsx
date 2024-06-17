@@ -7,7 +7,7 @@ import {
   switchColor,
 } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
-import { useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { CommandsPlayer } from './CommandsPlayer'
@@ -17,6 +17,7 @@ import { ActionsPlayer } from '../type'
 import { useCurrentTrainingState } from '../hook/useCurrentTrainingState'
 import { isTrainingStateAtom, trainingStateAtom } from "@Evolui/store/training";
 import { useAtom } from 'jotai'
+
 
 export const ActionsPlayerCommands = ({
   handleReset,
@@ -37,7 +38,6 @@ export const ActionsPlayerCommands = ({
 
   const [restTime, setRestTime] = useState(0)
   const [isResting, setIsResting] = useState(false)
-
   const manageTrainingProcess = async (action: ActionsPlayer) => {
     console.log('[Action]', action)
     handlePlayer(
