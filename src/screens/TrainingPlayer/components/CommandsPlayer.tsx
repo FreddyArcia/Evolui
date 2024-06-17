@@ -1,21 +1,26 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
 import { ActionsPlayer } from '../type'
+import useTimer from '@Evolui/hooks/useTimer'
 
 export const CommandsPlayer = ({
   isPlay,
   handlePlayer,
   isResting,
+  handleReset
 }: {
   isPlay: boolean
   handlePlayer: (action: ActionsPlayer) => void
-  isResting: boolean
+  isResting: boolean,
+  handleReset: () => void
 }) => {
   const { colorScheme } = useColorScheme()
   return (
     <Row justifyContent="space-between" alignItems="center" px={20} py={4}>
       <Column>
-        <Pressable disabled={isResting} onPress={() => {}} style={{ opacity: 0.7 }}>
+        <Pressable disabled={isResting} onPress={() => {
+          handleReset()
+        }} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}

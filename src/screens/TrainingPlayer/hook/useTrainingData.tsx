@@ -1,6 +1,9 @@
 import { useMemo } from 'react'
 import { TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import { ItemActivated } from '../type'
+import { TrainingStages } from '@Evolui/api/training/typeV2'
+import { useAtom } from 'jotai'
+import { trainingStateAtom } from '@Evolui/store/training/trainingState'
 
 export const categoryList: Array<string> = ['warm_ups', 'trainings', 'stretchings']
 
@@ -49,63 +52,55 @@ const useTrainingData = (trainingData: TrainingStorePlayer) => {
 
   const completedExercises = useMemo(() => {
     let completed = 0;
-
+  
     training_stages.forEach(stage => {
       stage.rounds.forEach(round => {
-        const totalExercisesPerRound = round.exercises ? round.exercises.length : 0;
-
-        // Contar ejercicios completados por los sets que ya fueron completados
-        completed += round.sets_done! * totalExercisesPerRound;
-
-        // Contar ejercicios completados en el set actual
         if (round.exercises) {
-          let currentSetCompleted = 0;
           round.exercises.forEach(exercise => {
             if (exercise.is_done) {
-              currentSetCompleted++;
+              completed++;
             }
           });
-
-          // Si el round no ha terminado aún, sumar los ejercicios completados del set actual
-          if (round.sets_done! < round.sets) {
-            completed += currentSetCompleted;
-          }
         }
       });
     });
-
+  
     return completed;
   }, [training_stages]);
 
-  const itemActivated = useMemo(() => {
-    let itemData: ItemActivated | null = { round: undefined, exercise: undefined, category: '' }
 
-    let fineData = false
-    if (training_stages?.length! > 0) {
-      training_stages?.map((item) => {
-        if (!fineData) {
-          const round = item.rounds.find((round) => round.sets !== round.sets_done)
-          const alternative = round?.exercises!.find((exer) => {
-            if (!exer.is_done) {
-              return exer.alternative
-            }
-          })
+  const getItemActivated = (
+    training_stages: TrainingStages[] | undefined,
+    trainingIds: [number, number, number]
+  ): ItemActivated => {
+    const [exerciseIndex, roundIndex, stageIndex] = trainingIds;
+    let itemData: ItemActivated = { round: undefined, exercise: undefined, category: '' };
+  
+    if (training_stages) {
+      const stage = training_stages[stageIndex];
+      const round = stage?.rounds[roundIndex];
+      const exercise = round?.exercises?.[exerciseIndex];
 
-          if (alternative) {
-            // console.log('\n[category actual]', item.category, '\n[alternative actual]', alternative)
-            itemData = {
-              round: round,
-              exercise: alternative,
-              category: item.category,
-            }
-            fineData = true
-          }
-        }
-      })
+      if (stage && round && exercise) {
+        itemData = {
+          round: round,
+          exercise: exercise,
+          category: stage.category,
+        };
+      }
     }
+    console.log("[itemdata] -> ", itemData);
+    return itemData;
+  };
+  
+  const [trainingIds] = useAtom(trainingStateAtom);
 
-    return itemData
-  }, [training_stages])
+  const itemActivated = useMemo(
+    () => getItemActivated(training_stages, trainingIds),
+    [training_stages, trainingIds]
+  );
+
+
 
   return {
     training_stages,

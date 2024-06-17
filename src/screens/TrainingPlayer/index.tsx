@@ -8,8 +8,9 @@ import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { TrainingList } from '../Training/components'
 import useTrainingData from './hook/useTrainingData'
 import useTimer from '@Evolui/hooks/useTimer'
-import { ActionsPlayer } from './type'
 import { router } from 'expo-router'
+import { useAtom } from 'jotai'
+import { isTrainingStateAtom, useResetTrainingState } from '@Evolui/store/training'
 
 export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -18,17 +19,17 @@ export const TrainingPlayerScreen = () => {
   const { training_stages, totalExercises, completedExercises } =
     useTrainingData(trainingData)
 
-  const { formattedTime, isPaused, handleStart, handlePause, handleResume } = useTimer()
+  const [, setIsTraining] = useAtom(isTrainingStateAtom);
 
-  const handleActionsTime = (action: ActionsPlayer) => {
-    if (action === 'play' && !isPaused) {
-      handleStart()
-    } else if (action === 'pause') {
-      handlePause()
-    } else {
-      handleResume()
-    }
-  }
+  const { formattedTime, handleReset } = useTimer()
+
+  const resetTrainingState = useResetTrainingState()
+  
+  useEffect(() => {
+    resetTrainingState();
+  }, []);
+
+
   const navigateToTrainigEnd = useCallback(() => {
     router.navigate({
       pathname: 'training/training-end',
@@ -37,9 +38,10 @@ export const TrainingPlayerScreen = () => {
 
   useEffect(() => {
     if(totalExercises === completedExercises){
-      handlePause()
-      setTrainingData({...trainingData, formattedTime: formattedTime})
-      navigateToTrainigEnd()
+      setIsTraining(false);
+      resetTrainingState();
+      setTrainingData({...trainingData, formattedTime: formattedTime});
+      navigateToTrainigEnd();
     }
   }, [completedExercises, totalExercises]);
 
@@ -55,7 +57,7 @@ export const TrainingPlayerScreen = () => {
 
   return (
     <StandardView
-      cta={<ActionsPlayerCommands onCallBack={handleActionsTime} />}
+      cta={<ActionsPlayerCommands handleReset={handleReset} />}
       topColor="body_secondary_bg"
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>

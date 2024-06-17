@@ -57,8 +57,6 @@ export interface Exercise {
   id: number
   alternative: AlternativeTraining[]
   is_done?: boolean
-  is_active?: boolean
-  is_open?: boolean
 }
 
 export interface AlternativeTraining {
