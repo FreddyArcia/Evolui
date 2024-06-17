@@ -23,7 +23,9 @@ export const ItemAccordion = ({
   onCallBack: (exerciseId: number, roundId: number, category: string) => void
 }) => {
   const alternativeSelected: AlternativeTraining | undefined = useMemo(
-    () => exercise.alternative?.find((item) => item.is_selected),
+    () => {
+      return exercise.alternative?.find((item) => item.is_selected)
+    },
     [exercise.alternative]
   )
 
@@ -45,9 +47,7 @@ export const ItemAccordion = ({
           onCallBack={() => {
             onCallBack(exerciseId, round.id, category)
           }}
-          isActiveItem={exercise.is_active!}
           needArrowIcon
-          isActiveIcon={exercise.is_open}
           exercise={exercise}
         />
       </Box>

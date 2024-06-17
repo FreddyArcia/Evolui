@@ -12,12 +12,15 @@ import {
 } from '@Evolui/design-system'
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
-import { useMemo, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/typeV2'
+import { useCurrentTrainingState } from '@Evolui/screens/TrainingPlayer/hook/useCurrentTrainingState'
+import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
+import { useAtom } from 'jotai'
+import { isTrainingStateAtom } from '@Evolui/store/training'
 
 export const ItemList = ({
   onCallBack,
-  isActiveItem,
   isActiveIcon,
   needArrowIcon,
   isCommandsPlayer,
@@ -27,7 +30,6 @@ export const ItemList = ({
 }: {
   round?: RoundTraining
   onCallBack?: () => void
-  isActiveItem?: boolean
   isActiveIcon?: boolean
   needArrowIcon?: boolean
   isCommandsPlayer?: boolean
@@ -40,11 +42,28 @@ export const ItemList = ({
   const alternativeSelected: AlternativeTraining | undefined = useMemo(
     () => exercise.alternative?.find((item) => item.is_selected),
     [exercise.alternative]
-  )
+  );
 
   if (!alternativeSelected) {
     return
   }
+
+  const { trainingData } = useContext(TrainingContext)
+
+  if (!trainingData) {
+    return
+  }
+
+  const trainingState = useCurrentTrainingState(trainingData);
+
+  const currentExercise = trainingState ? trainingState.currentExercise : null;
+  
+  const isActiveItem = useMemo(
+    () => exercise === currentExercise,
+    [exercise, currentExercise]
+  );
+  
+  const [isTraining] = useAtom(isTrainingStateAtom);
 
   return (
     <Pressable onPress={onCallBack}>
@@ -53,7 +72,7 @@ export const ItemList = ({
         alignItems="center"
         justifyContent="space-between"
         backgroundColor={
-          isActiveItem && !isCommandsPlayer
+          isActiveItem && !isCommandsPlayer && isTraining
             ? switchColor(colorScheme, 'body_secondary_bg')
             : switchColor(colorScheme, 'body_primary_bg')
         }

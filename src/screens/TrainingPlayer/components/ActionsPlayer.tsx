@@ -14,22 +14,39 @@ import { CommandsPlayer } from './CommandsPlayer'
 import { handlePlayer } from '../lib/handlePlayer'
 import useTrainingData from '../hook/useTrainingData'
 import { ActionsPlayer } from '../type'
-import { router } from 'expo-router'
+import { useCurrentTrainingState } from '../hook/useCurrentTrainingState'
+import { isTrainingStateAtom, trainingStateAtom } from "@Evolui/store/training";
+import { useAtom } from 'jotai'
+
 
 export const ActionsPlayerCommands = ({
-  onCallBack,
+  handleReset,
 }: {
-  onCallBack: (action: ActionsPlayer) => void
+  handleReset: () => void
 }) => {
   const { colorScheme } = useColorScheme()
-  const { trainingData, setTrainingData } = useContext(TrainingContext)
+  const { trainingData, updateExerciseStatus } = useContext(TrainingContext)
+  const trainingState = useCurrentTrainingState(trainingData);
   const { itemActivated } = useTrainingData(trainingData)
+  const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom);
+  // const updateExerciseIndex = useUpdateExerciseIndex();
+  const [,setTrainingState]  = useAtom(trainingStateAtom);
+  // const updateStageIndex = useUpdateStageIndex();
+
+
+  useEffect(()=>console.log("[isTraining]-> ",isTraining),[isTraining])
 
   const [restTime, setRestTime] = useState(0)
   const [isResting, setIsResting] = useState(false)
   const manageTrainingProcess = async (action: ActionsPlayer) => {
-    onCallBack(action)
-    handlePlayer(itemActivated, action, trainingData, setTrainingData).then(({ initiateRest }) => {
+    console.log('[Action]', action)
+    handlePlayer(
+      action, 
+      trainingState, 
+      updateExerciseStatus,
+      setIsTraining,
+      setTrainingState
+      ).then(({ initiateRest }) => {
       if (initiateRest) {
         setIsResting(true)
         setRestTime(itemActivated.round?.rest_round!)
@@ -71,13 +88,13 @@ export const ActionsPlayerCommands = ({
               restTime={restTime}
               round={itemActivated.round!}
               exercise={itemActivated.exercise}
-              isActiveItem={itemActivated.exercise.is_active}
               isCommandsPlayer
             />
             <CommandsPlayer
-              isPlay={itemActivated.exercise.is_active!}
+              isPlay={isTraining}
               isResting={isResting}
               handlePlayer={manageTrainingProcess}
+              handleReset={handleReset}
             />
           </Box>
         )}
