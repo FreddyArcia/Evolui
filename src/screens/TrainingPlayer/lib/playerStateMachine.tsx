@@ -34,13 +34,12 @@ export const handleForward = (
 
     let initiateRest = false;
 
-    if (isLastExercise) {
+    const areAllSetsDone = (currentRound.sets_done || 0) + 1 >= currentRound.sets;
+
+    if (isLastExercise &&  currentRound.sets_done! +1 < currentRound.sets) {
         currentRound.sets_done = (currentRound.sets_done || 0) + 1;
-        initiateRest = true;
+        initiateRest = false;
     }
-
-    const areAllSetsDone = currentRound.sets_done! >= currentRound.sets;
-
 
     if (!isLastExercise && !isLastRound && !isLastStage) {
         // Not last exercise, not last round, not last stage

@@ -55,10 +55,10 @@ const useTrainingData = (trainingData: TrainingStorePlayer) => {
   
     training_stages.forEach(stage => {
       stage.rounds.forEach(round => {
-        if (round.exercises) {
+        if (round.exercises && round.sets_done !== undefined) {
           round.exercises.forEach(exercise => {
             if (exercise.is_done) {
-              completed++;
+              completed += (round.sets_done || 0) +1;
             }
           });
         }
@@ -67,6 +67,7 @@ const useTrainingData = (trainingData: TrainingStorePlayer) => {
   
     return completed;
   }, [training_stages]);
+  
 
 
   const getItemActivated = (
