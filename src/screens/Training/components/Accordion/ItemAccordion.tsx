@@ -4,7 +4,7 @@ import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { useMemo } from 'react'
-import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/typeV2'
+import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
 import { ItemOpenInt } from '../TrainingList'
 
 export const ItemAccordion = ({

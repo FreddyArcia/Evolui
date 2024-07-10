@@ -13,7 +13,7 @@ import {
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { useContext, useMemo, useState } from 'react'
-import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/typeV2'
+import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
 import { useCurrentTrainingState } from '@Evolui/screens/TrainingPlayer/hook/useCurrentTrainingState'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useAtom } from 'jotai'

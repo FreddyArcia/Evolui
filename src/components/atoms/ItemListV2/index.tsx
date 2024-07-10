@@ -13,7 +13,7 @@ import {
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { useMemo, useState } from 'react'
-import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/typeV2'
+import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
 
 export const ItemListV2 = ({
   onCallBack,

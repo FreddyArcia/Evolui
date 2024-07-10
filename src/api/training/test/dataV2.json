@@ -31,7 +31,7 @@
                   "alternative": [
                     {
                       "id": 1,
-                      "title": "Titulo do warm_ups 1-1",
+                      "title": "Warm Ups | R 1 | E 1 | A 1",
                       "type": "repeat",
                       "is_selected": true,
                       "time_by_sets": 0,
@@ -43,7 +43,7 @@
                     },
                     {
                       "id": 2,
-                      "title": "Titulo do warm_ups 1-2",
+                      "title": "Warm Ups | R 1 | E 1 | A 2",
                       "type": "time",
                       "is_selected": false,
                       "time_by_sets": 60,
@@ -55,7 +55,7 @@
                     },
                     {
                       "id": 3,
-                      "title": "Titulo do warm_ups 1-3",
+                      "title": "Warm Ups | R 1 | E 1 | A 3",
                       "type": "repeat",
                       "is_selected": false,
                       "time_by_sets": 0,
@@ -73,7 +73,7 @@
                   "alternative": [
                     {
                       "id": 4,
-                      "title": "Titulo do warm_ups 2-1",
+                      "title": "Warm Ups | R 1 | E 2 | A 1",
                       "type": "repeat",
                       "is_selected": true,
                       "time_by_sets": 0,
@@ -85,23 +85,11 @@
                     },
                     {
                       "id": 5,
-                      "title": "Titulo do warm_ups 2-2",
+                      "title": "Warm Ups | R 1 | E 2 | A 2",
                       "type": "time",
                       "is_selected": false,
                       "time_by_sets": 60,
                       "repeats_by_sets": "10 reps (5 de cada lado)",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 6,
-                      "title": "Titulo do warm_ups 2-3",
-                      "type": "repeat",
-                      "is_selected": false,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "10 reps",
                       "resource": {
                         "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
                         "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
@@ -114,143 +102,8 @@
                   "is_done": false,
                   "alternative": [
                     {
-                      "id": 7,
-                      "title": "Titulo do warm_ups 3-1",
-                      "type": "repeat",
-                      "is_selected": true,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "12 reps",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 8,
-                      "title": "Titulo do warm_ups 3-2",
-                      "type": "time",
-                      "is_selected": false,
-                      "time_by_sets": 60,
-                      "repeats_by_sets": "10 reps (5 de cada lado)",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 9,
-                      "title": "Titulo do warm_ups 3-3",
-                      "type": "repeat",
-                      "is_selected": false,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "10 reps",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 2,
-              "sets": 1,
-              "sets_done": 0,
-              "rest_sets": 60,
-              "rest_round": 5,
-              "exercises": [
-                {
-                  "id": 1,
-                  "is_done": false,
-                  "alternative": [
-                    {
-                      "id": 1,
-                      "title": "Titulo do warm_ups 1-1",
-                      "type": "repeat",
-                      "is_selected": true,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "12 reps",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 2,
-                      "title": "Titulo do warm_ups 1-2",
-                      "type": "time",
-                      "is_selected": false,
-                      "time_by_sets": 60,
-                      "repeats_by_sets": "10 reps (5 de cada lado)",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 3,
-                      "title": "Titulo do warm_ups 1-3",
-                      "type": "repeat",
-                      "is_selected": false,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "10 reps",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "id": 2,
-                  "is_done": false,
-                  "alternative": [
-                    {
-                      "id": 4,
-                      "title": "Titulo do warm_ups 2-1",
-                      "type": "repeat",
-                      "is_selected": true,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "12 reps",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 5,
-                      "title": "Titulo do warm_ups 2-2",
-                      "type": "time",
-                      "is_selected": false,
-                      "time_by_sets": 60,
-                      "repeats_by_sets": "10 reps (5 de cada lado)",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
                       "id": 6,
-                      "title": "Titulo do warm_ups 2-3",
-                      "type": "repeat",
-                      "is_selected": false,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "10 reps",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "id": 3,
-                  "is_done": false,
-                  "alternative": [
-                    {
-                      "id": 7,
-                      "title": "Titulo do warm_ups 3-1",
+                      "title": "Warm Ups | R 1 | E 3 | A 1",
                       "type": "repeat",
                       "is_selected": true,
                       "time_by_sets": 0,
@@ -261,24 +114,12 @@
                       }
                     },
                     {
-                      "id": 8,
-                      "title": "Titulo do warm_ups 3-2",
+                      "id": 7,
+                      "title": "Warm Ups | R 1 | E 3 | A 2",
                       "type": "time",
                       "is_selected": false,
                       "time_by_sets": 60,
                       "repeats_by_sets": "10 reps (5 de cada lado)",
-                      "resource": {
-                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
-                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
-                      }
-                    },
-                    {
-                      "id": 9,
-                      "title": "Titulo do warm_ups 3-3",
-                      "type": "repeat",
-                      "is_selected": false,
-                      "time_by_sets": 0,
-                      "repeats_by_sets": "10 reps",
                       "resource": {
                         "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7%2F1080x1350_Bb_Bulgarian_Split_Squat_9293cee4d7.mp4?alt=media&token=0f3a291e-4618-492c-99f4-08fc7a1213fd",
                         "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPrint_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2%2Fsmall_Print_Bb_Bulgarian_Split_Squat_1080x1080_07470a6cd2.webp?alt=media&token=085f095a-09b0-4b89-b740-1bd5a2fbc288"
@@ -659,7 +500,7 @@
               "sets": 1,
               "sets_done": 0,
               "rest_sets": 0,
-              "rest_round": 0,
+              "rest_round": 5,
               "exercises": [
                 {
                   "id": 8,

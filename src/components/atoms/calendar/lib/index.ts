@@ -46,7 +46,7 @@ LocaleConfig.locales['pt'] = {
     'Sábado',
   ],
   dayNamesShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
-//   today: 'Hoje',
+  //   today: 'Hoje',
 }
 
 export const normalizeMarkedDates = (

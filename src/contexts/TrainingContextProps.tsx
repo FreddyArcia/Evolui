@@ -1,4 +1,4 @@
-import { TrainingData, TrainingStages, Exercise } from '@Evolui/api/training/typeV2';
+import { TrainingData, TrainingStages, Exercise } from '@Evolui/api/training/type';
 import React, { createContext, useState, ReactNode, useMemo } from 'react';
 
 export interface TrainingStorePlayer {

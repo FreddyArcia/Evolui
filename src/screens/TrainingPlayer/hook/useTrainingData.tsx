@@ -1,13 +1,13 @@
 import { useMemo } from 'react'
 import { TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import { ItemActivated } from '../type'
-import { TrainingStages } from '@Evolui/api/training/typeV2'
+import { TrainingStages } from '@Evolui/api/training/type'
 import { useAtom } from 'jotai'
 import { trainingStateAtom } from '@Evolui/store/training/trainingState'
 
 export const categoryList: Array<string> = ['warm_ups', 'trainings', 'stretchings']
 
-const useTrainingData = (trainingData: TrainingStorePlayer) => {
+export const useTrainingData = (trainingData: TrainingStorePlayer) => {
   const training_stages = useMemo(() => {
     const stages = trainingData.activeTraining?.training_stages
     if (!stages) {
@@ -111,7 +111,7 @@ const useTrainingData = (trainingData: TrainingStorePlayer) => {
     itemActivated,
     totalExercises,
     completedExercises,
+    trainingIds
   }
 }
 
-export default useTrainingData

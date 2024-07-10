@@ -1,4 +1,4 @@
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { Box, Text } from '@Evolui/design-system'
 
 export const AboutTraining = (data: TrainingData) => {

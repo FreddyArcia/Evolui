@@ -1,5 +1,5 @@
 import { Box, Text, switchColor } from '@Evolui/design-system'
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { Platform, Switch } from 'react-native'
 import { useState } from 'react'
 import { useColorScheme } from '@Evolui/contexts'

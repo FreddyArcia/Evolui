@@ -1,4 +1,4 @@
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import {

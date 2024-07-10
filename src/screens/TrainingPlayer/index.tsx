@@ -6,7 +6,7 @@ import { LandingHeader } from '@Evolui/components'
 import { ActionsPlayerCommands } from './components/ActionsPlayer'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { TrainingList } from '../Training/components'
-import useTrainingData from './hook/useTrainingData'
+import { useTrainingData } from './hook'
 import useTimer from '@Evolui/hooks/useTimer'
 import { router } from 'expo-router'
 import { useAtom } from 'jotai'
@@ -16,19 +16,17 @@ export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
   const { trainingData, setTrainingData } = useContext(TrainingContext)
 
-  const { training_stages, totalExercises, completedExercises } =
-    useTrainingData(trainingData)
+  const { training_stages, totalExercises, completedExercises } = useTrainingData(trainingData)
 
-  const [, setIsTraining] = useAtom(isTrainingStateAtom);
+  const [, setIsTraining] = useAtom(isTrainingStateAtom)
 
   const { formattedTime, handleReset } = useTimer()
 
   const resetTrainingState = useResetTrainingState()
-  
-  useEffect(() => {
-    resetTrainingState();
-  }, []);
 
+  useEffect(() => {
+    resetTrainingState()
+  }, [])
 
   const navigateToTrainigEnd = useCallback(() => {
     router.navigate({
@@ -37,13 +35,13 @@ export const TrainingPlayerScreen = () => {
   }, [])
 
   useEffect(() => {
-    if(totalExercises === completedExercises){
-      setIsTraining(false);
-      resetTrainingState();
-      setTrainingData({...trainingData, formattedTime: formattedTime});
-      navigateToTrainigEnd();
+    if (totalExercises === completedExercises) {
+      setIsTraining(false)
+      resetTrainingState()
+      setTrainingData({ ...trainingData, formattedTime: formattedTime })
+      navigateToTrainigEnd()
     }
-  }, [completedExercises, totalExercises]);
+  }, [completedExercises, totalExercises])
 
   if (!trainingData) {
     return (

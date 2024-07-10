@@ -1,4 +1,4 @@
-import { RoundTraining, TrainingCategory } from '@Evolui/api/training/typeV2'
+import { RoundTraining, TrainingCategory } from '@Evolui/api/training/type'
 import { Box, addAlphaToColor, shadows, switchColor } from '@Evolui/design-system'
 import { ItemAccordion } from './ItemAccordion'
 import { useColorScheme } from '@Evolui/contexts'

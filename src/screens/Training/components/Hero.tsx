@@ -1,7 +1,7 @@
 import { Box, Button, Icon, switchColor, Text, useBottomSheet } from '@Evolui/design-system'
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { useColorScheme } from '@Evolui/contexts'
 import { useCallback } from 'react'
 import { router } from 'expo-router'

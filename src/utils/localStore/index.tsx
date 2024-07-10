@@ -1,5 +1,5 @@
 import * as FileSystem from 'expo-file-system'
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { prepareTrainingDataForOffline } from '@Evolui/api/training/util'
 import { AppStore } from '@Evolui/store'
 import { SetStateAction } from 'react'
@@ -11,12 +11,19 @@ export async function downloadAndSaveTraining(
   setAppStore: (args_0: SetStateAction<AppStore | null>) => void
 ) {
   const updatedTrainingData = await prepareTrainingDataForOffline(trainingData)
-
   const localDta = { ...updatedTrainingData, added_local_at: DateToday() }
-  setAppStore((prev) => ({
-    ...prev!,
-    local_training: [...(prev?.local_training || []), localDta],
-  }))
+  setAppStore((prev) => {
+    const localTraining = prev?.local_training || [];
+    const newLocalTrainingData: TrainingData = {
+      ...localDta,
+      modified_at: localDta.modified_at || "",
+    };
+    return {
+      ...prev!,
+      local_training: [...localTraining, newLocalTrainingData],
+    };
+  });
+
 }
 
 export const removeTrainingById = async (

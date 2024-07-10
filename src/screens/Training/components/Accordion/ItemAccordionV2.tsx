@@ -3,7 +3,7 @@ import { testImg } from '@Evolui/constants'
 import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { useState } from 'react'
-import { AlternativeTraining } from '@Evolui/api/training/typeV2'
+import { AlternativeTraining } from '@Evolui/api/training/type'
 
 import { ItemListV2 } from '@Evolui/components/atoms/ItemListV2'
 import { useColorScheme } from '@Evolui/contexts'

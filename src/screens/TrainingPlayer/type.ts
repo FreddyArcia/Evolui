@@ -1,4 +1,4 @@
-import { Exercise, RoundTraining } from "@Evolui/api/training/typeV2"
+import { Exercise, RoundTraining } from "@Evolui/api/training/type"
 
 export type ActionsPlayer = 'pause' | 'play' | 'back' | 'forward'
 export type CategoryPlayer = 'warm_ups' | 'trainings' | 'stretchings'

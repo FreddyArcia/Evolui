@@ -1,4 +1,4 @@
-import { TrainingData, TrainingStages } from '@Evolui/api/training/typeV2'
+import { TrainingData, TrainingStages } from '@Evolui/api/training/type'
 import { AppStore } from '@Evolui/store'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import { SetStateAction } from 'react'

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { ActionHeader } from './ActionHeader'
 import { Equipment } from './Equipment'
 import { Muscles } from './Muscles'
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { useColorScheme } from '@Evolui/contexts'
 
 export const EquipmentAndMuscles = (data: TrainingData) => {

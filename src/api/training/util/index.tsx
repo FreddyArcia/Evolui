@@ -1,5 +1,5 @@
 import * as FileSystem from 'expo-file-system'
-import { TrainingData } from '../typeV2'
+import { TrainingData } from '../type'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 export async function downloadImageAndUpdateUri(imageUrl: string): Promise<string> {

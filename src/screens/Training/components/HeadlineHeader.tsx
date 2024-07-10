@@ -1,5 +1,5 @@
 import { Box, Icon, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { useMemo } from 'react'
 import { useColorScheme } from '@Evolui/contexts'
 

@@ -1,6 +1,5 @@
 import { Person } from '@Evolui/api/firestore/persons/type';
-import { TrainingLocalData } from '@Evolui/api/training/type';
-import { TrainingData } from '@Evolui/api/training/typeV2';
+import { TrainingData } from '@Evolui/api/training/type';
 import { atom } from 'jotai';
 
 interface User {

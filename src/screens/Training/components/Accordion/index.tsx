@@ -1,6 +1,6 @@
 import { Box } from '@Evolui/design-system'
 import { useMemo } from 'react'
-import { TrainingStages } from '@Evolui/api/training/typeV2'
+import { TrainingStages } from '@Evolui/api/training/type'
 import { ItemGroup } from './itemGroup'
 import { ItemOpenInt } from '../TrainingList'
 

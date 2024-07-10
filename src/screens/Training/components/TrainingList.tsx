@@ -1,4 +1,4 @@
-import { TrainingStages } from '@Evolui/api/training/typeV2'
+import { TrainingStages } from '@Evolui/api/training/type'
 import { Box, Text } from '@Evolui/design-system'
 import { Accordion } from './Accordion'
 import { useMemo, useState } from 'react'

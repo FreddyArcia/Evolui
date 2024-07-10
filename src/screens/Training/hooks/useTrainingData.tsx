@@ -3,12 +3,12 @@ import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import useInternetConnection from '@Evolui/hooks/useInternetConnection'
 import testData from '@Evolui/api/training/test/dataV2.json'
-import { TrainingData } from '@Evolui/api/training/typeV2'
+import { TrainingData } from '@Evolui/api/training/type'
 import { checkTraining } from '../utils'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 
-const useTrainingData = () => {
+export const useTrainingData = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
   const [dataTR, setDataTR] = useState<TrainingData | null>(null)
   const isConnected = useInternetConnection()
@@ -93,4 +93,3 @@ const useTrainingData = () => {
   }
 }
 
-export default useTrainingData
