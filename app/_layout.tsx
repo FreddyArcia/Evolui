@@ -15,7 +15,7 @@ const Layout = () => {
   const { loading, error } = useUserData()
 
   if (error) {
-    logErrorToFirestore('[app/_Layout.tsx useUserData error]', error);
+    logErrorToFirestore('[error] [app/_Layout.tsx useUserData]', error);
   }
 
   const { navigationTheme } = useNavigationTheme()

@@ -8,7 +8,7 @@ export const HeadlineHeader = (data: TrainingData) => {
 
   const trainingData = useMemo(() => data?.training_data, [data])
   const handleLevelColor = (level: number) => {
-    if (trainingData.difficulty_level >= level) {
+    if (trainingData?.difficulty_level! >= level) {
       return switchColor(colorScheme, 'body_primary_text')
     }
     return addAlphaToColor(switchColor(colorScheme, 'body_primary_text'), 40)
@@ -18,7 +18,7 @@ export const HeadlineHeader = (data: TrainingData) => {
       <Box width={'100%'} style={{ gap: 4 }}>
         <Text.H2Bold>{data?.title}</Text.H2Bold>
         <Text.Body>
-          Semana {trainingData.weeks}, dia {trainingData.days} • {data?.program_name}
+          Semana {trainingData?.weeks}, dia {trainingData?.days} • {data?.program_name}
         </Text.Body>
       </Box>
       <Box width={'100%'} style={{ gap: 4 }}>
@@ -38,7 +38,7 @@ export const HeadlineHeader = (data: TrainingData) => {
           alignItems="center"
         >
           <Icon name="time-line" size={20} />
-          <Text.Caption>{trainingData.time} min</Text.Caption>
+          <Text.Caption>{trainingData?.time} min</Text.Caption>
         </Box>
         <Box
           style={{

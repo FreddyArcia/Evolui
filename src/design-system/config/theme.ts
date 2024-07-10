@@ -228,22 +228,22 @@ export const shadows = {
     elevation: 8,
   },
   '8': {
-    shadowColor: addAlphaToColor(themeColors.black, 20),
+    shadowColor: addAlphaToColor(themeColors.black, 50),
     shadowOffset: {
       width: 0,
       height: 4,
     },
-    shadowOpacity: 0.32,
+    shadowOpacity: 0.5,
     shadowRadius: 5.46,
     elevation: 9,
   },
   '9': {
-    shadowColor: addAlphaToColor(themeColors.black, 20),
+    shadowColor: addAlphaToColor(themeColors.black, 50),
     shadowOffset: {
       width: 0,
       height: 5,
     },
-    shadowOpacity: 0.34,
+    shadowOpacity: 0.9,
     shadowRadius: 6.27,
     elevation: 10,
   },

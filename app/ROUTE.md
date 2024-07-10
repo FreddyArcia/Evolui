@@ -6,7 +6,10 @@
 │ │ │ ├ (tabs)
 │ │ │ │ ├ training
 │ │ │ │ │ ├ _layout.tsx
+│ │ │ │ │ ├ exercise-alternatives.tsx
 │ │ │ │ │ ├ index.tsx
+│ │ │ │ │ ├ training-calendar.tsx
+│ │ │ │ │ ├ training-end.tsx
 │ │ │ │ │ └ training-player.tsx
 │ │ │ │ │
 │ │ │ │ └ _layout.tsx

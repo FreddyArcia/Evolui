@@ -1,9 +1,9 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView } from '@Evolui/components'
 import { Absolute, Box, Spacer, switchColor } from '@Evolui/design-system'
-import { useSafeAreaFrame, useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
+import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
-import { View, StyleSheet, StyleProp, ViewStyle, Platform } from 'react-native'
+import { View, StyleSheet, StyleProp, ViewStyle, Dimensions } from 'react-native'
 import { BottomBar } from '@Evolui/navigation/tabNavigator/components'
 
 export const StandardView = ({
@@ -21,12 +21,13 @@ export const StandardView = ({
   topColor?: Color
   wethBottomBar?: boolean
 }) => {
+  const { height } = Dimensions.get('window');
   const { colorScheme } = useColorScheme()
   const { top, bottom } = useSafeAreaInsets()
   useScreenOptions({ title: 'Training', headerShown: false })
 
   return (
-    <View style={style}>
+    <View style={[style, { minHeight: height * 0.94 }]}>
       <Box zIndex={3} style={styles(colorScheme, topColor).TrainingScreen}>
         <Spacer y={top} />
       </Box>

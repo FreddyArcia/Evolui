@@ -58,7 +58,7 @@ export const lightModeColors: ModeColor = {
       bg: themeColors.gray[900],
       title: themeColors.gray[300],
       subtitle: themeColors.gray[300],
-      text: themeColors.gray[300],
+      text: themeColors.gray[600],
       icon: themeColors.gray[300],
       border: themeColors.gray[300],
     },

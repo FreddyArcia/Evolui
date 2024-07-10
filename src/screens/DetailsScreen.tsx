@@ -18,6 +18,7 @@ export const DetailsScreen = (): JSX.Element => {
 
   const bottomSheet = bottomSheetComponentRenderFunction(
     <Box px={4} py={10}>
+      <Text>Aiaha!</Text>
       <Text>{t('details_screen.awesome')}</Text>
       {items.map((item, index) => (
         <Text key={`${index + 1}`}>

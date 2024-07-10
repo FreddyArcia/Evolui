@@ -33,7 +33,7 @@ export interface TrainingData {
   equipments?: EquipmentT[]
   muscles?: MusclesT[]
   created_at?: string
-  modified_at?: string
+  modified_at: string
   added_local_at?: string
 }
 

@@ -1,11 +1,18 @@
-import { Box, Button, Icon, switchColor, themeColors } from '@Evolui/design-system'
+import { Box, Button, Icon, switchColor, Text, useBottomSheet } from '@Evolui/design-system'
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { TrainingData } from '@Evolui/api/training/typeV2'
 import { useColorScheme } from '@Evolui/contexts'
-
+import { useCallback } from 'react'
+import { router } from 'expo-router'
 export const Hero = (data: TrainingData) => {
   const { colorScheme } = useColorScheme()
+
+  const navigateToCalendar = useCallback(() => {
+    router.navigate({
+      pathname: 'training/training-calendar',
+    })
+  }, [])
 
   return (
     <Box
@@ -30,7 +37,7 @@ export const Hero = (data: TrainingData) => {
         width={'100%'}
         justifyContent="flex-end"
       >
-        <Pressable onPress={() => {}}>
+        <Pressable onPress={()=>{}}>
           <Box
             p={8}
             borderRadius={60}
@@ -46,7 +53,7 @@ export const Hero = (data: TrainingData) => {
           </Box>
         </Pressable>
 
-        <Pressable onPress={() => {}}>
+        <Pressable onPress={navigateToCalendar}>
           <Box
             p={8}
             borderRadius={60}

@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 import useFirestoreData from '../firebase/useFirestoreData'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
+import { signatureRLdev } from '@Evolui/lib/signatureConsole'
 
 function useUserData() {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -14,6 +15,7 @@ function useUserData() {
   )
   useEffect(() => {
     const loadState = async () => {
+      console.log(signatureRLdev, 'color: #fdcb6e;');
       const storedValue = await AsyncStorage.getItem('appStore')
       if (storedValue && !appStore) {
         console.log('[appStore DONE]', appStore)
