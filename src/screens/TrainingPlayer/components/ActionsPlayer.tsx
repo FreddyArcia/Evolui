@@ -26,7 +26,7 @@ export const ActionsPlayerCommands = ({ handleReset }: { handleReset: () => void
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTrainingState] = useAtom(trainingStateAtom)
 
-  useEffect(() => console.log('[isTraining]-> ', isTraining), [isTraining])
+  // useEffect(() => console.log('[isTraining]-> ', isTraining), [isTraining])
 
   const [restTime, setRestTime] = useState(0)
   const [isResting, setIsResting] = useState(false)

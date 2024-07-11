@@ -1,3 +1,3 @@
-import { ExerciseAlternativesScreen } from "@Evolui/screens/ExerciseAlternatives";
+import { ExerciseAlternativesScreen } from "@Evolui/screens";
 
 export default ExerciseAlternativesScreen

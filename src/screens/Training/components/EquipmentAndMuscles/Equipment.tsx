@@ -5,12 +5,11 @@ import { KeyboardAwareScrollView as KeyboardAwareScroll } from 'react-native-key
 import { EquipmentT, TrainingData } from '@Evolui/api/training/type'
 
 export const Equipment = (data: TrainingData) => {
-
   return (
     <Box>
       <KeyboardAwareScroll horizontal snapToAlignment="center" snapToOffsets={[132, 264, 396, 528]}>
         <Box style={{ gap: 32 }} width={'100%'} flexDirection="row" pb={16} px={20}>
-          {data?.equipments.map((equipment: EquipmentT, index: number) => {
+          {data?.equipments?.map((equipment: EquipmentT, index: number) => {
             const equipment_image = { uri: equipment.image } ?? testImg
             return (
               <Box key={equipment.id} style={{ gap: 8 }} width={100}>

@@ -7,29 +7,32 @@ import useTimer from '@Evolui/hooks/useTimer'
 import { useCallback } from 'react'
 import { router } from 'expo-router'
 
-
 export const CommandsPlayer = ({
   isPlay,
   handlePlayer,
   isResting,
-  handleReset
+  handleReset,
 }: {
   isPlay: boolean
   handlePlayer: (action: ActionsPlayer) => void
-  isResting: boolean,
+  isResting: boolean
   handleReset: () => void
 }) => {
   const { colorScheme } = useColorScheme()
   const navigateToAlternatives = useCallback(() => {
-    console.log('Entro')
     router.navigate({
       pathname: 'training/exercise-alternatives',
+    })
+  }, [])
+  const navigateToAdditionalInfo = useCallback(() => {
+    router.navigate({
+      pathname: 'training/exercise-aditional_info',
     })
   }, [])
   return (
     <Row justifyContent="space-between" alignItems="center" px={20} py={4}>
       <Column>
-        <Pressable  onPress={navigateToAlternatives} style={{ opacity: 0.7 }}>
+        <Pressable onPress={navigateToAlternatives} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}
@@ -100,7 +103,7 @@ export const CommandsPlayer = ({
         </Row>
       </Column>
       <Column>
-        <Pressable disabled={isResting} onPress={() => {}} style={{ opacity: 0.7 }}>
+        <Pressable disabled={isResting} onPress={navigateToAdditionalInfo} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}

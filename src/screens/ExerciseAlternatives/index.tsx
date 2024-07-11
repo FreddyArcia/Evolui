@@ -1,8 +1,5 @@
-import { useColorScheme } from '@Evolui/contexts'
-import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
+import React from 'react'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { useRouter } from 'expo-router'
-import React, { useContext, useState } from 'react'
 import { LandingHeader } from '@Evolui/components'
 import {
   Absolute,
@@ -15,62 +12,15 @@ import {
   shadows,
   switchColor,
 } from '@Evolui/design-system'
-import { useTrainingData } from '../TrainingPlayer/hook'
 import { ItemAccordionV2 } from '../Training/components/Accordion/ItemAccordionV2'
+import { useExerciseAlternatives } from './hooks/useExerciseAlternatives'
+import { useColorScheme } from '@Evolui/contexts'
 
 export const ExerciseAlternativesScreen = () => {
   const { colorScheme } = useColorScheme()
-  const { trainingData, setTrainingData } = useContext(TrainingContext)
-  const { itemActivated, trainingIds } = useTrainingData(trainingData)
-  const [activatedId, setActivatedId] = useState<number | null>(null)
-  const [exerciseIndex, roundIndex, stageIndex] = trainingIds
+  const { trainingData, itemActivated, activatedId, handleIsOpenId, handleSelected } =
+    useExerciseAlternatives()
 
-  const handleIsOpenId = (altId: number) => {
-    setActivatedId(altId)
-    console.log('\n[handleIsOpenId]', altId)
-  }
-  const { back } = useRouter()
-  const handleSelected = () => {
-    const trainingStages = trainingData.activeTraining?.training_stages!
-
-    const exercises = trainingStages.map((stage, sIdx) => {
-      if (sIdx !== stageIndex) return stage
-
-      const updatedRounds = stage.rounds.map((round, rIdx) => {
-        if (rIdx !== roundIndex) return round
-
-        const updatedExercises = round.exercises?.map((exercise, eIdx) => {
-          if (eIdx !== exerciseIndex) return exercise
-          const updatedAlternative = exercise.alternative.map((alternative) => {
-            if (alternative.id !== activatedId) {
-              return { ...alternative, is_selected: false }
-            }
-            return { ...alternative, is_selected: true }
-          })
-          return { ...exercise, alternative: updatedAlternative }
-        })
-
-        return { ...round, exercises: updatedExercises }
-      })
-
-      return { ...stage, rounds: updatedRounds }
-    })
-
-    console.log(
-      '\n[Exercises] ',
-      exercises[stageIndex].rounds[roundIndex].exercises![exerciseIndex].alternative.find(
-        (i) => i.is_selected
-      )?.title
-    )
-    setTrainingData({
-      ...trainingData,
-      activeTraining: {
-        ...trainingData.activeTraining,
-        training_stages: exercises,
-      },
-    })
-    back()
-  }
   return (
     <StandardView
       cta={

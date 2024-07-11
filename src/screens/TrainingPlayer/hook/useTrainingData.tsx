@@ -90,7 +90,7 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
         };
       }
     }
-    console.log("[itemdata] -> ", itemData);
+    // console.log("[itemdata] -> ", itemData);
     return itemData;
   };
   
