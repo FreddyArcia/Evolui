@@ -1,5 +1,5 @@
 type Alpha = 'transparent' | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90
-type CategoryColor = 'body' | 'btn'
+type CategoryColor = 'body' | 'btn' | 'tab'
 type BodySubCategoryColor = 'primary' | 'secondary' | 'contrast'
 type BtnSubCategoryColor = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link'
 type SubCategoryColor = BodySubCategoryColor | BtnSubCategoryColor
@@ -46,6 +46,14 @@ type Color =
   | 'btn_link_bg'
   | 'btn_link_text'
   | 'btn_link_border'
+
+  | 'tab_primary_bg'
+  | 'tab_primary_text'
+  | 'tab_primary_border'
+
+  | 'tab_secondary_bg'
+  | 'tab_secondary_text'
+  | 'tab_secondary_border'
 
 interface ModeColor {
   [Category: string]: {

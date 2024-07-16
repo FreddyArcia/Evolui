@@ -1,10 +1,12 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView } from '@Evolui/components'
-import { Absolute, Box, Spacer, switchColor } from '@Evolui/design-system'
+import { Absolute, Box, Spacer } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
-import { View, StyleSheet, StyleProp, ViewStyle, Dimensions } from 'react-native'
+import { View, Dimensions, KeyboardAvoidingView, Platform } from 'react-native'
 import { BottomBar } from '@Evolui/navigation/tabNavigator/components'
+import { styles } from './styles'
+import { StandardViewProps } from './type'
 
 export const StandardView = ({
   style,
@@ -12,19 +14,15 @@ export const StandardView = ({
   cta,
   topColor,
   hookTop,
-  wethBottomBar
-}: {
-  style?: StyleProp<ViewStyle>
-  children?: React.ReactNode
-  cta?: React.ReactNode
-  hookTop?: React.ReactNode
-  topColor?: Color
-  wethBottomBar?: boolean
-}) => {
-  const { height } = Dimensions.get('window');
+  wethBottomBar,
+  useFlatList = false,
+}: StandardViewProps) => {
+  const { height } = Dimensions.get('window')
   const { colorScheme } = useColorScheme()
-  const { top, bottom } = useSafeAreaInsets()
+  const { top } = useSafeAreaInsets()
   useScreenOptions({ title: 'Training', headerShown: false })
+
+  const content = <Box zIndex={1}>{children}</Box>
 
   return (
     <View style={[style, { minHeight: height * 0.94 }]}>
@@ -36,9 +34,16 @@ export const StandardView = ({
           {hookTop}
         </Absolute>
       )}
-      <KeyboardAwareScrollView>
-        <Box zIndex={1}>{children}</Box>
-      </KeyboardAwareScrollView>
+      {useFlatList ? (
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={{ flex: 1 }}
+        >
+          {content}
+        </KeyboardAvoidingView>
+      ) : (
+        <KeyboardAwareScrollView>{content}</KeyboardAwareScrollView>
+      )}
       <Box zIndex={3} style={styles(colorScheme, topColor).FloatingBtn} bottom={0}>
         {cta}
         {wethBottomBar && <BottomBar visible={true} />}
@@ -46,21 +51,3 @@ export const StandardView = ({
     </View>
   )
 }
-
-const styles = (colorScheme: 'light' | 'dark', topColor?: Color) =>
-  StyleSheet.create({
-    TrainingScreen: {
-      width: '100%',
-      position: 'absolute',
-      top: 0,
-      backgroundColor: switchColor(colorScheme, topColor ?? 'body_primary_bg'),
-      zIndex: 2,
-    },
-    FloatingBtn: {
-      position: 'absolute',
-      width: '100%',
-      justifyContent: 'center',
-      alignItems: 'center',
-      gap: 8,
-    },
-  })

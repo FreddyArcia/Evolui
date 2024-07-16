@@ -1,5 +1,5 @@
 const alphaChanel = {
-  'transparent': '00',
+  transparent: '00',
   '10': '1A',
   '20': '33',
   '30': '4D',
@@ -29,8 +29,8 @@ export const themeColors = {
     '500': '#C9C9C9',
     '600': '#D9D9D9',
     '700': '#E9E9E9',
-    '800': '#F2F2F2',
-    '900': '#F7F7F7', // Card n1 
+    '800': '#FCFCFC',
+    '900': '#F7F7F7', // Card n1
     blue: {
       '0': '#020304',
       '10': '#121314',
@@ -69,7 +69,7 @@ export const lightModeColors: ModeColor = {
       text: themeColors.gray[900],
       icon: themeColors.gray[900],
       border: themeColors.gray[300],
-    }
+    },
   },
   btn: {
     primary: {
@@ -98,6 +98,18 @@ export const lightModeColors: ModeColor = {
       border: themeColors.transparent,
     },
   },
+  tab: {
+    primary: {
+      bg: themeColors.white,
+      text: themeColors.gray[700],
+      border: themeColors.white,
+    },
+    secondary: {
+      bg: themeColors.gray[700],
+      text: themeColors.gray[700],
+      border: themeColors.gray[700],
+    },
+  },
 }
 
 export const darkModeColors: ModeColor = {
@@ -123,7 +135,7 @@ export const darkModeColors: ModeColor = {
       text: themeColors.gray[300],
       icon: themeColors.gray[300],
       border: themeColors.gray[600],
-    }
+    },
   },
   btn: {
     primary: { bg: themeColors.white, text: themeColors.gray[300], border: themeColors.white },
@@ -139,6 +151,18 @@ export const darkModeColors: ModeColor = {
       border: themeColors.transparent,
     },
     link: { bg: themeColors.transparent, text: themeColors.white, border: themeColors.transparent },
+  },
+  tab: {
+    primary: {
+      bg: themeColors.black,
+      text: themeColors.white,
+      border: themeColors.black,
+    },
+    secondary: {
+      bg: themeColors.gray[30],
+      text: themeColors.white,
+      border: themeColors.gray[30],
+    },
   },
 }
 
