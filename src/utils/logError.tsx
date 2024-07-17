@@ -30,7 +30,7 @@ export const logErrorToFirestore = async (errorDescription: string, errorInfo: a
     //   },
     // });
     
-    console.log('Error logged to Firestore:', errorData);
+    console.info('Error logged to Firestore:', errorData.errorDescription);
   } catch (logError) {
     console.error('Failed to log error to Firestore:', logError, errorDescription);
 

@@ -44,7 +44,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
       justifyContent: 'center',
     },
     card: {
-      paddingVertical: 16,
+      paddingVertical: 8,
       minHeight: 50,
       width: '100%',
       backgroundColor: switchColor(colorScheme, 'body_primary_bg'),

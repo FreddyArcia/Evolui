@@ -1,8 +1,9 @@
-import { RectButton } from 'react-native-gesture-handler'
-import { useColorScheme } from '@Evolui/contexts'
-import { Text } from '@Evolui/design-system'
-import { styles } from './styles'
-import { ButtonAtomProps } from './type'
+import React, { ReactNode } from 'react';
+import { RectButton } from 'react-native-gesture-handler';
+import { useColorScheme } from '@Evolui/contexts';
+import { Text } from '@Evolui/design-system';
+import { styles } from './styles';
+import { ButtonAtomProps } from './type';
 
 export const ButtonAtom = ({
   style,
@@ -11,7 +12,24 @@ export const ButtonAtom = ({
   onPress,
   onLongPressCallBack,
 }: ButtonAtomProps) => {
-  const { colorScheme } = useColorScheme()
+  const { colorScheme } = useColorScheme();
+
+  const renderChildren = (child: ReactNode | string) => {
+    if (typeof child === 'string') {
+      return (
+        <Text.BodyBold
+          style={[
+            styles(colorScheme)[variant ?? 'primary'],
+            styles(colorScheme).text,
+          ]}
+        >
+          {child}
+        </Text.BodyBold>
+      );
+    }
+    return child;
+  };
+
   return (
     <RectButton
       style={[
@@ -22,9 +40,7 @@ export const ButtonAtom = ({
       onPress={onPress}
       onLongPress={onLongPressCallBack}
     >
-      <Text.BodyBold style={[styles(colorScheme)[variant ?? 'primary'], styles(colorScheme).text]}>
-        {children}
-      </Text.BodyBold>
+      {renderChildren(children)}
     </RectButton>
-  )
-}
+  );
+};

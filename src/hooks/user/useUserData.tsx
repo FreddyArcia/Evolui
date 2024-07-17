@@ -11,7 +11,7 @@ function useUserData() {
   // Cargar datos desde Firestore
   const { firestoreData, loading, error } = useFirestoreData(
     'document',
-    `users/${appStore?.user?.uid}`
+    `users/${appStore?.user?.user_uuid}`
   )
   useEffect(() => {
     const loadState = async () => {

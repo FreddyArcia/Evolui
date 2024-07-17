@@ -1,20 +1,11 @@
 import React from 'react'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
-import {
-  Absolute,
-  Box,
-  Button,
-  GradientBox,
-  Spacer,
-  Text,
-  addAlphaToColor,
-  shadows,
-  switchColor,
-} from '@Evolui/design-system'
-import { ItemAccordionV2 } from '../Training/components/Accordion/ItemAccordionV2'
+import { Box, Spacer, Text, addAlphaToColor, shadows, switchColor } from '@Evolui/design-system'
+import { ItemAccordion2Actions } from '../Training/components/Accordion/ItemAccordion2Actions'
 import { useExerciseAlternatives } from './hooks/useExerciseAlternatives'
 import { useColorScheme } from '@Evolui/contexts'
+import { Cta } from './components/cta'
 
 export const ExerciseAlternativesScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -23,28 +14,7 @@ export const ExerciseAlternativesScreen = () => {
 
   return (
     <StandardView
-      cta={
-        <Box width={'100%'}>
-          {activatedId && (
-            <Box width={'100%'} px={20} mb={8} zIndex={1}>
-              <Button.Primary onPress={handleSelected} style={{ width: '100%' }}>
-                Guardar
-              </Button.Primary>
-            </Box>
-          )}
-          <Absolute zIndex={0} bottom={-24} left={0} height={'120%'} width={'100%'}>
-            <GradientBox
-              height={'100%'}
-              width={'100%'}
-              colors={[
-                addAlphaToColor(switchColor(colorScheme, 'body_primary_bg'), 'transparent'),
-                addAlphaToColor(switchColor(colorScheme, 'body_primary_bg'), 90),
-                addAlphaToColor(switchColor(colorScheme, 'body_primary_bg')),
-              ]}
-            />
-          </Absolute>
-        </Box>
-      }
+      cta={<Cta handleSelected={handleSelected} activatedId={activatedId} />}
       topColor="body_secondary_bg"
     >
       <Box
@@ -68,8 +38,15 @@ export const ExerciseAlternativesScreen = () => {
             {...shadows['1']}
           >
             {itemActivated.exercise?.alternative.map((item) => {
+              const round = itemActivated.round
               return (
-                <ItemAccordionV2 key={item.id} alternative={item} onCallBack={handleIsOpenId} />
+                <ItemAccordion2Actions
+                  key={item.id}
+                  alternative={item}
+                  onCallBack={handleIsOpenId}
+                  round={round!}
+                  activatedId={activatedId!}
+                />
               )
             })}
           </Box>

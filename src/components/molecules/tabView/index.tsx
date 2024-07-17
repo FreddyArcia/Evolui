@@ -17,7 +17,7 @@ interface TabViewMoleculeProps {
 export const TabViewMolecule = ({ data, step, setStep }: TabViewMoleculeProps) => {
   return (
     <View style={{ gap: 24 }}>
-      <Box px={24}>
+      <Box px={20}>
         <TabViewHeader step={step} setStep={setStep} data={data} />
       </Box>
       <Box>

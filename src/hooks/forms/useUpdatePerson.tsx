@@ -39,25 +39,28 @@ export const useUpdatePerson = (userId: string) => {
     setAppStore({
       ...appStore,
       user: {
-        uid: appStore?.user?.uid,
+        user_uuid: appStore?.user?.user_uuid!,
         email: appStore?.user?.email,
-        person: { ...data, uid: appStore?.user?.uid! },
+        is_signed_in: true,
+        person: { ...data},
       },
     })
 
     navigateToEditProfile()
   }
+
   const onSubmit = async (data: UpdatePerson) => {
     const user_data = {
       first_name: data.first_name,
       last_name: data.last_name,
+      user_id: appStore?.user?.user_uuid,
     }
-    console.log('\n[Antes de hacer Update]', user_data, user?.email)
+    console.log('[PREV] [updatePerson]', user_data, user?.email, appStore, isConnected)
     if (!isConnected) {
-      updatePerson(user_data, appStore?.user?.uid!)
+      updatePerson(user_data, appStore?.user?.user_uuid!)
       handleAppstore(data)
     } else {
-      updatePerson(user_data, appStore?.user?.uid!).then((response) => {
+      updatePerson(user_data, appStore?.user?.user_uuid!).then((response) => {
         if (response) {
           handleAppstore(data)
         }

@@ -1,10 +1,10 @@
 import { SwipeableCard } from '@Evolui/components/atoms/swipeableCard'
-import { Box, Text } from '@Evolui/design-system'
-import { useState } from 'react'
+import { Box, Input, Text } from '@Evolui/design-system'
+import { useEffect, useState } from 'react'
 import { Dimensions, FlatList, SafeAreaView } from 'react-native'
 import { SETS } from '../testData'
 import { TableRowStructure } from './tableRowStructure'
-
+import { useExerciseHistory } from '../hooks/useExerciseHistory'
 
 export const RegisterModule = () => {
   const { height } = Dimensions.get('window')
@@ -18,9 +18,14 @@ export const RegisterModule = () => {
   const handleRightAction = (id: string) => {
     alert('Delete this item?')
   }
+  const { setsData } = useExerciseHistory()
+
+  useEffect(()=>{
+    console.log(setsData)
+  },[setsData])
   return (
     <Box
-      style={{ height: (SETS.length + 1) * 50, maxHeight: height - 260, minHeight: 120, gap: 16 }}
+      style={{ height: (setsData.length + 1) * 60, maxHeight: height - 260, minHeight: 120, gap: 16 }}
     >
       <TableRowStructure
         columnsData={[
@@ -31,7 +36,7 @@ export const RegisterModule = () => {
       />
       <SafeAreaView style={{ flex: 1 }}>
         <FlatList
-          data={SETS}
+          data={setsData}
           onResponderMove={() => {
             handleCloseCard(openCard!)
           }}
@@ -46,8 +51,27 @@ export const RegisterModule = () => {
               <TableRowStructure
                 columnsData={[
                   <Text.Body>{index + 1}</Text.Body>,
-                  <Text.Body>{item.size} kg</Text.Body>,
-                  <Text.Body>{item.repit}</Text.Body>,
+                  <Box
+                    style={{ display: 'flex', alignItems: 'center', flexDirection: 'row', gap: 8 }}
+                  >
+                    <Input
+                      type="text"
+                      fontSize="sm"
+                      textAlign="center"
+                      placeholder="00"
+                      defaultValue={item.size ? String(item.size) : undefined}
+                      style={{ maxWidth: 40, height: 30, flex: 1 }}
+                    />
+                    <Text.Body>kg</Text.Body>
+                  </Box>,
+                  <Input
+                    type="text"
+                    fontSize="sm"
+                    textAlign="center"
+                    placeholder="00"
+                    defaultValue={item.repit ? String(item.repit) : undefined}
+                    style={{ maxWidth: 40, height: 30, flex: 1 }}
+                  />,
                 ]}
               />
             </SwipeableCard>
@@ -57,4 +81,3 @@ export const RegisterModule = () => {
     </Box>
   )
 }
-

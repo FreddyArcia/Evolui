@@ -20,8 +20,15 @@ export const Cta = () => {
   return (
     <Box width={'100%'}>
       <Box width={'100%'} px={20} mb={0} zIndex={1}>
-        <ButtonAtom onPress={handleIsOpenId} style={{ width: '100%' }} variant="secondary">
-          <Icon name="add-fill" size={25} /> Adicionar set
+        <ButtonAtom
+          onPress={handleIsOpenId}
+          style={{ width: '100%', alignItems: 'center' }}
+          variant="secondary"
+        >
+          <Box flexDirection='row' style={{gap: 8}}>
+            <Icon style={{ margin: 0, padding: 0 }} name="add-fill" size={25} />
+            <Text.Body>Adicionar set </Text.Body>
+          </Box>
         </ButtonAtom>
       </Box>
       <Absolute zIndex={0} bottom={-24} left={0} height={'120%'} width={'100%'}>

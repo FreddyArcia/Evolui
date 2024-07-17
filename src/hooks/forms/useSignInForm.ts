@@ -50,7 +50,7 @@ export const useSignInForm = () => {
         ...appStore,
         user: {
           is_signed_in: true,
-          uid: user.uid,
+          user_uuid: user.uid,
           email: data.email,
           person: { ...personData, uid: user.uid },
         },

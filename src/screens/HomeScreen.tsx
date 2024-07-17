@@ -43,7 +43,7 @@ export const HomeScreen = () => {
   }, []);
 
   useEffect(()=>{
-    if (!appStore?.user?.uid && isAppReady) {
+    if (!appStore?.user?.user_uuid && isAppReady) {
       navigateToSignIn()
     }
   },[appStore, isAppReady])

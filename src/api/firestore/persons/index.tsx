@@ -5,9 +5,9 @@ import { notify } from 'react-native-notificated'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 // Crear una persona
-export const createPerson = async (personData: Person, userUid: string): Promise<boolean> => {
+export const createPerson = async (personData: Person, user_uuid: string): Promise<boolean> => {
   try {
-    const docRef = doc(firestore, 'persons', userUid)
+    const docRef = doc(firestore, 'persons', user_uuid)
     await setDoc(docRef, personData)
 
     notify('success', {
@@ -35,9 +35,9 @@ export const createPerson = async (personData: Person, userUid: string): Promise
 }
 
 // Leer los datos de una persona
-export const getPerson = async (userUid: string): Promise<Person | null> => {
+export const getPerson = async (user_uuid: string): Promise<Person | null> => {
   try {
-    const docRef = doc(firestore, 'persons', userUid)
+    const docRef = doc(firestore, 'persons', user_uuid)
     const docSnap = await getDoc(docRef)
     if (docSnap.exists()) {
       return docSnap.data() as Person
@@ -54,10 +54,10 @@ export const getPerson = async (userUid: string): Promise<Person | null> => {
 // Actualizar datos de una persona
 export const updatePerson = async (
   updateData: UpdatePersonData,
-  userUid: string
+  user_uuid: string
 ): Promise<boolean> => {
   try {
-    const docRef = doc(firestore, 'persons', userUid)
+    const docRef = doc(firestore, 'persons', user_uuid)
     await updateDoc(docRef, updateData)
 
     notify('success', {
@@ -71,7 +71,7 @@ export const updatePerson = async (
     return true
   } catch (error) {
     logErrorToFirestore('[updatePerson]', error)
-    console.error('Error updating person:', error)
+    console.error('[Error] [updatePerson]', error)
 
     notify('info', {
       params: {
@@ -85,10 +85,10 @@ export const updatePerson = async (
 }
 
 // Borrar una persona
-export const deletePerson = async (userUid: string): Promise<boolean> => {
+export const deletePerson = async (user_uuid: string): Promise<boolean> => {
   try {
     // Aquí debería implementarse la validación de permisos
-    const docRef = doc(firestore, 'persons', userUid)
+    const docRef = doc(firestore, 'persons', user_uuid)
     await deleteDoc(docRef)
     return true
   } catch (error) {

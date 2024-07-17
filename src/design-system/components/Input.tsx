@@ -55,7 +55,7 @@ const layoutPropsKeys = [
 const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
   const { colors, fontSizes, fontWeights, fonts, lineHeights } = useTheme()
 
-  const fontSize = fontSizes[props.fontSize ?? 'xs']
+  const fontSize = fontSizes[props.fontSize ?? 'sm']
   const fontWeight = fontWeights[props.fontWeight ?? 'normal']
   const fontFamily = fonts[props.fontFamily ?? 'regular']
 
@@ -168,10 +168,6 @@ export const Input = forwardRef<TextInput, InputProps>(
     ref
   ) => {
     const { colorScheme } = useColorScheme()
-    const {
-      colors,
-      shadows: { inputShadow },
-    } = useTheme()
 
     const [isFocused, setIsFocused] = useState(false)
     const _inputRef = useRef<TextInput>(null)
@@ -241,7 +237,8 @@ export const Input = forwardRef<TextInput, InputProps>(
           fontSize="xs"
           fontWeight="bold"
           height="100%"
-          placeholder="Enter your email"
+          placeholderTextColor={addAlphaToColor(switchColor(colorScheme, 'body_primary_text'), 30)}
+          color={switchColor(colorScheme, 'body_primary_text')}
           px={3}
           py={2}
           secureTextEntry={securePassword}

@@ -64,7 +64,8 @@ export interface AlternativeTraining {
   type: AlternativeType
   is_selected: boolean
   time_by_sets?: number
-  repeats_by_sets?: string
+  repeats_by_sets?: number
+  info?: string
   resource?: TrainingResource
   
   records?: TrainingRecords[]

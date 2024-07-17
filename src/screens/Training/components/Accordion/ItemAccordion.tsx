@@ -3,7 +3,7 @@ import { testImg } from '@Evolui/constants'
 import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
 import { ItemOpenInt } from '../TrainingList'
 
@@ -28,6 +28,7 @@ export const ItemAccordion = ({
     },
     [exercise.alternative]
   )
+  const [isOpen, setIsOpen] = useState(false)
 
   if (!alternativeSelected) {
     return
@@ -46,9 +47,11 @@ export const ItemAccordion = ({
           round={round}
           onCallBack={() => {
             onCallBack(exerciseId, round.id, category)
+            setIsOpen(!isOpen)
           }}
           needArrowIcon
           exercise={exercise}
+          isActiveIcon={isOpen}
         />
       </Box>
 

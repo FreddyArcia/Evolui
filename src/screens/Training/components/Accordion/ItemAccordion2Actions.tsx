@@ -3,16 +3,18 @@ import { testImg } from '@Evolui/constants'
 import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { useState } from 'react'
-import { AlternativeTraining } from '@Evolui/api/training/type'
+import { AlternativeTraining, RoundTraining } from '@Evolui/api/training/type'
+import { ItemList2Actions } from '@Evolui/components/atoms/ItemList2Actions'
 
-import { ItemListV2 } from '@Evolui/components/atoms/ItemListV2'
-import { useColorScheme } from '@Evolui/contexts'
-
-export const ItemAccordionV2 = ({
+export const ItemAccordion2Actions = ({
   alternative,
   onCallBack,
+  round,
+  activatedId
 }: {
   alternative: AlternativeTraining
+  activatedId: number
+  round: RoundTraining
   onCallBack: (id: number) => void
 }) => {
   const [itemOpen, setItemOpen] = useState(false)
@@ -31,12 +33,17 @@ export const ItemAccordionV2 = ({
         justifyContent="space-between"
         width={'100%'}
       >
-        <ItemListV2
-          onCallBack={() => {
+        <ItemList2Actions
+          round={round}
+          onOpenAction={() => {
             setItemOpen(!itemOpen)
+          }}
+          onCallBack={() => {
             onCallBack(alternative.id)
           }}
           alternative={alternative}
+          isActiveItem={activatedId === alternative.id}
+          isActiveIcon={itemOpen}
         />
       </Box>
 

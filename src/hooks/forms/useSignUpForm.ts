@@ -38,22 +38,23 @@ export const useSignUpForm = () => {
     defaultValues,
   })
   const onSubmit = async (data: AuthRegisterLoginDto) => {
-    console.log('[Data por enviar]', data)
     if (data.email && data.password) {
       createUserWithEmailAndPassword(auth, data.email, data.password).then((responseUser) => {
         console.log('[createUserWithEmailAndPassword]', data, responseUser)
         const user_data = {
-          uid: responseUser.user.uid,
           ...data,
         }
+        console.log('[PREV] [onSubmit]', user_data)
         createPerson(user_data, responseUser.user.uid).then((response) => {
           if (response) {
+            console.log('[response] [onSubmit]', response)
             setAppStore({
               ...appStore,
               user: {
-                uid: responseUser.user.uid,
+                user_uuid: responseUser.user.uid,
                 email: responseUser.user.email!,
-                person: { ...data, uid: responseUser.user.uid },
+                is_signed_in: true,
+                person: { ...data, },
               },
             })
           }

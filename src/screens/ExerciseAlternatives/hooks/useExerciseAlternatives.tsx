@@ -1,7 +1,6 @@
 import { useContext, useState } from 'react'
 import { useRouter } from 'expo-router'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
-import { addAlphaToColor } from '@Evolui/design-system'
 import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
 
 export const useExerciseAlternatives = () => {

@@ -4,7 +4,7 @@ import { atom } from 'jotai';
 
 interface User {
   is_signed_in: boolean;
-  uid?: string;
+  user_uuid: string;
   email?: string;
   person: Person;
 }
@@ -16,7 +16,7 @@ interface Settings {
 }
 
 export interface AppStore {
-  user?: User | null;
+  user: User | null;
   settings?: Settings;
   local_training?: TrainingData[]
 }

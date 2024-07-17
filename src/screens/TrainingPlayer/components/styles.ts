@@ -22,7 +22,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
       gap: 4,
       overflow: 'hidden',
       borderRadius: 12,
-      borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 10),
+      borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 30),
       backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
       borderWidth: 1,
     },
