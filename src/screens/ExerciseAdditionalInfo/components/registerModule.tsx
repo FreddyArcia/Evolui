@@ -1,7 +1,7 @@
 import { SwipeableCard } from '@Evolui/components/atoms/swipeableCard'
 import { Absolute, Box, Text } from '@Evolui/design-system'
 import { useEffect, useState } from 'react'
-import { Alert, Dimensions, FlatList, SafeAreaView, View } from 'react-native'
+import { Alert, Dimensions, SafeAreaView, View } from 'react-native'
 import { TableRowStructure } from './tableRowStructure'
 import { useExerciseHistory } from '../hooks/useExerciseHistory'
 import { RecordData, SetsData } from '@Evolui/api/firestore/records/type'
@@ -10,6 +10,7 @@ import { useAtom } from 'jotai'
 import uuid from 'react-native-uuid'
 import { FlatListItem } from './flatListItem'
 import { Cta } from './Cta'
+import { FlashList } from '@shopify/flash-list'
 
 export const RegisterModule = () => {
   const { height } = Dimensions.get('window')
@@ -90,7 +91,7 @@ export const RegisterModule = () => {
         style={{
           height: (setsData.sets.length + 1) * 60,
           flex: 1,
-          maxHeight: height - 240,
+          maxHeight: height - 310,
           gap: 16,
         }}
       >
@@ -102,8 +103,9 @@ export const RegisterModule = () => {
           ]}
         />
         <SafeAreaView style={{ flex: 1 }}>
-          <FlatList
+          <FlashList
             data={setsData.sets}
+            estimatedItemSize={60}
             onResponderMove={handleCloseCard}
             keyExtractor={(item) => item.id}
             renderItem={({ item, index }) => (
