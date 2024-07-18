@@ -101,7 +101,7 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
     [training_stages, trainingIds]
   );
 
-
+  const actualStage = training_stages[trainingIds[2]]
 
   return {
     training_stages,
@@ -111,7 +111,8 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
     itemActivated,
     totalExercises,
     completedExercises,
-    trainingIds
+    trainingIds,
+    actualStage
   }
 }
 

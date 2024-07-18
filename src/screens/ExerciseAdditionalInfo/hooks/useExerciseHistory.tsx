@@ -1,87 +1,114 @@
-import { useContext, useState } from 'react'
+import { useContext, useState, useCallback, useMemo } from 'react'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
-import { HistoryModule, RegisterModule } from '../components'
+import { getRecordById, getRecords, updateRecord } from '@Evolui/api/firestore/records'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { useAtom } from 'jotai'
+import { RecordData, SetsData } from '@Evolui/api/firestore/records/type'
+import uuid from 'react-native-uuid'
 
 export const useExerciseHistory = () => {
-  const { trainingData, setTrainingData } = useContext(TrainingContext)
-  const { itemActivated, trainingIds } = useTrainingData(trainingData)
-  const [activatedId, setActivatedId] = useState<number | null>(null)
-  const [exerciseIndex, roundIndex, stageIndex] = trainingIds
-  const { activeTraining } = trainingData
+  const { trainingData } = useContext(TrainingContext)
+  const { itemActivated, actualStage } = useTrainingData(trainingData)
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { generalData } = trainingData
+  const [isLoading, setIsLoading] = useState(true)
 
-  const handleIsOpenId = (altId: number) => {
-    setActivatedId(altId)
-    console.log('\n[handleIsOpenId]', altId)
+  const IDs_collections = {
+    training_id: String(generalData?.id),
+    stage_id: String(actualStage.id),
+    round_id: String(itemActivated.round?.id),
+    exercise_id: String(itemActivated.exercise?.id),
+    alternative_id: String(itemActivated.exercise?.alternative.find((i) => i.is_selected)?.id),
   }
+  const { training_id, stage_id, round_id, exercise_id, alternative_id } = IDs_collections
+  const setsDataLS = useMemo(
+    () =>
+      Array.from({ length: itemActivated.round?.sets ?? 1 }, (_, index) => ({
+        id: String(uuid.v4()),
+        size: 0,
+        repit: itemActivated.exercise?.alternative.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
+      })),
+    [itemActivated]
+  )
 
-  const handleSelected = () => {
-    const trainingStages = activeTraining?.training_stages!
 
-    const exercises = trainingStages.map((stage, sIdx) => {
-      if (sIdx !== stageIndex) return stage
 
-      const updatedRounds = stage.rounds.map((round, rIdx) => {
-        if (rIdx !== roundIndex) return round
+  const fetchExerciseHistory = useCallback(async (): Promise<RecordData[] | null> => {
+    if (!appStore?.user?.user_uuid) return null
 
-        const updatedExercises = round.exercises?.map((exercise, eIdx) => {
-          if (eIdx !== exerciseIndex) return exercise
-          const updatedAlternative = exercise.alternative.map((alternative) => {
-            if (alternative.id !== activatedId) {
-              return { ...alternative, is_selected: false }
-            }
-            return { ...alternative, is_selected: true }
-          })
-          return { ...exercise, alternative: updatedAlternative }
-        })
+    try {
+      const getResponse = await getRecords(appStore.user.user_uuid)
+      console.log('[response] [getRecords] [fetchExerciseHistory]', getResponse)
 
-        return { ...round, exercises: updatedExercises }
+      const exerciseHistory = getResponse?.filter(
+        (record) =>
+          record.training_id === training_id &&
+          record.stage_id === stage_id &&
+          record.round_id === round_id &&
+          record.exercise_id === exercise_id &&
+          record.alternative_id === alternative_id
+      )
+
+      return exerciseHistory || null
+    } catch (error) {
+      console.error('[fetchExerciseHistory] Error:', error)
+      return null
+    }
+  }, [appStore?.user?.user_uuid, itemActivated, generalData, actualStage])
+
+  const fetchCurrentSets = useCallback(async (): Promise<RecordData | null> => {
+    if (!appStore?.user?.user_uuid) return null
+
+    try {
+      const getResponse = await getRecords(appStore.user.user_uuid)
+      console.log('[response] [getRecords] [fetchCurrentSets]', getResponse)
+      const today = new Date().toISOString().split('T')[0] // Obtener fecha actual en formato YYYY-MM-DD
+      const currentSetRecord = getResponse?.find((record) => {
+        return (
+          record.date === today &&
+          record.training_id === training_id &&
+          record.stage_id === stage_id &&
+          record.round_id === round_id &&
+          record.exercise_id === exercise_id &&
+          record.alternative_id === alternative_id
+        )
       })
 
-      return { ...stage, rounds: updatedRounds }
-    })
+      return currentSetRecord || null
+    } catch (error) {
+      console.error('[fetchCurrentSets] Error:', error)
+      return null
+    }
+  }, [appStore?.user?.user_uuid, itemActivated, generalData, actualStage])
 
-    console.log(
-      '\n[Exercises] ',
-      exercises[stageIndex].rounds[roundIndex].exercises![exerciseIndex].alternative.find(
-        (i) => i.is_selected
-      )?.title
-    )
+  const handleUpdateRecord = useCallback(
+    async (
+      user_uuid: string,
+      record_id: string,
+      updatedSets: Array<SetsData>
+    ): Promise<RecordData | null> => {
+      const updateData = { sets: updatedSets }
+      const success = await updateRecord(user_uuid, record_id, updateData)
 
-    setTrainingData({
-      ...trainingData,
-      activeTraining: {
-        ...activeTraining,
-        training_stages: exercises,
-      },
-    })
-  }
-
-  const tabViewData = [
-    {
-      title: 'Registo',
-      content: <RegisterModule />,
+      if (success) {
+        const updatedRecord = await getRecordById(user_uuid, record_id)
+        return updatedRecord
+      } else {
+        return null
+      }
     },
-    {
-      title: 'Histórico',
-      content: <HistoryModule />,
-    },
-  ]
-  
-  const alternativeActive = itemActivated.exercise?.alternative.find((i) => i.is_selected)
-  const setsData = Array.from({ length: itemActivated.round?.sets ?? 1 }, (_, index) => ({
-    id: String(index + 1),
-    size: 0,
-    repit: alternativeActive?.repeats_by_sets ?? 0,
-  }))
+    []
+  )
 
   return {
-    tabViewData,
-    setsData,
     trainingData,
+    fetchExerciseHistory,
+    fetchCurrentSets,
+    handleUpdateRecord,
+    IDs_collections,
     itemActivated,
-    activatedId,
-    handleIsOpenId,
-    handleSelected,
+    isLoading,
+    setsDataLS,
   }
 }

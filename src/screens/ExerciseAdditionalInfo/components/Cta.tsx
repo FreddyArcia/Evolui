@@ -11,7 +11,7 @@ import {
 } from '@Evolui/design-system'
 import { useRouter } from 'expo-router'
 
-export const Cta = () => {
+export const Cta = ({handleAddItem}:{handleAddItem: () => void}) => {
   const { colorScheme } = useColorScheme()
   const { back } = useRouter()
   const handleIsOpenId = () => {
@@ -21,8 +21,15 @@ export const Cta = () => {
     <Box width={'100%'}>
       <Box width={'100%'} px={20} mb={0} zIndex={1}>
         <ButtonAtom
-          onPress={handleIsOpenId}
-          style={{ width: '100%', alignItems: 'center' }}
+          onPress={handleAddItem}
+          style={{
+            width: '100%',
+            alignItems: 'center',
+            borderRadius: 12,
+            maxWidth: 200,
+            margin: 'auto',
+            backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+          }}
           variant="secondary"
         >
           <Box flexDirection='row' style={{gap: 8}}>

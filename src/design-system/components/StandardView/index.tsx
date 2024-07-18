@@ -25,7 +25,7 @@ export const StandardView = ({
   const content = <Box zIndex={1}>{children}</Box>
 
   return (
-    <View style={[style, { minHeight: height * 0.94 }]}>
+    <View style={[style, { minHeight: height * 0.90 }]}>
       <Box zIndex={3} style={styles(colorScheme, topColor).TrainingScreen}>
         <Spacer y={top} />
       </Box>

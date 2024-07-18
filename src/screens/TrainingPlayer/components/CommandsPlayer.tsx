@@ -2,8 +2,6 @@ import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
 import { ActionsPlayer } from '../type'
 
-import useTimer from '@Evolui/hooks/useTimer'
-
 import { useCallback } from 'react'
 import { router } from 'expo-router'
 

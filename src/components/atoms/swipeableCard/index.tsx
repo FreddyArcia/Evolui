@@ -74,7 +74,7 @@ export const SwipeableCard = ({
         if (offset.value < -1) {
           offset.value = withSpring(-SIZE, options)
           isOpen.value = true
-          if(onClose)runOnJS(onClose)()
+          if (onClose) runOnJS(onClose)()
         } else {
           offset.value = withSpring(0, options)
         }
