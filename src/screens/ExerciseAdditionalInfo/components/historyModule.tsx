@@ -18,8 +18,10 @@ export const HistoryModule = () => {
       const response = await fetchExerciseHistory()
       setHistory(response)
     }
-
-    loadHistory()
+    
+    if (!history) {
+      loadHistory()
+    }
   }, [history])
 
   if (!history) {

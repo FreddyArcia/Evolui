@@ -32,8 +32,6 @@ export const useExerciseHistory = () => {
     [itemActivated]
   )
 
-
-
   const fetchExerciseHistory = useCallback(async (): Promise<RecordData[] | null> => {
     if (!appStore?.user?.user_uuid) return null
 
@@ -62,8 +60,7 @@ export const useExerciseHistory = () => {
 
     try {
       const getResponse = await getRecords(appStore.user.user_uuid)
-      console.log('[response] [getRecords] [fetchCurrentSets]', getResponse)
-      const today = new Date().toISOString().split('T')[0] // Obtener fecha actual en formato YYYY-MM-DD
+      const today = new Date().toISOString().split('T')[0]
       const currentSetRecord = getResponse?.find((record) => {
         return (
           record.date === today &&
@@ -75,6 +72,7 @@ export const useExerciseHistory = () => {
         )
       })
 
+      console.log('[response] [getRecords] [fetchCurrentSets]', currentSetRecord)
       return currentSetRecord || null
     } catch (error) {
       console.error('[fetchCurrentSets] Error:', error)

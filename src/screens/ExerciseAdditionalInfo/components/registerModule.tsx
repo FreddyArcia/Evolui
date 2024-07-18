@@ -50,35 +50,37 @@ export const RegisterModule = () => {
   }
 
   const handleAddItem = () => {
-    if (!setsData || !appStore?.user?.user_uuid) return
+    if (!setsData || !appStore?.user?.user_uuid) return;
     const newSet: SetsData = {
       id: String(uuid.v4()),
       size: 0,
       repit: itemActivated.exercise?.alternative.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
-    }
-    setSetsData({ ...setsData, sets: [...setsData.sets, newSet] })
-    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, [...setsData?.sets!, newSet])
+    };
+    const updatedSets = [...setsData.sets, newSet];
+    setSetsData({ ...setsData, sets: updatedSets });
+    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, updatedSets);
   }
 
   const handleUpdateItem = (data: SetsData) => {
-    if (!data || !appStore?.user?.user_uuid) return
-    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, [...setsData?.sets!, data]).then(
-      (response) => {
-        if (response) {
-          setSetsData(response)
-        }
-      }
-    )
+    if (!data || !setsData || !appStore?.user?.user_uuid) return;
+    const index = setsData.sets.findIndex(set => set.id === data.id);
+    if (index === -1) return;
+    
+    const updatedSets = setsData.sets.map((set, i) => (i === index ? data : set));
+    setSetsData({ ...setsData, sets: updatedSets });
+    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, updatedSets);
   }
+  
 
   useEffect(() => {
     const loadHistory = async () => {
       const response = await fetchCurrentSets()
       setSetsData(response)
     }
-
-    loadHistory()
-  }, [])
+    if (!setsData) {
+      loadHistory()
+    }
+  }, [setsData])
 
   if (!setsData) {
     return

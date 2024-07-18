@@ -80,7 +80,7 @@ export const updateRecord = async (
   record_id: string,
   updateData: Partial<RecordData>
 ): Promise<boolean> => {
-  const slug = `${document}/${user_uuid}/${collectionName}/${record_id}/program/idprogram`
+  const slug = `${document}/${user_uuid}/${collectionName}/${record_id}`
   try {
     const docRef = doc(firestore, slug)
     await updateDoc(docRef, updateData)
