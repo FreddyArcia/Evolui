@@ -14,8 +14,7 @@ import { Cta } from './Cta'
 export const RegisterModule = () => {
   const { height } = Dimensions.get('window')
   const [openCard, setOpenCard] = useState<string | null>(null)
-  const { fetchCurrentSets, handleUpdateRecord, itemActivated, setsDataLS, IDs_collections } =
-    useExerciseHistory()
+  const { fetchCurrentSets, handleUpdateRecord, itemActivated } = useExerciseHistory()
   const [setsData, setSetsData] = useState<RecordData | null>(null)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
 
@@ -50,27 +49,26 @@ export const RegisterModule = () => {
   }
 
   const handleAddItem = () => {
-    if (!setsData || !appStore?.user?.user_uuid) return;
+    if (!setsData || !appStore?.user?.user_uuid) return
     const newSet: SetsData = {
       id: String(uuid.v4()),
       size: 0,
       repit: itemActivated.exercise?.alternative.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
-    };
-    const updatedSets = [...setsData.sets, newSet];
-    setSetsData({ ...setsData, sets: updatedSets });
-    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, updatedSets);
+    }
+    const updatedSets = [...setsData.sets, newSet]
+    setSetsData({ ...setsData, sets: updatedSets })
+    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, updatedSets)
   }
 
   const handleUpdateItem = (data: SetsData) => {
-    if (!data || !setsData || !appStore?.user?.user_uuid) return;
-    const index = setsData.sets.findIndex(set => set.id === data.id);
-    if (index === -1) return;
-    
-    const updatedSets = setsData.sets.map((set, i) => (i === index ? data : set));
-    setSetsData({ ...setsData, sets: updatedSets });
-    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, updatedSets);
+    if (!data || !setsData || !appStore?.user?.user_uuid) return
+    const index = setsData.sets.findIndex((set) => set.id === data.id)
+    if (index === -1) return
+
+    const updatedSets = setsData.sets.map((set, i) => (i === index ? data : set))
+    setSetsData({ ...setsData, sets: updatedSets })
+    handleUpdateRecord(appStore?.user?.user_uuid!, setsData?.id!, updatedSets)
   }
-  
 
   useEffect(() => {
     const loadHistory = async () => {
@@ -103,31 +101,6 @@ export const RegisterModule = () => {
             <Text.Body>Repetições</Text.Body>,
           ]}
         />
-        {/* <Box flex={1} style={{ height: (setsData.sets.length + 1) * 60 }}>
-          {setsData.sets.map((item, index) => {
-            return (
-              <Box style={{ height: 60 }}>
-                <SwipeableCard
-                  key={index}
-                  onRightAction={() => handleDeleteItem(item.id)}
-                  onClose={() => handleOpenCard(item.id)}
-                  isOpenSignal={openCard === item.id}
-                >
-                  <FlatListItem
-                    item={item}
-                    index={index}
-                    onCallBack={(value) => {
-                      console.log(value)
-                      if (value) {
-                        handleUpdateItem(value)
-                      }
-                    }}
-                  />
-                </SwipeableCard>
-              </Box>
-            )
-          })}
-        </Box> */}
         <SafeAreaView style={{ flex: 1 }}>
           <FlatList
             data={setsData.sets}

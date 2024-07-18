@@ -1,7 +1,12 @@
 import { useContext, useState, useCallback, useMemo } from 'react'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
-import { getRecordById, getRecords, updateRecord } from '@Evolui/api/firestore/records'
+import {
+  getRecordById,
+  getRecords,
+  getRecordsByAlternativeId,
+  updateRecord,
+} from '@Evolui/api/firestore/records'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useAtom } from 'jotai'
 import { RecordData, SetsData } from '@Evolui/api/firestore/records/type'
@@ -36,19 +41,16 @@ export const useExerciseHistory = () => {
     if (!appStore?.user?.user_uuid) return null
 
     try {
-      const getResponse = await getRecords(appStore.user.user_uuid)
-      console.log('[response] [getRecords] [fetchExerciseHistory]', getResponse)
+      const getResponse = await getRecordsByAlternativeId({
+        ...IDs_collections,
+        user_uuid: appStore.user.user_uuid,
+      })
+      const today = new Date().toISOString().split('T')[0]
+      const currentSetRecord = getResponse?.filter((record) => {
+        return record.date !== today
+      })
 
-      const exerciseHistory = getResponse?.filter(
-        (record) =>
-          record.training_id === training_id &&
-          record.stage_id === stage_id &&
-          record.round_id === round_id &&
-          record.exercise_id === exercise_id &&
-          record.alternative_id === alternative_id
-      )
-
-      return exerciseHistory || null
+      return currentSetRecord || null
     } catch (error) {
       console.error('[fetchExerciseHistory] Error:', error)
       return null
@@ -59,20 +61,14 @@ export const useExerciseHistory = () => {
     if (!appStore?.user?.user_uuid) return null
 
     try {
-      const getResponse = await getRecords(appStore.user.user_uuid)
+      const getResponse = await getRecordsByAlternativeId({
+        ...IDs_collections,
+        user_uuid: appStore.user.user_uuid,
+      })
       const today = new Date().toISOString().split('T')[0]
       const currentSetRecord = getResponse?.find((record) => {
-        return (
-          record.date === today &&
-          record.training_id === training_id &&
-          record.stage_id === stage_id &&
-          record.round_id === round_id &&
-          record.exercise_id === exercise_id &&
-          record.alternative_id === alternative_id
-        )
+        return record.date === today
       })
-
-      console.log('[response] [getRecords] [fetchCurrentSets]', currentSetRecord)
       return currentSetRecord || null
     } catch (error) {
       console.error('[fetchCurrentSets] Error:', error)

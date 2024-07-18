@@ -1,14 +1,24 @@
-import { doc, updateDoc, deleteDoc, collection, getDocs, addDoc, getDoc } from 'firebase/firestore'
+import {
+  doc,
+  updateDoc,
+  deleteDoc,
+  collection,
+  getDocs,
+  addDoc,
+  getDoc,
+  query,
+  where,
+} from 'firebase/firestore'
 
 import { firestore } from '@Evolui/firebase/config'
 import { notify } from 'react-native-notificated'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
-import { RecordData, UpdateRecordsData } from './type'
+import { GetRecordsByAlternativeIdData, RecordData, UpdateRecordsData } from './type'
 
 const document = 'fitness_training'
 const collectionName = 'records'
 
-// Crear un Record
+// Crear
 export const createRecord = async (recordData: RecordData, user_uuid: string): Promise<boolean> => {
   const slug = `${document}/${user_uuid}/${collectionName}`
   try {
@@ -30,7 +40,7 @@ export const createRecord = async (recordData: RecordData, user_uuid: string): P
   }
 }
 
-// Leer los datos de un entrenamiento
+// Leer
 
 export const getRecords = async (user_uuid: string): Promise<RecordData[] | null> => {
   const slug = `${document}/${user_uuid}/${collectionName}`
@@ -74,7 +84,94 @@ export const getRecordById = async (
   }
 }
 
-// Actualizar datos de un entrenamiento
+export const getRecordsByTrainingId = async (
+  user_uuid: string,
+  training_id: string
+): Promise<RecordData[]> => {
+  const slug = `${document}/${user_uuid}/${collectionName}`
+  const collectionRef = collection(firestore, slug)
+  const q = query(collectionRef, where('training_id', '==', training_id))
+  const snapshot = await getDocs(q)
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as RecordData)
+}
+
+export const getRecordsByStageId = async (
+  user_uuid: string,
+  training_id: string,
+  stage_id: string
+): Promise<RecordData[]> => {
+  const slug = `${document}/${user_uuid}/${collectionName}`
+  const collectionRef = collection(firestore, slug)
+  const q = query(
+    collectionRef,
+    where('training_id', '==', training_id),
+    where('stage_id', '==', stage_id)
+  )
+  const snapshot = await getDocs(q)
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as RecordData)
+}
+
+export const getRecordsByRoundId = async (
+  user_uuid: string,
+  training_id: string,
+  stage_id: string,
+  round_id: string
+): Promise<RecordData[]> => {
+  const slug = `${document}/${user_uuid}/${collectionName}`
+  const collectionRef = collection(firestore, slug)
+  const q = query(
+    collectionRef,
+    where('training_id', '==', training_id),
+    where('stage_id', '==', stage_id),
+    where('round_id', '==', round_id)
+  )
+  const snapshot = await getDocs(q)
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as RecordData)
+}
+
+export const getRecordsByExerciseId = async (
+  user_uuid: string,
+  training_id: string,
+  stage_id: string,
+  round_id: string,
+  exercise_id: string
+): Promise<RecordData[]> => {
+  const slug = `${document}/${user_uuid}/${collectionName}`
+  const collectionRef = collection(firestore, slug)
+  const q = query(
+    collectionRef,
+    where('training_id', '==', training_id),
+    where('stage_id', '==', stage_id),
+    where('round_id', '==', round_id),
+    where('exercise_id', '==', exercise_id)
+  )
+  const snapshot = await getDocs(q)
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as RecordData)
+}
+
+export const getRecordsByAlternativeId = async ({
+  user_uuid,
+  training_id,
+  stage_id,
+  round_id,
+  exercise_id,
+  alternative_id,
+}: GetRecordsByAlternativeIdData): Promise<RecordData[]> => {
+  const slug = `${document}/${user_uuid}/${collectionName}`
+  const collectionRef = collection(firestore, slug)
+  const q = query(
+    collectionRef,
+    where('training_id', '==', training_id),
+    where('stage_id', '==', stage_id),
+    where('round_id', '==', round_id),
+    where('exercise_id', '==', exercise_id),
+    where('alternative_id', '==', alternative_id)
+  )
+  const snapshot = await getDocs(q)
+  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }) as RecordData)
+}
+
+// Actualizar
 export const updateRecord = async (
   user_uuid: string,
   record_id: string,
@@ -100,7 +197,7 @@ export const updateRecord = async (
   }
 }
 
-// Borrar una entrenamiento
+// Borrar
 export const deleteRecord = async (user_uuid: string, record_id: string): Promise<boolean> => {
   const slug = `${document}/${user_uuid}/${collectionName}/${record_id}`
   try {
