@@ -1,6 +1,6 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView } from '@Evolui/components'
-import { Absolute, Box, Spacer } from '@Evolui/design-system'
+import { Absolute, Box, GradientBox, Spacer, addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
 import { View, Dimensions, KeyboardAvoidingView, Platform } from 'react-native'
@@ -14,7 +14,7 @@ export const StandardView = ({
   cta,
   topColor,
   hookTop,
-  wethBottomBar,
+  withBottomBar,
   useFlatList = false,
 }: StandardViewProps) => {
   const { height } = Dimensions.get('window')
@@ -25,7 +25,7 @@ export const StandardView = ({
   const content = <Box zIndex={1}>{children}</Box>
 
   return (
-    <View style={[style, { minHeight: height * 0.90 }]}>
+    <View style={[style, { minHeight: withBottomBar ? height - 50 : height}]}>
       <Box zIndex={3} style={styles(colorScheme, topColor).TrainingScreen}>
         <Spacer y={top} />
       </Box>
@@ -45,9 +45,19 @@ export const StandardView = ({
         <KeyboardAwareScrollView>{content}</KeyboardAwareScrollView>
       )}
       <Box zIndex={3} style={styles(colorScheme, topColor).FloatingBtn} bottom={0}>
-        {cta}
-        {wethBottomBar && <BottomBar visible={true} />}
+        <Box style={{ paddingBottom: withBottomBar ? 0 : height - (height - 50), width: '100%' }}>{cta}</Box>
+        {withBottomBar && <BottomBar visible={true} />}
       </Box>
+      <Absolute zIndex={0} bottom={0} left={0} height={height - (height - 50)} width={'100%'}>
+          <GradientBox
+            height={'100%'}
+            width={'100%'}
+            colors={[
+              addAlphaToColor(switchColor(colorScheme, 'body_primary_bg')),
+              addAlphaToColor(switchColor(colorScheme, 'body_secondary_bg')),
+            ]}
+          />
+      </Absolute>
     </View>
   )
 }

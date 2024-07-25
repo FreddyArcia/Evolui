@@ -75,7 +75,7 @@ export const lightModeColors: ModeColor = {
     primary: {
       bg: themeColors.gray[300],
       text: themeColors.white,
-      border: themeColors.black,
+      border: themeColors.gray[300],
     },
     secondary: {
       bg: themeColors.white,

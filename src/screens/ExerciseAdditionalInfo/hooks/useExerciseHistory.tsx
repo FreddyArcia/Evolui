@@ -20,13 +20,12 @@ export const useExerciseHistory = () => {
   const [isLoading, setIsLoading] = useState(true)
 
   const IDs_collections = {
-    training_id: String(generalData?.id),
-    stage_id: String(actualStage.id),
-    round_id: String(itemActivated.round?.id),
-    exercise_id: String(itemActivated.exercise?.id),
-    alternative_id: String(itemActivated.exercise?.alternative.find((i) => i.is_selected)?.id),
+    training_id: String(generalData?.id!),
+    stage_id: String(actualStage?.id!),
+    round_id: String(itemActivated?.round?.id!),
+    exercise_id: String(itemActivated?.exercise?.id!),
+    alternative_id: String(itemActivated?.exercise?.alternative.find((i) => i.is_selected)?.id!),
   }
-  const { training_id, stage_id, round_id, exercise_id, alternative_id } = IDs_collections
   const setsDataLS = useMemo(
     () =>
       Array.from({ length: itemActivated.round?.sets ?? 1 }, (_, index) => ({

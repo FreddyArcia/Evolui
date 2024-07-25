@@ -20,15 +20,20 @@ export const BottomSheetHeader = ({
   }
 
   return (
-    <Row alignItems="center">
+    <Row alignItems="center" px={8} py={8} pt={12}>
+      {showCloseButton && (
+        <Touchable onPress={onClose} hitSlop={10} p={4} pl={8}>
+          <Icon name='arrow-down-s-line' size={24} />
+        </Touchable>
+      )}
       <Box flex={1} px={4}>
-        <Text.H4Bold numberOfLines={numberOfLines} allowFontScaling={false}>
+        <Text.Body style={{textAlign: 'center'}} numberOfLines={numberOfLines} allowFontScaling={false}>
           {title}
-        </Text.H4Bold>
+        </Text.Body>
       </Box>
       {showCloseButton && (
         <Touchable onPress={onClose} hitSlop={10} p={4} pl={8}>
-          <Icon name="close-line" size={24} />
+          <Icon name="close-line" size={24} style={{opacity: 0}} />
         </Touchable>
       )}
     </Row>

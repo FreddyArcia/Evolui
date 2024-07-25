@@ -1,30 +1,31 @@
 import { ColorSchemeName } from '@Evolui/contexts'
 import { addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { StyleSheet } from 'react-native'
-export const styles = (colorScheme: ColorSchemeName) =>
+import { ActionsPlayerVariants } from './ActionsPlayer'
+
+export const styles = (colorScheme: ColorSchemeName, variant: ActionsPlayerVariants) =>
   StyleSheet.create({
     playerContainar: {
       width: '100%',
-      marginBottom: 16,
+      marginBottom: 0,
     },
     playerBox: {
       width: '100%',
       zIndex: 1,
-      paddingLeft: 20,
-      paddingRight: 20,
+      paddingHorizontal: variant === 'listPlayer' ? 20 : 0,
     },
     playerCard: {
       padding: 12,
       paddingTop: 4,
       paddingBottom: 4,
       width: '100%',
-      height: 180,
+      height: variant === 'listPlayer' ? 180 : 'auto',
       gap: 4,
       overflow: 'hidden',
-      borderRadius: 12,
+      borderRadius: variant === 'listPlayer' ? 12 : 0,
       borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 30),
       backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
-      borderWidth: 1,
+      borderWidth: variant === 'listPlayer' ? 1 : 0,
     },
     absoluteGradientBox: {
       width: '100%',

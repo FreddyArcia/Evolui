@@ -17,7 +17,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
       borderTopColor: switchColor(colorScheme, 'btn_secondary_border'),
       borderTopWidth: 1,
       flexDirection: 'row',
-      height: 63,
+      height: 50,
       justifyContent: 'space-around',
       paddingHorizontal: 16,
       elevation: TabColorsStrings.elevation
@@ -53,7 +53,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
               <>
               <Icon
                 name={focused ? tab.iconFocused : tab.icon}
-                size={30}
+                size={24}
                 color={switchColor(colorScheme, 'btn_secondary_text')}
                 style={[
                   jsStyles.tabIcon,
@@ -66,7 +66,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
                   }),
                 ]}
               />
-              {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>}
+              {/* {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>} */}
             </>
             )}
           </TabBarItemWrapper>

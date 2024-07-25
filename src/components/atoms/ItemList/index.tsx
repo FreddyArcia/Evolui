@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Column, Icon, Row, switchColor } from '@Evolui/design-system'
+import { Column, Icon, Row, addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { useContext, useMemo } from 'react'
 import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
 import { useCurrentTrainingState } from '@Evolui/screens/TrainingPlayer/hook/useCurrentTrainingState'
@@ -8,8 +8,10 @@ import { useAtom } from 'jotai'
 import { isTrainingStateAtom } from '@Evolui/store/training'
 import { ButtonAtom } from '../button'
 import { RenderItemRow } from './components/renderItemRow'
+import { ActionsPlayerVariants } from '@Evolui/screens/TrainingPlayer/components/ActionsPlayer'
 
 export const ItemList = ({
+  variant,
   onCallBack,
   isActiveIcon,
   needArrowIcon,
@@ -18,6 +20,7 @@ export const ItemList = ({
   exercise,
   restTime,
 }: {
+  variant?: ActionsPlayerVariants
   round?: RoundTraining
   onCallBack?: () => void
   isActiveIcon?: boolean
@@ -48,9 +51,18 @@ export const ItemList = ({
   const [isTraining] = useAtom(isTrainingStateAtom)
 
   return (
-    <ButtonAtom variant="link" onPress={onCallBack}>
+    <ButtonAtom
+      variant="link"
+      onPress={onCallBack}
+      style={variant === 'itemPlayer' && {
+        borderWidth: 1,
+        backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+        borderColor: switchColor(colorScheme, 'tab_secondary_border'),
+        borderStyle: 'solid',
+      }}
+    >
       <Row
-        style={{ gap: 4 }}
+        style={{ gap: 4, borderRadius: 11 }}
         alignItems="stretch"
         justifyContent="space-between"
         backgroundColor={

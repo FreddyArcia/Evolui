@@ -11,6 +11,9 @@ import uuid from 'react-native-uuid'
 import { FlatListItem } from './flatListItem'
 import { Cta } from './Cta'
 import { FlashList } from '@shopify/flash-list'
+import { Swipeable } from 'react-native-gesture-handler'
+import { RenderRightActions } from '@Evolui/components/atoms/swipeableCard/components/renderRightActions'
+import { useDerivedValue, useSharedValue } from 'react-native-reanimated'
 
 export const RegisterModule = () => {
   const { height } = Dimensions.get('window')
@@ -81,6 +84,12 @@ export const RegisterModule = () => {
     }
   }, [setsData])
 
+  const SIZE = 80
+  const offset = useSharedValue<number>(0)
+  const actionWidth = useDerivedValue(() => SIZE, [offset])
+  const damping = 1000
+  const stiffness = 2000
+
   if (!setsData) {
     return
   }
@@ -109,25 +118,54 @@ export const RegisterModule = () => {
             onResponderMove={handleCloseCard}
             keyExtractor={(item) => item.id}
             renderItem={({ item, index }) => (
+              <Swipeable
+                renderRightActions={() => (
+                  <RenderRightActions
+                    actionWidth={actionWidth}
+                    onRightAction={() => handleDeleteItem(item.id)}
+                  />
+                )}
+              >
+                <Box style={{ paddingVertical: 4, backgroundColor: '#FFFFFF' }}>
+                  <FlatListItem
+                    item={item}
+                    index={index}
+                    onCallBack={(value) => {
+                      console.log(value)
+                      if (value) {
+                        handleUpdateItem(value)
+                      }
+                    }}
+                  />
+                </Box>
+              </Swipeable>
+            )}
+          />
+          {/* <FlashList
+            data={setsData.sets}
+            estimatedItemSize={60}
+            onResponderMove={handleCloseCard}
+            keyExtractor={(item) => item.id}
+            renderItem={({ item, index }) => (
               <SwipeableCard
                 key={index}
                 onRightAction={() => handleDeleteItem(item.id)}
                 onClose={() => handleOpenCard(item.id)}
                 isOpenSignal={openCard === item.id}
               >
-                <FlatListItem
-                  item={item}
-                  index={index}
-                  onCallBack={(value) => {
-                    console.log(value)
-                    if (value) {
-                      handleUpdateItem(value)
-                    }
-                  }}
-                />
+              <FlatListItem
+                item={item}
+                index={index}
+                onCallBack={(value) => {
+                  console.log(value)
+                  if (value) {
+                    handleUpdateItem(value)
+                  }
+                }}
+              />
               </SwipeableCard>
             )}
-          />
+          /> */}
         </SafeAreaView>
       </Box>
       <Absolute top={height / 1.75} width={'100%'}>

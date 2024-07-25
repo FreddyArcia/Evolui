@@ -1,6 +1,14 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { useCallback, useContext, useEffect } from 'react'
-import { Box, Center, Loader, Spacer, Text, switchColor } from '@Evolui/design-system'
+import { useCallback, useContext, useEffect, useMemo } from 'react'
+import {
+  Box,
+  Center,
+  Loader,
+  Spacer,
+  Text,
+  switchColor,
+  useBottomSheet,
+} from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
 import { ActionsPlayerCommands } from './components/ActionsPlayer'
@@ -11,22 +19,25 @@ import useTimer from '@Evolui/hooks/useTimer'
 import { router } from 'expo-router'
 import { useAtom } from 'jotai'
 import { isTrainingStateAtom, useResetTrainingState } from '@Evolui/store/training'
+import { ButtonAtom } from '@Evolui/components/atoms/button'
+import { Dimensions, Image } from 'react-native'
+import VideoPlayer from '@Evolui/components/atoms/Videos'
+import { testImg } from '@Evolui/constants'
 
 export const TrainingPlayerScreen = () => {
+  const { height } = Dimensions.get('window')
   const { colorScheme } = useColorScheme()
-  const { trainingData, setTrainingData } = useContext(TrainingContext)
-
-  const { training_stages, totalExercises, completedExercises } = useTrainingData(trainingData)
-
+  const { trainingData, setTrainingData, updateExerciseStatus } = useContext(TrainingContext)
+  const { training_stages, totalExercises, completedExercises, itemActivated } =
+    useTrainingData(trainingData)
+  const { exercise } = itemActivated
+  const alternaticeActive = useMemo(
+    () => exercise?.alternative.find((i) => i.is_selected),
+    [exercise]
+  )
   const [, setIsTraining] = useAtom(isTrainingStateAtom)
-
   const { formattedTime, handleReset } = useTimer()
-
   const resetTrainingState = useResetTrainingState()
-
-  useEffect(() => {
-    resetTrainingState()
-  }, [])
 
   const navigateToTrainigEnd = useCallback(() => {
     router.navigate({
@@ -43,6 +54,47 @@ export const TrainingPlayerScreen = () => {
     }
   }, [completedExercises, totalExercises])
 
+  const { bottomSheetComponentRenderFunction, presentBottomSheet } = useBottomSheet({
+    title: formattedTime,
+  })
+
+  const bottomSheet = bottomSheetComponentRenderFunction(
+    <Box height={height}>
+      {alternaticeActive && (
+        <Box overflow="hidden" flex={1}>
+          {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
+            <Image
+              resizeMethod="resize"
+              resizeMode="cover"
+              source={
+                alternaticeActive.resource?.thumbnail
+                  ? { uri: alternaticeActive.resource?.thumbnail }
+                  : testImg
+              }
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          )}
+          {!!alternaticeActive.resource?.video && (
+            <VideoPlayer
+              videoUri={alternaticeActive.resource?.video}
+              thumbnailUri={alternaticeActive.resource?.thumbnail!}
+            />
+          )}
+        </Box>
+      )}
+      {trainingData && (
+        <Box overflow="hidden" pb={60}>
+          <ActionsPlayerCommands
+            handleReset={handleReset}
+            trainingData={trainingData}
+            updateExerciseStatus={updateExerciseStatus}
+            variant="itemPlayer"
+          />
+        </Box>
+      )}
+    </Box>
+  )
+
   if (!trainingData) {
     return (
       <Center height={'100%'}>
@@ -55,7 +107,15 @@ export const TrainingPlayerScreen = () => {
 
   return (
     <StandardView
-      cta={<ActionsPlayerCommands handleReset={handleReset} />}
+      cta={
+        <ActionsPlayerCommands
+          onCallBack={presentBottomSheet}
+          handleReset={handleReset}
+          trainingData={trainingData}
+          updateExerciseStatus={updateExerciseStatus}
+          variant="listPlayer"
+        />
+      }
       topColor="body_secondary_bg"
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
@@ -74,10 +134,11 @@ export const TrainingPlayerScreen = () => {
             </Box>
           </Box>
           <Box>
-            <TrainingList trainingStages={training_stages!} />
+            <TrainingList trainingStages={training_stages!}/>
           </Box>
         </Box>
         <Spacer y={170} />
+        {bottomSheet}
       </Box>
     </StandardView>
   )

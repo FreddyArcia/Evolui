@@ -5,9 +5,12 @@ import {
   addAlphaToColor,
   shadows,
   switchColor,
+  Text,
+  Row,
+  Column,
 } from '@Evolui/design-system'
-import { useColorScheme, TrainingContext } from '@Evolui/contexts'
-import { useContext, useEffect, useState } from 'react'
+import { useColorScheme, TrainingContext, TrainingStorePlayer } from '@Evolui/contexts'
+import { useContext, useEffect, useMemo, useState } from 'react'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { CommandsPlayer } from './CommandsPlayer'
 import { handlePlayer } from '../lib/handlePlayer'
@@ -21,15 +24,35 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useExerciseHistory } from '@Evolui/screens/ExerciseAdditionalInfo/hooks/useExerciseHistory'
 import { createRecord, getRecords } from '@Evolui/api/firestore/records'
 import { RecordData } from '@Evolui/api/firestore/records/type'
-
-export const ActionsPlayerCommands = ({ handleReset }: { handleReset: () => void }) => {
+export type ActionsPlayerVariants = 'listPlayer' | 'itemPlayer'
+export const ActionsPlayerCommands = ({
+  onCallBack,
+  variant,
+  trainingData,
+  updateExerciseStatus,
+  handleReset,
+}: {
+  onCallBack?: () => void
+  variant: ActionsPlayerVariants
+  handleReset: () => void
+  trainingData: TrainingStorePlayer
+  updateExerciseStatus: (
+    exerciseIndex: number,
+    roundIndex: number,
+    stageIndex: number,
+    is_done: boolean
+  ) => void
+}) => {
   const { colorScheme } = useColorScheme()
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTrainingState] = useAtom(trainingStateAtom)
-
-  const { trainingData, updateExerciseStatus } = useContext(TrainingContext)
   const { itemActivated } = useTrainingData(trainingData)
+  const { exercise } = itemActivated
+  const alternaticeActive = useMemo(
+    () => exercise?.alternative.find((i) => i.is_selected),
+    [exercise]
+  )
   const trainingState = useCurrentTrainingState(trainingData)
   const { setsDataLS, IDs_collections } = useExerciseHistory()
 
@@ -58,41 +81,38 @@ export const ActionsPlayerCommands = ({ handleReset }: { handleReset: () => void
         record.stage_id === recordData.stage_id &&
         record.round_id === recordData.round_id &&
         record.exercise_id === recordData.exercise_id &&
-        record.alternative_id === recordData.alternative_id
+        record.alternative_id === recordData.alternative_id &&
+        record.date === recordData.date
     )
 
     if (!duplicateRecord) {
       await createRecord(recordData, appStore?.user?.user_uuid!)
       console.log('[response] [createRecord]', recordData)
     } else {
-      console.log('[info] [createRecord] Registro duplicado, no se creará nuevamente.')
+      console.info('[info] [createRecord] El Registro ya existe, no se creará nuevamente.')
     }
   }
 
   const manageTrainingProcess = async (action: ActionsPlayer) => {
-    await handlePlayer(
-      action,
-      trainingState,
-      updateExerciseStatus,
-      setIsTraining,
-      setTrainingState
-    ).then(({ initiateRest }) => {
-      if (initiateRest) {
-        setIsResting(true)
-        setRestTime(itemActivated.round?.rest_round!)
-        const timerId = setInterval(() => {
-          setRestTime((currentRestTime) => {
-            if (currentRestTime > 1) {
-              return currentRestTime - 1
-            } else {
-              clearInterval(timerId)
-              setIsResting(false)
-              return 0
-            }
-          })
-        }, 1000)
-      }
-    }).finally(()=>handleAddRecord())
+    await handlePlayer(action, trainingState, updateExerciseStatus, setIsTraining, setTrainingState)
+      .then(({ initiateRest }) => {
+        if (initiateRest) {
+          setIsResting(true)
+          setRestTime(itemActivated.round?.rest_round!)
+          const timerId = setInterval(() => {
+            setRestTime((currentRestTime) => {
+              if (currentRestTime > 1) {
+                return currentRestTime - 1
+              } else {
+                clearInterval(timerId)
+                setIsResting(false)
+                return 0
+              }
+            })
+          }, 1000)
+        }
+      })
+      .finally(() => handleAddRecord())
   }
 
   useEffect(() => {
@@ -104,36 +124,98 @@ export const ActionsPlayerCommands = ({ handleReset }: { handleReset: () => void
     }
   }, [itemActivated])
 
+  if (!itemActivated || !itemActivated.exercise) {
+    return
+  }
+
   return (
-    <Box style={styles(colorScheme).playerContainar}>
-      <Box style={styles(colorScheme).playerBox}>
-        {itemActivated?.exercise && (
-          <Box style={styles(colorScheme).playerCard} {...shadows['5']}>
+    <Box style={styles(colorScheme, variant).playerContainar}>
+      <Box style={styles(colorScheme, variant).playerBox}>
+        <Box
+          style={styles(colorScheme, variant).playerCard}
+          {...shadows[variant === 'listPlayer' ? '5' : '0']}
+        >
+          {variant === 'listPlayer' ? (
             <ItemList
+              onCallBack={onCallBack}
               restTime={restTime}
               round={itemActivated.round!}
               exercise={itemActivated.exercise}
               isCommandsPlayer
             />
-            <CommandsPlayer
-              isPlay={isTraining}
-              isResting={isResting}
-              handlePlayer={manageTrainingProcess}
-              handleReset={handleReset}
+          ) : (
+            <Row style={{ gap: 8 }} alignItems="center" px={20} pt={16} py={8}>
+              <Column flex={1}>
+                <Text.BodyBold>{alternaticeActive?.title}</Text.BodyBold>
+                <Text.Body>
+                  sets {itemActivated.round?.sets_done! + 1}/{itemActivated.round?.sets}
+                </Text.Body>
+              </Column>
+              {alternaticeActive?.type === 'repeat' ? (
+                <Column style={{ alignItems: 'center' }}>
+                  <Box
+                    style={{
+                      borderWidth: 1,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 70,
+                      height: 70,
+                      borderRadius: 35,
+                    }}
+                  >
+                    <Text.BodyBold>{alternaticeActive?.repeats_by_sets}</Text.BodyBold>
+                    <Text>reps</Text>
+                  </Box>
+                </Column>
+              ) : (
+                <Column style={{ alignItems: 'center' }}>
+                  <Box
+                    style={{
+                      borderWidth: 1,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 70,
+                      height: 70,
+                      borderRadius: 35,
+                    }}
+                  >
+                    <Text.BodyBold>{alternaticeActive?.time_by_sets}</Text.BodyBold>
+                    <Text>segundos</Text>
+                  </Box>
+                </Column>
+              )}
+            </Row>
+          )}
+          <CommandsPlayer
+            isPlay={isTraining}
+            isResting={isResting}
+            handlePlayer={manageTrainingProcess}
+            handleReset={handleReset}
+            variant={variant}
+          />
+          {variant === 'itemPlayer' && (
+            <ItemList
+              restTime={restTime}
+              round={itemActivated.round!}
+              exercise={itemActivated.exercise}
+              isCommandsPlayer
+              variant={variant}
             />
-          </Box>
-        )}
+          )}
+        </Box>
       </Box>
-      <Absolute style={styles(colorScheme).absoluteGradientBox}>
-        <GradientBox
-          height={'100%'}
-          width={'100%'}
-          colors={[
-            addAlphaToColor(switchColor(colorScheme, 'body_secondary_bg'), 'transparent'),
-            addAlphaToColor(switchColor(colorScheme, 'body_secondary_bg')),
-          ]}
-        />
-      </Absolute>
+      {variant === 'listPlayer' && (
+        <Absolute style={styles(colorScheme, variant).absoluteGradientBox}>
+          <GradientBox
+            height={'100%'}
+            width={'100%'}
+            colors={[
+              addAlphaToColor(switchColor(colorScheme, 'body_secondary_bg'), 'transparent'),
+              addAlphaToColor(switchColor(colorScheme, 'body_secondary_bg')),
+            ]}
+          />
+        </Absolute>
+      )}
     </Box>
   )
 }

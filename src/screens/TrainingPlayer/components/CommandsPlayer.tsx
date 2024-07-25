@@ -4,13 +4,15 @@ import { ActionsPlayer } from '../type'
 
 import { useCallback } from 'react'
 import { router } from 'expo-router'
+import { ActionsPlayerVariants } from './ActionsPlayer'
 
 export const CommandsPlayer = ({
+  variant,
   isPlay,
   handlePlayer,
   isResting,
-  handleReset,
 }: {
+  variant: ActionsPlayerVariants
   isPlay: boolean
   handlePlayer: (action: ActionsPlayer) => void
   isResting: boolean
@@ -28,7 +30,12 @@ export const CommandsPlayer = ({
     })
   }, [])
   return (
-    <Row justifyContent="space-between" alignItems="center" px={20} py={4}>
+    <Row
+      justifyContent="space-between"
+      alignItems="center"
+      px={20}
+      py={variant === 'listPlayer' ? 4 : 8}
+    >
       <Column>
         <Pressable onPress={navigateToAlternatives} style={{ opacity: 0.7 }}>
           <Box px={6}>
@@ -57,7 +64,7 @@ export const CommandsPlayer = ({
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-back-fill"
-                size={25}
+                size={variant === 'listPlayer' ? 25 : 30}
                 color={switchColor(colorScheme, 'btn_secondary_text')}
               />
             </Box>
@@ -72,13 +79,13 @@ export const CommandsPlayer = ({
               {isPlay ? (
                 <Icon
                   name="pause-mini-fill"
-                  size={25}
+                  size={variant === 'listPlayer' ? 25 : 30}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
               ) : (
                 <Icon
                   name="play-mini-fill"
-                  size={25}
+                  size={variant === 'listPlayer' ? 25 : 30}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
               )}
@@ -93,7 +100,7 @@ export const CommandsPlayer = ({
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-forward-fill"
-                size={25}
+                size={variant === 'listPlayer' ? 25 : 30}
                 color={switchColor(colorScheme, 'btn_secondary_text')}
               />
             </Box>

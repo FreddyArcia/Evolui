@@ -1,4 +1,5 @@
 import { TrainingData } from '@Evolui/api/training/type'
+import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import {
@@ -36,10 +37,10 @@ export const StartButton = (dataTR: TrainingData | null) => {
   }
   return (
     <Box width={'100%'}>
-      <Box width={'100%'} px={20} mb={8} zIndex={1}>
-        <Button.Primary onPress={() => handleStartTraining(dataTR!)} style={{ width: '100%' }}>
+      <Box width={'100%'} px={20} mb={0} zIndex={1}>
+        <ButtonAtom onPress={() => handleStartTraining(dataTR!)} style={{ width: '100%' }}>
           Começar
-        </Button.Primary>
+        </ButtonAtom>
       </Box>
       <Absolute zIndex={0} bottom={-24} left={0} height={'120%'} width={'100%'}>
         <GradientBox

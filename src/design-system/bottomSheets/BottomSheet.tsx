@@ -46,7 +46,7 @@ export const BottomSheet = ({
   return (
     <BottomSheetModal
       ref={bottomSheetRef}
-      snapPoints={[screenHeight - top - 24]}
+      snapPoints={[screenHeight - top]}
       backdropComponent={renderBackdrop}
       enableDynamicSizing
     >
@@ -57,8 +57,6 @@ export const BottomSheet = ({
           showCloseButton={showCloseButton}
           onClose={handleClose}
         />
-        <Box pb="1px" />
-
         {children}
       </BottomSheetView>
     </BottomSheetModal>

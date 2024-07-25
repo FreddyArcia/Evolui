@@ -6,6 +6,6 @@ export interface StandardViewProps {
   cta?: React.ReactNode
   topColor?: Color
   hookTop?: React.ReactNode
-  wethBottomBar?: boolean
+  withBottomBar?: boolean
   useFlatList?: boolean
 }

@@ -11,7 +11,13 @@ export interface ItemOpenInt {
 }
 const itemOpenInt = { roundId: 0, alternativeId: 0, exerciseId: 0, category: '' }
 
-export const TrainingList = ({ trainingStages }: { trainingStages: TrainingStages[] }) => {
+export const TrainingList = ({
+  onCallBack,
+  trainingStages,
+}: {
+  trainingStages: TrainingStages[]
+  onCallBack?: () => void
+}) => {
   const [itemOpen, setItemOpen] = useState(itemOpenInt)
 
   const warm_ups = useMemo(
@@ -29,7 +35,11 @@ export const TrainingList = ({ trainingStages }: { trainingStages: TrainingStage
 
   const handleIsOpenId = (exerciseId: number, roundId: number, category: string) => {
     if (exerciseId) {
-      if (exerciseId === itemOpen.exerciseId && roundId === itemOpen.roundId && category === itemOpen.category) {
+      if (
+        exerciseId === itemOpen.exerciseId &&
+        roundId === itemOpen.roundId &&
+        category === itemOpen.category
+      ) {
         setItemOpen(itemOpenInt)
       } else {
         setItemOpen({ ...itemOpen, roundId: roundId, exerciseId: exerciseId, category: category })
