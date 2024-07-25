@@ -12,7 +12,6 @@ StyleSheet.create({
     zIndex: 2,
   },
   FloatingBtn: {
-    position: 'absolute',
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',

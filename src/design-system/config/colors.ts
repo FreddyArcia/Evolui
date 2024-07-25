@@ -22,15 +22,15 @@ export const themeColors = {
     '10': '#111111',
     '20': '#222222',
     '30': '#333333',
-    '100': '#696868',
+    '100': '#67645E', // General Text
     '200': '#797878',
-    '300': '#898888', // General Text
-    '400': '#B3B3B3',
+    '300': '#898888', 
+    '400': '#94908A',
     '500': '#C9C9C9',
     '600': '#D9D9D9',
     '700': '#E9E9E9',
     '800': '#FCFCFC',
-    '900': '#F7F7F7', // Card n1
+    '900': '#F1F0ED', // Card n1
     blue: {
       '0': '#020304',
       '10': '#121314',
@@ -48,10 +48,10 @@ export const lightModeColors: ModeColor = {
   body: {
     primary: {
       bg: themeColors.white,
-      title: themeColors.gray[300],
-      subtitle: themeColors.gray[300],
-      text: themeColors.gray[300],
-      icon: themeColors.gray[300],
+      title: themeColors.gray[100],
+      subtitle: themeColors.gray[100],
+      text: themeColors.gray[100],
+      icon: themeColors.gray[100],
       border: themeColors.gray[600],
     },
     secondary: {
@@ -68,33 +68,33 @@ export const lightModeColors: ModeColor = {
       subtitle: themeColors.gray[900],
       text: themeColors.gray[900],
       icon: themeColors.gray[900],
-      border: themeColors.gray[300],
+      border: themeColors.gray[100],
     },
   },
   btn: {
     primary: {
-      bg: themeColors.gray[300],
+      bg: themeColors.gray[100],
       text: themeColors.white,
-      border: themeColors.gray[300],
+      border: themeColors.gray[100],
     },
     secondary: {
       bg: themeColors.white,
-      text: themeColors.gray[300],
-      border: themeColors.gray.blue[800],
+      text: themeColors.gray[100],
+      border: themeColors.gray.blue[900],
     },
     outline: {
       bg: themeColors.transparent,
-      text: themeColors.gray[300],
-      border: themeColors.gray[300],
+      text: themeColors.gray[100],
+      border: themeColors.gray[100],
     },
     ghost: {
       bg: themeColors.transparent,
-      text: themeColors.gray[300],
+      text: themeColors.gray[100],
       border: themeColors.transparent,
     },
     link: {
       bg: themeColors.transparent,
-      text: themeColors.gray[300],
+      text: themeColors.gray[100],
       border: themeColors.transparent,
     },
   },

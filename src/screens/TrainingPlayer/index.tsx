@@ -134,7 +134,7 @@ export const TrainingPlayerScreen = () => {
             </Box>
           </Box>
           <Box>
-            <TrainingList trainingStages={training_stages!}/>
+            <TrainingList trainingStages={training_stages!} />
           </Box>
         </Box>
         <Spacer y={170} />

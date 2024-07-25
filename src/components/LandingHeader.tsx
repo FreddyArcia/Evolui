@@ -8,9 +8,16 @@ import { StyleSheet, Platform, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 export function LandingHeader({
+  isHome,
   tools,
+  leftTools,
   title,
-}: Readonly<{ tools?: JSX.Element; title?: JSX.Element }>) {
+}: Readonly<{
+  tools?: JSX.Element
+  leftTools?: JSX.Element
+  title?: JSX.Element
+  isHome?: boolean
+}>) {
   const { top } = useSafeAreaInsets()
   const { t } = useTranslation()
   const { push, canGoBack, back } = useRouter()
@@ -31,7 +38,7 @@ export function LandingHeader({
         Platform.select({ default: {}, web: { display: 'flex' } }),
       ]}
     >
-      {canGoBack() && (
+      {canGoBack() && !isHome && (
         <Pressable onPress={back}>
           <Box
             p={8}
@@ -46,10 +53,17 @@ export function LandingHeader({
           </Box>
         </Pressable>
       )}
+      {leftTools && (
+        <Box p={0} minW={40} minH={30}>
+          {leftTools}
+        </Box>
+      )}
       {title && <Box p={0}>{title}</Box>}
-      <Box p={0} minW={40} minH={30}>
-        {tools}
-      </Box>
+      {tools && (
+        <Box p={0} minW={40} minH={30}>
+          {tools}
+        </Box>
+      )}
     </View>
   )
 }

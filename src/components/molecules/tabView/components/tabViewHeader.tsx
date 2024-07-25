@@ -21,7 +21,7 @@ export const TabViewHeader = ({
         <Box flex={1} key={index}>
           <ButtonAtom
             style={{ padding: 12, borderRadius: 22 }}
-            variant={`${step === index ? 'secondary' : 'ghost'}`}
+            variant={`${step === index ? 'primary' : 'ghost'}`}
             onPress={() => {
               setStep(index)
             }}

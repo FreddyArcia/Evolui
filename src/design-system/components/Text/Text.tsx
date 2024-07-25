@@ -196,6 +196,8 @@ export type TextVariant =
   | 'H6Bold'
   | 'Body'
   | 'BodyBold'
+  | 'Small'
+  | 'SmallBold'
   | 'Caption'
   | 'CaptionBold'
   | 'Subtitle'
@@ -228,6 +230,8 @@ Text.H6 = generateTextVariant('H6')
 Text.H6Bold = generateTextVariant('H6Bold')
 Text.Body = generateTextVariant('Body')
 Text.BodyBold = generateTextVariant('BodyBold')
+Text.Small = generateTextVariant('Small')
+Text.SmallBold = generateTextVariant('SmallBold')
 Text.Caption = generateTextVariant('Caption')
 Text.CaptionBold = generateTextVariant('CaptionBold')
 Text.Subtitle = generateTextVariant('Subtitle')

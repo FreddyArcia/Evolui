@@ -16,43 +16,43 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
   },
   H2: {
     fontFamily: 'regular',
-    fontSize: '2xl',
+    fontSize: 'xl',
   },
   H2Bold: {
     fontFamily: 'bold',
-    fontSize: '2xl',
+    fontSize: 'xl',
   },
   H3: {
     fontFamily: 'regular',
-    fontSize: 'xl',
+    fontSize: 'lg',
   },
   H3Bold: {
     fontFamily: 'bold',
-    fontSize: 'xl',
+    fontSize: 'lg',
   },
   H4: {
     fontFamily: 'regular',
-    fontSize: 'lg',
+    fontSize: 'md',
   },
   H4Bold: {
     fontFamily: 'bold',
-    fontSize: 'lg',
+    fontSize: 'md',
   },
   H5: {
     fontFamily: 'regular',
-    fontSize: 'md',
+    fontSize: 'sm',
   },
   H5Bold: {
     fontFamily: 'bold',
-    fontSize: 'md',
+    fontSize: 'sm',
   },
   H6: {
     fontFamily: 'regular',
-    fontSize: 'sm',
+    fontSize: 'xs',
   },
   H6Bold: {
     fontFamily: 'bold',
-    fontSize: 'sm',
+    fontSize: 'xs',
   },
   Subtitle: {
     fontFamily: 'regular',
@@ -70,6 +70,14 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
     fontFamily: 'bold',
     fontSize: 'md',
   },
+  Small: {
+    fontFamily: 'regular',
+    fontSize: 'xs',
+  },
+  SmallBold: {
+    fontFamily: 'bold',
+    fontSize: 'xs',
+  },
   Caption: {
     fontFamily: 'regular',
     fontSize: 'sm',
@@ -80,10 +88,10 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
   },
   NavLabel: {
     fontFamily: 'regular',
-    fontSize: 'xs',
+    fontSize: 'md',
   },
   NavLabelBold: {
     fontFamily: 'bold',
-    fontSize: 'xs',
+    fontSize: 'md',
   },
 }
