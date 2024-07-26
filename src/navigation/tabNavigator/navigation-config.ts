@@ -16,18 +16,32 @@ type Tabs = Tab[]
 // name with '/' at the begging will not be resolved as 'bottom tab', will be as usual screen
 export const upperSideTabs: Tabs = [
   {
+    displayedName: 'Início',
+    icon: 'home-3-fill',
+    iconFocused: 'home-3-fill',
+    id: 'home',
+    name: 'home',
+  },
+  {
     displayedName: 'Training',
-    icon: 'weights-line',
+    icon: 'weights-fill',
     iconFocused: 'weights-fill',
     id: 'training',
     name: 'training',
   },
   {
-    displayedName: 'Início',
-    icon: 'home-3-line',
-    iconFocused: 'home-3-fill',
-    id: 'home',
-    name: 'home',
+    displayedName: 'Nutrition',
+    icon: 'apple-fill',
+    iconFocused: 'apple-fill',
+    id: 'nutrition',
+    name: 'nutrition',
+  },
+  {
+    displayedName: 'Progress',
+    icon: 'bar-chart-line',
+    iconFocused: 'bar-chart-fill',
+    id: 'progress',
+    name: 'progress',
   },
   // {
   //   displayedName: 'Categories',
@@ -43,20 +57,20 @@ export const upperSideTabs: Tabs = [
   //   id: 'example',
   //   name: 'example',
   // },
-  {
-    displayedName: 'Settings',
-    icon: 'settings-2-line',
-    iconFocused: 'settings-2-fill',
-    id: 'settings',
-    name: 'settings',
-  },
-  {
-    displayedName: 'Profile',
-    icon: 'user-3-line',
-    iconFocused: 'user-3-fill',
-    id: 'profile',
-    name: 'profile',
-  },
+  // {
+  //   displayedName: 'Settings',
+  //   icon: 'settings-2-line',
+  //   iconFocused: 'settings-2-fill',
+  //   id: 'settings',
+  //   name: 'settings',
+  // },
+  // {
+  //   displayedName: 'Profile',
+  //   icon: 'user-3-line',
+  //   iconFocused: 'user-3-fill',
+  //   id: 'profile',
+  //   name: 'profile',
+  // },
 
   // In case you want to navigate to screen with params you can do this like this
   // {

@@ -13,7 +13,7 @@ export const ObjectivesProgress = () => {
       <Box flex={1} style={{ gap: 8 }}>
         <Text.BodyBold>40%</Text.BodyBold>
         <LineProgress
-          currentValue={40}
+          currentValue={10}
           maxValue={100}
           strokeWidth={9}
           progressColor={switchColor(colorScheme, 'body_secondary_text')}

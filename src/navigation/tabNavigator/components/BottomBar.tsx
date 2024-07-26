@@ -54,7 +54,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
               <Icon
                 name={focused ? tab.iconFocused : tab.icon}
                 size={24}
-                color={switchColor(colorScheme, 'btn_secondary_text')}
+                color={focused ? switchColor(colorScheme, 'body_primary_icon') : switchColor(colorScheme, 'body_secondary_icon')}
                 style={[
                   jsStyles.tabIcon,
                   pressed && jsStyles.tabIconPressed,

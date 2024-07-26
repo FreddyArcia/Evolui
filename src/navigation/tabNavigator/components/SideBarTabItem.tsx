@@ -49,8 +49,8 @@ export function SideBarTabItem({
           >
             <Icon
               name={focused ? iconFocused : icon}
-              size={30}
-              color={switchColor(colorScheme, 'btn_secondary_text')}
+              size={24}
+              color={focused ? switchColor(colorScheme, 'body_primary_icon') : switchColor(colorScheme, 'body_secondary_icon')}
             />
           </View>
 
