@@ -2,7 +2,7 @@ import { Absolute, Box, Column, Icon, Row, Text } from '@Evolui/design-system'
 import { styles } from '../styles'
 import { useColorScheme } from '@Evolui/contexts'
 import { Image } from 'react-native'
-import { testImg } from '@Evolui/constants'
+import { imgt1, imgt2, testImg } from '@Evolui/constants'
 
 export const CurrentTraining = () => {
   const { colorScheme } = useColorScheme()
@@ -17,7 +17,7 @@ export const CurrentTraining = () => {
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
-                source={testImg}
+                source={imgt2}
                 style={{ width: '100%', height: '100%' }}
               />
             </Column>
@@ -48,12 +48,17 @@ export const CurrentTraining = () => {
                     transform: 'rotate(45deg), translateX(-45px)',
                   }}
                 />
-                <Icon name="check-fill" size={15} color={'#ffffff'} style={{marginRight: 10, marginBottom: 10}} />
+                <Icon
+                  name="check-fill"
+                  size={15}
+                  color={'#ffffff'}
+                  style={{ marginRight: 10, marginBottom: 10 }}
+                />
               </Absolute>
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
-                source={testImg}
+                source={imgt1}
                 style={{ width: '100%', height: '100%' }}
               />
             </Column>

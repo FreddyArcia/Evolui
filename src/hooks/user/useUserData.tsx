@@ -18,8 +18,8 @@ function useUserData() {
       console.log(signatureRLdev, 'color: #fdcb6e;');
       const storedValue = await AsyncStorage.getItem('appStore')
       if (storedValue && !appStore) {
-        console.log('[appStore DONE]', appStore)
         const asyncStorageData: AppStore = JSON.parse(storedValue)
+        console.log('[InitStorage DONE] obj:', storedValue, '\n')
         setAppStore(asyncStorageData)
       }
     }
@@ -27,22 +27,23 @@ function useUserData() {
     loadState()
   }, [])
 
-  useEffect(() => {
-    if (firestoreData) {
-      console.log('[firestoreData DONE]')
-    }
-  }, [firestoreData])
 
   useEffect(() => {
     const saveState = async () => {
       if (appStore) {
-        console.log('[AsyncStorage DONE]')
+        console.log('[AsyncStorage DONE] obj:', appStore, '\n')
         await AsyncStorage.setItem('appStore', JSON.stringify(appStore))
       }
     }
 
     saveState()
   }, [appStore])
+
+  useEffect(() => {
+    if (firestoreData) {
+      console.log('[FirestoreData DONE] obj:', firestoreData, '\n')
+    }
+  }, [firestoreData])
 
   return { appStore, setAppStore, firestoreData, loading, error }
 }

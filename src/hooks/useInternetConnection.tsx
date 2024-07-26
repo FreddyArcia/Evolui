@@ -8,7 +8,14 @@ export const useInternetConnection = () => {
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
       if (state.isInternetReachable === null) {
-        logErrorToFirestore('NetInfo returned null for isInternetReachable, which may indicate a problem', {
+        console.info('Info:', {
+          isInternetReachable: state.isInternetReachable,
+        });
+        // logErrorToFirestore('NetInfo returned null for isInternetReachable, which may indicate a problem', {
+        //   isInternetReachable: state.isInternetReachable,
+        // });
+      } else {
+        console.info('Info:', {
           isInternetReachable: state.isInternetReachable,
         });
       }

@@ -61,11 +61,11 @@ export const fontWeights = {
 } as const
 
 export const fonts = {
-  thin: 'Montserrat_200',
-  light: 'Montserrat_300',
-  regular: 'Montserrat_400',
-  bold: 'Montserrat_600',
-  black: 'Montserrat_900',
+  thin: 'Poppins_100',
+  light: 'Poppins_200',
+  regular: 'Poppins_400',
+  bold: 'Poppins_600',
+  black: 'Poppins_700',
 } as const
 
 export const size = {

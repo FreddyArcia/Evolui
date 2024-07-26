@@ -1,4 +1,4 @@
-import { Box, Button, Icon, switchColor, Text, useBottomSheet } from '@Evolui/design-system'
+import { Box, Icon, switchColor } from '@Evolui/design-system'
 import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { TrainingData } from '@Evolui/api/training/type'
@@ -37,7 +37,7 @@ export const Hero = (data: TrainingData) => {
         width={'100%'}
         justifyContent="flex-end"
       >
-        <Pressable onPress={()=>{}}>
+        <Pressable onPress={() => {}}>
           <Box
             p={8}
             borderRadius={60}

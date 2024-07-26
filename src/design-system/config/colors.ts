@@ -20,13 +20,13 @@ export const themeColors = {
   black: '#000000',
   gray: {
     '10': '#111111',
-    '20': '#222222',
+    '20': '#262625',
     '30': '#333333',
     '100': '#67645E', // General Text
-    '200': '#797878',
+    '200': '#777775',
     '300': '#898888', 
     '400': '#94908A',
-    '500': '#C9C9C9',
+    '500': '#C7C6C4',
     '600': '#D9D9D9',
     '700': '#E9E9E9',
     '800': '#FCFCFC',
@@ -56,9 +56,9 @@ export const lightModeColors: ModeColor = {
     },
     secondary: {
       bg: themeColors.gray[900],
-      title: themeColors.gray[300],
+      title: themeColors.gray[200],
       subtitle: themeColors.gray[300],
-      text: themeColors.gray[600],
+      text: themeColors.gray[200],
       icon: themeColors.gray[300],
       border: themeColors.gray[300],
     },

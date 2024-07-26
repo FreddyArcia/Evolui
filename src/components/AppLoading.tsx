@@ -17,16 +17,28 @@ export const AppLoading: FC<PropsWithChildren> = ({ children }) => {
     Lato_400Regular: require('../../assets/fonts/Lato_Regular.ttf'),
     Lato_700Bold: require('../../assets/fonts/Lato_Bold.ttf'),
     Lato_900Black: require('../../assets/fonts/Lato_Black.ttf'),
+
     IcoMoon: require('../../assets/icomoon/icomoon.ttf'),
-    Montserrat_100: require('../../assets/fonts/Montserrat-Thin.ttf'),
-    Montserrat_200: require('../../assets/fonts/Montserrat-ExtraLight.ttf'),
-    Montserrat_300: require('../../assets/fonts/Montserrat-Light.ttf'),
-    Montserrat_400: require('../../assets/fonts/Montserrat-Regular.ttf'),
-    Montserrat_500: require('../../assets/fonts/Montserrat-Medium.ttf'),
-    Montserrat_600: require('../../assets/fonts/Montserrat-SemiBold.ttf'),
-    Montserrat_700: require('../../assets/fonts/Montserrat-Bold.ttf'),
-    Montserrat_800: require('../../assets/fonts/Montserrat-ExtraBold.ttf'),
-    Montserrat_900: require('../../assets/fonts/Montserrat-Black.ttf'),
+
+    Montserrat_100: require('../../assets/fonts/Montserrat/Montserrat-Thin.ttf'),
+    Montserrat_200: require('../../assets/fonts/Montserrat/Montserrat-ExtraLight.ttf'),
+    Montserrat_300: require('../../assets/fonts/Montserrat/Montserrat-Light.ttf'),
+    Montserrat_400: require('../../assets/fonts/Montserrat/Montserrat-Regular.ttf'),
+    Montserrat_500: require('../../assets/fonts/Montserrat/Montserrat-Medium.ttf'),
+    Montserrat_600: require('../../assets/fonts/Montserrat/Montserrat-SemiBold.ttf'),
+    Montserrat_700: require('../../assets/fonts/Montserrat/Montserrat-Bold.ttf'),
+    Montserrat_800: require('../../assets/fonts/Montserrat/Montserrat-ExtraBold.ttf'),
+    Montserrat_900: require('../../assets/fonts/Montserrat/Montserrat-Black.ttf'),
+
+    Poppins_100: require('../../assets/fonts/Poppins/Poppins-Thin.ttf'),
+    Poppins_200: require('../../assets/fonts/Poppins/Poppins-ExtraLight.ttf'),
+    Poppins_300: require('../../assets/fonts/Poppins/Poppins-Light.ttf'),
+    Poppins_400: require('../../assets/fonts/Poppins/Poppins-Regular.ttf'),
+    Poppins_500: require('../../assets/fonts/Poppins/Poppins-Medium.ttf'),
+    Poppins_600: require('../../assets/fonts/Poppins/Poppins-SemiBold.ttf'),
+    Poppins_700: require('../../assets/fonts/Poppins/Poppins-Bold.ttf'),
+    Poppins_800: require('../../assets/fonts/Poppins/Poppins-ExtraBold.ttf'),
+    Poppins_900: require('../../assets/fonts/Poppins/Poppins-Black.ttf'),
   })
 
   // Delay loading logic was made to prevent displaying empty screen after splash screen will hide
