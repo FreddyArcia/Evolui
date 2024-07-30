@@ -7,14 +7,14 @@ import { Box } from '@Evolui/design-system'
 
 export const TabViewBody = ({ step, data }: { step: number; data: Array<TabViewData> }) => {
   const { colorScheme } = useColorScheme()
-  const translateX = useSharedValue(-Dimensions.get('window').width * step)
-
+  const windowWidth = Dimensions.get('window').width
+  const translateX = useSharedValue(-windowWidth * step)
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: translateX.value }],
   }))
 
   useEffect(() => {
-    translateX.value = withSpring(-Dimensions.get('window').width * step, {
+    translateX.value = withSpring(-windowWidth * step, {
       stiffness: 200, // Controla la rigidez
       damping: 20,
       mass: 0.7,
@@ -27,12 +27,12 @@ export const TabViewBody = ({ step, data }: { step: number; data: Array<TabViewD
   return (
     <Animated.View
       style={[
-        { flexDirection: 'row', width: Dimensions.get('window').width * data.length },
+        { flexDirection: 'row', width: windowWidth * data.length },
         animatedStyle,
       ]}
     >
       {data.map((item, index) => (
-        <Box key={index} style={{ width: Dimensions.get('window').width }}>
+        <Box key={index} style={{ width: windowWidth }}>
           {item.content}
         </Box>
       ))}

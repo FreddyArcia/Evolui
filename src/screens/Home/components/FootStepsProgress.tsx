@@ -3,7 +3,7 @@ import { Text, Absolute, Column, themeColors } from '@Evolui/design-system'
 import { useState } from 'react'
 
 export const FootStepsProgress = () => {
-  const [footstepsProgress, setFootstepsProgress] = useState({ current: 10000, goal: 10000 })
+  const [footstepsProgress, setFootstepsProgress] = useState({ current: 5710, goal: 10000 })
   return (
     <Column flex={1} height={'100%'} alignItems="center" style={{ gap: 4 }}>
       <Text.CaptionBold width={'100%'}>Passos</Text.CaptionBold>

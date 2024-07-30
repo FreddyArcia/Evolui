@@ -1,16 +1,31 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet'
-import { useCallback, useRef } from 'react'
-
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { BottomSheet } from './BottomSheet'
+import { Dimensions, Keyboard } from 'react-native'
 
 export const useBottomSheet = ({ title = '' }) => {
   const bottomSheetRef = useRef<BottomSheetModal>(null)
+  const { height } = Dimensions.get('window')
+  const [keyboardVisible, setKeyboardVisible] = useState(false)
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboardVisible(true)
+    })
+    const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardVisible(false)
+    })
+    return () => {
+      keyboardDidHideListener.remove()
+      keyboardDidShowListener.remove()
+    }
+  }, [])
 
   const bottomSheetComponentRenderFunction = (children: JSX.Element | JSX.Element[]) => {
     return (
-      <BottomSheet title={title} bottomSheetRef={bottomSheetRef}>
-        {children}
-      </BottomSheet>
+        <BottomSheet title={title} bottomSheetRef={bottomSheetRef}>
+          {children}
+        </BottomSheet>
     )
   }
 
@@ -21,5 +36,8 @@ export const useBottomSheet = ({ title = '' }) => {
   return {
     bottomSheetComponentRenderFunction,
     presentBottomSheet,
+    height,
+    keyboardVisible,
+    bottomSheetRef
   }
 }

@@ -14,7 +14,7 @@ const WaterConsumptionProgress = ({
 
   useEffect(() => {
     if (animationRef.current) {
-      const progress = currentValue * 1.9 / maxValue
+      const progress = currentValue * 1.6 / maxValue
       animationRef.current.play(0, progress * 100)
     }
   }, [currentValue, maxValue])

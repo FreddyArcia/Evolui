@@ -9,8 +9,8 @@ import {
 } from '@gorhom/bottom-sheet'
 import { RefObject, useCallback } from 'react'
 import { Dimensions } from 'react-native'
-
 import { BottomSheetHeader } from './BottomSheetHeader'
+import { BottomSheetContext } from './BottomSheetContext'
 
 const screenHeight = Dimensions.get('screen').height
 
@@ -23,6 +23,7 @@ type Props = {
 }
 
 export { BottomSheetScrollView }
+
 export const BottomSheet = ({
   children,
   title,

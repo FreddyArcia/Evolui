@@ -3,7 +3,7 @@ import { Column, Row, Text, themeColors } from '@Evolui/design-system'
 import { useState } from 'react'
 
 export const WaterProgress = () => {
-  const [waterProgress, setWaterProgress] = useState({ current: 1600, goal: 2000 })
+  const [waterProgress, setWaterProgress] = useState({ current: 1500, goal: 2000 })
 
   return (
     <Column flex={1} height={'100%'} style={{ gap: 16 }}>

@@ -1,0 +1,71 @@
+import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
+import { useColorScheme } from '@Evolui/contexts'
+import { Box, Icon, Input, Text, switchColor, useBottomSheet } from '@Evolui/design-system'
+import { StandardView } from '@Evolui/design-system/components/StandardView'
+import { useCallback, useState } from 'react'
+import { LandingHeader } from '@Evolui/components'
+import { ButtonAtom } from '@Evolui/components/atoms/button'
+import { useTasksActions } from './hooks/useTasksActions'
+
+export const TasksScreen = () => {
+  const [step, setStep] = useState(0)
+  const { colorScheme } = useColorScheme()
+  const { tabViewData, handleCreateTasks, newTasksData, setNewTasksData } = useTasksActions()
+
+  const {
+    bottomSheetComponentRenderFunction,
+    presentBottomSheet,
+    height,
+    keyboardVisible,
+    bottomSheetRef,
+  } = useBottomSheet({
+    title: 'Adicionar tarefa',
+  })
+  const handleClose = useCallback(() => {
+    bottomSheetRef?.current?.snapToPosition(-1)
+  }, [bottomSheetRef])
+  const bottomSheet = bottomSheetComponentRenderFunction(
+    <Box height={keyboardVisible ? height : 'auto'} p={20} style={{ gap: 24 }}>
+      <Input
+        onChange={(event) => {
+          const value = event.nativeEvent.text
+          setNewTasksData(value)
+        }}
+      />
+      <ButtonAtom
+        onPress={() => {
+          if (newTasksData?.length! > 0) {
+            handleCreateTasks().finally(() => {
+              if (bottomSheetRef) {
+                handleClose()
+              }
+            })
+          }
+        }}
+      >
+        Guardar
+      </ButtonAtom>
+    </Box>
+  )
+
+  return (
+    <StandardView
+      withBottomBar
+      topColor="body_secondary_bg"
+      style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
+    >
+      <Box style={{ gap: 36 }}>
+        <LandingHeader
+          title={<Text.H1Bold textAlign="center">Tarefas do dia</Text.H1Bold>}
+          tools={
+            <ButtonAtom variant="link" onPress={presentBottomSheet} style={{ padding: 8 }}>
+              <Icon name="add-fill" size={24} />
+            </ButtonAtom>
+          }
+        />
+        {tabViewData && <TabViewMolecule step={step} setStep={setStep} data={tabViewData} />}
+      </Box>
+      {bottomSheet}
+    </StandardView>
+  )
+}

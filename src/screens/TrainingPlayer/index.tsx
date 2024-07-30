@@ -19,13 +19,11 @@ import useTimer from '@Evolui/hooks/useTimer'
 import { router } from 'expo-router'
 import { useAtom } from 'jotai'
 import { isTrainingStateAtom, useResetTrainingState } from '@Evolui/store/training'
-import { ButtonAtom } from '@Evolui/components/atoms/button'
-import { Dimensions, Image } from 'react-native'
+import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { testImg } from '@Evolui/constants'
 
 export const TrainingPlayerScreen = () => {
-  const { height } = Dimensions.get('window')
   const { colorScheme } = useColorScheme()
   const { trainingData, setTrainingData, updateExerciseStatus } = useContext(TrainingContext)
   const { training_stages, totalExercises, completedExercises, itemActivated } =
@@ -54,7 +52,7 @@ export const TrainingPlayerScreen = () => {
     }
   }, [completedExercises, totalExercises])
 
-  const { bottomSheetComponentRenderFunction, presentBottomSheet } = useBottomSheet({
+  const { bottomSheetComponentRenderFunction, presentBottomSheet, height } = useBottomSheet({
     title: formattedTime,
   })
 

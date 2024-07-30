@@ -16,7 +16,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
     rightActionContainer: {
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: switchColor(colorScheme, 'btn_primary_text'),
+      backgroundColor: '#DE3730',
       overflow: 'hidden',
       width: 80,
       height: 50
@@ -65,7 +65,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
       padding: 0,
       borderRadius: 0,
       flex: 1,
-      color: switchColor(colorScheme, 'btn_primary_text'),
+      color: '#DE3730',
       justifyContent: 'center',
       alignItems: 'center',
     },

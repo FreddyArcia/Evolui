@@ -5,7 +5,7 @@ import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 import { useState } from 'react'
 import { Programs } from './Programs'
 import { Challenges } from './Challenges'
-import { Task } from './Task'
+import { TasksList } from './TasksList'
 import { ObjectivesProgress } from './Objectives'
 import { Menstruation } from './Menstruation'
 import { FootStepsProgress } from './FootStepsProgress'
@@ -47,7 +47,7 @@ export const Overview = () => {
           </Column>
 
           <Column style={{ gap: 16, flex: 1, height: 'auto' }}>
-            <Task />
+            <TasksList />
           </Column>
         </Row>
       </Box>
