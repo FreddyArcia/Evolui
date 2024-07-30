@@ -89,6 +89,7 @@ export const TrainingPlayerScreen = () => {
       {trainingData && (
         <Box overflow="hidden" pb={60}>
           <ActionsPlayerCommands
+            onCallBack={handleClose}
             handleReset={handleReset}
             trainingData={trainingData}
             updateExerciseStatus={updateExerciseStatus}

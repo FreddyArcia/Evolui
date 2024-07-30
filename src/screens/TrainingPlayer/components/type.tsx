@@ -1,6 +1,6 @@
 import { TrainingStorePlayer } from '@Evolui/contexts'
 import { ActionsPlayer } from '../type'
-
+type OnCallBackType = 'open' | 'close'
 export type ActionsPlayerVariants = 'listPlayer' | 'itemPlayer'
 
 export interface CommandsPlayerProps {
@@ -13,7 +13,7 @@ export interface CommandsPlayerProps {
   toAdditionalInfo: () => void
 }
 export interface ActionsPlayerCommandsProps {
-  onCallBack?: () => void
+  onCallBack: (type: OnCallBackType) => void
   variant: ActionsPlayerVariants
   handleReset: () => void
   trainingData: TrainingStorePlayer

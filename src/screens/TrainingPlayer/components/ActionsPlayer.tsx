@@ -83,7 +83,7 @@ export const ActionsPlayerCommands = ({
         >
           {variant === 'listPlayer' ? (
             <ItemList
-              onCallBack={onCallBack}
+              onCallBack={() => onCallBack!('open')}
               restTime={restTime}
               round={round!}
               exercise={exercise}
@@ -110,8 +110,14 @@ export const ActionsPlayerCommands = ({
             </Row>
           )}
           <CommandsPlayer
-            toAlternatives={toAlternatives}
-            toAdditionalInfo={toAdditionalInfo}
+            toAlternatives={() => {
+              onCallBack!('close')
+              toAlternatives()
+            }}
+            toAdditionalInfo={() => {
+              onCallBack!('close')
+              toAdditionalInfo()
+            }}
             isPlay={isTraining}
             isResting={isResting}
             handlePlayer={manageTrainingProcess}
