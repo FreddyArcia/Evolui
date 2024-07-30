@@ -25,6 +25,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
     },
     card: {
       overflow: 'hidden',
+      width: '100%',
       borderRadius: 16,
       backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
     },

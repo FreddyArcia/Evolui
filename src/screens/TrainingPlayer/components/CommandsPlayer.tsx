@@ -1,34 +1,17 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
-import { ActionsPlayer } from '../type'
-
-import { useCallback } from 'react'
-import { router } from 'expo-router'
-import { ActionsPlayerVariants } from './ActionsPlayer'
+import { CommandsPlayerProps } from './type'
 
 export const CommandsPlayer = ({
   variant,
   isPlay,
   handlePlayer,
   isResting,
-}: {
-  variant: ActionsPlayerVariants
-  isPlay: boolean
-  handlePlayer: (action: ActionsPlayer) => void
-  isResting: boolean
-  handleReset: () => void
-}) => {
+  toAlternatives,
+  toAdditionalInfo,
+}: CommandsPlayerProps) => {
   const { colorScheme } = useColorScheme()
-  const navigateToAlternatives = useCallback(() => {
-    router.navigate({
-      pathname: 'training/exercise-alternatives',
-    })
-  }, [])
-  const navigateToAdditionalInfo = useCallback(() => {
-    router.navigate({
-      pathname: 'training/exercise-aditional_info',
-    })
-  }, [])
+
   return (
     <Row
       justifyContent="space-between"
@@ -37,7 +20,7 @@ export const CommandsPlayer = ({
       py={variant === 'listPlayer' ? 4 : 8}
     >
       <Column>
-        <Pressable onPress={navigateToAlternatives} style={{ opacity: 0.7 }}>
+        <Pressable onPress={toAlternatives} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}
@@ -108,7 +91,7 @@ export const CommandsPlayer = ({
         </Row>
       </Column>
       <Column>
-        <Pressable disabled={isResting} onPress={navigateToAdditionalInfo} style={{ opacity: 0.7 }}>
+        <Pressable disabled={isResting} onPress={toAdditionalInfo} style={{ opacity: 0.7 }}>
           <Box px={6}>
             <Box
               p={8}

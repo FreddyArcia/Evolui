@@ -1,9 +1,9 @@
 import { ColorSchemeName } from '@Evolui/contexts'
 import { addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { StyleSheet } from 'react-native'
-import { ActionsPlayerVariants } from './ActionsPlayer'
+import { ActionsPlayerVariants } from './type'
 
-export const styles = (colorScheme: ColorSchemeName, variant: ActionsPlayerVariants) =>
+export const styles = (colorScheme: ColorSchemeName, variant?: ActionsPlayerVariants) =>
   StyleSheet.create({
     playerContainar: {
       width: '100%',
@@ -41,5 +41,13 @@ export const styles = (colorScheme: ColorSchemeName, variant: ActionsPlayerVaria
       borderColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_border'), 10),
       backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
       borderWidth: 1,
+    },
+    treiningStep: {
+      borderWidth: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 70,
+      height: 70,
+      borderRadius: 35,
     },
   })

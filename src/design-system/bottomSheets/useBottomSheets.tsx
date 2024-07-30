@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { BottomSheet } from './BottomSheet'
 import { Dimensions, Keyboard } from 'react-native'
 
-export const useBottomSheet = ({ title = '' }) => {
+export const useBottomSheet = ({ title = '', openOnInit = false }) => {
   const bottomSheetRef = useRef<BottomSheetModal>(null)
   const { height } = Dimensions.get('window')
   const [keyboardVisible, setKeyboardVisible] = useState(false)
@@ -23,9 +23,9 @@ export const useBottomSheet = ({ title = '' }) => {
 
   const bottomSheetComponentRenderFunction = (children: JSX.Element | JSX.Element[]) => {
     return (
-        <BottomSheet title={title} bottomSheetRef={bottomSheetRef}>
-          {children}
-        </BottomSheet>
+      <BottomSheet title={title} bottomSheetRef={bottomSheetRef}>
+        {children}
+      </BottomSheet>
     )
   }
 
@@ -33,11 +33,17 @@ export const useBottomSheet = ({ title = '' }) => {
     bottomSheetRef.current?.present?.()
   }, [])
 
+  useEffect(() => {
+    if (openOnInit) {
+      presentBottomSheet()
+    }
+  }, [openOnInit, presentBottomSheet])
+
   return {
     bottomSheetComponentRenderFunction,
     presentBottomSheet,
     height,
     keyboardVisible,
-    bottomSheetRef
+    bottomSheetRef,
   }
 }

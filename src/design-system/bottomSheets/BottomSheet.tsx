@@ -47,7 +47,7 @@ export const BottomSheet = ({
   return (
     <BottomSheetModal
       ref={bottomSheetRef}
-      snapPoints={[screenHeight - top]}
+      snapPoints={[screenHeight]}
       backdropComponent={renderBackdrop}
       enableDynamicSizing
     >

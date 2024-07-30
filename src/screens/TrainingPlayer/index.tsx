@@ -52,14 +52,20 @@ export const TrainingPlayerScreen = () => {
     }
   }, [completedExercises, totalExercises])
 
-  const { bottomSheetComponentRenderFunction, presentBottomSheet, height } = useBottomSheet({
-    title: formattedTime,
-  })
+  const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
+    useBottomSheet({
+      title: formattedTime,
+      openOnInit: true,
+    })
+
+  const handleClose = useCallback(() => {
+    bottomSheetRef?.current?.snapToPosition(-1)
+  }, [bottomSheetRef])
 
   const bottomSheet = bottomSheetComponentRenderFunction(
     <Box height={height}>
       {alternaticeActive && (
-        <Box overflow="hidden" flex={1}>
+        <Box overflow="hidden" flex={1} maxHeight={height / 1.9}>
           {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
             <Image
               resizeMethod="resize"

@@ -1,14 +1,14 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Column, Icon, Row, addAlphaToColor, switchColor } from '@Evolui/design-system'
+import { Column, Icon, Row, switchColor } from '@Evolui/design-system'
 import { useContext, useMemo } from 'react'
-import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
+import { AlternativeTraining } from '@Evolui/api/training/type'
 import { useCurrentTrainingState } from '@Evolui/screens/TrainingPlayer/hook/useCurrentTrainingState'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useAtom } from 'jotai'
 import { isTrainingStateAtom } from '@Evolui/store/training'
 import { ButtonAtom } from '../button'
 import { RenderItemRow } from './components/renderItemRow'
-import { ActionsPlayerVariants } from '@Evolui/screens/TrainingPlayer/components/ActionsPlayer'
+import { ItemListProps } from './type'
 
 export const ItemList = ({
   variant,
@@ -19,31 +19,18 @@ export const ItemList = ({
   round,
   exercise,
   restTime,
-}: {
-  variant?: ActionsPlayerVariants
-  round?: RoundTraining
-  onCallBack?: () => void
-  isActiveIcon?: boolean
-  needArrowIcon?: boolean
-  isCommandsPlayer?: boolean
-  exercise: Exercise
-  restTime?: number
-}) => {
+}: ItemListProps) => {
   const { colorScheme } = useColorScheme()
   const alternativeSelected: AlternativeTraining | undefined = useMemo(
     () => exercise.alternative?.find((item) => item.is_selected),
     [exercise.alternative]
   )
 
-  if (!alternativeSelected) {
-    return
-  }
+  if (!alternativeSelected) return
 
   const { trainingData } = useContext(TrainingContext)
 
-  if (!trainingData) {
-    return
-  }
+  if (!trainingData) return
 
   const trainingState = useCurrentTrainingState(trainingData)
   const currentExercise = trainingState ? trainingState.currentExercise : null
@@ -54,12 +41,14 @@ export const ItemList = ({
     <ButtonAtom
       variant="link"
       onPress={onCallBack}
-      style={variant === 'itemPlayer' && {
-        borderWidth: 1,
-        backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
-        borderColor: switchColor(colorScheme, 'tab_secondary_border'),
-        borderStyle: 'solid',
-      }}
+      style={
+        variant === 'itemPlayer' && {
+          borderWidth: 1,
+          backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+          borderColor: switchColor(colorScheme, 'tab_secondary_border'),
+          borderStyle: 'solid',
+        }
+      }
     >
       <Row
         style={{ gap: 4, borderRadius: 11 }}
