@@ -55,6 +55,18 @@ type Color =
   | 'tab_secondary_text'
   | 'tab_secondary_border'
 
+  | 'field_primary_bg'
+  | 'field_primary_text'
+  | 'field_primary_border'
+
+  | 'field_secondary_bg'
+  | 'field_secondary_text'
+  | 'field_secondary_border'
+  
+  | 'field_ghost_bg'
+  | 'field_ghost_text'
+  | 'field_ghost_border'
+
 interface ModeColor {
   [Category: string]: {
     [SubCategory: string]: {

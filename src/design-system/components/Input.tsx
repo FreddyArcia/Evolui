@@ -220,9 +220,10 @@ export const Input = forwardRef<TextInput, InputProps>(
         flexDirection="row"
         alignItems="center"
         overflow="hidden"
-        borderRadius={12}
+        borderRadius={8}
         borderWidth={1}
-        borderColor={addAlphaToColor(switchColor(colorScheme, 'btn_primary_border'), 20)}
+        borderColor={switchColor(colorScheme, 'field_primary_border')}
+        backgroundColor={switchColor(colorScheme, 'field_primary_bg')}
         {...layoutProps}
       >
         <StyledInput
@@ -234,13 +235,13 @@ export const Input = forwardRef<TextInput, InputProps>(
           })}
           flex={1}
           fontFamily="regular"
-          fontSize="xs"
+          fontSize="md"
           fontWeight="bold"
           height="100%"
-          placeholderTextColor={addAlphaToColor(switchColor(colorScheme, 'body_primary_text'), 30)}
-          color={switchColor(colorScheme, 'body_primary_text')}
-          px={3}
-          py={2}
+          placeholderTextColor={switchColor(colorScheme, 'field_primary_text')}
+          color={switchColor(colorScheme, 'field_primary_text')}
+          px={8}
+          py={5}
           secureTextEntry={securePassword}
           width="100%"
           {...inputProps}

@@ -30,7 +30,7 @@ export const themeColors = {
     '500': '#C7C6C4',
     '600': '#D9D9D9',
     '700': '#E9E9E9',
-    '800': '#FCFCFC',
+    '800': '#F8F8F8',
     '900': '#F1F0ED', // Card n1
     blue: {
       '0': '#020304',
@@ -94,6 +94,24 @@ export const lightModeColors: ModeColor = {
       border: themeColors.transparent,
     },
     link: {
+      bg: themeColors.transparent,
+      text: themeColors.gray[100],
+      border: themeColors.transparent,
+    },
+  },
+  field: {
+    primary: {
+      bg: themeColors.gray[800],
+      text: themeColors.gray[500],
+      border: themeColors.gray[800],
+    },
+    secondary: {
+      bg: themeColors.white,
+      text: themeColors.gray[100],
+      border: themeColors.gray.blue[900],
+    },
+
+    ghost: {
       bg: themeColors.transparent,
       text: themeColors.gray[100],
       border: themeColors.transparent,
