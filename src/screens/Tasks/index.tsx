@@ -6,11 +6,25 @@ import { useCallback, useState } from 'react'
 import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useTasksActions } from './hooks/useTasksActions'
+import { TasksList } from './components'
+import { useAtom } from 'jotai'
+import { TasksData } from '@Evolui/api/firestore/tasks/type'
+import { appTasksAtom } from '@Evolui/store/Tasks'
 
 export const TasksScreen = () => {
   const [step, setStep] = useState(0)
   const { colorScheme } = useColorScheme()
-  const { tabViewData, handleCreateTasks, newTasksData, setNewTasksData } = useTasksActions()
+  const [tasksStore] = useAtom<TasksData[] | null>(appTasksAtom)
+
+  const { handleCreateTasks, newTasksData, setNewTasksData } = useTasksActions()
+
+  const tabViewData = [
+    { title: 'Todas', content: <TasksList /> },
+    {
+      title: 'Fixas',
+      content: <TasksList fixed />,
+    },
+  ]
 
   const {
     bottomSheetComponentRenderFunction,

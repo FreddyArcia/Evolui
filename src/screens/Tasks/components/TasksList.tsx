@@ -8,31 +8,40 @@ import { Box, switchColor } from '@Evolui/design-system'
 import { RenderRightActions } from '@Evolui/components/atoms/swipeableCard/components/renderRightActions'
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated'
 import { Swipeable } from 'react-native-gesture-handler'
-import { useMemo } from 'react'
+import { useAtom } from 'jotai'
+import { appTasksAtom } from '@Evolui/store/Tasks'
+import { useTasksActions } from '../hooks/useTasksActions'
 
-export const TasksList = ({ data, fixed }: { data: TasksData[]; fixed?: boolean }) => {
+export const TasksList = ({ fixed }: { fixed?: boolean }) => {
   const { colorScheme } = useColorScheme()
+  const [tasksStore] = useAtom<TasksData[] | null>(appTasksAtom)
+  const { handleDeleteTasks } = useTasksActions()
   const SIZE = 80
   const offset = useSharedValue<number>(0)
   const actionWidth = useDerivedValue(() => SIZE, [offset])
 
   return (
     <View style={[styles(colorScheme).TasksListView]}>
-      <Box style={[styles(colorScheme).TasksListBox, { height: Dimensions.get('window').height / 1.7}]}>
+      <Box
+        style={[
+          styles(colorScheme).TasksListBox,
+          { height: Dimensions.get('window').height / 1.7 },
+        ]}
+      >
         <FlashList
-          data={fixed ? data.filter((i) => i.fixed) : data}
+          data={fixed ? tasksStore?.filter((i) => i.fixed) : tasksStore}
           estimatedItemSize={Dimensions.get('window').height / 1.7}
           keyExtractor={(item) => item.id!}
-          renderItem={(item) => (
+          renderItem={(itemData) => (
             <Swipeable
               renderRightActions={() => (
                 <RenderRightActions
                   actionWidth={actionWidth}
-                  onRightAction={() => console.info('[TasksList] [FlashList] Item onCallBack')}
+                  onRightAction={() => handleDeleteTasks(itemData.item)}
                 />
               )}
             >
-              <ItemTask data={item} />
+              <ItemTask fixed={fixed ?? false} data={itemData} />
             </Swipeable>
           )}
         />

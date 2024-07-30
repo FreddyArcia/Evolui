@@ -17,19 +17,23 @@ export const TabViewHeader = ({
   const { colorScheme } = useColorScheme()
   return (
     <Box flexDirection="row" style={styles(colorScheme).headerBox}>
-      {data.map((item, index) => (
-        <Box flex={1} key={index}>
-          <ButtonAtom
-            style={{ padding: 12, borderRadius: 22 }}
-            variant={`${step === index ? 'primary' : 'ghost'}`}
-            onPress={() => {
-              setStep(index)
-            }}
-          >
-            {item.title}
-          </ButtonAtom>
-        </Box>
-      ))}
+      {data.map((item, index) => {
+        return (
+          <Box flex={1} key={index}>
+            {item.title.length > 0 && (
+              <ButtonAtom
+                style={{ padding: 12, borderRadius: 22 }}
+                variant={`${step === index ? 'primary' : 'ghost'}`}
+                onPress={() => {
+                  setStep(index)
+                }}
+              >
+                {item.title}
+              </ButtonAtom>
+            )}
+          </Box>
+        )
+      })}
     </Box>
   )
 }

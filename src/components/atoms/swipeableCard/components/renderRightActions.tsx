@@ -20,7 +20,11 @@ export const RenderRightActions = ({ actionWidth, onRightAction }: RenderRightAc
   return (
     <Animated.View style={[externalStyles(colorScheme).rightActionContainer, animatedStyle]}>
       {onRightAction && (
-        <ButtonAtom style={externalStyles(colorScheme).actionButton} onPress={onRightAction}>
+        <ButtonAtom
+          variant="ghost"
+          style={externalStyles(colorScheme).actionButton}
+          onPress={onRightAction}
+        >
           <Text style={[externalStyles(colorScheme).actionText]}>
             <Icon
               name="delete-bin-fill"

@@ -9,7 +9,10 @@ const document = 'personal_tasks'
 const collectionName = 'tasks'
 
 // Crear
-export const createTask = async (taskData: Partial<TasksData>, user_uuid: string): Promise<boolean> => {
+export const createTask = async (
+  taskData: Partial<TasksData>,
+  user_uuid: string
+): Promise<boolean> => {
   const slug = `${document}/${user_uuid}/${collectionName}`
   try {
     const collectionRef = collection(firestore, slug)
@@ -76,9 +79,9 @@ export const getTaskById = async (
 
 // Actualizar
 export const updateTask = async (
+  updateData: Partial<TasksData>,
   user_uuid: string,
-  task_id: string,
-  updateData: Partial<TasksData>
+  task_id: string
 ): Promise<boolean> => {
   const slug = `${document}/${user_uuid}/${collectionName}/${task_id}`
   try {
