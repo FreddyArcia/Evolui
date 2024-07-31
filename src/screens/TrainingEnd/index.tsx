@@ -1,10 +1,10 @@
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { Absolute, Box, Column, Row, Spacer, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { useCallback, useContext } from '@Evolui/hooks'
+import { useContext } from '@Evolui/hooks'
 import { Image, Pressable } from 'react-native'
 import { finalTrainingCup, finalTrainingIcons, finalTrainingStarts } from '@Evolui/constants'
-import { router } from 'expo-router'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TrainingEndScreen = () => {
   const today = new Date()
@@ -12,11 +12,7 @@ export const TrainingEndScreen = () => {
   const newToday = today.toLocaleDateString('en-GB', options)
   const { trainingData } = useContext(TrainingContext)
 
-  const navigateToTrainigEnd = useCallback(() => {
-    router.navigate({
-      pathname: 'training',
-    })
-  }, [])
+  const {goToTrainingViews} = useNavigateTo()
 
   if (!trainingData.generalData) {
     return
@@ -66,7 +62,7 @@ export const TrainingEndScreen = () => {
           </Row>
           <Spacer y={60}></Spacer>
           <Row justifyContent="center">
-            <Pressable onPress={navigateToTrainigEnd}>
+            <Pressable onPress={()=>goToTrainingViews('training')}>
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
@@ -77,7 +73,7 @@ export const TrainingEndScreen = () => {
           </Row>
           <Spacer y={24}></Spacer>
           <Row justifyContent="center">
-            <Pressable onPress={navigateToTrainigEnd}>
+            <Pressable onPress={()=>goToTrainingViews('training')}>
                 <Text.H5 style={{}}>Ignorar</Text.H5>
             </Pressable>
           </Row>

@@ -72,7 +72,7 @@ export const Radio = forwardRef<TouchableRef, FieldRadioProps>(
                     </Box>
                   ) : null}
                 </Box>
-                <Text.Body ml={8} style={{ flexShrink: 1, flexWrap: 'wrap' }}>
+                <Text.Body ml={8} mt={-1} style={{ flexShrink: 1, flexWrap: 'wrap' }}>
                   {item}
                 </Text.Body>
               </Box>

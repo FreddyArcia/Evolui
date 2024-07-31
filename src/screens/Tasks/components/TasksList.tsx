@@ -25,7 +25,7 @@ export const TasksList = ({ fixed }: { fixed?: boolean }) => {
       <Box
         style={[
           styles(colorScheme).TasksListBox,
-          { height: Dimensions.get('window').height / 1.7 },
+          { height: Dimensions.get('window').height / 1.48 },
         ]}
       >
         <FlashList

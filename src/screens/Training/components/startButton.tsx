@@ -2,25 +2,14 @@ import { TrainingData } from '@Evolui/api/training/type'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
-import {
-  Absolute,
-  Box,
-  Button,
-  GradientBox,
-  addAlphaToColor,
-  switchColor,
-} from '@Evolui/design-system'
-import { router } from 'expo-router'
-import { useCallback, useContext } from 'react'
+import { Absolute, Box, GradientBox, addAlphaToColor, switchColor } from '@Evolui/design-system'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { useContext } from 'react'
 
 export const StartButton = (dataTR: TrainingData | null) => {
   const { colorScheme } = useColorScheme()
   const { setTrainingData } = useContext(TrainingContext)
-  const navigateToDetails = useCallback(() => {
-    router.navigate({
-      pathname: 'training/training-player',
-    })
-  }, [])
+  const { goToTrainingViews } = useNavigateTo()
   const handleStartTraining = (dataTR: TrainingData) => {
     const newDataTR = JSON.parse(JSON.stringify(dataTR))
     if (newDataTR) {
@@ -32,7 +21,7 @@ export const StartButton = (dataTR: TrainingData | null) => {
           ...newDataTR,
         },
       })
-      navigateToDetails()
+      goToTrainingViews('training-player')
     }
   }
   return (

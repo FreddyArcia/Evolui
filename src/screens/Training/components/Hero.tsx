@@ -3,16 +3,11 @@ import { Image, Pressable } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { TrainingData } from '@Evolui/api/training/type'
 import { useColorScheme } from '@Evolui/contexts'
-import { useCallback } from 'react'
-import { router } from 'expo-router'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 export const Hero = (data: TrainingData) => {
   const { colorScheme } = useColorScheme()
 
-  const navigateToCalendar = useCallback(() => {
-    router.navigate({
-      pathname: 'training/training-calendar',
-    })
-  }, [])
+  const { goToTrainingViews } = useNavigateTo()
 
   return (
     <Box
@@ -53,7 +48,7 @@ export const Hero = (data: TrainingData) => {
           </Box>
         </Pressable>
 
-        <Pressable onPress={navigateToCalendar}>
+        <Pressable onPress={() => goToTrainingViews('training-calendar')}>
           <Box
             p={8}
             borderRadius={60}

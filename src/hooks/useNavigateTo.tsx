@@ -1,27 +1,35 @@
 import { router } from 'expo-router'
 import { useCallback } from 'react'
 
+const HomeRootName = 'home'
+const TrainingRootName = 'training'
+
+type HomeViews = typeof HomeRootName | 'tasks'
+type TrainingViews =
+  | typeof TrainingRootName
+  | 'exercise-alternatives'
+  | 'exercise-aditional_info'
+  | 'training-player'
+  | 'training-calendar'
+  | 'training-end'
+
 export const useNavigateTo = () => {
-  const toHome = useCallback(() => {
+  // Home
+  const goToHomeViews = useCallback((subView: HomeViews) => {
     router.navigate({
-      pathname: 'home',
-    })
-  }, [])
-  const toTraining = useCallback(() => {
-    router.navigate({
-      pathname: 'training',
-    })
-  }, [])
-  const toAlternatives = useCallback(() => {
-    router.navigate({
-      pathname: 'training/exercise-alternatives',
-    })
-  }, [])
-  const toAdditionalInfo = useCallback(() => {
-    router.navigate({
-      pathname: 'training/exercise-aditional_info',
+      pathname: subView !== HomeRootName ? `${HomeRootName}/${subView}` : HomeRootName,
     })
   }, [])
 
-  return { toHome, toTraining, toAlternatives, toAdditionalInfo }
+  // Training
+  const goToTrainingViews = useCallback((subView?: TrainingViews) => {
+    router.navigate({
+      pathname: subView !== TrainingRootName ? `${TrainingRootName}/${subView}` : TrainingRootName,
+    })
+  }, [])
+
+  return {
+    goToHomeViews,
+    goToTrainingViews,
+  }
 }

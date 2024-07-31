@@ -2,29 +2,21 @@ import { Absolute, Box, Column, Icon, Row, Text } from '@Evolui/design-system'
 import { styles } from '../styles'
 import { useColorScheme } from '@Evolui/contexts'
 import { Image } from 'react-native'
-import { imgt1, imgt2, testImg } from '@Evolui/constants'
-import { useAtom } from 'jotai'
-import { AppStore, appStoreAtom } from '@Evolui/store'
+import { imgt1, imgt2 } from '@Evolui/constants'
 import testData from '@Evolui/api/training/test/dataV2.json'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
-import { useCallback } from 'react'
-import { router } from 'expo-router'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const CurrentTraining = () => {
   const { colorScheme } = useColorScheme()
-  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { goToTrainingViews } = useNavigateTo()
 
-  const navigateToTraining = useCallback(() => {
-    router.navigate({
-      pathname: 'training',
-    })
-  }, [])
   return (
     <Box p={20} style={{ gap: 32 }}>
       <Text.H4Bold>Treino de hoje</Text.H4Bold>
       <Box flex={1} style={{ gap: 10 }}>
         {testData?.data?.map((training) => (
-          <ButtonAtom key={training.id} variant="link" onPress={navigateToTraining}>
+          <ButtonAtom key={training.id} variant="link" onPress={() => goToTrainingViews('training')}>
             <Box style={[styles(colorScheme).card, { height: 95 }]}>
               <Row alignItems="center">
                 <Column flex={1} maxW={92}>
@@ -73,7 +65,7 @@ export const CurrentTraining = () => {
           </ButtonAtom>
         ))}
 
-        <ButtonAtom variant="link" onPress={navigateToTraining}>
+        <ButtonAtom variant="link" onPress={() => goToTrainingViews('training')}>
           <Box style={[styles(colorScheme).card, { height: 95 }]}>
             <Row alignItems="center">
               <Column flex={1} maxW={92} style={{}}>

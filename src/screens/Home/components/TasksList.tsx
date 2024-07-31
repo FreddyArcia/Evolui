@@ -2,14 +2,14 @@ import { Box, Icon, Row, Text } from '@Evolui/design-system'
 import { FlashList } from '@shopify/flash-list'
 import { styles } from '../styles'
 import { useColorScheme } from '@Evolui/contexts'
-import { useCallback, useEffect, useState } from 'react'
-import { router } from 'expo-router'
-import { ButtonAtom } from '@Evolui/components/atoms/button'
+import { useEffect } from 'react'
 import { TasksData } from '@Evolui/api/firestore/tasks/type'
 import { getTasks } from '@Evolui/api/firestore/tasks'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { appTasksAtom } from '@Evolui/store/Tasks'
+import { Pressable } from 'react-native'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TasksList = () => {
   const { colorScheme } = useColorScheme()
@@ -27,29 +27,25 @@ export const TasksList = () => {
     })
   }
 
-  const navigateToTasks = useCallback(() => {
-    router.navigate({
-      pathname: 'home/tasks',
-    })
-  }, [])
+  const { goToHomeViews } = useNavigateTo()
 
- useEffect(() => {
+  useEffect(() => {
     if (!tasksStore) {
       handleGetTasks()
     }
   }, [tasksStore])
 
   return (
-    <Box p={16} style={[styles(colorScheme).card, { height: 266 }]}>
-      <Text.CaptionBold width={'100%'}>Tarefas</Text.CaptionBold>
-      <Box style={{ height: 225 }}>
-        <FlashList
-          data={tasksStore}
-          estimatedItemSize={225}
-          renderItem={(data) => {
-            const { item } = data
-            return (
-              <ButtonAtom variant="link" onPress={navigateToTasks}>
+    <Pressable onPress={()=>goToHomeViews('tasks')}>
+      <Box p={16} style={[styles(colorScheme).card, { height: 266 }]}>
+        <Text.CaptionBold width={'100%'}>Tarefas</Text.CaptionBold>
+        <Box style={{ height: 225 }}>
+          <FlashList
+            data={tasksStore}
+            estimatedItemSize={225}
+            renderItem={(data) => {
+              const { item } = data
+              return (
                 <Row
                   style={{
                     alignItems: 'flex-start',
@@ -70,14 +66,16 @@ export const TasksList = () => {
                     </Box>
                   )}
                   <Box flex={1}>
-                    <Text.Caption>{item.taskTitle}</Text.Caption>
+                    <Text.Caption numberOfLines={1} style={{ flexWrap: 'nowrap' }}>
+                      {item.taskTitle}
+                    </Text.Caption>
                   </Box>
                 </Row>
-              </ButtonAtom>
-            )
-          }}
-        />
+              )
+            }}
+          />
+        </Box>
       </Box>
-    </Box>
+    </Pressable>
   )
 }

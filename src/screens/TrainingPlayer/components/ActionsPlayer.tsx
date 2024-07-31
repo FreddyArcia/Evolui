@@ -35,7 +35,7 @@ export const ActionsPlayerCommands = ({
   )
   const trainingState = useCurrentTrainingState(trainingData)
   const { setsDataLS, IDs_collections } = useExerciseHistory()
-  const { toAlternatives, toAdditionalInfo } = useNavigateTo()
+  const { goToTrainingViews } = useNavigateTo()
   const [restTime, setRestTime] = useState(0)
   const [isResting, setIsResting] = useState(false)
 
@@ -99,12 +99,14 @@ export const ActionsPlayerCommands = ({
               </Column>
               <Column style={{ alignItems: 'center' }}>
                 <Box style={styles(colorScheme, variant).treiningStep}>
-                  <Text.BodyBold style={{color: '#3479F6'}}>
+                  <Text.BodyBold style={{ color: '#3479F6' }}>
                     {alternaticeActive?.type === 'repeat'
                       ? alternaticeActive?.repeats_by_sets
                       : alternaticeActive?.time_by_sets}
                   </Text.BodyBold>
-                  <Text style={{color: '#3479F6'}}>{alternaticeActive?.type === 'repeat' ? 'reps' : 'segundos'}</Text>
+                  <Text style={{ color: '#3479F6' }}>
+                    {alternaticeActive?.type === 'repeat' ? 'reps' : 'segundos'}
+                  </Text>
                 </Box>
               </Column>
             </Row>
@@ -112,11 +114,11 @@ export const ActionsPlayerCommands = ({
           <CommandsPlayer
             toAlternatives={() => {
               variant === 'itemPlayer' && onCallBack!('close')
-              toAlternatives()
+              goToTrainingViews('exercise-alternatives')
             }}
             toAdditionalInfo={() => {
               variant === 'itemPlayer' && onCallBack!('close')
-              toAdditionalInfo()
+              goToTrainingViews('exercise-aditional_info')
             }}
             isPlay={isTraining}
             isResting={isResting}

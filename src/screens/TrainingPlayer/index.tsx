@@ -17,12 +17,12 @@ import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { TrainingList } from '../Training/components'
 import { useTrainingData } from './hook'
 import useTimer from '@Evolui/hooks/useTimer'
-import { router } from 'expo-router'
 import { useAtom } from 'jotai'
 import { isTrainingStateAtom, useResetTrainingState } from '@Evolui/store/training'
 import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { testImg } from '@Evolui/constants'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -38,18 +38,14 @@ export const TrainingPlayerScreen = () => {
   const { formattedTime, handleReset } = useTimer()
   const resetTrainingState = useResetTrainingState()
 
-  const navigateToTrainigEnd = useCallback(() => {
-    router.navigate({
-      pathname: 'training/training-end',
-    })
-  }, [])
+  const { goToTrainingViews } = useNavigateTo()
 
   useEffect(() => {
     if (totalExercises === completedExercises) {
       setIsTraining(false)
       resetTrainingState()
       setTrainingData({ ...trainingData, formattedTime: formattedTime })
-      navigateToTrainigEnd()
+      goToTrainingViews('training-end')
     }
   }, [completedExercises, totalExercises])
 
@@ -67,7 +63,7 @@ export const TrainingPlayerScreen = () => {
     <Box height={height}>
       {alternaticeActive && (
         <Box overflow="hidden" flex={1} maxHeight={height / 1.9} position="relative">
-          <Absolute  zIndex={20} top={16} left={16}>
+          <Absolute zIndex={20} top={16} left={16}>
             <Text.Caption>
               Ex. {completedExercises}/{totalExercises}
             </Text.Caption>

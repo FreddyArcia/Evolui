@@ -70,7 +70,7 @@ export const TasksScreen = () => {
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
-      <Box style={{ gap: 36, minHeight: height }}>
+      <Box style={{ gap: 36 }}>
         <LandingHeader
           title={<Text.H1Bold textAlign="center">Tarefas do dia</Text.H1Bold>}
           tools={
