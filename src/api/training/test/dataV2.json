@@ -631,36 +631,32 @@
       "equipments": [
         {
           "id": 1,
-          "title": "Pesos",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
+          "title": "Banco",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBanco_8873a1183d%2FBanco_8873a1183d.png?alt=media&token=afc2d216-c525-494e-9754-b07a33360720"
         },
         {
           "id": 2,
           "title": "Corda",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest02.webp?alt=media&token=969f644d-9d46-4de8-b317-573df7403adf"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCorda_ed85c53949%2FCorda_ed85c53949.png?alt=media&token=ee3c5b12-f2bb-4172-a4ee-74914636ecc8"
         },
         {
           "id": 3,
-          "title": "Tapete",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest03.webp?alt=media&token=90190e5d-ffc7-4170-acf7-13b0c4e3241e"
+          "title": "Discos",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FDiscos_943ada0135%2FDiscos_943ada0135.png?alt=media&token=58fc2497-1e52-4009-a915-46f1dca14663"
         },
         {
           "id": 4,
-          "title": "Tapete",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest04.webp?alt=media&token=480331cd-47a8-4b22-8b93-acf05a7ddf38"
+          "title": "Escadas",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FEscadas_38a2175e89%2FEscadas_38a2175e89.png?alt=media&token=abc0bdf5-b34b-4cbd-a3b4-c3575901439d"
         },
         {
           "id": 5,
-          "title": "Tapete",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest05.webp?alt=media&token=ea1a0519-7c6b-4210-a6e5-676553dbde69"
+          "title": "Halteres",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FHalteres_f5cc941d1d%2FHalteres_f5cc941d1d.png?alt=media&token=3ef77a73-d1e3-4215-91b6-ff2fc51d43e5"
         },{
           "id": 6,
-          "title": "Pesos",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
-        },{
-          "id": 7,
-          "title": "Pesos",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
+          "title": "Ski",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FSki_d3c9e07222%2FSki_d3c9e07222.png?alt=media&token=72eedc81-c945-4cd1-ab15-f7dc46fc9a02"
         }
       ],
       "muscles": [
