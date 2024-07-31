@@ -31,13 +31,13 @@ export const HistoryModule = () => {
 
   return (
     <View>
-      <Box height={height / 1.45} minHeight={65}>
+      <Box height={height / 1.325} minHeight={65}>
         <FlashList
           data={history}
-          estimatedItemSize={height / 1.8}
+          estimatedItemSize={height / 1.325}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
-            <Box key={index + 1} style={{ paddingHorizontal: 20, paddingBottom: 20 }}>
+            <Box key={index + 1} style={{ paddingHorizontal: 20, paddingBottom: 24 }}>
               <Box
                 style={{
                   gap: 8,

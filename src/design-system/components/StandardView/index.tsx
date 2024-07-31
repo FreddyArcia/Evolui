@@ -90,13 +90,14 @@ export const StandardView = ({
                 colorScheme,
                 withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
               ),
-              
+              'transparent'
             ),
             addAlphaToColor(
               switchColor(
                 colorScheme,
                 withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
-              )
+              ),
+              10
             ),
           ]}
         />
