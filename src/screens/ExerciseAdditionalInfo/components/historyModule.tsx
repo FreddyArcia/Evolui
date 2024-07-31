@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { useExerciseHistory } from '../hooks/useExerciseHistory'
 import { TableRowStructure } from './tableRowStructure'
 import { RecordData } from '@Evolui/api/firestore/records/type'
+import { FlashList } from '@shopify/flash-list'
 
 export const HistoryModule = () => {
   const { colorScheme } = useColorScheme()
@@ -18,57 +19,63 @@ export const HistoryModule = () => {
       const response = await fetchExerciseHistory()
       setHistory(response)
     }
-    
+
     if (!history) {
       loadHistory()
     }
   }, [history])
 
   if (!history) {
-    return;
+    return
   }
 
   return (
     <View>
-      <KeyboardAwareScrollView>
-        <View style={{ gap: 32 }}>
-          {history?.map((item, hIndx) => (
-            <Box key={hIndx + 1} style={{ paddingHorizontal: 20 }}>
+      <Box height={height / 1.45} minHeight={65}>
+        <FlashList
+          data={history}
+          estimatedItemSize={height / 1.8}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item, index }) => (
+            <Box key={index + 1} style={{ paddingHorizontal: 20, paddingBottom: 20 }}>
               <Box
                 style={{
                   gap: 8,
                   borderRadius: 12,
-                  backgroundColor: addAlphaToColor(
-                    switchColor(colorScheme, 'body_primary_bg')
-                  ),
+                  backgroundColor: addAlphaToColor(switchColor(colorScheme, 'body_primary_bg')),
                   paddingHorizontal: 16,
                   paddingVertical: 16,
                 }}
               >
                 <Box>
-                  <Text.Body>{item.date}</Text.Body>
+                  <Text.CaptionBold>
+                    {item.date.split('-')[2]}/{item.date.split('-')[1]}/{item.date.split('-')[0]}
+                  </Text.CaptionBold>
                 </Box>
-                <Box style={{ gap: 8 }}>
+                <Box style={{ gap: 8, width: '100%' }}>
                   <TableRowStructure
-                    columnsData={[<Text>Set</Text>, <Text>Carga</Text>, <Text>Repetições</Text>]}
+                    columnsData={[
+                      { flex: 3, node: <Text.Body>Set</Text.Body> },
+                      { flex: 4, node: <Text.Body>Carga</Text.Body> },
+                      { flex: 4, node: <Text.Body>Repetições</Text.Body> },
+                    ]}
                   />
                   {item.sets.map((set, sIndx) => (
                     <TableRowStructure
-                      key={hIndx + 1 + sIndx + 1}
+                      key={index + 1 + sIndx + 1}
                       columnsData={[
-                        <Text.Body>{sIndx + 1}</Text.Body>,
-                        <Text.Body>{set.size} Kg</Text.Body>,
-                        <Text.Body>{set.repit}</Text.Body>,
+                        { flex: 3, node: <Text.Body>{sIndx + 1}</Text.Body> },
+                        { flex: 4, node: <Text.Body>{set.size} Kg</Text.Body> },
+                        { flex: 4, node: <Text.Body>{set.repit}</Text.Body> },
                       ]}
                     />
                   ))}
                 </Box>
               </Box>
             </Box>
-          ))}
-          <Spacer y={0} />
-        </View>
-      </KeyboardAwareScrollView>
+          )}
+        />
+      </Box>
     </View>
   )
 }

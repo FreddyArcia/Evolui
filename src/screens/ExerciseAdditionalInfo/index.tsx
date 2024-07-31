@@ -1,9 +1,8 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import { LandingHeader } from '@Evolui/components'
-import { Box, Spacer, Text, switchColor } from '@Evolui/design-system'
-import { Cta } from './components/Cta'
+import { Box, Text } from '@Evolui/design-system'
 import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 import { useExerciseHistory } from './hooks/useExerciseHistory'
 import { HistoryModule, RegisterModule } from './components'
@@ -27,7 +26,7 @@ export const ExerciseAdditionalInfoScreen = () => {
 
   return (
     <StandardView topColor="body_secondary_bg" useFlatList={true}>
-      <Box style={{gap: 24}}>
+      <Box style={{ gap: 24, overflow: 'hidden' }}>
         <LandingHeader
           title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
         />

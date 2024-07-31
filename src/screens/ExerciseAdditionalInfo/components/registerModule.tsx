@@ -111,9 +111,9 @@ export const RegisterModule = () => {
       >
         <TableRowStructure
           columnsData={[
-            <Text.Body>Set</Text.Body>,
-            <Text.Body>Carga</Text.Body>,
-            <Text.Body>Repetições</Text.Body>,
+            {flex: 3, node: <Text.Body>Set</Text.Body>},
+            {flex: 4, node: <Text.Body>Carga</Text.Body>},
+            {flex: 4, node: <Text.Body>Repetições</Text.Body>},
           ]}
         />
         <SafeAreaView style={{ flex: 1 }}>

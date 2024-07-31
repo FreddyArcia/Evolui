@@ -18,64 +18,71 @@ export const FlatListItem = ({
   const defaultValue = { id: item.id, size: item.size, repit: item.repit }
   const [itemData, setItemData] = useState(defaultValue)
 
+  const column2 = (
+    <Box
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        flexDirection: 'row',
+        backgroundColor: switchColor(colorScheme, 'field_primary_bg'),
+        borderRadius: 8,
+        paddingRight: 16,
+      }}
+    >
+      <Input
+        type="text"
+        fontSize="sm"
+        textAlign="center"
+        placeholder="00"
+        defaultValue={itemData.size ? String(itemData.size) : undefined}
+        style={{ maxWidth: 40, height: 30, flex: 1 }}
+        onChange={(event) => {
+          const value = event.nativeEvent.text
+          setItemData((prev) => {
+            onCallBack({ ...prev, size: Number(value) })
+            return { ...prev, size: Number(value) }
+          })
+        }}
+      />
+      <Text.Body>kg</Text.Body>
+    </Box>
+  )
+  const column3 = (
+    <Box
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        flexDirection: 'row',
+        backgroundColor: switchColor(colorScheme, 'field_primary_bg'),
+        borderRadius: 8,
+        paddingHorizontal: 16,
+      }}
+    >
+      <Input
+        type="text"
+        fontSize="sm"
+        textAlign="center"
+        placeholder="00"
+        defaultValue={itemData.repit ? String(itemData.repit) : undefined}
+        style={{ maxWidth: 40, height: 30, flex: 1 }}
+        onChange={(event) => {
+          const value = event.nativeEvent.text
+          setItemData((prev) => {
+            console.log(value)
+            onCallBack({ ...prev, repit: Number(value) })
+            return { ...prev, repit: Number(value) }
+          })
+        }}
+      />
+    </Box>
+  )
+
   return (
     <TableRowStructure
       columnsData={[
-        <Text.Body>{index + 1}</Text.Body>,
-        <Box
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            flexDirection: 'row',
-            backgroundColor: switchColor(colorScheme, 'field_primary_bg'),
-            borderRadius: 8,
-            paddingRight: 16,
-          }}
-        >
-          <Input
-            type="text"
-            fontSize="sm"
-            textAlign="center"
-            placeholder="00"
-            defaultValue={itemData.size ? String(itemData.size) : undefined}
-            style={{ maxWidth: 40, height: 30, flex: 1 }}
-            onChange={(event) => {
-              const value = event.nativeEvent.text
-              setItemData((prev) => {
-                onCallBack({ ...prev, size: Number(value) })
-                return { ...prev, size: Number(value) }
-              })
-            }}
-          />
-          <Text.Body>kg</Text.Body>
-        </Box>,
-        <Box
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            flexDirection: 'row',
-            backgroundColor: switchColor(colorScheme, 'field_primary_bg'),
-            borderRadius: 8,
-            paddingHorizontal: 16
-          }}
-        >
-          <Input
-            type="text"
-            fontSize="sm"
-            textAlign="center"
-            placeholder="00"
-            defaultValue={itemData.repit ? String(itemData.repit) : undefined}
-            style={{ maxWidth: 40, height: 30, flex: 1 }}
-            onChange={(event) => {
-              const value = event.nativeEvent.text
-              setItemData((prev) => {
-                console.log(value)
-                onCallBack({ ...prev, repit: Number(value) })
-                return { ...prev, repit: Number(value) }
-              })
-            }}
-          />
-        </Box>,
+        { flex: 3, node: <Text.Body>{index + 1}</Text.Body> },
+        { flex: 4, node: column2 },
+        { flex: 4, node: column3 },
       ]}
     />
   )
