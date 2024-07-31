@@ -15,6 +15,7 @@ export const TasksScreen = () => {
   const [step, setStep] = useState(0)
   const { colorScheme } = useColorScheme()
   const [tasksStore] = useAtom<TasksData[] | null>(appTasksAtom)
+  const [loading, setLoading] = useState(false)
 
   const { handleCreateTasks, newTasksData, setNewTasksData } = useTasksActions()
 
@@ -49,17 +50,22 @@ export const TasksScreen = () => {
         }}
       />
       <ButtonAtom
+        style={[loading && { pointerEvents: 'none' }, { opacity: !loading ? 1 : 0.7 }]}
         onPress={() => {
+          setLoading(true)
+
           if (newTasksData?.length! > 0) {
             handleCreateTasks().finally(() => {
-              if (bottomSheetRef) {
-                handleClose()
-              }
+              setLoading(false)
             })
+          }
+
+          if (bottomSheetRef) {
+            handleClose()
           }
         }}
       >
-        Guardar
+        {!loading ? 'Guardar' : 'loading...'}
       </ButtonAtom>
       <Spacer y={8} />
     </Box>
