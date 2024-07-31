@@ -2,7 +2,7 @@ import { FlashList } from '@shopify/flash-list'
 import { ItemTask } from './ItemTask'
 import { TasksData } from '@Evolui/api/firestore/tasks/type'
 import { View } from 'moti'
-import { Dimensions, StyleSheet } from 'react-native'
+import { Alert, Dimensions, StyleSheet } from 'react-native'
 import { ColorSchemeName, useColorScheme } from '@Evolui/contexts'
 import { Box, switchColor } from '@Evolui/design-system'
 import { RenderRightActions } from '@Evolui/components/atoms/swipeableCard/components/renderRightActions'
@@ -19,6 +19,18 @@ export const TasksList = ({ fixed }: { fixed?: boolean }) => {
   const SIZE = 80
   const offset = useSharedValue<number>(0)
   const actionWidth = useDerivedValue(() => SIZE, [offset])
+
+  const handleAlertDelete = (item: TasksData) => {
+    Alert.alert(
+      'Delete this item?',
+      'Are you sure you want to delete this task?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: () => handleDeleteTasks(item) },
+      ],
+      { cancelable: true }
+    )
+  }
 
   return (
     <View style={[styles(colorScheme).TasksListView]}>
@@ -37,7 +49,7 @@ export const TasksList = ({ fixed }: { fixed?: boolean }) => {
               renderRightActions={() => (
                 <RenderRightActions
                   actionWidth={actionWidth}
-                  onRightAction={() => handleDeleteTasks(itemData.item)}
+                  onRightAction={() => handleAlertDelete(itemData.item)}
                 />
               )}
             >
