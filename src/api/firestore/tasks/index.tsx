@@ -110,13 +110,13 @@ export const deleteTask = async (user_uuid: string, task_id: string): Promise<bo
     const docRef = doc(firestore, slug)
     await deleteDoc(docRef)
 
-    notify('success', {
-      params: {
-        style: { multiline: 100 },
-        title: 'SUCCESS',
-        description: `Registro eliminado`,
-      },
-    })
+    // notify('success', {
+    //   params: {
+    //     style: { multiline: 100 },
+    //     title: 'SUCCESS',
+    //     description: `Registro eliminado`,
+    //   },
+    // })
 
     return true
   } catch (error) {

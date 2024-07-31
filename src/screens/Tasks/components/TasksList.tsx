@@ -14,11 +14,13 @@ import { useTasksActions } from '../hooks/useTasksActions'
 
 export const TasksList = ({ fixed }: { fixed?: boolean }) => {
   const { colorScheme } = useColorScheme()
-  const [tasksStore] = useAtom<TasksData[] | null>(appTasksAtom)
+  const [tasksStore] = useAtom<TasksData[]>(appTasksAtom)
   const { handleDeleteTasks } = useTasksActions()
   const SIZE = 80
   const offset = useSharedValue<number>(0)
   const actionWidth = useDerivedValue(() => SIZE, [offset])
+
+  const fixedData = tasksStore?.filter((i) => i.fixed) ?? []
 
   const handleAlertDelete = (item: TasksData) => {
     Alert.alert(
@@ -41,7 +43,7 @@ export const TasksList = ({ fixed }: { fixed?: boolean }) => {
         ]}
       >
         <FlashList
-          data={fixed ? tasksStore?.filter((i) => i.fixed) : tasksStore}
+          data={fixed ? fixedData : tasksStore}
           estimatedItemSize={Dimensions.get('window').height / 1.7}
           keyExtractor={(item) => item.id!}
           renderItem={(itemData) => (

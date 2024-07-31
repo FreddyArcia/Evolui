@@ -7,14 +7,10 @@ import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useTasksActions } from './hooks/useTasksActions'
 import { TasksList } from './components'
-import { useAtom } from 'jotai'
-import { TasksData } from '@Evolui/api/firestore/tasks/type'
-import { appTasksAtom } from '@Evolui/store/Tasks'
 
 export const TasksScreen = () => {
   const [step, setStep] = useState(0)
   const { colorScheme } = useColorScheme()
-  const [tasksStore] = useAtom<TasksData[] | null>(appTasksAtom)
   const [loading, setLoading] = useState(false)
 
   const { handleCreateTasks, newTasksData, setNewTasksData } = useTasksActions()
@@ -50,11 +46,10 @@ export const TasksScreen = () => {
         }}
       />
       <ButtonAtom
-        style={[loading && { pointerEvents: 'none' }, { opacity: !loading ? 1 : 0.7 }]}
+        style={[loading && { pointerEvents: 'none' }, { opacity: !loading ? 1 : 0.2 }]}
         onPress={() => {
-          setLoading(true)
-
-          if (newTasksData?.length! > 0) {
+          if (newTasksData?.length! > 0 && !loading) {
+            setLoading(true)
             handleCreateTasks().finally(() => {
               setLoading(false)
             })
