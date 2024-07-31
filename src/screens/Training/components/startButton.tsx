@@ -37,7 +37,7 @@ export const StartButton = (dataTR: TrainingData | null) => {
   }
   return (
     <Box width={'100%'}>
-      <Box width={'100%'} px={20} mb={0} zIndex={1}>
+      <Box width={'100%'} px={20} mb={8} zIndex={1}>
         <ButtonAtom onPress={() => handleStartTraining(dataTR!)} style={{ width: '100%' }}>
           Começar
         </ButtonAtom>

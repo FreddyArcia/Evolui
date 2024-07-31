@@ -1,6 +1,7 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { useCallback, useContext, useEffect, useMemo } from 'react'
 import {
+  Absolute,
   Box,
   Center,
   Loader,
@@ -65,7 +66,12 @@ export const TrainingPlayerScreen = () => {
   const bottomSheet = bottomSheetComponentRenderFunction(
     <Box height={height}>
       {alternaticeActive && (
-        <Box overflow="hidden" flex={1} maxHeight={height / 1.9}>
+        <Box overflow="hidden" flex={1} maxHeight={height / 1.9} position="relative">
+          <Absolute  zIndex={20} top={16} left={16}>
+            <Text.Caption>
+              Ex. {completedExercises}/{totalExercises}
+            </Text.Caption>
+          </Absolute>
           {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
             <Image
               resizeMethod="resize"
@@ -125,7 +131,7 @@ export const TrainingPlayerScreen = () => {
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
-          title={<Text.H2Bold textAlign="center">{trainingData.generalData?.title}</Text.H2Bold>}
+          title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
         />
         <Box>
           <Box p={20} flexDirection="row" justifyContent="center" style={{ display: 'flex' }}>

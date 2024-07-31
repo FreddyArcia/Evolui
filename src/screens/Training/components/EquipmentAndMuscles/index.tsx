@@ -1,6 +1,4 @@
-import { Box, switchColor } from '@Evolui/design-system'
-import { useState } from 'react'
-import { ActionHeader } from './ActionHeader'
+import { Box, Text, switchColor } from '@Evolui/design-system'
 import { Equipment } from './Equipment'
 import { Muscles } from './Muscles'
 import { TrainingData } from '@Evolui/api/training/type'
@@ -9,22 +7,25 @@ import { useColorScheme } from '@Evolui/contexts'
 export const EquipmentAndMuscles = (data: TrainingData) => {
   const { colorScheme } = useColorScheme()
 
-  const [stateTab, setStateTab] = useState(1)
-
   return (
     <Box
-      px={0}
-      py={16}
+      px={16}
       width={'100%'}
       style={{
-        gap: 4,
+        gap: 32,
         backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
       }}
     >
-      <ActionHeader stateTab={stateTab} setStateTab={setStateTab} />
+      <Box width={'100%'} style={{ gap: 8 }}>
+        <Text.H4Bold>Músculos</Text.H4Bold>
+        <Muscles {...data} />
+      </Box>
 
-      {stateTab === 1 && <Equipment {...data} />}
-      {stateTab === 2 && <Muscles {...data} />}
+      <Box width={'100%'} style={{ gap: 8 }}>
+        <Text.H4Bold>Equipamentos</Text.H4Bold>
+        <Equipment {...data} />
+      </Box>
+
     </Box>
   )
 }

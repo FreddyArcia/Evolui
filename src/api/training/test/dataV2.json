@@ -4,9 +4,9 @@
       "id": 1,
       "title": "Título do treino 1",
       "description": "Lorem ipsum dolorsit amet, consecteturadipiscing elit, sed do eiusmod temporincididunt ut laboreet doloremagnaaliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex eacommodo consequat. Duis auteiruredolorin",
-      "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203",
-      "program_name": "Nomedo programa",
-      "trainer_name": "Nomedatreinadora",
+      "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+      "program_name": "Nome do programa",
+      "trainer_name": "Nome da treinadora",
       "training_data": {
         "days": "2",
         "difficulty_level": 2,
@@ -631,28 +631,36 @@
       "equipments": [
         {
           "id": 1,
-          "title": "Barbell",
+          "title": "Pesos",
           "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
         },
         {
           "id": 2,
-          "title": "Leg Press Machine",
+          "title": "Corda",
           "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest02.webp?alt=media&token=969f644d-9d46-4de8-b317-573df7403adf"
         },
         {
           "id": 3,
-          "title": "Dumbbells",
+          "title": "Tapete",
           "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest03.webp?alt=media&token=90190e5d-ffc7-4170-acf7-13b0c4e3241e"
         },
         {
           "id": 4,
-          "title": "CableMachine",
+          "title": "Tapete",
           "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest04.webp?alt=media&token=480331cd-47a8-4b22-8b93-acf05a7ddf38"
         },
         {
           "id": 5,
-          "title": "ResistanceBands",
+          "title": "Tapete",
           "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FequipmentTest05.webp?alt=media&token=ea1a0519-7c6b-4210-a6e5-676553dbde69"
+        },{
+          "id": 6,
+          "title": "Pesos",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
+        },{
+          "id": 7,
+          "title": "Pesos",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImg-FileSystem.webp?alt=media&token=4f3321bc-c5aa-4cf7-be3a-c30c679ae203"
         }
       ],
       "muscles": [

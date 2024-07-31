@@ -17,12 +17,9 @@ export const ExerciseAlternativesScreen = () => {
       cta={<Cta handleSelected={handleSelected} activatedId={activatedId} />}
       topColor="body_secondary_bg"
     >
-      <Box
-        backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}
-        style={{ minHeight: 768 }}
-      >
+      <Box>
         <LandingHeader
-          title={<Text.H2Bold textAlign="center">{trainingData.generalData?.title}</Text.H2Bold>}
+          title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
         />
         <Box p={20}>
           <Text>Seleciona um exercício para substituir o -nome do exercício- </Text>

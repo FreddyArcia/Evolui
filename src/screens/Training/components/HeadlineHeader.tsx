@@ -1,4 +1,4 @@
-import { Box, Icon, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
+import { Box, Icon, Spacer, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { TrainingData } from '@Evolui/api/training/type'
 import { useMemo } from 'react'
 import { useColorScheme } from '@Evolui/contexts'
@@ -14,23 +14,24 @@ export const HeadlineHeader = (data: TrainingData) => {
     return addAlphaToColor(switchColor(colorScheme, 'body_primary_text'), 40)
   }
   return (
-    <Box px={20 } py={24} width={'100%'} style={{ gap: 16 }}>
+    <Box px={16} pt={24} width={'100%'} style={{ gap: 8 }}>
       <Box width={'100%'} style={{ gap: 4 }}>
         <Text.H2Bold>{data?.title}</Text.H2Bold>
         <Text.Body>
           Semana {trainingData?.weeks}, dia {trainingData?.days} • {data?.program_name}
         </Text.Body>
       </Box>
-      <Box width={'100%'} style={{ gap: 4 }}>
+      <Box width={'100%'}>
         <Text.Body>{data?.trainer_name}</Text.Body>
       </Box>
+      <Spacer y={8} />
       <Box width={'100%'} flexDirection="row" style={{ gap: 4 }} justifyContent="space-between">
         <Box
           style={{
             gap: 4,
             flex: 0,
             width: 'auto',
-            backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+            backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
             borderRadius: 50,
           }}
           p={8}
@@ -45,7 +46,7 @@ export const HeadlineHeader = (data: TrainingData) => {
             gap: 8,
             flex: 0,
             width: 'auto',
-            backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+            backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
             borderRadius: 50,
           }}
           p={8}

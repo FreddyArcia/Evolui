@@ -29,7 +29,7 @@ export const Overview = () => {
   return (
     <Box>
       <Box p={20} style={{ gap: 32 }}>
-        <Text.H3Bold>Visão geral</Text.H3Bold>
+        <Text.H4Bold>Visão geral</Text.H4Bold>
         <Box style={[styles(colorScheme).card, { height: 125 }]}>
           <Row p={16} style={{ gap: 16 }} alignItems="stretch" height={'100%'}>
             <FootStepsProgress />

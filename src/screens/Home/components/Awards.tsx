@@ -9,7 +9,7 @@ export const Awards = () => {
 
   return (
     <Box p={20} style={{ gap: 32 }}>
-      <Text.H3Bold>Conquistas</Text.H3Bold>
+      <Text.H4Bold>Conquistas</Text.H4Bold>
       <Row style={{ gap: 16 }} alignItems="stretch">
         <Column style={{ gap: 16, flex: 1, height: 'auto' }}>
           <Box alignItems='center' style={{ gap: 8}}>

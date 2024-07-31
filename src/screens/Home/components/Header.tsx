@@ -7,6 +7,7 @@ export const HomeHeader = () => {
 
   return (
     <LandingHeader
+      isHome
       leftTools={
         <Box
           style={{

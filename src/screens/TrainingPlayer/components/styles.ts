@@ -7,7 +7,7 @@ export const styles = (colorScheme: ColorSchemeName, variant?: ActionsPlayerVari
   StyleSheet.create({
     playerContainar: {
       width: '100%',
-      marginBottom: 0,
+      marginBottom: 8,
     },
     playerBox: {
       width: '100%',
@@ -43,7 +43,8 @@ export const styles = (colorScheme: ColorSchemeName, variant?: ActionsPlayerVari
       borderWidth: 1,
     },
     treiningStep: {
-      borderWidth: 1,
+      borderWidth: 2 ,
+      borderColor: '#3479F6', 
       alignItems: 'center',
       justifyContent: 'center',
       width: 70,

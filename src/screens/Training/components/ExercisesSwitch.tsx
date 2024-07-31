@@ -18,11 +18,11 @@ export const ExercisesSwitch = ({
 
   return (
     <Box>
-      <Box px={20} py={24} width={'100%'} style={{ gap: 16 }}>
+      <Box px={16} width={'100%'} style={{ gap: 16 }}>
         <Box style={{ gap: 8 }}>
-          <Text.H5Bold>Exercícios</Text.H5Bold>
+          <Text.H4Bold>Exercícios</Text.H4Bold>
         </Box>
-        <Box style={{ gap: 16 }}>
+        <Box style={{ gap: 12  }}>
           {data.training_stages && (
             <Box flexDirection="row" alignItems="center" justifyContent="space-between">
               <Box style={{ gap: 8 }}>
@@ -32,12 +32,12 @@ export const ExercisesSwitch = ({
                 <Switch
                   thumbColor={
                     warmUp
-                      ? switchColor(colorScheme, 'body_primary_text')
+                      ? switchColor(colorScheme, 'body_primary_bg')
                       : switchColor(colorScheme, 'body_secondary_bg')
                   }
                   trackColor={{
                     false: switchColor(colorScheme, 'body_secondary_bg'),
-                    true: switchColor(colorScheme, 'body_primary_border'),
+                    true: '#34C759',
                   }}
                   value={warmUp}
                   {...(isWeb
@@ -64,10 +64,14 @@ export const ExercisesSwitch = ({
               </Box>
               <Box>
                 <Switch
-                  thumbColor={switchColor(colorScheme, 'body_primary_text')}
+                  thumbColor={
+                    stretching
+                      ? switchColor(colorScheme, 'body_primary_bg')
+                      : switchColor(colorScheme, 'body_secondary_bg')
+                  }
                   trackColor={{
-                    false: switchColor(colorScheme, 'body_primary_border'),
-                    true: switchColor(colorScheme, 'body_primary_border'),
+                    false: switchColor(colorScheme, 'body_secondary_bg'),
+                    true: '#34C759',
                   }}
                   value={stretching}
                   {...(isWeb

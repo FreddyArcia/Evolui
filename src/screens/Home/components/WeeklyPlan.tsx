@@ -10,9 +10,9 @@ export const WeeklyPlan = () => {
 
   return (
     <Box p={20} style={{ gap: 32 }}>
-      <Text.H3Bold>
+      <Text.H4Bold>
         {t('hello')} {appStore?.user?.person?.first_name} 👋
-      </Text.H3Bold>
+      </Text.H4Bold>
       <Box
         p={8}
         style={{ gap: 8, borderRadius: 16 }}
@@ -20,7 +20,7 @@ export const WeeklyPlan = () => {
       >
         <Row justifyContent="space-between" alignItems="center">
           <Column>
-            <Text.H3Bold>Plano Semanal</Text.H3Bold>
+            <Text.H4Bold>Plano Semanal</Text.H4Bold>
             <Text.Small>Janeiro 2025</Text.Small>
           </Column>
           <Column px={8}>

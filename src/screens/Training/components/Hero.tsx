@@ -19,7 +19,7 @@ export const Hero = (data: TrainingData) => {
       justifyContent="center"
       alignItems="center"
       width={'100%'}
-      height={300}
+      height={390}
       style={{ overflow: 'hidden', marginTop: -60 }}
     >
       <Image

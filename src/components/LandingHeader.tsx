@@ -59,11 +59,9 @@ export function LandingHeader({
         </Box>
       )}
       {title && <Box p={0}>{title}</Box>}
-      {tools && (
-        <Box p={0} minW={40} minH={30}>
-          {tools}
-        </Box>
-      )}
+      <Box p={0} minW={40} minH={30}>
+        {tools}
+      </Box>
     </View>
   )
 }

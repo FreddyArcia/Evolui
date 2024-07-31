@@ -29,7 +29,7 @@ export const HistoryModule = () => {
   }
 
   return (
-    <View style={[{ height: height - 230 }]}>
+    <View>
       <KeyboardAwareScrollView>
         <View style={{ gap: 32 }}>
           {history?.map((item, hIndx) => (
@@ -39,11 +39,10 @@ export const HistoryModule = () => {
                   gap: 8,
                   borderRadius: 12,
                   backgroundColor: addAlphaToColor(
-                    switchColor(colorScheme, 'body_secondary_bg'),
-                    50
+                    switchColor(colorScheme, 'body_primary_bg')
                   ),
                   paddingHorizontal: 16,
-                  paddingVertical: 12,
+                  paddingVertical: 16,
                 }}
               >
                 <Box>

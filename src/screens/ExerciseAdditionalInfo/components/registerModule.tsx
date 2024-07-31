@@ -1,5 +1,5 @@
 import { SwipeableCard } from '@Evolui/components/atoms/swipeableCard'
-import { Absolute, Box, Text } from '@Evolui/design-system'
+import { Absolute, Box, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { useEffect, useState } from 'react'
 import { Alert, Dimensions, SafeAreaView, View } from 'react-native'
 import { TableRowStructure } from './tableRowStructure'
@@ -14,8 +14,11 @@ import { FlashList } from '@shopify/flash-list'
 import { Swipeable } from 'react-native-gesture-handler'
 import { RenderRightActions } from '@Evolui/components/atoms/swipeableCard/components/renderRightActions'
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated'
+import { useColorScheme } from '@Evolui/contexts'
 
 export const RegisterModule = () => {
+  const { colorScheme } = useColorScheme()
+
   const { height } = Dimensions.get('window')
   const [openCard, setOpenCard] = useState<string | null>(null)
   const { fetchCurrentSets, handleUpdateRecord, itemActivated } = useExerciseHistory()
@@ -95,13 +98,15 @@ export const RegisterModule = () => {
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, paddingHorizontal: 16 }}>
       <Box
+        maxHeight={height / 1.56}
+        height={(setsData.sets.length + 1) * 70 + 70}
         style={{
-          height: (setsData.sets.length + 1) * 60,
-          flex: 1,
-          maxHeight: height - 310,
-          gap: 16,
+          gap: 24,
+          backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+          paddingVertical: 16,
+          borderRadius: 12,
         }}
       >
         <TableRowStructure
@@ -112,65 +117,45 @@ export const RegisterModule = () => {
           ]}
         />
         <SafeAreaView style={{ flex: 1 }}>
-          <FlashList
-            data={setsData.sets}
-            estimatedItemSize={60}
-            onResponderMove={handleCloseCard}
-            keyExtractor={(item) => item.id}
-            renderItem={({ item, index }) => (
-              <Swipeable
-                renderRightActions={() => (
-                  <RenderRightActions
-                    actionWidth={actionWidth}
-                    onRightAction={() => handleDeleteItem(item.id)}
-                  />
-                )}
-              >
-                <Box style={{ paddingVertical: 4, backgroundColor: '#FFFFFF' }}>
-                  <FlatListItem
-                    item={item}
-                    index={index}
-                    onCallBack={(value) => {
-                      console.log(value)
-                      if (value) {
-                        handleUpdateItem(value)
-                      }
+          <Box maxHeight={height / 1.8} height={(setsData.sets.length + 1) * 70} minHeight={65}>
+            <FlashList
+              data={setsData.sets}
+              estimatedItemSize={height / 1.8}
+              onResponderMove={handleCloseCard}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item, index }) => (
+                <Swipeable
+                  renderRightActions={() => (
+                    <RenderRightActions
+                      actionWidth={actionWidth}
+                      onRightAction={() => handleDeleteItem(item.id)}
+                    />
+                  )}
+                >
+                  <Box
+                    style={{
+                      paddingVertical: 4,
+                      backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
                     }}
-                  />
-                </Box>
-              </Swipeable>
-            )}
-          />
-          {/* <FlashList
-            data={setsData.sets}
-            estimatedItemSize={60}
-            onResponderMove={handleCloseCard}
-            keyExtractor={(item) => item.id}
-            renderItem={({ item, index }) => (
-              <SwipeableCard
-                key={index}
-                onRightAction={() => handleDeleteItem(item.id)}
-                onClose={() => handleOpenCard(item.id)}
-                isOpenSignal={openCard === item.id}
-              >
-              <FlatListItem
-                item={item}
-                index={index}
-                onCallBack={(value) => {
-                  console.log(value)
-                  if (value) {
-                    handleUpdateItem(value)
-                  }
-                }}
-              />
-              </SwipeableCard>
-            )}
-          /> */}
+                  >
+                    <FlatListItem
+                      item={item}
+                      index={index}
+                      onCallBack={(value) => {
+                        console.log(value)
+                        if (value) {
+                          handleUpdateItem(value)
+                        }
+                      }}
+                    />
+                  </Box>
+                </Swipeable>
+              )}
+            />
+            <Cta handleAddItem={handleAddItem} />
+          </Box>
         </SafeAreaView>
       </Box>
-      <Absolute top={height / 1.75} width={'100%'}>
-        <Cta handleAddItem={handleAddItem} />
-      </Absolute>
     </View>
   )
 }

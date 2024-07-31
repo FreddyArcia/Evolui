@@ -48,11 +48,11 @@ export const TrainingList = ({
   }
   if (trainingStages) {
     return (
-      <Box>
+      <Box px={16} style={{gap: 24}}>
         {warm_ups?.length! > 0 && (
-          <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
+          <Box width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
-              <Text.H5Bold>Aquecimento</Text.H5Bold>
+              <Text.H4Bold>Aquecimento</Text.H4Bold>
             </Box>
             <Box>
               <Accordion data={warm_ups!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />
@@ -60,9 +60,9 @@ export const TrainingList = ({
           </Box>
         )}
         {trainings?.length > 0 && (
-          <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
+          <Box width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
-              <Text.H5Bold>Treino</Text.H5Bold>
+              <Text.H4Bold>Treino</Text.H4Bold>
             </Box>
             <Box>
               <Accordion data={trainings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />
@@ -70,9 +70,9 @@ export const TrainingList = ({
           </Box>
         )}
         {stretchings?.length! > 0 && (
-          <Box py={24} px={20} width={'100%'} style={{ gap: 16 }}>
+          <Box width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
-              <Text.H5Bold>Alongamentos</Text.H5Bold>
+              <Text.H4Bold>Alongamentos</Text.H4Bold>
             </Box>
             <Box>
               <Accordion data={stretchings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />

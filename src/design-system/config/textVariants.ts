@@ -16,27 +16,27 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
   },
   H2: {
     fontFamily: 'regular',
-    fontSize: 'xl',
+    fontSize: '2xl',
   },
   H2Bold: {
     fontFamily: 'bold',
-    fontSize: 'xl',
+    fontSize: '2xl',
   },
   H3: {
     fontFamily: 'regular',
-    fontSize: 'lg',
+    fontSize: 'xl',
   },
   H3Bold: {
     fontFamily: 'bold',
-    fontSize: 'lg',
+    fontSize: 'xl',
   },
   H4: {
     fontFamily: 'regular',
-    fontSize: 'md',
+    fontSize: 'lg',
   },
   H4Bold: {
     fontFamily: 'bold',
-    fontSize: 'md',
+    fontSize: 'lg',
   },
   H5: {
     fontFamily: 'regular',

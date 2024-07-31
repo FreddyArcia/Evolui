@@ -32,7 +32,15 @@ export const StandardView = ({
   const content = <Box zIndex={1}>{children}</Box>
 
   return (
-    <View style={[style, { minHeight: height }]}>
+    <View
+      style={[
+        style,
+        {
+          minHeight: height,
+          backgroundColor: switchColor(colorScheme, topColor ?? 'body_primary_bg'),
+        },
+      ]}
+    >
       <Box
         zIndex={1}
         style={{
@@ -57,9 +65,7 @@ export const StandardView = ({
             {content}
           </KeyboardAvoidingView>
         ) : (
-          <KeyboardAwareScrollView style={{ height: '100%' }}>
-            {content}
-          </KeyboardAwareScrollView>
+          <KeyboardAwareScrollView style={{ height: '100%' }}>{content}</KeyboardAwareScrollView>
         )}
       </Box>
       {withBottomBar ? (
@@ -79,8 +85,19 @@ export const StandardView = ({
           height={'100%'}
           width={'100%'}
           colors={[
-            addAlphaToColor(switchColor(colorScheme, 'body_primary_bg')),
-            addAlphaToColor(switchColor(colorScheme, 'body_secondary_bg')),
+            addAlphaToColor(
+              switchColor(
+                colorScheme,
+                withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+              ),
+              
+            ),
+            addAlphaToColor(
+              switchColor(
+                colorScheme,
+                withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+              )
+            ),
           ]}
         />
       </Absolute>

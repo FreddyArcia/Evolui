@@ -21,7 +21,7 @@ export const CurrentTraining = () => {
   }, [])
   return (
     <Box p={20} style={{ gap: 32 }}>
-      <Text.H3Bold>Treino de hoje</Text.H3Bold>
+      <Text.H4Bold>Treino de hoje</Text.H4Bold>
       <Box flex={1} style={{ gap: 10 }}>
         {testData?.data?.map((training) => (
           <ButtonAtom key={training.id} variant="link" onPress={navigateToTraining}>

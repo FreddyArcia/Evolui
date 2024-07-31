@@ -26,12 +26,11 @@ export const ExerciseAdditionalInfoScreen = () => {
   const { trainingData } = useExerciseHistory()
 
   return (
-    <StandardView topColor="body_primary_bg" useFlatList={true}>
-      <Box backgroundColor={switchColor(colorScheme, 'body_primary_bg')}>
+    <StandardView topColor="body_secondary_bg" useFlatList={true}>
+      <Box style={{gap: 24}}>
         <LandingHeader
-          title={<Text.H2Bold textAlign="center">{trainingData.generalData?.title}</Text.H2Bold>}
+          title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
         />
-        <Spacer y={24} />
         <TabViewMolecule step={step} setStep={setStep} data={tabViewData} />
       </Box>
     </StandardView>

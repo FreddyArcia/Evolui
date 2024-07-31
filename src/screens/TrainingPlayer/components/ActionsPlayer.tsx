@@ -99,23 +99,23 @@ export const ActionsPlayerCommands = ({
               </Column>
               <Column style={{ alignItems: 'center' }}>
                 <Box style={styles(colorScheme, variant).treiningStep}>
-                  <Text.BodyBold>
+                  <Text.BodyBold style={{color: '#3479F6'}}>
                     {alternaticeActive?.type === 'repeat'
                       ? alternaticeActive?.repeats_by_sets
                       : alternaticeActive?.time_by_sets}
                   </Text.BodyBold>
-                  <Text>{alternaticeActive?.type === 'repeat' ? 'reps' : 'segundos'}</Text>
+                  <Text style={{color: '#3479F6'}}>{alternaticeActive?.type === 'repeat' ? 'reps' : 'segundos'}</Text>
                 </Box>
               </Column>
             </Row>
           )}
           <CommandsPlayer
             toAlternatives={() => {
-              onCallBack!('close')
+              variant === 'itemPlayer' && onCallBack!('close')
               toAlternatives()
             }}
             toAdditionalInfo={() => {
-              onCallBack!('close')
+              variant === 'itemPlayer' && onCallBack!('close')
               toAdditionalInfo()
             }}
             isPlay={isTraining}
