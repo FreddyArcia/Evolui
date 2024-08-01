@@ -1,7 +1,7 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { useCallback, useContext, useEffect, useMemo } from 'react'
+import { useAtom } from 'jotai'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import {
-  Absolute,
   Box,
   Center,
   Loader,
@@ -10,19 +10,15 @@ import {
   switchColor,
   useBottomSheet,
 } from '@Evolui/design-system'
-import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { LandingHeader } from '@Evolui/components'
-import { ActionsPlayerCommands } from './components/ActionsPlayer'
-import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
-import { TrainingList } from '../Training/components'
-import { useTrainingData } from './hook'
-import useTimer from '@Evolui/hooks/useTimer'
-import { useAtom } from 'jotai'
 import { isTrainingStateAtom, useResetTrainingState } from '@Evolui/store/training'
-import { Image } from 'react-native'
-import VideoPlayer from '@Evolui/components/atoms/Videos'
-import { testImg } from '@Evolui/constants'
+import { StandardView } from '@Evolui/design-system/components/StandardView'
+import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { LandingHeader } from '@Evolui/components'
+import useTimer from '@Evolui/hooks/useTimer'
+import { useTrainingData } from './hook'
+import { TrainingList } from '../Training/components'
+import { ActionsPlayerCommands, SheetPLayer, StartCountDown } from './components'
 
 export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -34,25 +30,17 @@ export const TrainingPlayerScreen = () => {
     () => exercise?.alternative.find((i) => i.is_selected),
     [exercise]
   )
+  const [openCountDown, setOpenCountDown] = useState(true)
   const [, setIsTraining] = useAtom(isTrainingStateAtom)
   const { formattedTime, handleReset } = useTimer()
   const resetTrainingState = useResetTrainingState()
 
   const { goToTrainingViews } = useNavigateTo()
 
-  useEffect(() => {
-    if (totalExercises === completedExercises) {
-      setIsTraining(false)
-      resetTrainingState()
-      setTrainingData({ ...trainingData, formattedTime: formattedTime })
-      goToTrainingViews('training-end')
-    }
-  }, [completedExercises, totalExercises])
-
   const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
     useBottomSheet({
       title: formattedTime,
-      openOnInit: true,
+      openOnInit: !openCountDown,
     })
 
   const handleClose = useCallback(() => {
@@ -60,51 +48,30 @@ export const TrainingPlayerScreen = () => {
   }, [bottomSheetRef])
 
   const bottomSheet = bottomSheetComponentRenderFunction(
-    <Box height={height}>
-      {alternaticeActive && (
-        <Box overflow="hidden" flex={1} maxHeight={height / 1.9} position="relative">
-          <Absolute zIndex={20} top={16} left={16}>
-            <Text.Caption>
-              Ex. {completedExercises}/{totalExercises}
-            </Text.Caption>
-          </Absolute>
-          {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
-            <Image
-              resizeMethod="resize"
-              resizeMode="cover"
-              source={
-                alternaticeActive.resource?.thumbnail
-                  ? { uri: alternaticeActive.resource?.thumbnail }
-                  : testImg
-              }
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          )}
-          {!!alternaticeActive.resource?.video && (
-            <VideoPlayer
-              videoUri={alternaticeActive.resource?.video}
-              thumbnailUri={alternaticeActive.resource?.thumbnail!}
-            />
-          )}
-        </Box>
-      )}
-      {trainingData && (
-        <Box overflow="hidden" pb={60}>
-          <ActionsPlayerCommands
-            onCallBack={handleClose}
-            handleReset={handleReset}
-            trainingData={trainingData}
-            updateExerciseStatus={updateExerciseStatus}
-            variant="itemPlayer"
-          />
-        </Box>
-      )}
-    </Box>
+    <SheetPLayer
+      handleClose={handleClose}
+      handleReset={handleReset}
+      alternaticeActive={alternaticeActive!}
+      trainingData={trainingData}
+      totalExercises={totalExercises}
+      completedExercises={completedExercises}
+      updateExerciseStatus={updateExerciseStatus}
+    />
   )
+
+  useEffect(() => {
+    if (totalExercises === completedExercises) {
+      setIsTraining(false)
+      resetTrainingState()
+      setTrainingData({ ...trainingData, formattedTime: formattedTime })
+      handleClose()
+      goToTrainingViews('training-end')
+    }
+  }, [completedExercises, totalExercises])
 
   if (!trainingData) {
     return (
-      <Center height={'100%'}>
+      <Center height={height}>
         <Box flexDirection="row" alignItems="center" style={{ gap: 16 }}>
           <Loader type="circle" />
         </Box>
@@ -124,6 +91,9 @@ export const TrainingPlayerScreen = () => {
         />
       }
       topColor="body_secondary_bg"
+      hookBottom={
+        openCountDown ? <StartCountDown setOpenCountDown={setOpenCountDown} /> : undefined
+      }
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader

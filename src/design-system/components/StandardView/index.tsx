@@ -23,6 +23,8 @@ export const StandardView = ({
   hookTop,
   withBottomBar,
   useFlatList = false,
+  lightBox,
+  hookBottom,
 }: StandardViewProps) => {
   const { height } = Dimensions.get('window')
   const { colorScheme } = useColorScheme()
@@ -90,18 +92,20 @@ export const StandardView = ({
                 colorScheme,
                 withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
               ),
-              'transparent'
+              withBottomBar ? 90 : 'transparent'
             ),
             addAlphaToColor(
               switchColor(
                 colorScheme,
                 withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
               ),
-              10
+              withBottomBar ? 90 : 10
             ),
           ]}
         />
       </Absolute>
+      {lightBox}
+      {hookBottom}
     </View>
   )
 }
