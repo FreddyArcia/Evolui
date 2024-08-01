@@ -7,5 +7,10 @@ export interface ItemActivated {
   exercise: Exercise | undefined
   category: string
 }
+export interface NextItem {
+  nxRound: RoundTraining | undefined
+  nxExercise: Exercise | undefined
+  nxCategory: string
+}
 
 

@@ -15,7 +15,6 @@ export interface CommandsPlayerProps {
   restTime?: number
 }
 export interface ActionsPlayerCommandsProps {
-  setCallBackRestTime?: Dispatch<SetStateAction<number>>
   onCallBack: (type: OnCallBackType) => void
   variant: ActionsPlayerVariants
   handleReset: () => void
@@ -26,4 +25,5 @@ export interface ActionsPlayerCommandsProps {
     stageIndex: number,
     is_done: boolean
   ) => void
+  setCallBackRestTime?: Dispatch<SetStateAction<number>>
 }

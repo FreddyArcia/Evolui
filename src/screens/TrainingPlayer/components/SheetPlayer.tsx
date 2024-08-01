@@ -34,7 +34,7 @@ export const SheetPLayer = ({
   const { colorScheme } = useColorScheme()
   const { itemActivated } = useTrainingData(trainingData)
   const { round } = itemActivated
-  
+
   const [restTime, setRestTime] = useState(0)
   const { height } = Dimensions.get('window')
 
@@ -42,29 +42,36 @@ export const SheetPLayer = ({
     <Box height={height}>
       {alternaticeActive && (
         <Box overflow="hidden" flex={1} maxHeight={height / 1.9} position="relative">
-          {restTime! > 0 ? (
-            <Box
-              zIndex={2}
-              width={'100%'}
-              height={'100%'}
-              style={{
-                backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
-                borderRadius: 12,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-            >
-              <Absolute>
-                <Box style={{ gap: 46, height: '100%' }}>
+          <Box>
+            {restTime! > 0 && (
+              <Absolute
+                zIndex={2}
+                width={'100%'}
+                height={'100%'}
+                style={{
+                  backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+                  borderRadius: 12,
+                }}
+              >
+                <Box
+                  style={{
+                    gap: 46,
+                    height: '100%',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
+                >
                   <Box style={{ gap: 8 }}>
                     <Text.BodyBold style={{ textAlign: 'center' }}>Descanso</Text.BodyBold>
-                    <Text.Body style={{ textAlign: 'center' }}>{round?.rest_round} segundos</Text.Body>
+                    <Text.Body style={{ textAlign: 'center' }}>
+                      {round?.rest_round} segundos
+                    </Text.Body>
                   </Box>
                   <Box
                     style={{
                       justifyContent: 'center',
                       alignItems: 'center',
-                      height: 230
+                      height: 230,
                     }}
                   >
                     <CircleProgress
@@ -84,34 +91,31 @@ export const SheetPLayer = ({
                   </Box>
                 </Box>
               </Absolute>
-            </Box>
-          ) : (
-            <Box>
-              <Absolute zIndex={20} top={16} left={16}>
-                <Text.Caption>
-                  Ex. {completedExercises}/{totalExercises}
-                </Text.Caption>
-              </Absolute>
-              {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
-                <Image
-                  resizeMethod="resize"
-                  resizeMode="cover"
-                  source={
-                    alternaticeActive.resource?.thumbnail
-                      ? { uri: alternaticeActive.resource?.thumbnail }
-                      : testImg
-                  }
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              )}
-              {!!alternaticeActive.resource?.video && (
-                <VideoPlayer
-                  videoUri={alternaticeActive.resource?.video}
-                  thumbnailUri={alternaticeActive.resource?.thumbnail!}
-                />
-              )}
-            </Box>
-          )}
+            )}
+            <Absolute zIndex={20} top={16} left={16}>
+              <Text.Caption>
+                Ex. {completedExercises}/{totalExercises}
+              </Text.Caption>
+            </Absolute>
+            {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
+              <Image
+                resizeMethod="resize"
+                resizeMode="cover"
+                source={
+                  alternaticeActive.resource?.thumbnail
+                    ? { uri: alternaticeActive.resource?.thumbnail }
+                    : testImg
+                }
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            )}
+            {!!alternaticeActive.resource?.video && (
+              <VideoPlayer
+                videoUri={alternaticeActive.resource?.video}
+                thumbnailUri={alternaticeActive.resource?.thumbnail!}
+              />
+            )}
+          </Box>
         </Box>
       )}
       {trainingData && (

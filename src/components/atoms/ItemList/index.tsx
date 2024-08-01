@@ -22,7 +22,7 @@ export const ItemList = ({
 }: ItemListProps) => {
   const { colorScheme } = useColorScheme()
   const alternativeSelected: AlternativeTraining | undefined = useMemo(
-    () => exercise.alternative?.find((item) => item.is_selected),
+    () => exercise?.alternative?.find((item) => item.is_selected),
     [exercise.alternative]
   )
 

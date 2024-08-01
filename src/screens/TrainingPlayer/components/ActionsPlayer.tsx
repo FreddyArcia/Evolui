@@ -28,8 +28,10 @@ export const ActionsPlayerCommands = ({
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTrainingState] = useAtom(trainingStateAtom)
-  const { itemActivated } = useTrainingData(trainingData)
+  const { itemActivated, nextItem } = useTrainingData(trainingData)
+
   const { exercise, category, round } = itemActivated
+
   const alternaticeActive = useMemo(
     () => exercise?.alternative.find((i) => i.is_selected),
     [exercise]
@@ -49,12 +51,10 @@ export const ActionsPlayerCommands = ({
           const timerId = setInterval(() => {
             setRestTime((currentRestTime) => {
               if (currentRestTime > 1) {
-                setCallBackRestTime!(currentRestTime - 1)
                 return currentRestTime - 1
               } else {
                 clearInterval(timerId)
                 setIsResting(false)
-                setCallBackRestTime!(0)
                 return 0
               }
             })
@@ -63,6 +63,12 @@ export const ActionsPlayerCommands = ({
       })
       .finally(() => handleAddRecord({ appStore, IDs_collections, category, setsDataLS }))
   }
+
+  useEffect(() => {
+    if (setCallBackRestTime) {
+      setCallBackRestTime(restTime)
+    }
+  }, [restTime])
 
   useEffect(() => {
     const handleForwardAction = async () => {
@@ -132,12 +138,12 @@ export const ActionsPlayerCommands = ({
             variant={variant}
             restTime={restTime}
           />
-          {variant === 'itemPlayer' && (
+          {variant === 'itemPlayer' && nextItem && nextItem?.exercise && (
             <Box px={10}>
               <ItemList
-                restTime={restTime}
-                round={round!}
-                exercise={exercise}
+                restTime={0}
+                round={nextItem.round!}
+                exercise={nextItem?.exercise!}
                 isCommandsPlayer
                 variant={variant}
               />
