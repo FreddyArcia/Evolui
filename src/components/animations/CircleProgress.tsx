@@ -9,6 +9,7 @@ const SemiCircleProgress = ({
   backgroundColor,
   currentValue,
   maxValue,
+  duration,
 }: {
   size: number
   strokeWidth: number
@@ -16,6 +17,7 @@ const SemiCircleProgress = ({
   backgroundColor: string
   currentValue: number
   maxValue: number
+  duration?: number
 }) => {
   const [currentFill, setCurrentFill] = useState(0)
   const semiCircleSize = size
@@ -38,7 +40,7 @@ const SemiCircleProgress = ({
         rotation={0}
         lineCap="round"
         style={styles.progress}
-        duration={5000}
+        duration={duration ?? 600}
       />
     </View>
   )

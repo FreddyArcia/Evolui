@@ -41,14 +41,14 @@ export const ItemList = ({
     <ButtonAtom
       variant="link"
       onPress={onCallBack}
-      style={
+      style={[
         variant === 'itemPlayer' && {
           borderWidth: 1,
-          backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+          backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
           borderColor: switchColor(colorScheme, 'tab_secondary_border'),
           borderStyle: 'solid',
-        }
-      }
+        },
+      ]}
     >
       <Row
         style={{ gap: 4, borderRadius: 11 }}
@@ -69,6 +69,7 @@ export const ItemList = ({
               alternativeSelected={alternativeSelected}
               isCommandsPlayer={isCommandsPlayer}
               round={round}
+              variant={variant}
             />
           </Column>
         ) : (
@@ -78,6 +79,7 @@ export const ItemList = ({
             alternativeSelected={alternativeSelected}
             isCommandsPlayer={isCommandsPlayer}
             round={round}
+            variant={variant}
           />
         )}
         {needArrowIcon && (

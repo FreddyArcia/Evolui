@@ -57,6 +57,7 @@ export const StartCountDown = ({
           <CircleProgress
             currentValue={100}
             maxValue={100}
+            duration={5000}
             size={230}
             strokeWidth={12}
             progressColor="#3479F6"

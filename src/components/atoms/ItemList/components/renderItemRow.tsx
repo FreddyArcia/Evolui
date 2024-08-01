@@ -12,16 +12,19 @@ import {
   addAlphaToColor,
   switchColor,
 } from '@Evolui/design-system'
-
+import CircleProgress from '@Evolui/components/animations/CircleProgress'
+import { ActionsPlayerVariants } from '@Evolui/screens/TrainingPlayer/components'
 
 export const RenderItemRow = ({
   restTime,
   exercise,
   alternativeSelected,
   isCommandsPlayer,
-  round
+  round,
+  variant,
 }: {
-  restTime: any
+  restTime: number
+  variant?: ActionsPlayerVariants
   exercise: any
   alternativeSelected: any
   isCommandsPlayer: any
@@ -32,21 +35,29 @@ export const RenderItemRow = ({
     <Row alignItems="center" style={{ gap: 8, width: '100%', flex: 1, height: 75 }}>
       <Column width={75} height={75} justifyContent="center" alignItems="center">
         {restTime! > 0 && (
-          <Absolute zIndex={2} width={'100%'} height={'100%'}>
+          <Absolute zIndex={2} width={75} height={75}>
             <Center
-              h={'100%'}
               style={{
-                backgroundColor: addAlphaToColor(switchColor(colorScheme, 'btn_primary_bg'), 50),
+                backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
                 borderRadius: 12,
               }}
             >
-              <Text
-                fontSize={20}
-                fontWeight={500}
-                color={switchColor(colorScheme, 'btn_primary_text')}
-              >
-                {restTime}
-              </Text>
+              <Box style={{ marginTop: 6 }}>
+                <CircleProgress
+                  currentValue={1}
+                  maxValue={1}
+                  duration={restTime * 1000}
+                  size={63}
+                  strokeWidth={5}
+                  progressColor="#3479F6"
+                  backgroundColor="#ffffff"
+                />
+              </Box>
+              <Absolute zIndex={2} width={'100%'} height={'100%'}>
+                <Center height={'100%'}>
+                  <Text.BodyBold color={'#3479F6'}>{restTime}</Text.BodyBold>
+                </Center>
+              </Absolute>
             </Center>
           </Absolute>
         )}
@@ -81,7 +92,12 @@ export const RenderItemRow = ({
         </Box>
       </Column>
       <Column opacity={exercise.is_done ? 0.7 : 1} style={{ flex: 1 }}>
-        <Text.Body>{alternativeSelected.title}</Text.Body>
+        {variant === 'itemPlayer' && <Text.Small>A seguir</Text.Small>}
+        {variant === 'itemPlayer' ? (
+          <Text.BodyBold>{alternativeSelected.title}</Text.BodyBold>
+        ) : (
+          <Text.Body>{alternativeSelected.title}</Text.Body>
+        )}
         {isCommandsPlayer ? (
           <Box flexDirection="row" style={{ gap: 4 }}>
             {alternativeSelected?.type === 'repeat' ? (

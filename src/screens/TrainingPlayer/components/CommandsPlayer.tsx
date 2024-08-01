@@ -1,5 +1,13 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
+import {
+  Box,
+  Column,
+  Icon,
+  Pressable,
+  Row,
+  addAlphaToColor,
+  switchColor,
+} from '@Evolui/design-system'
 import { CommandsPlayerProps } from './type'
 
 export const CommandsPlayer = ({
@@ -9,6 +17,7 @@ export const CommandsPlayer = ({
   isResting,
   toAlternatives,
   toAdditionalInfo,
+  restTime,
 }: CommandsPlayerProps) => {
   const { colorScheme } = useColorScheme()
 
@@ -18,37 +27,45 @@ export const CommandsPlayer = ({
       alignItems="center"
       px={20}
       py={variant === 'listPlayer' ? 4 : 8}
+      pb={restTime! === 0 ? 0 : 30}
     >
       <Column>
-        <Pressable onPress={toAlternatives} style={{ opacity: 0.7 }}>
-          <Box px={6}>
-            <Box
-              p={8}
-              borderRadius={60}
-              backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}
-            >
-              <Icon
-                name="arrow-left-right-line"
-                size={20}
-                color={switchColor(colorScheme, 'btn_secondary_text')}
-              />
+        {restTime! === 0 && (
+          <Pressable onPress={toAlternatives} style={{ opacity: 0.7 }}>
+            <Box px={6}>
+              <Box
+                p={8}
+                borderRadius={60}
+                backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}
+              >
+                <Icon
+                  name="arrow-left-right-line"
+                  size={20}
+                  color={switchColor(colorScheme, 'btn_secondary_text')}
+                />
+              </Box>
             </Box>
-          </Box>
-        </Pressable>
+          </Pressable>
+        )}
       </Column>
       <Column>
         <Row justifyContent="space-between" alignItems="center" style={{ gap: 8 }}>
           <Pressable
             disabled={isResting}
+            style={restTime! > 0 && { pointerEvents: 'none' }}
             onPress={() => {
-              handlePlayer('back')
+              restTime! === 0 && handlePlayer('back')
             }}
           >
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-back-fill"
                 size={variant === 'listPlayer' ? 25 : 30}
-                color={switchColor(colorScheme, 'btn_secondary_text')}
+                color={
+                  restTime! > 0
+                    ? addAlphaToColor(switchColor(colorScheme, 'btn_secondary_text'), 20)
+                    : switchColor(colorScheme, 'btn_secondary_text')
+                }
               />
             </Box>
           </Pressable>
@@ -76,36 +93,43 @@ export const CommandsPlayer = ({
           </Pressable>
           <Pressable
             disabled={isResting}
+            style={restTime! > 0 && { pointerEvents: 'none' }}
             onPress={() => {
-              handlePlayer('forward')
+              restTime! === 0 && handlePlayer('forward')
             }}
           >
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-forward-fill"
                 size={variant === 'listPlayer' ? 25 : 30}
-                color={switchColor(colorScheme, 'btn_secondary_text')}
+                color={
+                  restTime! > 0
+                    ? addAlphaToColor(switchColor(colorScheme, 'btn_secondary_text'), 20)
+                    : switchColor(colorScheme, 'btn_secondary_text')
+                }
               />
             </Box>
           </Pressable>
         </Row>
       </Column>
       <Column>
-        <Pressable disabled={isResting} onPress={toAdditionalInfo} style={{ opacity: 0.7 }}>
-          <Box px={6}>
-            <Box
-              p={8}
-              borderRadius={60}
-              backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}
-            >
-              <Icon
-                name="weights-fill"
-                size={20}
-                color={switchColor(colorScheme, 'btn_secondary_text')}
-              />
+        {restTime! === 0 && (
+          <Pressable disabled={isResting} onPress={toAdditionalInfo} style={{ opacity: 0.7 }}>
+            <Box px={6}>
+              <Box
+                p={8}
+                borderRadius={60}
+                backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}
+              >
+                <Icon
+                  name="weights-fill"
+                  size={20}
+                  color={switchColor(colorScheme, 'btn_secondary_text')}
+                />
+              </Box>
             </Box>
-          </Box>
-        </Pressable>
+          </Pressable>
+        )}
       </Column>
     </Row>
   )

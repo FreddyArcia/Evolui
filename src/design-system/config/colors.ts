@@ -9,6 +9,7 @@ const alphaChanel = {
   '70': 'B3',
   '80': 'CC',
   '90': 'E6',
+  '100': 'FF',
 }
 
 export const addAlphaToColor = (hex: string, alpha?: Alpha) => {

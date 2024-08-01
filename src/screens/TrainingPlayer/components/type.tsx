@@ -1,5 +1,6 @@
 import { TrainingStorePlayer } from '@Evolui/contexts'
 import { ActionsPlayer } from '../type'
+import { Dispatch, SetStateAction } from 'react'
 type OnCallBackType = 'open' | 'close'
 export type ActionsPlayerVariants = 'listPlayer' | 'itemPlayer'
 
@@ -11,8 +12,10 @@ export interface CommandsPlayerProps {
   handleReset: () => void
   toAlternatives: () => void
   toAdditionalInfo: () => void
+  restTime?: number
 }
 export interface ActionsPlayerCommandsProps {
+  setCallBackRestTime?: Dispatch<SetStateAction<number>>
   onCallBack: (type: OnCallBackType) => void
   variant: ActionsPlayerVariants
   handleReset: () => void

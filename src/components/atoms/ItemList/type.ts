@@ -9,5 +9,5 @@ export interface ItemListProps {
     needArrowIcon?: boolean
     isCommandsPlayer?: boolean
     exercise: Exercise
-    restTime?: number
+    restTime: number
 }

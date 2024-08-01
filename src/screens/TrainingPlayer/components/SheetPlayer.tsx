@@ -1,10 +1,13 @@
-import { Absolute, Box, Text } from '@Evolui/design-system'
+import { Absolute, Box, Center, Text, switchColor } from '@Evolui/design-system'
 import { ActionsPlayerCommands } from './ActionsPlayer'
 import { Dimensions, Image } from 'react-native'
-import { TrainingStorePlayer } from '@Evolui/contexts'
+import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { testImg } from '@Evolui/constants'
 import { AlternativeTraining } from '@Evolui/api/training/type'
+import { useState } from 'react'
+import CircleProgress from '@Evolui/components/animations/CircleProgress'
+import { useTrainingData } from '../hook'
 
 export const SheetPLayer = ({
   handleClose,
@@ -13,7 +16,7 @@ export const SheetPLayer = ({
   trainingData,
   totalExercises,
   completedExercises,
-  updateExerciseStatus
+  updateExerciseStatus,
 }: {
   handleClose: () => void
   handleReset: () => void
@@ -21,36 +24,93 @@ export const SheetPLayer = ({
   trainingData: TrainingStorePlayer
   totalExercises: number
   completedExercises: number
-  updateExerciseStatus: (exerciseIndex: number, roundIndex: number, stageIndex: number, is_done: boolean) => void
+  updateExerciseStatus: (
+    exerciseIndex: number,
+    roundIndex: number,
+    stageIndex: number,
+    is_done: boolean
+  ) => void
 }) => {
+  const { colorScheme } = useColorScheme()
+  const { itemActivated } = useTrainingData(trainingData)
+  const { round } = itemActivated
+  
+  const [restTime, setRestTime] = useState(0)
   const { height } = Dimensions.get('window')
 
   return (
     <Box height={height}>
       {alternaticeActive && (
         <Box overflow="hidden" flex={1} maxHeight={height / 1.9} position="relative">
-          <Absolute zIndex={20} top={16} left={16}>
-            <Text.Caption>
-              Ex. {completedExercises}/{totalExercises}
-            </Text.Caption>
-          </Absolute>
-          {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
-            <Image
-              resizeMethod="resize"
-              resizeMode="cover"
-              source={
-                alternaticeActive.resource?.thumbnail
-                  ? { uri: alternaticeActive.resource?.thumbnail }
-                  : testImg
-              }
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          )}
-          {!!alternaticeActive.resource?.video && (
-            <VideoPlayer
-              videoUri={alternaticeActive.resource?.video}
-              thumbnailUri={alternaticeActive.resource?.thumbnail!}
-            />
+          {restTime! > 0 ? (
+            <Box
+              zIndex={2}
+              width={'100%'}
+              height={'100%'}
+              style={{
+                backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+                borderRadius: 12,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
+            >
+              <Absolute>
+                <Box style={{ gap: 46, height: '100%' }}>
+                  <Box style={{ gap: 8 }}>
+                    <Text.BodyBold style={{ textAlign: 'center' }}>Descanso</Text.BodyBold>
+                    <Text.Body style={{ textAlign: 'center' }}>{round?.rest_round} segundos</Text.Body>
+                  </Box>
+                  <Box
+                    style={{
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      height: 230
+                    }}
+                  >
+                    <CircleProgress
+                      currentValue={1}
+                      maxValue={1}
+                      duration={restTime * 1000}
+                      size={230}
+                      strokeWidth={12}
+                      progressColor="#3479F6"
+                      backgroundColor="#ffffff"
+                    />
+                    <Absolute zIndex={2}>
+                      <Text.H1Bold color={'#3479F6'} fontSize={57}>
+                        {restTime}
+                      </Text.H1Bold>
+                    </Absolute>
+                  </Box>
+                </Box>
+              </Absolute>
+            </Box>
+          ) : (
+            <Box>
+              <Absolute zIndex={20} top={16} left={16}>
+                <Text.Caption>
+                  Ex. {completedExercises}/{totalExercises}
+                </Text.Caption>
+              </Absolute>
+              {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
+                <Image
+                  resizeMethod="resize"
+                  resizeMode="cover"
+                  source={
+                    alternaticeActive.resource?.thumbnail
+                      ? { uri: alternaticeActive.resource?.thumbnail }
+                      : testImg
+                  }
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              )}
+              {!!alternaticeActive.resource?.video && (
+                <VideoPlayer
+                  videoUri={alternaticeActive.resource?.video}
+                  thumbnailUri={alternaticeActive.resource?.thumbnail!}
+                />
+              )}
+            </Box>
           )}
         </Box>
       )}
@@ -62,6 +122,7 @@ export const SheetPLayer = ({
             trainingData={trainingData}
             updateExerciseStatus={updateExerciseStatus}
             variant="itemPlayer"
+            setCallBackRestTime={setRestTime}
           />
         </Box>
       )}

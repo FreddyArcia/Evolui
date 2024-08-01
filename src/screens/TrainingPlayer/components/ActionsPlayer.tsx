@@ -22,6 +22,7 @@ export const ActionsPlayerCommands = ({
   trainingData,
   updateExerciseStatus,
   handleReset,
+  setCallBackRestTime,
 }: ActionsPlayerCommandsProps) => {
   const { colorScheme } = useColorScheme()
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -48,10 +49,12 @@ export const ActionsPlayerCommands = ({
           const timerId = setInterval(() => {
             setRestTime((currentRestTime) => {
               if (currentRestTime > 1) {
+                setCallBackRestTime!(currentRestTime - 1)
                 return currentRestTime - 1
               } else {
                 clearInterval(timerId)
                 setIsResting(false)
+                setCallBackRestTime!(0)
                 return 0
               }
             })
@@ -89,7 +92,7 @@ export const ActionsPlayerCommands = ({
               exercise={exercise}
               isCommandsPlayer
             />
-          ) : (
+          ) : restTime === 0 ? (
             <Row style={{ gap: 8 }} alignItems="center" px={20} pt={16} py={8}>
               <Column flex={1}>
                 <Text.BodyBold>{alternaticeActive?.title}</Text.BodyBold>
@@ -110,6 +113,8 @@ export const ActionsPlayerCommands = ({
                 </Box>
               </Column>
             </Row>
+          ) : (
+            <Row style={{ gap: 8 }} alignItems="center" px={20} pt={16} py={8}></Row>
           )}
           <CommandsPlayer
             toAlternatives={() => {
@@ -125,15 +130,18 @@ export const ActionsPlayerCommands = ({
             handlePlayer={manageTrainingProcess}
             handleReset={handleReset}
             variant={variant}
+            restTime={restTime}
           />
           {variant === 'itemPlayer' && (
-            <ItemList
-              restTime={restTime}
-              round={round!}
-              exercise={exercise}
-              isCommandsPlayer
-              variant={variant}
-            />
+            <Box px={10}>
+              <ItemList
+                restTime={restTime}
+                round={round!}
+                exercise={exercise}
+                isCommandsPlayer
+                variant={variant}
+              />
+            </Box>
           )}
         </Box>
       </Box>
