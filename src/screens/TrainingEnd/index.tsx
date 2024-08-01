@@ -19,10 +19,9 @@ export const TrainingEndScreen = () => {
   }
   return (
     <StandardView topColor="body_secondary_bg">
-      <Box p={60}>
-        <Box>
+        <Box p={56} pb={0}>
           <Text.H1Bold textAlign="center">evolui</Text.H1Bold>
-          <Spacer y={48}></Spacer>
+          <Spacer y={56}></Spacer>
           <Text.H2Bold textAlign="center">Treino completo!</Text.H2Bold>
           <Spacer y={8}></Spacer>
           <Text.H4Bold textAlign="center">{trainingData.generalData.title}</Text.H4Bold>
@@ -30,7 +29,7 @@ export const TrainingEndScreen = () => {
             Semana {trainingData.generalData.training_data!.weeks} - Dia{' '}
             {trainingData.generalData.training_data!.days}
           </Text.H4>
-          <Spacer y={60}></Spacer>
+          <Spacer y={56}></Spacer>
           <Box width={'100%'} height={230} alignItems="center" justifyContent="center">
             <Absolute>
               <Image
@@ -49,7 +48,7 @@ export const TrainingEndScreen = () => {
               />
             </Absolute>
           </Box>
-          <Spacer y={60}></Spacer>
+          <Spacer y={56}></Spacer>
           <Row justifyContent="space-between">
             <Column>
               <Text.H4Bold>{trainingData.formattedTime} min</Text.H4Bold>
@@ -60,7 +59,7 @@ export const TrainingEndScreen = () => {
               <Text.H5>data</Text.H5>
             </Column>
           </Row>
-          <Spacer y={60}></Spacer>
+          <Spacer y={56}></Spacer>
           <Row justifyContent="center">
             <Pressable onPress={()=>goToTrainingViews('training')}>
               <Image
@@ -78,7 +77,6 @@ export const TrainingEndScreen = () => {
             </Pressable>
           </Row>
         </Box>
-      </Box>
     </StandardView>
   )
 }
