@@ -40,9 +40,9 @@ export const styles = (colorScheme: ColorSchemeName) =>
       color: switchColor(colorScheme, 'btn_link_text'),
     },
     disabled: {
-      backgroundColor: switchColor(colorScheme, 'btn_link_bg'),
-      borderBottomColor: switchColor(colorScheme, 'btn_link_border'),
-      color: switchColor(colorScheme, 'btn_link_text'),
+      backgroundColor: switchColor(colorScheme, 'btn_disabled_bg'),
+      borderBottomColor: switchColor(colorScheme, 'btn_disabled_border'),
+      color: switchColor(colorScheme, 'btn_disabled_text'),
     },
     text: {
       backgroundColor: 'transparent',

@@ -26,7 +26,7 @@ export const themeColors = {
     '90': '#525351',
     '100': '#67645E', // General Text
     '200': '#777775',
-    '300': '#898888', 
+    '300': '#898888',
     '400': '#94908A',
     '500': '#C7C6C4',
     '600': '#D9D9D9',
@@ -83,6 +83,11 @@ export const lightModeColors: ModeColor = {
       bg: themeColors.white,
       text: themeColors.gray[100],
       border: themeColors.gray.blue[900],
+    },
+    disabled: {
+      bg: themeColors.gray[400],
+      text: themeColors.white,
+      border: themeColors.gray[20],
     },
     outline: {
       bg: themeColors.transparent,
@@ -165,6 +170,11 @@ export const darkModeColors: ModeColor = {
       border: themeColors.black,
     },
     outline: { bg: themeColors.transparent, text: themeColors.white, border: themeColors.white },
+    disabled: {
+      bg: themeColors.transparent,
+      text: themeColors.white,
+      border: themeColors.transparent,
+    },
     ghost: {
       bg: themeColors.transparent,
       text: themeColors.white,

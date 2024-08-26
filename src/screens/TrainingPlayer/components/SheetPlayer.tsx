@@ -1,31 +1,29 @@
-import { Absolute, Box, Center, Text, switchColor } from '@Evolui/design-system'
+import { Absolute, Box, Text, switchColor } from '@Evolui/design-system'
 import { ActionsPlayerCommands } from './ActionsPlayer'
-import { Dimensions, Image } from 'react-native'
+import { Dimensions, Image, Pressable } from 'react-native'
 import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { testImg } from '@Evolui/constants'
 import { AlternativeTraining } from '@Evolui/api/training/type'
-import { useState } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { useTrainingData } from '../hook'
 import { useAtom } from 'jotai'
 import { appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const SheetPLayer = ({
+  setAlertVisible,
   handleClose,
   handleReset,
   alternaticeActive,
   trainingData,
-  totalExercises,
-  completedExercises,
   updateExerciseStatus,
 }: {
+  setAlertVisible: Dispatch<SetStateAction<boolean>>
   handleClose: () => void
   handleReset: () => void
   alternaticeActive: AlternativeTraining
   trainingData: TrainingStorePlayer
-  totalExercises: number
-  completedExercises: number
   updateExerciseStatus: (
     exerciseIndex: number,
     roundIndex: number,
@@ -36,16 +34,19 @@ export const SheetPLayer = ({
   const { colorScheme } = useColorScheme()
   const { itemActivated } = useTrainingData(trainingData)
   const [egerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
-  const {finished, toDo} = egerciciosCounterType
+  const { finished, toDo } = egerciciosCounterType
   const { round } = itemActivated
-
   const [restTime, setRestTime] = useState(0)
   const { height } = Dimensions.get('window')
+  const handleBack = () => {
+    setAlertVisible(true)
+  }
+
 
   return (
     <Box height={height}>
       {alternaticeActive && (
-        <Box overflow="hidden" flex={1} maxHeight={height / 1.9} position="relative">
+        <Box overflow="hidden" flex={1} maxHeight={height / 1.95} position="relative">
           <Box>
             {restTime! > 0 && (
               <Absolute
@@ -123,7 +124,7 @@ export const SheetPLayer = ({
         </Box>
       )}
       {trainingData && (
-        <Box overflow="hidden" pb={60}>
+        <Box overflow="hidden" pb={1}>
           <ActionsPlayerCommands
             onCallBack={handleClose}
             handleReset={handleReset}
@@ -134,6 +135,11 @@ export const SheetPLayer = ({
           />
         </Box>
       )}
+      <Box width={'full'} alignItems="center">
+        <Pressable onPress={handleBack}>
+          <Text.Body style={{ color: '#AFABA4' }}>Sair</Text.Body>
+        </Pressable>
+      </Box>
     </Box>
   )
 }

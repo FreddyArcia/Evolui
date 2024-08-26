@@ -47,6 +47,10 @@ type Color =
   | 'btn_link_text'
   | 'btn_link_border'
 
+  | 'btn_disabled_bg'
+  | 'btn_disabled_text'
+  | 'btn_disabled_border'
+  
   | 'tab_primary_bg'
   | 'tab_primary_text'
   | 'tab_primary_border'

@@ -23,12 +23,14 @@ import {
   EgerciciosCounterType,
   appEgerciciosCounterAtom,
 } from '@Evolui/store/training/egerciciosCounter'
+import CustomAlert, { DataList } from '@Evolui/components/atoms/alert/abandonTraining'
+import { useRouter } from 'expo-router'
 
 export const TrainingPlayerScreen = () => {
+  const { back } = useRouter()
   const { colorScheme } = useColorScheme()
   const [egerciciosCounterType, setEgerciciosCounterType] =
     useAtom<EgerciciosCounterType>(appEgerciciosCounterAtom)
-
   const { trainingData, setTrainingData, updateExerciseStatus } = useContext(TrainingContext)
   const { training_stages, totalExercises, completedExercises, itemActivated } =
     useTrainingData(trainingData)
@@ -37,6 +39,7 @@ export const TrainingPlayerScreen = () => {
     () => exercise?.alternative.find((i) => i.is_selected),
     [exercise]
   )
+  const [isAlertVisible, setAlertVisible] = useState(false)
   const [openCountDown, setOpenCountDown] = useState(true)
   const [, setIsTraining] = useAtom(isTrainingStateAtom)
   const { formattedTime, handleReset } = useTimer()
@@ -56,24 +59,35 @@ export const TrainingPlayerScreen = () => {
 
   const bottomSheet = bottomSheetComponentRenderFunction(
     <SheetPLayer
+      setAlertVisible={setAlertVisible}
       handleClose={handleClose}
       handleReset={handleReset}
       alternaticeActive={alternaticeActive!}
       trainingData={trainingData}
-      totalExercises={totalExercises}
-      completedExercises={completedExercises}
       updateExerciseStatus={updateExerciseStatus}
     />
   )
+  const handleConfirm = (data: DataList) => {
+    setAlertVisible(false)
+    if (data.value === 6) {
+      handleEnd()
+    } else {
+      back()
+    }
+  }
+
+  const handleEnd = () => {
+    setIsTraining(false)
+    resetTrainingState()
+    setTrainingData({ ...trainingData, formattedTime: formattedTime })
+    handleClose()
+    goToTrainingViews('training-end')
+  }
 
   useEffect(() => {
     setEgerciciosCounterType({ ...egerciciosCounterType, toDo: totalExercises })
     if (totalExercises === completedExercises) {
-      setIsTraining(false)
-      resetTrainingState()
-      setTrainingData({ ...trainingData, formattedTime: formattedTime })
-      handleClose()
-      goToTrainingViews('training-end')
+      handleEnd()
     }
   }, [completedExercises, totalExercises])
 
@@ -105,6 +119,7 @@ export const TrainingPlayerScreen = () => {
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
+          customCallBack={() => setAlertVisible(true)}
           title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
         />
         <Box>
@@ -125,6 +140,13 @@ export const TrainingPlayerScreen = () => {
         <Spacer y={170} />
         {bottomSheet}
       </Box>
+      <CustomAlert
+        isVisible={isAlertVisible}
+        onClose={() => {
+          setAlertVisible(false)
+        }}
+        onConfirm={handleConfirm}
+      />
     </StandardView>
   )
 }

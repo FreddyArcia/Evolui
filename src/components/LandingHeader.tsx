@@ -12,11 +12,13 @@ export function LandingHeader({
   tools,
   leftTools,
   title,
+  customCallBack,
 }: Readonly<{
   tools?: JSX.Element
   leftTools?: JSX.Element
   title?: JSX.Element
   isHome?: boolean
+  customCallBack?: () => void
 }>) {
   const { top } = useSafeAreaInsets()
   const { t } = useTranslation()
@@ -39,7 +41,7 @@ export function LandingHeader({
       ]}
     >
       {canGoBack() && !isHome && (
-        <Pressable onPress={back}>
+        <Pressable onPress={() => (customCallBack ? customCallBack() : back())}>
           <Box
             p={8}
             borderRadius={60}

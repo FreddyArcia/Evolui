@@ -57,7 +57,7 @@ export const StartCountDown = ({
       </Center>
       <Absolute bottom={50} width={'full'} alignItems='center'>
         <Pressable onPress={()=>setOpenCountDown(false)}>
-          <Text.Body style={{color: '#AFABA4'}}>Salta</Text.Body>
+          <Text.Body style={{color: '#AFABA4'}}>Saltar</Text.Body>
         </Pressable>
       </Absolute>
     </Absolute>
