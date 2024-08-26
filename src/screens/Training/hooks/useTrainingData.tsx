@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import useInternetConnection from '@Evolui/hooks/useInternetConnection'
-import testData from '@Evolui/api/training/test/dataV2.json'
+import testData from '@Evolui/api/training/test/dataV3-barbara-treino-3.json'  // dataV3-barbara-treino-3 || dataV2
 import { TrainingData } from '@Evolui/api/training/type'
 import { checkTraining } from '../utils'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'

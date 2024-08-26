@@ -2,7 +2,9 @@ import { ActionsPlayer } from '../type'
 import { handlePause, handlePlay, handleForward, handleBackwards } from './actions'
 import { SetTrainingState, TrainingStateProps } from './type'
 
+export type ResponseHandlePlayer = { initiateRest: boolean; type: 'short' | 'long' }
 // Handle player function using the above case functions
+
 export const handlePlayer = (
   action: ActionsPlayer,
   trainingState: TrainingStateProps | null,
@@ -14,11 +16,11 @@ export const handlePlayer = (
   ) => void,
   setIsTraining: (isTraining: boolean) => void,
   setTrainingState: SetTrainingState
-): Promise<{ initiateRest: boolean }> => {
+): Promise<ResponseHandlePlayer> => {
   return new Promise(async (resolve) => {
     if (!trainingState) return { initiateRest: false }
 
-    let result = { initiateRest: false }
+    let result = { initiateRest: false, type: 'short' }
     switch (action) {
       case 'play':
         result = handlePlay(setIsTraining)
@@ -33,9 +35,9 @@ export const handlePlayer = (
         result = handleBackwards(trainingState, updateExerciseStatus, setTrainingState)
         break
       default:
-        result = { initiateRest: false }
+        result = { initiateRest: false, type: 'short' }
     }
 
-    return resolve(result)
+    return resolve(result as ResponseHandlePlayer)
   })
 }

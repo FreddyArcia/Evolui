@@ -69,7 +69,7 @@ export const StartCountDown = ({
             </Center>
           </Absolute>
         </Box>
-        <Text.H2Bold>{countDown > 0 ? `Prepara-te!` : '¡Listo!'}</Text.H2Bold>
+        <Text.H2Bold>{countDown > 0 ? `Prepara-te!` : 'Go!'}</Text.H2Bold>
       </Center>
     </Absolute>
   )

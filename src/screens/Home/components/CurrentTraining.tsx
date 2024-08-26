@@ -3,7 +3,7 @@ import { styles } from '../styles'
 import { useColorScheme } from '@Evolui/contexts'
 import { Image } from 'react-native'
 import { imgt1, imgt2 } from '@Evolui/constants'
-import testData from '@Evolui/api/training/test/dataV2.json'
+import testData from '@Evolui/api/training/test/dataV3-barbara-treino-3.json' // dataV3-barbara-treino-3 || dataV2
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 

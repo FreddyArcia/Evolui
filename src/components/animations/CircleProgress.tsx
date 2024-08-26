@@ -32,6 +32,7 @@ const SemiCircleProgress = ({
   return (
     <View style={styles.container}>
       <AnimatedCircularProgress
+        easing={(linear)=>linear}
         size={semiCircleSize}
         width={strokeWidth}
         fill={currentFill}

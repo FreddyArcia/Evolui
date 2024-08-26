@@ -1,6 +1,6 @@
-export const handlePlay = (
-  playTraining: (isTraining: boolean) => void
-): { initiateRest: boolean } => {
+import { ResponseHandlePlayer } from '../handlePlayer'
+
+export const handlePlay = (playTraining: (isTraining: boolean) => void): ResponseHandlePlayer => {
   playTraining(true)
-  return { initiateRest: false }
+  return { initiateRest: false, type: 'short' }
 }

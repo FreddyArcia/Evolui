@@ -50,6 +50,7 @@ export interface RoundTraining {
   sets_done?: number
   rest_sets: number
   rest_round: number
+  rest_final_round: number
 }
 
 export interface Exercise {

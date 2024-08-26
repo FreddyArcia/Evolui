@@ -10,7 +10,7 @@
       "training_data": {
         "days": "2",
         "difficulty_level": 2,
-        "repeat": 45,
+        "time": 45,
         "weeks": "3"
       },
       "training_stages": [

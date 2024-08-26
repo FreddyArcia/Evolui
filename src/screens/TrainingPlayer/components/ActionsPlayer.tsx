@@ -3,7 +3,7 @@ import { useColorScheme } from '@Evolui/contexts'
 import { useEffect, useMemo, useState } from 'react'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { CommandsPlayer } from './CommandsPlayer'
-import { handlePlayer } from '../lib/handlePlayer'
+import { ResponseHandlePlayer, handlePlayer } from '../lib/handlePlayer'
 import { ActionsPlayer } from '../type'
 import { isTrainingStateAtom, trainingStateAtom } from '@Evolui/store/training'
 import { useTrainingData, useCurrentTrainingState } from '../hook'
@@ -44,10 +44,10 @@ export const ActionsPlayerCommands = ({
 
   const manageTrainingProcess = async (action: ActionsPlayer) => {
     await handlePlayer(action, trainingState, updateExerciseStatus, setIsTraining, setTrainingState)
-      .then(({ initiateRest }) => {
+      .then(({ initiateRest, type }: ResponseHandlePlayer) => {
         if (initiateRest) {
           setIsResting(true)
-          setRestTime(round?.rest_round!)
+          setRestTime(type !== 'short' ? round?.rest_round! : round?.rest_final_round!)
           const timerId = setInterval(() => {
             setRestTime((currentRestTime) => {
               if (currentRestTime > 1) {
