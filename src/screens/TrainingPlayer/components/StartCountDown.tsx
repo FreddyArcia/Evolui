@@ -2,7 +2,7 @@ import React, { useState, useEffect, Dispatch, SetStateAction } from 'react'
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { useColorScheme } from '@Evolui/contexts'
 import { Absolute, Box, Text, Center, switchColor } from '@Evolui/design-system'
-import { Dimensions } from 'react-native'
+import { Dimensions, Pressable } from 'react-native'
 
 export const StartCountDown = ({
   setOpenCountDown,
@@ -12,36 +12,20 @@ export const StartCountDown = ({
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
 
-  const [countDown, setCountDown] = useState(5)
-  const [progress, setProgress] = useState(1)
+  const [countDown, setCountDown] = useState(3)
 
   useEffect(() => {
     if (countDown >= 0) {
-      const interval = setInterval(() => {
-        setProgress((prevProgress) => {
-          if (prevProgress < 5000) {
-            return prevProgress + 80 // Adjust this value to control the speed of increment
-          } else {
-            clearInterval(interval)
-            return 5000
-          }
-        })
-      }, 50) // Adjust this value to control the frequency of increment
-
       const timer = setTimeout(() => {
-        clearInterval(interval)
         setCountDown(countDown - 1)
-      }, 1000)
-
+      }, 999)
       return () => {
         clearTimeout(timer)
-        clearInterval(interval)
       }
     } else {
-      setOpenCountDown(false)
+     setOpenCountDown(false)
     }
   }, [countDown])
-
 
   return (
     <Absolute
@@ -57,7 +41,7 @@ export const StartCountDown = ({
           <CircleProgress
             currentValue={100}
             maxValue={100}
-            duration={5000}
+            duration={3010}
             size={230}
             strokeWidth={12}
             progressColor="#3479F6"
@@ -71,6 +55,11 @@ export const StartCountDown = ({
         </Box>
         <Text.H2Bold>{countDown > 0 ? `Prepara-te!` : 'Go!'}</Text.H2Bold>
       </Center>
+      <Absolute bottom={50} width={'full'} alignItems='center'>
+        <Pressable onPress={()=>setOpenCountDown(false)}>
+          <Text.Body style={{color: '#AFABA4'}}>Salta</Text.Body>
+        </Pressable>
+      </Absolute>
     </Absolute>
   )
 }
