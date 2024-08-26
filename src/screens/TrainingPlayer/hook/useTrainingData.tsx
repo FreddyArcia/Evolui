@@ -4,12 +4,12 @@ import { ItemActivated } from '../type'
 import { TrainingStages } from '@Evolui/api/training/type'
 import { useAtom } from 'jotai'
 import { trainingStateAtom } from '@Evolui/store/training/trainingState'
+import { EgerciciosCounterType, appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const categoryList: Array<string> = ['warm_ups', 'trainings', 'stretchings']
 
 export const useTrainingData = (trainingData: TrainingStorePlayer) => {
   const [trainingIds] = useAtom(trainingStateAtom)
-
   const training_stages = useMemo(() => {
     const stages = trainingData.activeTraining?.training_stages
     if (!stages) {
@@ -30,7 +30,6 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
         total += totalExercisesInRound
       })
     })
-
     return total
   }, [training_stages])
 
@@ -91,7 +90,7 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
     } else if (
       currentRound &&
       currentRound.sets_done !== undefined &&
-      (currentRound.sets_done + 1) < currentRound.sets
+      currentRound.sets_done + 1 < currentRound.sets
     ) {
       return getItemActivated(training_stages, [0, roundIndex, stageIndex])
     } else if (currentRound && roundIndex + 1 < currentStage.rounds.length) {

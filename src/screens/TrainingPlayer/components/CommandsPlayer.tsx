@@ -9,6 +9,8 @@ import {
   switchColor,
 } from '@Evolui/design-system'
 import { CommandsPlayerProps } from './type'
+import { useAtom } from 'jotai'
+import { appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const CommandsPlayer = ({
   variant,
@@ -20,7 +22,8 @@ export const CommandsPlayer = ({
   restTime,
 }: CommandsPlayerProps) => {
   const { colorScheme } = useColorScheme()
-
+  const [egerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
+  const {finished} = egerciciosCounterType
   return (
     <Row
       justifyContent="space-between"
@@ -51,7 +54,7 @@ export const CommandsPlayer = ({
       <Column>
         <Row justifyContent="space-between" alignItems="center" style={{ gap: 8 }}>
           <Pressable
-            disabled={isResting}
+            disabled={isResting || finished === 0}
             style={restTime! > 0 && { pointerEvents: 'none' }}
             onPress={() => {
               restTime! === 0 && handlePlayer('back')
@@ -62,7 +65,7 @@ export const CommandsPlayer = ({
                 name="skip-back-fill"
                 size={variant === 'listPlayer' ? 25 : 30}
                 color={
-                  restTime! > 0
+                  restTime! > 0 || finished === 0
                     ? addAlphaToColor(switchColor(colorScheme, 'btn_secondary_text'), 20)
                     : switchColor(colorScheme, 'btn_secondary_text')
                 }

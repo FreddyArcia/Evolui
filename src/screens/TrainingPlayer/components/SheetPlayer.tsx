@@ -8,6 +8,8 @@ import { AlternativeTraining } from '@Evolui/api/training/type'
 import { useState } from 'react'
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { useTrainingData } from '../hook'
+import { useAtom } from 'jotai'
+import { appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const SheetPLayer = ({
   handleClose,
@@ -33,6 +35,8 @@ export const SheetPLayer = ({
 }) => {
   const { colorScheme } = useColorScheme()
   const { itemActivated } = useTrainingData(trainingData)
+  const [egerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
+  const {finished, toDo} = egerciciosCounterType
   const { round } = itemActivated
 
   const [restTime, setRestTime] = useState(0)
@@ -94,7 +98,7 @@ export const SheetPLayer = ({
             )}
             <Absolute zIndex={20} top={16} left={16}>
               <Text.Caption>
-                Ex. {completedExercises}/{totalExercises}
+                Ex. {finished} / {toDo}
               </Text.Caption>
             </Absolute>
             {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (

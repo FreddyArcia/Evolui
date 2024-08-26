@@ -1,32 +1,32 @@
-import { atom, useAtom } from 'jotai';
-import { useCallback } from 'react';
+import { atom, useAtom } from 'jotai'
+import { useCallback } from 'react'
 
-type ExerciseIndex = number;
-type RoundIndex = number;
-type StageIndex = number;
-type ExerciseId = number;
-type RoundId = number;
-type StageId = number;
-type AlternativeId = number;
+type ExerciseIndex = number
+type RoundIndex = number
+type StageIndex = number
+type ExerciseId = number
+type RoundId = number
+type StageId = number
+type AlternativeId = number
 
-export const trainingStateAtom = atom<[ExerciseIndex, RoundIndex, StageIndex]>([0, 0, 0]);
-export const trainingStateIDsAtom = atom<[AlternativeId, ExerciseId, RoundId, StageId]>([0, 0, 0, 0]);
-export const isTrainingStateAtom = atom(false);
-
+export const trainingStateAtom = atom<[ExerciseIndex, RoundIndex, StageIndex]>([0, 0, 0])
+export const trainingStateIDsAtom = atom<[AlternativeId, ExerciseId, RoundId, StageId]>([
+  0, 0, 0, 0,
+])
+export const isTrainingStateAtom = atom(false)
 
 // Training Reset
 export const useResetTrainingState = () => {
-    const [, setTrainingState] = useAtom(trainingStateAtom);
-    const [, setTrainingIDsState] = useAtom(trainingStateIDsAtom);
-    const [, setIsTrainingStateAtom] = useAtom(isTrainingStateAtom);
-  
-    return useCallback(() => {
-      setTrainingState([0, 0, 0]);
-      setTrainingIDsState([0, 0, 0, 0]);
-      setIsTrainingStateAtom(false);
-    }, [setTrainingState]);
-  };
-  
+  const [, setTrainingState] = useAtom(trainingStateAtom)
+  const [, setTrainingIDsState] = useAtom(trainingStateIDsAtom)
+  const [, setIsTrainingStateAtom] = useAtom(isTrainingStateAtom)
+
+  return useCallback(() => {
+    setTrainingState([0, 0, 0])
+    setTrainingIDsState([0, 0, 0, 0])
+    setIsTrainingStateAtom(false)
+  }, [setTrainingState])
+}
 
 // // Training setters
 // export const useUpdateExerciseIndex = () => {
@@ -53,19 +53,18 @@ export const useResetTrainingState = () => {
 //   }, [setTrainingState]);
 // };
 
-
 // Training getters
 export const useGetExerciseIndex = (): ExerciseIndex => {
-    const [trainingState] = useAtom(trainingStateAtom);
-    return trainingState[0];
-  };
-  
-  export const useGetRoundIndex = (): RoundIndex => {
-    const [trainingState] = useAtom(trainingStateAtom);
-    return trainingState[1];
-  };
-  
-  export const useGetStageIndex = (): StageIndex => {
-    const [trainingState] = useAtom(trainingStateAtom);
-    return trainingState[2];
-  };
+  const [trainingState] = useAtom(trainingStateAtom)
+  return trainingState[0]
+}
+
+export const useGetRoundIndex = (): RoundIndex => {
+  const [trainingState] = useAtom(trainingStateAtom)
+  return trainingState[1]
+}
+
+export const useGetStageIndex = (): StageIndex => {
+  const [trainingState] = useAtom(trainingStateAtom)
+  return trainingState[2]
+}

@@ -13,7 +13,7 @@ import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TasksList = () => {
   const { colorScheme } = useColorScheme()
-  const [tasksStore, setTasksStore] = useAtom<TasksData[] | null>(appTasksAtom)
+  const [tasksStore, setTasksStore] = useAtom<TasksData[]>(appTasksAtom)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
 
   const handleGetTasks = async () => {

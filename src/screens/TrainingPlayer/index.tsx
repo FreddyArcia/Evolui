@@ -19,9 +19,16 @@ import useTimer from '@Evolui/hooks/useTimer'
 import { useTrainingData } from './hook'
 import { TrainingList } from '../Training/components'
 import { ActionsPlayerCommands, SheetPLayer, StartCountDown } from './components'
+import {
+  EgerciciosCounterType,
+  appEgerciciosCounterAtom,
+} from '@Evolui/store/training/egerciciosCounter'
 
 export const TrainingPlayerScreen = () => {
   const { colorScheme } = useColorScheme()
+  const [egerciciosCounterType, setEgerciciosCounterType] =
+    useAtom<EgerciciosCounterType>(appEgerciciosCounterAtom)
+
   const { trainingData, setTrainingData, updateExerciseStatus } = useContext(TrainingContext)
   const { training_stages, totalExercises, completedExercises, itemActivated } =
     useTrainingData(trainingData)
@@ -60,6 +67,7 @@ export const TrainingPlayerScreen = () => {
   )
 
   useEffect(() => {
+    setEgerciciosCounterType({ ...egerciciosCounterType, toDo: totalExercises })
     if (totalExercises === completedExercises) {
       setIsTraining(false)
       resetTrainingState()
@@ -103,7 +111,7 @@ export const TrainingPlayerScreen = () => {
           <Box p={20} flexDirection="row" justifyContent="center" style={{ display: 'flex' }}>
             <Box style={{ flex: 1 }}>
               <Text>
-                Exercício {completedExercises}/{totalExercises}
+                Exercício {egerciciosCounterType.finished} / {egerciciosCounterType.toDo}
               </Text>
             </Box>
             <Box style={{ flex: 1 }} justifyContent="flex-end">
