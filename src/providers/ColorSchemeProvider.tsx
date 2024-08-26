@@ -16,21 +16,22 @@ export const ColorSchemeProvider: FC<PropsWithChildren> = ({ children }) => {
   const systemColorScheme = useRNColorScheme()
 
   // ACA colorSchemes
-  const [colorSchemeSetting, setColorSchemeSetting] = useState<SettingColorSchemeName>(
-    colorSchemes.LIGHT
-  )
+  const [colorSchemeSetting, setColorSchemeSetting] =
+    useState<SettingColorSchemeName>(defaultColorScheme)
 
-  const colorScheme =
-    (colorSchemeSetting === 'system' ? systemColorScheme : colorSchemeSetting) || defaultColorScheme
+  // const colorScheme =
+  //   (colorSchemeSetting === 'system' ? systemColorScheme : colorSchemeSetting) || defaultColorScheme
+
+  const colorScheme = defaultColorScheme
 
   useEffect(() => {
     const getInitialColorScheme = async () => {
       getItem((error, savedColorScheme) => {
         if (!error && savedColorScheme) {
-          // setColorSchemeSetting(savedColorScheme as SettingColorSchemeName)
+          setColorSchemeSetting(defaultColorScheme as SettingColorSchemeName)
         } else if (systemColorScheme) {
           // For old devices it's possible that system color scheme name is null or undefined
-          setColorSchemeSetting(systemColorScheme)
+          setColorSchemeSetting(defaultColorScheme)
         } else {
           setColorSchemeSetting(defaultColorScheme)
         }
