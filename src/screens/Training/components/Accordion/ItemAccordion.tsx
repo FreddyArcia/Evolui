@@ -22,12 +22,9 @@ export const ItemAccordion = ({
   itemOpen: ItemOpenInt
   onCallBack: (exerciseId: number, roundId: number, category: string) => void
 }) => {
-  const alternativeSelected: AlternativeTraining | undefined = useMemo(
-    () => {
-      return exercise.alternative?.find((item) => item.is_selected)
-    },
-    [exercise.alternative]
-  )
+  const alternativeSelected: AlternativeTraining | undefined = useMemo(() => {
+    return exercise.alternative?.find((item) => item.is_selected)
+  }, [exercise.alternative])
   const [isOpen, setIsOpen] = useState(false)
 
   if (!alternativeSelected) {
@@ -44,6 +41,7 @@ export const ItemAccordion = ({
         width={'100%'}
       >
         <ItemList
+          restTime={0}
           round={round}
           onCallBack={() => {
             onCallBack(exerciseId, round.id, category)
@@ -58,11 +56,11 @@ export const ItemAccordion = ({
       {itemOpen.exerciseId === exerciseId &&
         itemOpen.roundId === round.id &&
         itemOpen.category === category &&
-        (!!alternativeSelected.resource?.thumbnail || !!alternativeSelected.resource?.video) && (
+        (!!alternativeSelected.resource?.thumbnail || !!alternativeSelected.resource?.video_thumbnail) && (
           <Box width={'100%'} height={320} p={8}>
             <Box borderRadius={12} overflow="hidden">
               {!!alternativeSelected.resource?.thumbnail &&
-                !alternativeSelected.resource?.video && (
+                !alternativeSelected.resource?.video_thumbnail && (
                   <Image
                     resizeMethod="resize"
                     resizeMode="cover"
@@ -74,9 +72,9 @@ export const ItemAccordion = ({
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 )}
-              {!!alternativeSelected.resource?.video && (
+              {!!alternativeSelected.resource?.video_thumbnail && (
                 <VideoPlayer
-                  videoUri={alternativeSelected.resource?.video}
+                  videoUri={alternativeSelected.resource?.video_thumbnail}
                   thumbnailUri={alternativeSelected.resource?.thumbnail!}
                 />
               )}

@@ -13,9 +13,9 @@ export async function downloadImageAndUpdateUri(imageUrl: string): Promise<strin
     // Crear directorios intermedios si no existen
     await FileSystem.makeDirectoryAsync(fullDirectoryUri, { intermediates: true })
     const fileUri = `${fullDirectoryUri}${fileName}`
-    console.log('[WEB Uri]\n', imageUrl)
+    // console.log('[WEB Uri]\n', imageUrl)
     const { uri } = await FileSystem.downloadAsync(imageUrl, fileUri)
-    console.log('[Local Uri]\n', uri)
+    // console.log('[Local Uri]\n', uri)
     return uri
   } catch (error) {
     logErrorToFirestore('[downloadImageAndUpdateUri]', error)
@@ -54,6 +54,11 @@ export async function prepareTrainingDataForOffline(
                 if (alternative.resource?.video) {
                   alternative.resource.video = await downloadImageAndUpdateUri(
                     alternative.resource.video
+                  )
+                }
+                if (alternative.resource?.video_thumbnail) {
+                  alternative.resource.video_thumbnail = await downloadImageAndUpdateUri(
+                    alternative.resource.video_thumbnail
                   )
                 }
               }

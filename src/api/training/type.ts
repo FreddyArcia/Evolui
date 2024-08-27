@@ -83,6 +83,7 @@ export type TrainingRecords = {
 
 export type TrainingResource = {
   video?: string
+  video_thumbnail?: string
   thumbnail?: string
 }
 

@@ -78,7 +78,7 @@ export const RenderItemRow = ({
             </Center>
           </Absolute>
         )}
-        <Box opacity={exercise?.is_done ? 0.5 : 1} width={'100%'} height={'100%'}>
+        <Box opacity={exercise?.is_done ? 0.5 : 1} width={'100%'} height={'100%'} alignItems='center' style={{borderRadius: 12, overflow: 'hidden'}}>
           <Image
             resizeMethod="resize"
             resizeMode="cover"
@@ -87,7 +87,7 @@ export const RenderItemRow = ({
                 ? { uri: alternativeSelected.resource?.thumbnail }
                 : testImg
             }
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 12 }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover'}}
           />
         </Box>
       </Column>

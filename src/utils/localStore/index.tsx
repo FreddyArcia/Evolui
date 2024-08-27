@@ -75,6 +75,9 @@ export const removeTrainingResources = async (trainingData: TrainingData) => {
                   if (alternative.resource?.video) {
                     await deleteFile(alternative.resource?.video)
                   }
+                  if (alternative.resource?.video_thumbnail) {
+                    await deleteFile(alternative.resource?.video_thumbnail)
+                  }
                   if (alternative.resource?.thumbnail) {
                     await deleteFile(alternative.resource?.thumbnail)
                   }

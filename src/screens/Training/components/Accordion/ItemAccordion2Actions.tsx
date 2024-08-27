@@ -47,10 +47,10 @@ export const ItemAccordion2Actions = ({
         />
       </Box>
 
-      {itemOpen && (!!alternative.resource?.thumbnail || !!alternative.resource?.video) && (
+      {itemOpen && (!!alternative.resource?.thumbnail || !!alternative.resource?.video_thumbnail) && (
         <Box width={'100%'} height={320} p={8}>
           <Box borderRadius={12} overflow="hidden">
-            {!!alternative.resource?.thumbnail && !alternative.resource?.video && (
+            {!!alternative.resource?.thumbnail && !alternative.resource?.video_thumbnail && (
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
@@ -62,9 +62,9 @@ export const ItemAccordion2Actions = ({
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             )}
-            {!!alternative.resource?.video && (
+            {!!alternative.resource?.video_thumbnail && (
               <VideoPlayer
-                videoUri={alternative.resource?.video}
+                videoUri={alternative.resource?.video_thumbnail}
                 thumbnailUri={alternative.resource?.thumbnail!}
               />
             )}
