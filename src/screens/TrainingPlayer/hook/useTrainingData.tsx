@@ -4,7 +4,6 @@ import { ItemActivated } from '../type'
 import { TrainingStages } from '@Evolui/api/training/type'
 import { useAtom } from 'jotai'
 import { trainingStateAtom } from '@Evolui/store/training/trainingState'
-import { EgerciciosCounterType, appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const categoryList: Array<string> = ['warm_ups', 'trainings', 'stretchings']
 

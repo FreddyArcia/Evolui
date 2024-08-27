@@ -15,7 +15,7 @@ import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { AbsoluteGradientBox } from './AbsoluteGradientBox'
 import { ActionsPlayerCommandsProps } from './type'
 import { handleAddRecord } from '../lib/handleAddRecord'
-import { appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
+import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const ActionsPlayerCommands = ({
   onCallBack,
@@ -29,7 +29,7 @@ export const ActionsPlayerCommands = ({
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTrainingState] = useAtom(trainingStateAtom)
-  const [, setEgerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
+  const [, setExCounterType] = useAtom(appExCounterAtom)
   const { itemActivated, nextItem } = useTrainingData(trainingData)
 
   const { exercise, category, round } = itemActivated
@@ -46,7 +46,7 @@ export const ActionsPlayerCommands = ({
 
   const manageTrainingProcess = async (action: ActionsPlayer) => {
     if (action === 'forward' || action === 'back') {
-      setEgerciciosCounterType((prev) => ({
+      setExCounterType((prev) => ({
         ...prev,
         finished:
           action === 'forward' && prev.finished < prev.toDo && prev.finished < prev.toDo
@@ -57,7 +57,7 @@ export const ActionsPlayerCommands = ({
       }))
     }
     if (action === 'play' || action === 'pause') {
-      setEgerciciosCounterType((prev) => ({
+      setExCounterType((prev) => ({
         ...prev,
         isPlay: action === 'play'
       }))

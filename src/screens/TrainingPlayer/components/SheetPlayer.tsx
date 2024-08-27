@@ -9,7 +9,7 @@ import { Dispatch, SetStateAction, useState } from 'react'
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { useTrainingData } from '../hook'
 import { useAtom } from 'jotai'
-import { appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
+import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const SheetPLayer = ({
   setAlertVisible,
@@ -33,8 +33,8 @@ export const SheetPLayer = ({
 }) => {
   const { colorScheme } = useColorScheme()
   const { itemActivated } = useTrainingData(trainingData)
-  const [egerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
-  const { finished, toDo, isPlay } = egerciciosCounterType
+  const [exCounterType] = useAtom(appExCounterAtom)
+  const { finished, toDo, isPlay } = exCounterType
   const { round } = itemActivated
   const [restTime, setRestTime] = useState(0)
   const { height } = Dimensions.get('window')

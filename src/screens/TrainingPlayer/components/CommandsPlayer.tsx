@@ -10,7 +10,7 @@ import {
 } from '@Evolui/design-system'
 import { CommandsPlayerProps } from './type'
 import { useAtom } from 'jotai'
-import { appEgerciciosCounterAtom } from '@Evolui/store/training/egerciciosCounter'
+import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const CommandsPlayer = ({
   variant,
@@ -22,8 +22,8 @@ export const CommandsPlayer = ({
   restTime,
 }: CommandsPlayerProps) => {
   const { colorScheme } = useColorScheme()
-  const [egerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
-  const {finished} = egerciciosCounterType
+  const [exCounterType] = useAtom(appExCounterAtom)
+  const {finished} = exCounterType
   return (
     <Row
       justifyContent="space-between"
