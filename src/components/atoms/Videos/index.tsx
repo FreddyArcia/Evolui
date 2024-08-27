@@ -7,9 +7,10 @@ import { useColorScheme } from '@Evolui/contexts'
 interface VideoPlayerProps {
   videoUri: string
   thumbnailUri: string
+  isPlay?: boolean
 }
 
-const VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUri, thumbnailUri }) => {
+const VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUri, thumbnailUri, isPlay }) => {
   const { colorScheme } = useColorScheme()
 
   return (
@@ -29,7 +30,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUri, thumbnailUri }) => 
           volume={0}
           style={{ width: '100%', height: '100%' }}
           resizeMode={ResizeMode.COVER}
-          shouldPlay
+          shouldPlay={isPlay ?? true}
           isMuted={true}
           isLooping
         />

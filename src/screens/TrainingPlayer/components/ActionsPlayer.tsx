@@ -45,15 +45,23 @@ export const ActionsPlayerCommands = ({
   const [isResting, setIsResting] = useState(false)
 
   const manageTrainingProcess = async (action: ActionsPlayer) => {
-    setEgerciciosCounterType((prev) => ({
-      ...prev,
-      finished:
-        action === 'forward' && prev.finished < prev.toDo && prev.finished < prev.toDo
-          ? prev.finished + 1
-          : action === 'back' && prev.finished > 0
-            ? prev.finished - 1
-            : prev.finished,
-    }))
+    if (action === 'forward' || action === 'back') {
+      setEgerciciosCounterType((prev) => ({
+        ...prev,
+        finished:
+          action === 'forward' && prev.finished < prev.toDo && prev.finished < prev.toDo
+            ? prev.finished + 1
+            : action === 'back' && prev.finished > 0
+              ? prev.finished - 1
+              : prev.finished,
+      }))
+    }
+    if (action === 'play' || action === 'pause') {
+      setEgerciciosCounterType((prev) => ({
+        ...prev,
+        isPlay: action === 'play'
+      }))
+    }
     await handlePlayer(action, trainingState, updateExerciseStatus, setIsTraining, setTrainingState)
       .then(({ initiateRest, type }: ResponseHandlePlayer) => {
         if (initiateRest) {

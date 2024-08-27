@@ -34,14 +34,13 @@ export const SheetPLayer = ({
   const { colorScheme } = useColorScheme()
   const { itemActivated } = useTrainingData(trainingData)
   const [egerciciosCounterType] = useAtom(appEgerciciosCounterAtom)
-  const { finished, toDo } = egerciciosCounterType
+  const { finished, toDo, isPlay } = egerciciosCounterType
   const { round } = itemActivated
   const [restTime, setRestTime] = useState(0)
   const { height } = Dimensions.get('window')
   const handleBack = () => {
     setAlertVisible(true)
   }
-
 
   return (
     <Box height={height}>
@@ -116,6 +115,7 @@ export const SheetPLayer = ({
             )}
             {!!alternaticeActive.resource?.video && (
               <VideoPlayer
+                isPlay={isPlay}
                 videoUri={alternaticeActive.resource?.video}
                 thumbnailUri={alternaticeActive.resource?.thumbnail!}
               />
