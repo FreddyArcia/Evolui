@@ -8,11 +8,13 @@ export const BottomSheetHeader = ({
   title,
   numberOfLines = undefined,
   showCloseButton,
+  rigthIcon,
   onClose,
 }: {
   title?: string
   numberOfLines?: number
   showCloseButton?: boolean
+  rigthIcon?: React.ReactNode
   onClose?: () => void
 }) => {
   if (!showCloseButton && !title) {
@@ -33,7 +35,7 @@ export const BottomSheetHeader = ({
       </Box>
       {showCloseButton && (
         <Touchable onPress={onClose} hitSlop={10} p={4} pl={8}>
-          <Icon name="close-line" size={24} style={{opacity: 0}} />
+          {rigthIcon ?? <Icon name="close-line" size={24} style={{opacity: 0}} />}
         </Touchable>
       )}
     </Row>

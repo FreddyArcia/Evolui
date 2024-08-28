@@ -9,6 +9,7 @@ import { isTrainingStateAtom } from '@Evolui/store/training'
 import { ButtonAtom } from '../button'
 import { RenderItemRow } from './components/renderItemRow'
 import { ItemListProps } from './type'
+import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const ItemList = ({
   variant,
@@ -18,9 +19,10 @@ export const ItemList = ({
   isCommandsPlayer,
   round,
   exercise,
-  restTime,
+  exCounterType
 }: ItemListProps) => {
   const { colorScheme } = useColorScheme()
+
   const alternativeSelected: AlternativeTraining | undefined = useMemo(
     () => exercise?.alternative?.find((item) => item.is_selected),
     [exercise.alternative]
@@ -64,22 +66,21 @@ export const ItemList = ({
         {needArrowIcon ? (
           <Column width={needArrowIcon ? '10/12' : '100%'} style={{ flex: 1, height: 'auto' }}>
             <RenderItemRow
-              restTime={restTime}
               exercise={exercise}
               alternativeSelected={alternativeSelected}
-              isCommandsPlayer={isCommandsPlayer}
-              round={round}
+              isCommandsPlayer={isCommandsPlayer!}
+              round={round!}
               variant={variant}
             />
           </Column>
         ) : (
           <RenderItemRow
-            restTime={restTime}
             exercise={exercise}
             alternativeSelected={alternativeSelected}
-            isCommandsPlayer={isCommandsPlayer}
-            round={round}
+            isCommandsPlayer={isCommandsPlayer!}
+            round={round!}
             variant={variant}
+            exCounterType={exCounterType}
           />
         )}
         {needArrowIcon && (

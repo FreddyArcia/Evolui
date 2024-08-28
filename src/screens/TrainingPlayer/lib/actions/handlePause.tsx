@@ -1,4 +1,4 @@
-import { ResponseHandlePlayer } from '../handlePlayer'
+import { ResponseHandlePlayer } from "../useHandlePlayer"
 
 export const handlePause = (playTraining: (isTraining: boolean) => void): ResponseHandlePlayer => {
   playTraining(false)

@@ -47,7 +47,8 @@ export const handleAddRecord = async ({
   if (!duplicateRecord) {
     await createRecord(recordData, appStore?.user?.user_uuid!)
     console.log('[response] [createRecord]', recordData)
-  } else {
-    console.info('[info] [createRecord] El Registro ya existe, no se creará nuevamente.')
-  }
+  } 
+  // else {
+  //   console.info('[info] [createRecord] El Registro ya existe, no se creará nuevamente.')
+  // }
 }

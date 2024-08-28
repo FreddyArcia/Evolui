@@ -12,29 +12,37 @@ import {
   addAlphaToColor,
   switchColor,
 } from '@Evolui/design-system'
-import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { ActionsPlayerVariants } from '@Evolui/screens/TrainingPlayer/components'
+import { useAtom } from 'jotai'
+import {
+  ExCounterType,
+  appTotalRestTime,
+} from '@Evolui/store/training/egerciciosCounter'
+import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
+import CircleProgress from '@Evolui/components/animations/CircleProgress'
 
 export const RenderItemRow = ({
-  restTime,
   exercise,
   alternativeSelected,
   isCommandsPlayer,
   round,
   variant,
+  exCounterType,
 }: {
-  restTime: number
   variant?: ActionsPlayerVariants
-  exercise: any
-  alternativeSelected: any
-  isCommandsPlayer: any
-  round: any
+  exercise: Exercise
+  alternativeSelected: AlternativeTraining
+  isCommandsPlayer: boolean
+  round: RoundTraining
+  exCounterType?: ExCounterType
 }) => {
   const { colorScheme } = useColorScheme()
+  const [totalRestTime] = useAtom(appTotalRestTime)
+
   return (
     <Row alignItems="center" style={{ gap: 8, width: '100%', flex: 1, height: 75 }}>
       <Column width={75} height={75} justifyContent="center" alignItems="center">
-        {restTime! > 0 && (
+        {exCounterType?.isResting && isCommandsPlayer && (
           <Absolute zIndex={2} width={75} height={75}>
             <Center
               style={{
@@ -42,20 +50,28 @@ export const RenderItemRow = ({
                 borderRadius: 12,
               }}
             >
-              <Box style={{ marginTop: 6 }}>
+              <Box style={{ marginTop: 6, marginBottom: 6 }}>
                 <CircleProgress
-                  currentValue={1}
-                  maxValue={1}
-                  duration={restTime * 1000}
+                  currentValue={totalRestTime}
+                  maxValue={totalRestTime}
+                  duration={totalRestTime * 1000}
                   size={63}
-                  strokeWidth={5}
+                  strokeWidth={4}
                   progressColor="#3479F6"
                   backgroundColor="#ffffff"
                 />
+                {/* <Box style={{ width: '100%', height: '100%' }}>
+                  <CircleProgressLottie
+                    currentValue={100}
+                    maxValue={100}
+                    duration={totalRestTime}
+                    size={125}
+                  />
+                </Box> */}
               </Box>
               <Absolute zIndex={2} width={'100%'} height={'100%'}>
                 <Center height={'100%'}>
-                  <Text.BodyBold color={'#3479F6'}>{restTime}</Text.BodyBold>
+                  <Text.BodyBold color={'#3479F6'}>{exCounterType?.restTime!}</Text.BodyBold>
                 </Center>
               </Absolute>
             </Center>
@@ -78,7 +94,13 @@ export const RenderItemRow = ({
             </Center>
           </Absolute>
         )}
-        <Box opacity={exercise?.is_done ? 0.5 : 1} width={'100%'} height={'100%'} alignItems='center' style={{borderRadius: 12, overflow: 'hidden'}}>
+        <Box
+          opacity={exercise?.is_done ? 0.5 : 1}
+          width={'100%'}
+          height={'100%'}
+          alignItems="center"
+          style={{ borderRadius: 12, overflow: 'hidden' }}
+        >
           <Image
             resizeMethod="resize"
             resizeMode="cover"
@@ -87,7 +109,7 @@ export const RenderItemRow = ({
                 ? { uri: alternativeSelected.resource?.thumbnail }
                 : testImg
             }
-            style={{ width: '100%', height: '100%', objectFit: 'cover'}}
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         </Box>
       </Column>

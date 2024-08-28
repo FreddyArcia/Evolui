@@ -20,6 +20,7 @@ type Props = {
   title?: string
   showCloseButton?: boolean
   numberOfTitleLines?: number
+  rigthIcon?: React.ReactNode
 }
 
 export { BottomSheetScrollView }
@@ -30,6 +31,7 @@ export const BottomSheet = ({
   showCloseButton = true,
   numberOfTitleLines,
   bottomSheetRef,
+  rigthIcon
 }: Props) => {
   const { top } = useSafeAreaInsets()
 
@@ -54,6 +56,7 @@ export const BottomSheet = ({
       <BottomSheetView>
         <BottomSheetHeader
           title={title}
+          rigthIcon={rigthIcon}
           numberOfLines={numberOfTitleLines}
           showCloseButton={showCloseButton}
           onClose={handleClose}

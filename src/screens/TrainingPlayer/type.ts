@@ -1,6 +1,6 @@
 import { Exercise, RoundTraining } from "@Evolui/api/training/type"
 
-export type ActionsPlayer = 'pause' | 'play' | 'back' | 'forward'
+export type ActionsPlayer = 'pause' | 'play' | 'back' | 'forward' | 'forward-rest' | 'back-rest'
 export type CategoryPlayer = 'warm_ups' | 'trainings' | 'stretchings'
 export interface ItemActivated {
   round: RoundTraining | undefined

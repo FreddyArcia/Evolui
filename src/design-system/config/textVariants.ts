@@ -70,14 +70,6 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
     fontFamily: 'bold',
     fontSize: 'md',
   },
-  Small: {
-    fontFamily: 'regular',
-    fontSize: 'xs',
-  },
-  SmallBold: {
-    fontFamily: 'bold',
-    fontSize: 'xs',
-  },
   Caption: {
     fontFamily: 'regular',
     fontSize: 'sm',
@@ -85,6 +77,14 @@ export const textVariants: { [key in TextVariant]: VariantStyle } = {
   CaptionBold: {
     fontFamily: 'bold',
     fontSize: 'sm',
+  },
+  Small: {
+    fontFamily: 'regular',
+    fontSize: 'xs',
+  },
+  SmallBold: {
+    fontFamily: 'bold',
+    fontSize: 'xs',
   },
   NavLabel: {
     fontFamily: 'regular',

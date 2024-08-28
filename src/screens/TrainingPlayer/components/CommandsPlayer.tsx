@@ -9,31 +9,27 @@ import {
   switchColor,
 } from '@Evolui/design-system'
 import { CommandsPlayerProps } from './type'
-import { useAtom } from 'jotai'
-import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const CommandsPlayer = ({
+  exCounterType,
   variant,
-  isPlay,
   handlePlayer,
-  isResting,
   toAlternatives,
   toAdditionalInfo,
-  restTime,
 }: CommandsPlayerProps) => {
   const { colorScheme } = useColorScheme()
-  const [exCounterType] = useAtom(appExCounterAtom)
-  const {finished} = exCounterType
+  const { finished, isResting, trainingIsPlay } = exCounterType
+
   return (
     <Row
       justifyContent="space-between"
       alignItems="center"
       px={20}
       py={variant === 'listPlayer' ? 4 : 8}
-      pb={restTime! === 0 ? 0 : 30}
+      pb={!isResting ? 0 : 30}
     >
       <Column>
-        {restTime! === 0 && (
+        {!isResting && (
           <Pressable onPress={toAlternatives} style={{ opacity: 0.7 }}>
             <Box px={6}>
               <Box
@@ -54,10 +50,10 @@ export const CommandsPlayer = ({
       <Column>
         <Row justifyContent="space-between" alignItems="center" style={{ gap: 8 }}>
           <Pressable
-            disabled={isResting || finished === 0}
-            style={restTime! > 0 && { pointerEvents: 'none' }}
+            disabled={finished === 0}
+            style={finished === 0 && { pointerEvents: 'none' }}
             onPress={() => {
-              restTime! === 0 && handlePlayer('back')
+              isResting ? handlePlayer('back-rest') : handlePlayer('back')
             }}
           >
             <Box p={6} borderRadius={60}>
@@ -65,7 +61,7 @@ export const CommandsPlayer = ({
                 name="skip-back-fill"
                 size={variant === 'listPlayer' ? 25 : 30}
                 color={
-                  restTime! > 0 || finished === 0
+                  finished === 0
                     ? addAlphaToColor(switchColor(colorScheme, 'btn_secondary_text'), 20)
                     : switchColor(colorScheme, 'btn_secondary_text')
                 }
@@ -75,11 +71,11 @@ export const CommandsPlayer = ({
           <Pressable
             disabled={isResting}
             onPress={() => {
-              handlePlayer(isPlay ? 'pause' : 'play')
+              handlePlayer(trainingIsPlay ? 'pause' : 'play')
             }}
           >
             <Box p={6} borderRadius={60}>
-              {isPlay ? (
+              {trainingIsPlay ? (
                 <Icon
                   name="pause-mini-fill"
                   size={variant === 'listPlayer' ? 25 : 30}
@@ -95,28 +91,22 @@ export const CommandsPlayer = ({
             </Box>
           </Pressable>
           <Pressable
-            disabled={isResting}
-            style={restTime! > 0 && { pointerEvents: 'none' }}
             onPress={() => {
-              restTime! === 0 && handlePlayer('forward')
+              isResting ? handlePlayer('forward-rest') : handlePlayer('forward')
             }}
           >
             <Box p={6} borderRadius={60}>
               <Icon
                 name="skip-forward-fill"
                 size={variant === 'listPlayer' ? 25 : 30}
-                color={
-                  restTime! > 0
-                    ? addAlphaToColor(switchColor(colorScheme, 'btn_secondary_text'), 20)
-                    : switchColor(colorScheme, 'btn_secondary_text')
-                }
+                color={switchColor(colorScheme, 'btn_secondary_text')}
               />
             </Box>
           </Pressable>
         </Row>
       </Column>
       <Column>
-        {restTime! === 0 && (
+        {!isResting && (
           <Pressable disabled={isResting} onPress={toAdditionalInfo} style={{ opacity: 0.7 }}>
             <Box px={6}>
               <Box

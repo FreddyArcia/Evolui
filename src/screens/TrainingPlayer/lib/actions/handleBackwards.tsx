@@ -1,5 +1,5 @@
-import { ResponseHandlePlayer } from '../handlePlayer'
 import { SetTrainingState, TrainingStateProps } from '../type'
+import { ResponseHandlePlayer } from '../useHandlePlayer'
 
 export const handleBackwards = (
   trainingState: TrainingStateProps,
@@ -12,12 +12,13 @@ export const handleBackwards = (
   setTrainingState: SetTrainingState
 ): ResponseHandlePlayer => {
   const {
-    trainingStages,
     exercises,
     currentRound: curRnd,
     currentExerciseIndex: curExeIndx,
     currentRoundIndex: curRndIndx,
     currentStageIndex: curStgIndx,
+    previousStage,
+    previousRound,
   } = trainingState
 
   const isFirstExercise = curExeIndx === 0
@@ -29,6 +30,8 @@ export const handleBackwards = (
   if (isFirstExercise && (curRnd.sets_done || 0) > 0) {
     curRnd.sets_done = (curRnd.sets_done || 0) - 1
   }
+
+  console.log("curExeIndx, curRndIndx, curStgIndx", [curExeIndx, curRndIndx, curStgIndx])
 
   if (!isFirstExercise && !isFirstRound && !isFirstStage) {
     // Not First exercise, not First round, not First stage
@@ -47,7 +50,7 @@ export const handleBackwards = (
     if (isAnySetDone) {
       setTrainingState([exercises.length - 1, curRndIndx, curStgIndx])
     } else {
-      setTrainingState([exercises.length - 1, curRndIndx - 1, curStgIndx])
+      setTrainingState([previousRound.exercises?.length! - 1, curRndIndx - 1, curStgIndx])
       for (let eIdx = 0; eIdx < exercises.length; eIdx++) {
         updateExerciseStatus(eIdx, curRndIndx - 1, curStgIndx, false)
       }
@@ -57,39 +60,37 @@ export const handleBackwards = (
     if (isAnySetDone) {
       setTrainingState([exercises.length - 1, curRndIndx, curStgIndx])
     } else {
-      setTrainingState([exercises.length - 1, curRndIndx - 1, curStgIndx])
-      for (let eIdx = 0; eIdx < exercises.length; eIdx++) {
+      setTrainingState([previousRound.exercises?.length! - 1, curRndIndx - 1, curStgIndx])
+      for (let eIdx = 0; eIdx < previousRound.exercises?.length!; eIdx++) {
         updateExerciseStatus(eIdx, curRndIndx - 1, curStgIndx, false)
       }
     }
   } else if (isFirstExercise && isFirstRound && !isFirstStage) {
     // First exercise, First round, not First stage
-    console.log('First exercise, First round, not First stage, isAnySetDone ->', isAnySetDone)
     if (isAnySetDone) {
       setTrainingState([exercises.length - 1, curRndIndx, curStgIndx])
     } else {
       // Get the last stage, round, and exercise
-      const lastStage = trainingStages[curStgIndx - 1]
-      const lastRound = lastStage.rounds[lastStage.rounds.length - 1]
-      // const lastExercise = lastRound.exercises[lastRound.exercises.length - 1];
+
+      const lastRound = previousStage.rounds[previousStage.rounds.length - 1]
 
       // Update training state
       if (lastRound.exercises) {
         setTrainingState([
           lastRound.exercises.length - 1,
-          lastStage.rounds.length - 1,
+          previousStage.rounds.length - 1,
           curStgIndx - 1,
         ])
 
         // Update status for each exercise in the last round
         for (let eIdx = 0; eIdx < lastRound.exercises.length; eIdx++) {
-          updateExerciseStatus(eIdx, lastStage.rounds.length - 1, curStgIndx - 1, false)
+          updateExerciseStatus(eIdx, previousStage.rounds.length - 1, curStgIndx - 1, false)
         }
       }
     }
   } else if (isFirstExercise && isFirstRound && isFirstStage) {
     // First exercise, First round, First stage
-    console.log('CHEGOU AO INICIO')
+    console.log('ESTOU NO INICIO')
   } else {
     console.log('ALGUM ERRO ACONTECEU')
   }

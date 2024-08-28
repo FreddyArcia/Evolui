@@ -29,6 +29,27 @@ export const useCurrentTrainingState = (
   const currentExercise = exercises[currentExerciseIndex]
   if (!currentExercise) return null
 
+  // Helper function to safely get next or previous item in an array
+  const getNextItem = <T,>(array: T[], index: number): T  => {
+    return index < array.length - 1 ? array[index + 1] : array[array.length - 1]
+  }
+
+  const getPreviousItem = <T,>(array: T[], index: number): T => {
+    return index > 0 ? array[index - 1] : array[0]
+  }
+
+  // Calculate previous, current, and next exercise
+  const previousExercise = getPreviousItem(exercises, currentExerciseIndex)
+  const nextExercise = getNextItem(exercises, currentExerciseIndex)
+
+  // Calculate previous, current, and next round
+  const previousRound = getPreviousItem(rounds, currentRoundIndex)
+  const nextRound = getNextItem(rounds, currentRoundIndex)
+
+  // Calculate previous, current, and next stage
+  const previousStage = getPreviousItem(trainingStages, currentStageIndex)
+  const nextStage = getNextItem(trainingStages, currentStageIndex)
+
   return {
     trainingStages,
     rounds,
@@ -39,5 +60,11 @@ export const useCurrentTrainingState = (
     currentExerciseIndex,
     currentRoundIndex,
     currentStageIndex,
+    previousExercise,
+    nextExercise,
+    previousRound,
+    nextRound,
+    previousStage,
+    nextStage,
   }
 }

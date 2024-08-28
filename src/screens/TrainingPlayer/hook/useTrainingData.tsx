@@ -102,13 +102,16 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
     return undefined
   }
 
-  const itemActivated = useMemo(
-    () => getItemActivated(training_stages, trainingIds),
-    [training_stages, trainingIds]
-  )
+  const itemActivated = useMemo(() => {
+    console.log("CURRENT IDS", trainingIds);
+    return getItemActivated(training_stages, trainingIds)
+  }, [training_stages, trainingIds])
 
   const nextItem = useMemo(
-    () => getNextItem(training_stages, trainingIds),
+    () => {
+      // console.log("NEXT    IDS", trainingIds);
+      return getNextItem(training_stages, trainingIds)
+    },
     [training_stages, trainingIds]
   )
 

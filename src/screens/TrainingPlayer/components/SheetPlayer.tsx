@@ -5,11 +5,10 @@ import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { testImg } from '@Evolui/constants'
 import { AlternativeTraining } from '@Evolui/api/training/type'
-import { Dispatch, SetStateAction, useState } from 'react'
-import CircleProgress from '@Evolui/components/animations/CircleProgress'
-import { useTrainingData } from '../hook'
+import { Dispatch, SetStateAction } from 'react'
 import { useAtom } from 'jotai'
-import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
+import { ExCounterType, appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
+import CircleProgress from '@Evolui/components/animations/CircleProgress'
 
 export const SheetPLayer = ({
   setAlertVisible,
@@ -18,7 +17,11 @@ export const SheetPLayer = ({
   alternaticeActive,
   trainingData,
   updateExerciseStatus,
+  setExCounterType,
+  exCounterType,
 }: {
+  exCounterType: ExCounterType
+  setExCounterType: Dispatch<SetStateAction<ExCounterType>>
   setAlertVisible: Dispatch<SetStateAction<boolean>>
   handleClose: () => void
   handleReset: () => void
@@ -32,11 +35,8 @@ export const SheetPLayer = ({
   ) => void
 }) => {
   const { colorScheme } = useColorScheme()
-  const { itemActivated } = useTrainingData(trainingData)
-  const [exCounterType] = useAtom(appExCounterAtom)
-  const { finished, toDo, isPlay } = exCounterType
-  const { round } = itemActivated
-  const [restTime, setRestTime] = useState(0)
+
+  const [totalRestTime] = useAtom(appTotalRestTime)
   const { height } = Dimensions.get('window')
   const handleBack = () => {
     setAlertVisible(true)
@@ -47,11 +47,11 @@ export const SheetPLayer = ({
       {alternaticeActive && (
         <Box overflow="hidden" flex={1} maxHeight={height / 1.95} position="relative">
           <Box>
-            {restTime! > 0 && (
+            {exCounterType?.isResting && (
               <Absolute
                 zIndex={2}
                 width={'100%'}
-                height={'100%'}
+                height={height / 1.9}
                 style={{
                   backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
                   borderRadius: 12,
@@ -67,9 +67,7 @@ export const SheetPLayer = ({
                 >
                   <Box style={{ gap: 8 }}>
                     <Text.BodyBold style={{ textAlign: 'center' }}>Descanso</Text.BodyBold>
-                    <Text.Body style={{ textAlign: 'center' }}>
-                      {round?.rest_round} segundos
-                    </Text.Body>
+                    <Text.Body style={{ textAlign: 'center' }}>{totalRestTime} segundos</Text.Body>
                   </Box>
                   <Box
                     style={{
@@ -78,10 +76,16 @@ export const SheetPLayer = ({
                       height: 230,
                     }}
                   >
+                    {/* <CircleProgressLottie
+                      currentValue={100}
+                      maxValue={100}
+                      duration={totalRestTime}
+                      size={460}
+                    /> */}
                     <CircleProgress
-                      currentValue={1}
-                      maxValue={1}
-                      duration={restTime * 1000}
+                      currentValue={totalRestTime - exCounterType?.restTime}
+                      maxValue={totalRestTime}
+                      duration={1000}
                       size={230}
                       strokeWidth={12}
                       progressColor="#3479F6"
@@ -89,7 +93,7 @@ export const SheetPLayer = ({
                     />
                     <Absolute zIndex={2}>
                       <Text.H1Bold color={'#3479F6'} fontSize={57}>
-                        {restTime}
+                        {exCounterType?.restTime}
                       </Text.H1Bold>
                     </Absolute>
                   </Box>
@@ -98,24 +102,26 @@ export const SheetPLayer = ({
             )}
             <Absolute zIndex={20} top={16} left={16}>
               <Text.Caption>
-                Ex. {finished} / {toDo}
+                Ex. {exCounterType?.finished} / {exCounterType?.toDo}
               </Text.Caption>
             </Absolute>
-            {!!alternaticeActive.resource?.thumbnail && !alternaticeActive.resource?.video && (
-              <Image
-                resizeMethod="resize"
-                resizeMode="cover"
-                source={
-                  alternaticeActive.resource?.thumbnail
-                    ? { uri: alternaticeActive.resource?.thumbnail }
-                    : testImg
-                }
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            )}
-            {!!alternaticeActive.resource?.video && (
+            {!!alternaticeActive.resource?.thumbnail &&
+              !alternaticeActive.resource?.video &&
+              !exCounterType?.isResting && (
+                <Image
+                  resizeMethod="resize"
+                  resizeMode="cover"
+                  source={
+                    alternaticeActive.resource?.thumbnail
+                      ? { uri: alternaticeActive.resource?.thumbnail }
+                      : testImg
+                  }
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              )}
+            {!!alternaticeActive.resource?.video && !exCounterType?.isResting && (
               <VideoPlayer
-                isPlay={isPlay}
+                isPlay={exCounterType?.trainingIsPlay && !exCounterType?.isResting}
                 videoUri={alternaticeActive.resource?.video}
                 thumbnailUri={alternaticeActive.resource?.thumbnail!}
               />
@@ -126,12 +132,13 @@ export const SheetPLayer = ({
       {trainingData && (
         <Box overflow="hidden" pb={1}>
           <ActionsPlayerCommands
+            exCounterType={exCounterType}
+            setExCounterType={setExCounterType}
             onCallBack={handleClose}
             handleReset={handleReset}
             trainingData={trainingData}
             updateExerciseStatus={updateExerciseStatus}
             variant="itemPlayer"
-            setCallBackRestTime={setRestTime}
           />
         </Box>
       )}

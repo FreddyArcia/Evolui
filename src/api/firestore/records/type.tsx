@@ -5,7 +5,7 @@ export type SetsData = {
 }
 
 export interface RecordData {
-  id: string
+  id?: string
   category: string
   training_id: string
   stage_id: string

@@ -10,6 +10,12 @@ export interface TrainingStateProps {
   currentExerciseIndex: number
   currentRoundIndex: number
   currentStageIndex: number
+  previousExercise: Exercise
+  nextExercise: Exercise
+  previousRound: RoundTraining
+  nextRound: RoundTraining
+  previousStage: TrainingStages
+  nextStage: TrainingStages
 }
 
 export type SetTrainingState = (trainingState: [number, number, number]) => void

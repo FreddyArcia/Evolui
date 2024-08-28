@@ -4,6 +4,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import {
   Box,
   Center,
+  Icon,
   Loader,
   Spacer,
   Text,
@@ -19,16 +20,17 @@ import useTimer from '@Evolui/hooks/useTimer'
 import { useTrainingData } from './hook'
 import { TrainingList } from '../Training/components'
 import { ActionsPlayerCommands, SheetPLayer, StartCountDown } from './components'
-import { ExCounterType, appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
-import CustomAlert, { DataList } from '@Evolui/components/atoms/alert/abandonTraining'
+import { ExCounterType, exCounterDefaultData } from '@Evolui/store/training/egerciciosCounter'
+import CustomAlert from '@Evolui/components/atoms/alert/abandonTraining'
 import { useRouter } from 'expo-router'
+import { Pressable } from 'react-native'
 
 export const TrainingPlayerScreen = () => {
   const { back } = useRouter()
   const { colorScheme } = useColorScheme()
   const { trainingData, setTrainingData, updateExerciseStatus } = useContext(TrainingContext)
   const [, setIsTraining] = useAtom(isTrainingStateAtom)
-  const [exCounterType, setExCounterType] = useAtom<ExCounterType>(appExCounterAtom)
+  const [exCounterType, setExCounterType] = useState<ExCounterType>(exCounterDefaultData)
 
   const { training_stages, totalExercises, completedExercises, itemActivated } =
     useTrainingData(trainingData)
@@ -47,6 +49,11 @@ export const TrainingPlayerScreen = () => {
   const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
     useBottomSheet({
       title: formattedTime,
+      rigthIcon: (
+        <Pressable>
+          <Icon name="music-fill" size={24} />
+        </Pressable>
+      ),
       openOnInit: !openCountDown,
     })
 
@@ -56,6 +63,8 @@ export const TrainingPlayerScreen = () => {
 
   const bottomSheet = bottomSheetComponentRenderFunction(
     <SheetPLayer
+      exCounterType={exCounterType}
+      setExCounterType={setExCounterType}
       setAlertVisible={setAlertVisible}
       handleClose={handleCloseSheet}
       handleReset={handleReset}
@@ -64,21 +73,16 @@ export const TrainingPlayerScreen = () => {
       updateExerciseStatus={updateExerciseStatus}
     />
   )
-  const handleConfirm = (data: DataList) => {
-    setAlertVisible(false)
-    if (data.value === 6) {
-      handleEnd()
-    } else {
-      back()
-    }
-  }
 
-  const handleEnd = () => {
+  const handleEnd = (goBack?: boolean) => {
+    handleReset()
+    setExCounterType(exCounterDefaultData)
+    setAlertVisible(false)
     setIsTraining(false)
     resetTrainingState()
     setTrainingData({ ...trainingData, formattedTime: formattedTime })
     handleCloseSheet()
-    goToTrainingViews('training-end')
+    goBack ? back() : goToTrainingViews('training-end')
   }
 
   useEffect(() => {
@@ -102,6 +106,8 @@ export const TrainingPlayerScreen = () => {
     <StandardView
       cta={
         <ActionsPlayerCommands
+          exCounterType={exCounterType}
+          setExCounterType={setExCounterType}
           onCallBack={presentBottomSheet}
           handleReset={handleReset}
           trainingData={trainingData}
@@ -120,12 +126,12 @@ export const TrainingPlayerScreen = () => {
           title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
         />
         <Box p={20} flexDirection="row" justifyContent="center" style={{ display: 'flex' }}>
-          <Text.Caption style={{ flex: 1 }}>
-            Exercício {exCounterType.finished} / {exCounterType.toDo}
-          </Text.Caption>
-          <Text.Caption style={{ flex: 1, justifyContent: 'flex-end' }} textAlign="right">
+          <Text.Body style={{ flex: 1 }}>
+            Exercício {exCounterType.finished}/{exCounterType.toDo}
+          </Text.Body>
+          <Text.Body style={{ flex: 1, justifyContent: 'flex-end' }} textAlign="right">
             {formattedTime}
-          </Text.Caption>
+          </Text.Body>
         </Box>
         <TrainingList trainingStages={training_stages!} />
         <Spacer y={170} />
@@ -133,7 +139,7 @@ export const TrainingPlayerScreen = () => {
         <CustomAlert
           isVisible={isAlertVisible}
           onClose={() => setAlertVisible(false)}
-          onConfirm={handleConfirm}
+          onConfirm={(data) => handleEnd(data.value !== 6)}
         />
       </Box>
     </StandardView>
