@@ -103,7 +103,7 @@ export const useTrainingData = (trainingData: TrainingStorePlayer) => {
   }
 
   const itemActivated = useMemo(() => {
-    console.log("CURRENT IDS", trainingIds);
+    //console.log("CURRENT IDS", trainingIds);
     return getItemActivated(training_stages, trainingIds)
   }, [training_stages, trainingIds])
 

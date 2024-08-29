@@ -79,8 +79,10 @@ export const RegisterModule = () => {
 
   useEffect(() => {
     const loadHistory = async () => {
-      const response = await fetchCurrentSets()
-      setSetsData(response)
+      fetchCurrentSets().then((response: RecordData | null) => {
+        console.log('useEffect response', response)
+        setSetsData(response)
+      })
     }
     if (!setsData) {
       loadHistory()
@@ -111,9 +113,9 @@ export const RegisterModule = () => {
       >
         <TableRowStructure
           columnsData={[
-            {flex: 3, node: <Text.Body>Set</Text.Body>},
-            {flex: 4, node: <Text.Body>Carga</Text.Body>},
-            {flex: 4, node: <Text.Body>Repetições</Text.Body>},
+            { flex: 3, node: <Text.Body>Set</Text.Body> },
+            { flex: 4, node: <Text.Body>Carga</Text.Body> },
+            { flex: 4, node: <Text.Body>Repetições</Text.Body> },
           ]}
         />
         <SafeAreaView style={{ flex: 1 }}>

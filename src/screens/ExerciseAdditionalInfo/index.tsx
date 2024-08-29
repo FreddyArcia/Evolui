@@ -22,13 +22,13 @@ export const ExerciseAdditionalInfoScreen = () => {
   const { colorScheme } = useColorScheme()
   const [step, setStep] = useState(0) // 0 is the first item
 
-  const { trainingData } = useExerciseHistory()
+  const { trainingData, itemActivated } = useExerciseHistory()
 
   return (
     <StandardView topColor="body_secondary_bg" useFlatList={true}>
       <Box style={{ gap: 24, overflow: 'hidden' }}>
         <LandingHeader
-          title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
+          title={<Text.H3Bold textAlign="center">{itemActivated.exercise?.alternative[0].title}</Text.H3Bold>}
         />
         <TabViewMolecule step={step} setStep={setStep} data={tabViewData} />
       </Box>

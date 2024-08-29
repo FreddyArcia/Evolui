@@ -89,7 +89,7 @@ export const ActionsPlayerCommands = ({
     const handleForwardAction = async () => {
       await handleAddRecord({ appStore, IDs_collections, category, setsDataLS })
     }
-    if (isTraining) {
+    if (itemActivated) {
       handleForwardAction()
     }
   }, [itemActivated])
