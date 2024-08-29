@@ -6,6 +6,8 @@ type SubCategoryColor = BodySubCategoryColor | BtnSubCategoryColor
 type Atributes = 'bg' | 'title' | 'subtitle' | 'text' | 'icon' | 'border'
 
 type Color =
+  | 'brand_primary_color'
+
   | 'body_primary_bg'
   | 'body_primary_title'
   | 'body_primary_subtitle'

@@ -92,7 +92,7 @@ export const SheetPLayer = ({
                       backgroundColor="#ffffff"
                     />
                     <Absolute zIndex={2}>
-                      <Text.H1Bold color={'#3479F6'} fontSize={57}>
+                      <Text.H1Bold color={switchColor(colorScheme, 'brand_primary_color')} fontSize={57}>
                         {exCounterType?.restTime}
                       </Text.H1Bold>
                     </Absolute>

@@ -1,8 +1,8 @@
 import { useAtom } from 'jotai'
 import { ActionsPlayer } from '../type'
-import { handlePause, handlePlay, handleForward, handleBackwards } from './actions'
-import { SetTrainingState, TrainingStateProps } from './type'
-import { ExCounterType, appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
+import { handlePause, handlePlay, handleForward, handleBackwards } from '../lib/actions'
+import {  TrainingStateProps } from '../lib/type'
+import { ExCounterType } from '@Evolui/store/training/egerciciosCounter'
 import { trainingStateAtom } from '@Evolui/store/training'
 import { Dispatch, SetStateAction } from 'react'
 

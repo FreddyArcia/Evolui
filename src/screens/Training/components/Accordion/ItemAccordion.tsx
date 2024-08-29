@@ -41,7 +41,6 @@ export const ItemAccordion = ({
         width={'100%'}
       >
         <ItemList
-          restTime={0}
           round={round}
           onCallBack={() => {
             onCallBack(exerciseId, round.id, category)

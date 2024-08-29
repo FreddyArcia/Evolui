@@ -44,7 +44,7 @@ export const styles = (colorScheme: ColorSchemeName, variant?: ActionsPlayerVari
     },
     treiningStep: {
       borderWidth: 2 ,
-      borderColor: '#3479F6', 
+      borderColor: switchColor(colorScheme, 'brand_primary_color'), 
       alignItems: 'center',
       justifyContent: 'center',
       width: 70,

@@ -14,10 +14,7 @@ import {
 } from '@Evolui/design-system'
 import { ActionsPlayerVariants } from '@Evolui/screens/TrainingPlayer/components'
 import { useAtom } from 'jotai'
-import {
-  ExCounterType,
-  appTotalRestTime,
-} from '@Evolui/store/training/egerciciosCounter'
+import { ExCounterType, appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
 import { AlternativeTraining, Exercise, RoundTraining } from '@Evolui/api/training/type'
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 
@@ -71,7 +68,7 @@ export const RenderItemRow = ({
               </Box>
               <Absolute zIndex={2} width={'100%'} height={'100%'}>
                 <Center height={'100%'}>
-                  <Text.BodyBold color={'#3479F6'}>{exCounterType?.restTime!}</Text.BodyBold>
+                  <Text.BodyBold color={switchColor(colorScheme, 'brand_primary_color')}>{exCounterType?.restTime!}</Text.BodyBold>
                 </Center>
               </Absolute>
             </Center>
@@ -116,33 +113,29 @@ export const RenderItemRow = ({
       <Column opacity={exercise.is_done ? 0.7 : 1} style={{ flex: 1 }}>
         {variant === 'itemPlayer' && <Text.Small>A seguir</Text.Small>}
         {variant === 'itemPlayer' ? (
-          <Text.BodyBold>{alternativeSelected.title}</Text.BodyBold>
+          <Text.BodyBold>
+            {alternativeSelected.title}
+          </Text.BodyBold>
         ) : (
-          <Text.Body>{alternativeSelected.title}</Text.Body>
+          <Text.Body>{exCounterType?.isResting && isCommandsPlayer ? 'Descanso' : alternativeSelected.title}</Text.Body>
         )}
-        {isCommandsPlayer ? (
+        {exCounterType?.isResting && isCommandsPlayer ? (
+          <Box flexDirection="row" style={{ gap: 4 }}>
+            <Text.Caption>{totalRestTime} seg</Text.Caption>
+          </Box>
+        ) : (
           <Box flexDirection="row" style={{ gap: 4 }}>
             {alternativeSelected?.type === 'repeat' ? (
               <Text.Caption>{alternativeSelected.repeats_by_sets} reps</Text.Caption>
             ) : (
-              <Text.Caption>{alternativeSelected.time_by_sets} segundos</Text.Caption>
+              <Text.Caption>{alternativeSelected.time_by_sets} seg</Text.Caption>
             )}
             <Text.Caption>•</Text.Caption>
             <Text.Caption>
-              sets {round?.sets_done! + 1}/{round?.sets}
+              {isCommandsPlayer
+                ? `sets ${round?.sets_done! + 1}/${round?.sets}`
+                : `${round?.sets} sets`}
             </Text.Caption>
-          </Box>
-        ) : (
-          <Box flexDirection="row" style={{ gap: 4 }}>
-            <Text.Caption>{round?.sets} sets</Text.Caption>
-            <Text.Caption>•</Text.Caption>
-            {alternativeSelected?.type === 'repeat' ? (
-              <Text.Caption>
-                {alternativeSelected.repeats_by_sets} reps {alternativeSelected.info}
-              </Text.Caption>
-            ) : (
-              <Text.Caption>{alternativeSelected.time_by_sets} segundos</Text.Caption>
-            )}
           </Box>
         )}
       </Column>

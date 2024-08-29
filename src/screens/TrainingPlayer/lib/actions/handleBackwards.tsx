@@ -1,5 +1,5 @@
 import { SetTrainingState, TrainingStateProps } from '../type'
-import { ResponseHandlePlayer } from '../useHandlePlayer'
+import { ResponseHandlePlayer } from '../../hook/useHandlePlayer'
 
 export const handleBackwards = (
   trainingState: TrainingStateProps,

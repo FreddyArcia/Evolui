@@ -9,7 +9,6 @@ import { isTrainingStateAtom } from '@Evolui/store/training'
 import { ButtonAtom } from '../button'
 import { RenderItemRow } from './components/renderItemRow'
 import { ItemListProps } from './type'
-import { appExCounterAtom } from '@Evolui/store/training/egerciciosCounter'
 
 export const ItemList = ({
   variant,

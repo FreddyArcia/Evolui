@@ -49,7 +49,7 @@ export const StartCountDown = ({
           />
           <Absolute width={'100%'} height={'100%'}>
             <Center height={'100%'}>
-              <Text.H1Bold style={{ color: '#3479F6' }}>{countDown}</Text.H1Bold>
+              <Text.H1Bold style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>{countDown}</Text.H1Bold>
             </Center>
           </Absolute>
         </Box>

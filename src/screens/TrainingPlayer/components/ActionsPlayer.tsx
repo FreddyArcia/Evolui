@@ -1,4 +1,14 @@
-import { Box, shadows, Text, Row, Column } from '@Evolui/design-system'
+import {
+  Box,
+  shadows,
+  Text,
+  Row,
+  Column,
+  Center,
+  addAlphaToColor,
+  switchColor,
+  Icon,
+} from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
 import { useEffect, useMemo, useState } from 'react'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
@@ -15,7 +25,7 @@ import { AbsoluteGradientBox } from './AbsoluteGradientBox'
 import { ActionsPlayerCommandsProps } from './type'
 import { handleAddRecord } from '../lib/handleAddRecord'
 import { appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
-import { ResponseHandlePlayer, useHandlePlayer } from '../lib/useHandlePlayer'
+import { ResponseHandlePlayer, useHandlePlayer } from '../hook/useHandlePlayer'
 
 export const ActionsPlayerCommands = ({
   onCallBack,
@@ -76,7 +86,6 @@ export const ActionsPlayerCommands = ({
   const manageTrainingProcess = async (action: ActionsPlayer) => {
     await handleAction(action)
       .then(({ initiateRest, type }: ResponseHandlePlayer) => {
-        console.log('manageTrainingProcess action:', action, ' Type:', type, 'initiateRest:', initiateRest)
         if (initiateRest && exCounterType && isTraining) {
           const totalRestTime = type !== 'short' ? round?.rest_round! : round?.rest_final_round!
           handleRestTime(totalRestTime)
@@ -123,13 +132,13 @@ export const ActionsPlayerCommands = ({
               </Column>
               <Column style={{ alignItems: 'center' }}>
                 <Box style={styles(colorScheme, variant).treiningStep}>
-                  <Text.BodyBold style={{ color: '#3479F6' }}>
+                  <Text.BodyBold style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
                     {alternaticeActive?.type === 'repeat'
                       ? alternaticeActive?.repeats_by_sets
                       : alternaticeActive?.time_by_sets}
                   </Text.BodyBold>
-                  <Text style={{ color: '#3479F6' }}>
-                    {alternaticeActive?.type === 'repeat' ? 'reps' : 'segundos'}
+                  <Text style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
+                    {alternaticeActive?.type === 'repeat' ? 'reps' : 'seg'}
                   </Text>
                 </Box>
               </Column>
@@ -151,9 +160,45 @@ export const ActionsPlayerCommands = ({
               goToTrainingViews('exercise-aditional_info')
             }}
           />
-          {variant === 'itemPlayer' && nextItem && nextItem?.exercise && (
+          {variant === 'itemPlayer' && (
             <Box px={10}>
-              <ItemList round={nextItem.round!} exercise={nextItem?.exercise!} variant={variant} />
+              {!!nextItem ? (
+                <ItemList round={nextItem.round!} exercise={nextItem.exercise!} variant={variant} />
+              ) : (
+                <Row
+                  style={{ gap: 4, borderRadius: 11 }}
+                  alignItems="stretch"
+                  justifyContent="space-between"
+                  backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}
+                  p={8}
+                >
+                  <Row alignItems="center" style={{ gap: 8, width: '100%', flex: 1, height: 75 }}>
+                    <Column width={75} height={75} justifyContent="center" alignItems="center">
+                      <Center
+                        h={'100%'}
+                        w={'100%'}
+                        style={{
+                          backgroundColor: addAlphaToColor(
+                            switchColor(colorScheme, 'body_primary_bg'),
+                            90
+                          ),
+                          borderRadius: 12,
+                        }}
+                      >
+                        <Icon
+                          size={47}
+                          name="trophy-fill"
+                          color={switchColor(colorScheme, 'brand_primary_color')}
+                        />
+                      </Center>
+                    </Column>
+                    <Column opacity={exercise.is_done ? 0.7 : 1} style={{ flex: 1 }}>
+                      <Text.Small>A seguir</Text.Small>
+                      <Text.BodyBold>Fim do treino</Text.BodyBold>
+                    </Column>
+                  </Row>
+                </Row>
+              )}
             </Box>
           )}
         </Box>

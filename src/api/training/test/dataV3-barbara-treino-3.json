@@ -23,8 +23,8 @@
               "sets": 4,
               "sets_done": 0,
               "rest_sets": 0,
-              "rest_round": 60,
-              "rest_final_round": 90,
+              "rest_round": 30,
+              "rest_final_round": 60,
               "exercises": [
                 {
                   "id": 1,
@@ -221,7 +221,7 @@
               "sets": 4,
               "sets_done": 0,
               "rest_sets": 0,
-              "rest_round": 0,
+              "rest_round": 60,
               "rest_final_round": 90,
               "exercises": [
                 {
@@ -291,7 +291,7 @@
               "sets": 4,
               "sets_done": 0,
               "rest_sets": 0,
-              "rest_round": 0,
+              "rest_round": 60,
               "rest_final_round": 0,
               "exercises": [
                 {

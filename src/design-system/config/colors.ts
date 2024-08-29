@@ -30,9 +30,10 @@ export const themeColors = {
     '400': '#94908A',
     '500': '#C7C6C4',
     '600': '#D9D9D9',
-    '700': '#E9E9E9',
+    '700': '#EFF5FF',
     '800': '#F8F8F8',
     '900': '#F1F0ED', // Card n1
+    '910': '#FAF9F6', // Card n1
     blue: {
       '0': '#020304',
       '10': '#121314',
@@ -47,6 +48,11 @@ export const themeColors = {
 }
 
 export const lightModeColors: ModeColor = {
+  brand: {
+    primary: {
+     color: '#3479F6' 
+    }
+  },
   body: {
     primary: {
       bg: themeColors.white,
@@ -138,6 +144,11 @@ export const lightModeColors: ModeColor = {
 }
 
 export const darkModeColors: ModeColor = {
+  brand: {
+    primary: {
+     color: '#3479F6' 
+    }
+  },
   body: {
     primary: {
       bg: themeColors.gray.blue[0],

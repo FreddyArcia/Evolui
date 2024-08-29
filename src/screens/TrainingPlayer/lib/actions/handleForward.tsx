@@ -1,5 +1,5 @@
 import { SetTrainingState, TrainingStateProps } from '../type'
-import { ResponseHandlePlayer } from '../useHandlePlayer'
+import { ResponseHandlePlayer } from '../../hook/useHandlePlayer'
 
 export const handleForward = (
   trainingState: TrainingStateProps,
@@ -82,10 +82,14 @@ export const handleForward = (
     }
   } else if (isLastExercise && isLastRound && isLastStage) {
     // Last exercise, last round, last stage
-    for (let eIdx = 0; eIdx < exercises.length; eIdx++) {
-      updateExerciseStatus(eIdx, curRndIndx, curStgIndx, true)
+    if (areAllSetsDone) {
+      for (let eIdx = 0; eIdx < exercises.length; eIdx++) {
+        updateExerciseStatus(eIdx, curRndIndx, curStgIndx, true)
+      }
+      console.log('FINISHED')
+    } else {
+      setTrainingState([0, curRndIndx, curStgIndx])
     }
-    console.log('FINISHED')
   } else {
     console.log('ALGUM ERRO ACONTECEU')
   }

@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native'
 import { DataList } from '..'
-import { Text } from '@Evolui/design-system'
+import { Text, switchColor, themeColors } from '@Evolui/design-system'
+import { useColorScheme } from '@Evolui/contexts'
 export const RenderItem = ({
   item,
   selectedItem,
@@ -10,15 +11,17 @@ export const RenderItem = ({
   onCallBack: (data?: DataList) => void
   item: DataList
 }) => {
+  const { colorScheme } = useColorScheme()
+
   const itemSelected = item?.value! === selectedItem?.value!
   return (
     <Pressable
       onPress={() => onCallBack(item!)}
       style={{
         height: 44,
-        backgroundColor: itemSelected ? '#EFF5FF' : '#FAF9F6',
+        backgroundColor: itemSelected ? themeColors.gray[700] : themeColors.gray[910],
         borderWidth: 1,
-        borderColor: itemSelected ? '#3479F6' : '#FAF9F6',
+        borderColor: itemSelected ? switchColor(colorScheme, 'brand_primary_color') : themeColors.gray[910],
         borderRadius: 8,
         justifyContent: 'center',
         marginBottom: 16,
