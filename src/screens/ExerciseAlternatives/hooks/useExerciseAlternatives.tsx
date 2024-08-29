@@ -1,19 +1,24 @@
 import { useContext, useState } from 'react'
 import { useRouter } from 'expo-router'
-import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
+import { TrainingContext, TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
 
-export const useExerciseAlternatives = () => {
-  const { trainingData, setTrainingData } = useContext(TrainingContext)
+export const useExerciseAlternatives = (
+  trainingData: TrainingStorePlayer,
+  setTrainingData: (data: TrainingStorePlayer) => void
+) => {
+
   const { itemActivated, trainingIds } = useTrainingData(trainingData)
   const [activatedId, setActivatedId] = useState<number | null>(null)
   const [exerciseIndex, roundIndex, stageIndex] = trainingIds
   const { activeTraining } = trainingData
-  const { back } = useRouter()
+
+
+  const title = trainingData.generalData?.title
 
   const handleIsOpenId = (altId: number) => {
     setActivatedId(altId)
-    console.log('\n[handleIsOpenId]', altId)
+    // console.log('[handleIsOpenId]', altId)
   }
 
   const handleSelected = () => {
@@ -42,12 +47,12 @@ export const useExerciseAlternatives = () => {
       return { ...stage, rounds: updatedRounds }
     })
 
-    console.log(
-      '\n[Exercises] ',
-      exercises[stageIndex].rounds[roundIndex].exercises![exerciseIndex].alternative.find(
-        (i) => i.is_selected
-      )?.title
-    )
+    // console.log(
+    //   '\n[Exercises] ',
+    //   exercises[stageIndex].rounds[roundIndex].exercises![exerciseIndex].alternative.find(
+    //     (i) => i.is_selected
+    //   )?.title
+    // )
     setTrainingData({
       ...trainingData,
       activeTraining: {
@@ -55,10 +60,10 @@ export const useExerciseAlternatives = () => {
         training_stages: exercises,
       },
     })
-    back()
   }
 
   return {
+    title,
     trainingData,
     itemActivated,
     activatedId,

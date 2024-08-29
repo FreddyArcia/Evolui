@@ -1,7 +1,7 @@
 import { Box, Text, switchColor } from '@Evolui/design-system'
 import { TrainingData } from '@Evolui/api/training/type'
 import { Platform, Switch } from 'react-native'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useColorScheme } from '@Evolui/contexts'
 
 export const ExercisesSwitch = ({
@@ -16,14 +16,25 @@ export const ExercisesSwitch = ({
   const [stretching, setStretching] = useState(true)
   const { colorScheme } = useColorScheme()
 
+  const hasStretchings: boolean | undefined = useMemo(
+    () => data.training_stages?.some((stage) => stage.category === 'stretchings'),
+    []
+  )
+  const hasWarmUps: boolean | undefined = useMemo(
+    () => data.training_stages?.some((stage) => stage.category === 'warm_ups'),
+    []
+  )
+  if (!hasStretchings && !hasWarmUps ) {
+    return;
+  }
   return (
     <Box>
       <Box px={16} width={'100%'} style={{ gap: 16 }}>
         <Box style={{ gap: 8 }}>
           <Text.H4Bold>Exercícios</Text.H4Bold>
         </Box>
-        <Box style={{ gap: 12  }}>
-          {data.training_stages && (
+        <Box style={{ gap: 12 }}>
+          {hasWarmUps && (
             <Box flexDirection="row" alignItems="center" justifyContent="space-between">
               <Box style={{ gap: 8 }}>
                 <Text.Body>Incluir aquecimento</Text.Body>
@@ -57,7 +68,7 @@ export const ExercisesSwitch = ({
               </Box>
             </Box>
           )}
-          {data.training_stages && (
+          {hasStretchings && (
             <Box flexDirection="row" alignItems="center" justifyContent="space-between">
               <Box style={{ gap: 8 }}>
                 <Text.Body>Incluir alongamentos</Text.Body>

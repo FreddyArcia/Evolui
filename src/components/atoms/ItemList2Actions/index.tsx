@@ -35,7 +35,7 @@ export const ItemList2Actions = ({
       justifyContent="space-between"
       backgroundColor={
         isActiveItem
-          ? switchColor(colorScheme, 'body_secondary_bg')
+          ? switchColor(colorScheme, 'tab_secondary_bg')
           : switchColor(colorScheme, 'body_primary_bg')
       }
       p={8}

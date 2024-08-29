@@ -1,9 +1,8 @@
 import { useContext, useState, useCallback, useMemo } from 'react'
-import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
+import { TrainingContext, TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
 import {
   getRecordById,
-  getRecords,
   getRecordsByAlternativeId,
   updateRecord,
 } from '@Evolui/api/firestore/records'
@@ -12,8 +11,8 @@ import { useAtom } from 'jotai'
 import { RecordData, SetsData } from '@Evolui/api/firestore/records/type'
 import uuid from 'react-native-uuid'
 
-export const useExerciseHistory = () => {
-  const { trainingData } = useContext(TrainingContext)
+export const useExerciseHistory = (trainingData: TrainingStorePlayer) => {
+
   const { itemActivated, actualStage } = useTrainingData(trainingData)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const { generalData } = trainingData

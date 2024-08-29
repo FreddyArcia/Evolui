@@ -24,7 +24,7 @@ export const BottomSheetHeader = ({
   return (
     <Row alignItems="center" px={8} py={8} pt={12}>
       {showCloseButton && (
-        <Touchable onPress={onClose} hitSlop={10} p={4} pl={8}>
+        <Touchable onPress={onClose} hitSlop={10} p={6} pl={8}>
           <Icon name='arrow-down-s-line' size={24} />
         </Touchable>
       )}
@@ -34,9 +34,9 @@ export const BottomSheetHeader = ({
         </Text.Body>
       </Box>
       {showCloseButton && (
-        <Touchable onPress={onClose} hitSlop={10} p={4} pl={8}>
+        <Box hitSlop={10} p={rigthIcon ? 0 : 6} pl={rigthIcon ? 0 : 8}>
           {rigthIcon ?? <Icon name="close-line" size={24} style={{opacity: 0}} />}
-        </Touchable>
+        </Box>
       )}
     </Row>
   )

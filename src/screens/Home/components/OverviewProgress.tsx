@@ -34,7 +34,7 @@ export const Overview = () => {
           <Row p={16} style={{ gap: 16 }} alignItems="stretch" height={'100%'}>
             <FootStepsProgress />
             <Column flex={1} maxWidth={1}>
-              <Box style={{ width: 0.6, height: '60%', backgroundColor: themeColors.gray[400] }} />
+              <Box style={{ width: 0.6, height: '100%', backgroundColor: themeColors.gray[400] }} />
             </Column>
             <WaterProgress />
           </Row>

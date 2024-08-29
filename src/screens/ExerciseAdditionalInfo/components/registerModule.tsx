@@ -1,5 +1,4 @@
-import { SwipeableCard } from '@Evolui/components/atoms/swipeableCard'
-import { Absolute, Box, Spacer, Text, switchColor } from '@Evolui/design-system'
+import { Box, Text, switchColor } from '@Evolui/design-system'
 import { useEffect, useState } from 'react'
 import { Alert, Dimensions, SafeAreaView, View } from 'react-native'
 import { TableRowStructure } from './tableRowStructure'
@@ -14,14 +13,13 @@ import { FlashList } from '@shopify/flash-list'
 import { Swipeable } from 'react-native-gesture-handler'
 import { RenderRightActions } from '@Evolui/components/atoms/swipeableCard/components/renderRightActions'
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated'
-import { useColorScheme } from '@Evolui/contexts'
+import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
 
-export const RegisterModule = () => {
+export const RegisterModule = ({trainingData}:{trainingData: TrainingStorePlayer}) => {
   const { colorScheme } = useColorScheme()
-
   const { height } = Dimensions.get('window')
   const [openCard, setOpenCard] = useState<string | null>(null)
-  const { fetchCurrentSets, handleUpdateRecord, itemActivated } = useExerciseHistory()
+  const { fetchCurrentSets, handleUpdateRecord, itemActivated } = useExerciseHistory(trainingData)
   const [setsData, setSetsData] = useState<RecordData | null>(null)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
 
@@ -80,7 +78,7 @@ export const RegisterModule = () => {
   useEffect(() => {
     const loadHistory = async () => {
       fetchCurrentSets().then((response: RecordData | null) => {
-        console.log('useEffect response', response)
+        console.log('RegisterModule fetchCurrentSets', response)
         setSetsData(response)
       })
     }

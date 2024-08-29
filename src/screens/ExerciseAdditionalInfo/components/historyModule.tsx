@@ -1,6 +1,5 @@
-import { KeyboardAwareScrollView } from '@Evolui/components'
-import { useColorScheme } from '@Evolui/contexts'
-import { Box, Spacer, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
+import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
+import { Box, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { Dimensions, View } from 'react-native'
 import { useEffect, useState } from 'react'
 import { useExerciseHistory } from '../hooks/useExerciseHistory'
@@ -8,10 +7,11 @@ import { TableRowStructure } from './tableRowStructure'
 import { RecordData } from '@Evolui/api/firestore/records/type'
 import { FlashList } from '@shopify/flash-list'
 
-export const HistoryModule = () => {
+export const HistoryModule = ({ trainingData }: { trainingData: TrainingStorePlayer }) => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
-  const { fetchExerciseHistory } = useExerciseHistory()
+
+  const { fetchExerciseHistory } = useExerciseHistory(trainingData)
   const [history, setHistory] = useState<RecordData[] | null>(null)
 
   useEffect(() => {
@@ -35,7 +35,6 @@ export const HistoryModule = () => {
         <FlashList
           data={history}
           estimatedItemSize={height / 1.325}
-          keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
             <Box key={index + 1} style={{ paddingHorizontal: 20, paddingBottom: 24 }}>
               <Box

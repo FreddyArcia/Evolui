@@ -42,6 +42,7 @@ export const ActionsPlayerCommands = ({
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
 
   const { itemActivated, nextItem } = useTrainingData(trainingData)
+  const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
 
   const { exercise, category, round } = itemActivated
 
@@ -50,7 +51,6 @@ export const ActionsPlayerCommands = ({
     [exercise]
   )
   const trainingState = useCurrentTrainingState(trainingData)
-  const { setsDataLS, IDs_collections } = useExerciseHistory()
   const { goToTrainingViews } = useNavigateTo()
 
   const handleRestTime = (totalRestTime: number) => {
@@ -152,12 +152,14 @@ export const ActionsPlayerCommands = ({
             handleReset={handleReset}
             variant={variant}
             toAlternatives={() => {
-              variant === 'itemPlayer' && onCallBack!('close')
-              goToTrainingViews('exercise-alternatives')
+              variant === 'itemPlayer'
+                ? onCallBack!('exercise-alternatives')
+                : goToTrainingViews('exercise-alternatives')
             }}
             toAdditionalInfo={() => {
-              variant === 'itemPlayer' && onCallBack!('close')
-              goToTrainingViews('exercise-aditional_info')
+              variant === 'itemPlayer'
+                ? onCallBack!('exercise-aditional_info')
+                : goToTrainingViews('exercise-aditional_info')
             }}
           />
           {variant === 'itemPlayer' && (

@@ -57,7 +57,7 @@ export const ItemList = ({
         justifyContent="space-between"
         backgroundColor={
           isActiveItem && !isCommandsPlayer && isTraining
-            ? switchColor(colorScheme, 'body_secondary_bg')
+            ? switchColor(colorScheme, 'tab_secondary_bg')
             : 'transparent'
         }
         p={8}

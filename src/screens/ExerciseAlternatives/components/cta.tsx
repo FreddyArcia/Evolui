@@ -19,7 +19,7 @@ export const Cta = ({
           </ButtonAtom>
         </Box>
       )}
-      <Absolute zIndex={0} bottom={-24} left={0} height={'120%'} width={'100%'}>
+      {/* <Absolute zIndex={0} bottom={-24} left={0} height={'120%'} width={'100%'}>
         <GradientBox
           height={'100%'}
           width={'100%'}
@@ -29,7 +29,7 @@ export const Cta = ({
             addAlphaToColor(switchColor(colorScheme, 'body_primary_bg')),
           ]}
         />
-      </Absolute>
+      </Absolute> */}
     </Box>
   )
 }

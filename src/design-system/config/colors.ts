@@ -41,7 +41,7 @@ export const themeColors = {
       '30': '#323334',
       '200': '#C1C7CA',
       '800': '#f1f3f5',
-      '900': '#f5f7f9',
+      '900': '#F8FBFF',
     },
   },
   error: '#ff0000',
@@ -136,7 +136,7 @@ export const lightModeColors: ModeColor = {
       border: themeColors.white,
     },
     secondary: {
-      bg: themeColors.gray[700],
+      bg: themeColors.gray.blue[900],
       text: themeColors.gray[700],
       border: themeColors.gray[700],
     },

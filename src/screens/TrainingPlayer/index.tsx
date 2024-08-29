@@ -50,7 +50,7 @@ export const TrainingPlayerScreen = () => {
     useBottomSheet({
       title: formattedTime,
       rigthIcon: (
-        <Pressable>
+        <Pressable style={{padding: 6}} onPress={()=>{console.log('Go to Spotify')}}>
           <Icon name="music-fill" size={24} />
         </Pressable>
       ),
@@ -66,10 +66,10 @@ export const TrainingPlayerScreen = () => {
       exCounterType={exCounterType}
       setExCounterType={setExCounterType}
       setAlertVisible={setAlertVisible}
-      handleClose={handleCloseSheet}
       handleReset={handleReset}
       alternaticeActive={alternaticeActive!}
       trainingData={trainingData}
+      setTrainingData={setTrainingData}
       updateExerciseStatus={updateExerciseStatus}
     />
   )
