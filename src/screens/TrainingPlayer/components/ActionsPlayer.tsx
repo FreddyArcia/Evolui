@@ -40,19 +40,18 @@ export const ActionsPlayerCommands = ({
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
-
   const { itemActivated, nextItem } = useTrainingData(trainingData)
   const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
-
   const { exercise, category, round } = itemActivated
-
   const alternaticeActive = useMemo(
     () => exercise?.alternative.find((i) => i.is_selected),
     [exercise]
   )
+
+  const [exTime, setExTime] = useState(itemActivated.exercise?.alternative?.find((i) => i.is_selected)?.time_by_sets ?? 0)
+
   const trainingState = useCurrentTrainingState(trainingData)
   const { goToTrainingViews } = useNavigateTo()
-
   const handleRestTime = (totalRestTime: number) => {
     setTotalRestTime(totalRestTime)
     setExCounterType!((prev) => ({
@@ -61,21 +60,6 @@ export const ActionsPlayerCommands = ({
       restTime: totalRestTime,
     }))
   }
-
-  useEffect(() => {
-    if (exCounterType?.isResting && exCounterType?.restTime > 0) {
-      const timeoutId = setTimeout(() => {
-        setExCounterType((prev) => ({
-          ...prev,
-          restTime: prev.restTime > 0 ? prev.restTime - 1 : 0,
-          isResting: prev.restTime === 1 ? false : prev.isResting,
-        }))
-      }, 1000)
-
-      return () => clearTimeout(timeoutId)
-    }
-  }, [exCounterType?.restTime, exCounterType?.isResting])
-
   const { handleAction } = useHandlePlayer(
     trainingState,
     updateExerciseStatus,
@@ -95,10 +79,45 @@ export const ActionsPlayerCommands = ({
   }
 
   useEffect(() => {
+    if (exCounterType?.isResting && exCounterType?.restTime > 0) {
+      const timeoutId = setTimeout(() => {
+        setExCounterType((prev) => ({
+          ...prev,
+          restTime: prev.restTime > 0 ? prev.restTime - 1 : 0,
+          isResting: prev.restTime === 1 ? false : prev.isResting,
+        }))
+      }, 1000)
+      setExTime(alternaticeActive?.time_by_sets! + 1 ?? 0)
+      return () => clearTimeout(timeoutId)
+    }
+  }, [exCounterType?.restTime, exCounterType?.isResting])
+
+  useEffect(() => {
+    if (alternaticeActive?.type === 'time' && isTraining && exTime > 0) {
+      const intervalId = setInterval(() => {
+        setExTime((prev) => {
+          if (prev && prev > 0) {
+            return prev - 1
+          } else {
+            clearInterval(intervalId)
+            
+            return 0
+          }
+        })
+      }, 1000)
+
+      return () => clearInterval(intervalId)
+    } else if (alternaticeActive?.type === 'time' && isTraining && exTime === 0) {
+      manageTrainingProcess('forward')
+    }
+  }, [alternaticeActive?.type, isTraining, exTime])
+
+  useEffect(() => {
     const handleForwardAction = async () => {
       await handleAddRecord({ appStore, IDs_collections, category, setsDataLS })
     }
     if (itemActivated) {
+      setExTime(itemActivated.exercise?.alternative?.find((i) => i.is_selected)?.time_by_sets ?? 0)
       handleForwardAction()
     }
   }, [itemActivated])
@@ -135,7 +154,7 @@ export const ActionsPlayerCommands = ({
                   <Text.BodyBold style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
                     {alternaticeActive?.type === 'repeat'
                       ? alternaticeActive?.repeats_by_sets
-                      : alternaticeActive?.time_by_sets}
+                      : exTime}
                   </Text.BodyBold>
                   <Text style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
                     {alternaticeActive?.type === 'repeat' ? 'reps' : 'seg'}

@@ -23,8 +23,8 @@
               "sets": 4,
               "sets_done": 0,
               "rest_sets": 0,
-              "rest_round": 30,
-              "rest_final_round": 60,
+              "rest_round": 60,
+              "rest_final_round": 90,
               "exercises": [
                 {
                   "id": 1,
@@ -33,10 +33,10 @@
                     {
                       "id": 1,
                       "title": "Walking Lunges",
-                      "type": "repeat",
+                      "type": "time",
                       "is_selected": true,
                       "info": "",
-                      "time_by_sets": 8,
+                      "time_by_sets": 20,
                       "repeats_by_sets": 20,
                       "resource": {
                         "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBb_Walking_Lunges_77bdcee711%2FBb_Walking_Lunges_77bdcee711.mp4?alt=media&token=4419b6d5-0d03-4029-a2b5-70b70d614245",
@@ -68,6 +68,19 @@
                       "info": "",
                       "time_by_sets": 8,
                       "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_6d174abfc5%2FBox_Db_Lateral_Step_Up_6d174abfc5.mp4?alt=media&token=f56a7279-f88b-4f6c-b03e-9eb735a2999e",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_2_1cfc592b64%2FBox_Db_Lateral_Step_Up_2_1cfc592b64.mp4?alt=media&token=6326bc6b-98b4-4059-b734-9337b5c4c90b",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBox_Db_Lateral_Step_Up_28752da874%2FBox_Db_Lateral_Step_Up_28752da874.png?alt=media&token=24bb1f0d-b635-40a9-aff9-977d84cb8a2f"
+                      }
+                    }, {
+                      "id": 1,
+                      "title": "Glute kick back asdasd ",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 452,
+                      "repeats_by_sets": 452,
                       "resource": {
                         "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_6d174abfc5%2FBox_Db_Lateral_Step_Up_6d174abfc5.mp4?alt=media&token=f56a7279-f88b-4f6c-b03e-9eb735a2999e",
                         "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_2_1cfc592b64%2FBox_Db_Lateral_Step_Up_2_1cfc592b64.mp4?alt=media&token=6326bc6b-98b4-4059-b734-9337b5c4c90b",

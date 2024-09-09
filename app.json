@@ -10,7 +10,7 @@
     ],
     "ios": {
       "jsEngine": "hermes",
-      "buildNumber": "40",
+      "buildNumber": "41",
       "supportsTablet": true
     },
     "name": "Evolui Fitness",
