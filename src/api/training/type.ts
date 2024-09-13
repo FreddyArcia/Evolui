@@ -9,13 +9,20 @@ export type MusclesT = {
   id: number
   name: string
 }
+
+export type ScheduleEntry = {
+  id: number
+  date: string
+  notification: string
+}
+
 export type TrainingLength = {
   days: string
   difficulty_level: number
   time: number
   weeks: string
+  schedule: ScheduleEntry[]
 }
-
 
 export interface TrainingResponse {
   data: TrainingData[]

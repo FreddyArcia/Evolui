@@ -44,7 +44,7 @@ const useCalendarSelection = ({
     } else {
       newSelectedDates[day.dateString] = {
         selected: true,
-        selectedColor: switchColor(colorScheme, 'btn_primary_bg'),
+        selected_color: switchColor(colorScheme, 'btn_primary_bg'),
       }
     }
 

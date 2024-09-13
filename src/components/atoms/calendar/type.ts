@@ -16,7 +16,7 @@ export interface MonthObject {
   timestamp: number
 }
 export interface MarkedDates {
-  [key: string]: { selected?: boolean; selectedColor?: string }
+  [key: string]: { selected?: boolean; selected_color?: string }
 }
 export interface CalendarAtomProps extends Partial<CalendarProps> {
   initialDate?: string

@@ -108,12 +108,12 @@ describe('Calendar', () => {
 
       it('should mark selected day', () => {
         const date = '2020-04-10';
-        const selectedColor = '#AAAAAA';
+        const selected_color = '#AAAAAA';
         const selectedTextColor = '#BBBBBB';
         const drv = new CalendarDriver()
-          .withDefaultProps({markedDates: {[date]: {selected: true, selectedColor, selectedTextColor}}})
+          .withDefaultProps({markedDates: {[date]: {selected: true, selected_color, selectedTextColor}}})
           .render();
-        expect(drv.getDay(date).getStyle()).toEqual(partial({backgroundColor: selectedColor, borderRadius: 16}));
+        expect(drv.getDay(date).getStyle()).toEqual(partial({backgroundColor: selected_color, borderRadius: 16}));
         expect(drv.getDay(date).getTextStyle()).toEqual(partial({color: selectedTextColor}));
       });
 

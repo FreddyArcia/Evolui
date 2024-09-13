@@ -9,6 +9,7 @@ export const ButtonAtom = ({
   style,
   children,
   variant,
+  disabled,
   onPress,
   onLongPressCallBack,
 }: ButtonAtomProps) => {
@@ -35,6 +36,7 @@ export const ButtonAtom = ({
       style={[
         styles(colorScheme).btnGeneralStyle,
         styles(colorScheme)[variant ?? 'primary'],
+        disabled ? styles(colorScheme).disabled : undefined,
         style,
       ]}
       onPress={onPress}

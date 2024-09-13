@@ -57,7 +57,7 @@ export const normalizeMarkedDates = (
   for (const date in defaultMarkedDates) {
     normalizedDates[date] = {
       selected: true,
-      selectedColor: switchColor(colorScheme, 'btn_primary_bg'),
+      selected_color: switchColor(colorScheme, 'btn_primary_bg'),
       ...defaultMarkedDates[date],
     }
   }

@@ -1,0 +1,132 @@
+import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
+import { calendarDataAtom } from '@Evolui/store/training'
+import { useAtom } from 'jotai'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { NotificationSheet } from '../component'
+import { useBottomSheet } from '@Evolui/design-system'
+import { handleNotificationSave } from '../libs/handleNotificationSave'
+import { handleSave } from '../libs/handleSave'
+import { handleDataToMarkedDate } from '../libs/handleDataToMarkedDate'
+import { useNavigation } from 'expo-router'
+import { handleScheduleButton } from '../libs/handleScheduleButton'
+
+export const useTrainingCalendar = () => {
+  const [calendarData, setCalendarData] = useAtom(calendarDataAtom)
+  const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
+  const [selectedDates, setSelectedDates] = useState<MarkedDates | null>(null)
+  const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
+  const previousSelectedDatesRef = useRef<MarkedDates | null>(null)
+  const navigation = useNavigation()
+
+  const checkScheduleButtonStatus = (markedDates?: MarkedDates) =>
+    handleScheduleButton({
+      previousSelectedDatesRef: previousSelectedDatesRef,
+      calendarData: calendarData,
+      selectedDates: selectedDates,
+      markedDates: markedDates,
+    })
+
+  const handleSaveAction = () => {
+    handleSave({
+      setCalendarData,
+      setScheduleButtonDisabled,
+      selectedDates,
+      setSelectedDates,
+      notificationAlert,
+      previousSelectedDatesRef
+    })
+    navigation.goBack()
+  }
+
+  const handleCallBack = useCallback(
+    (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => {
+      
+      const markedDatesKeys = Object.keys(markedDates)
+
+      if (
+        markedDates &&
+        markedDatesKeys.length === 0 &&
+        previousSelectedDatesRef.current &&
+        JSON.stringify(previousSelectedDatesRef.current).length > 0
+      ) {
+        console.log('Selected Days Array:', selectedDaysArray.length)
+        setScheduleButtonDisabled(checkScheduleButtonStatus())
+        previousSelectedDatesRef.current = null
+
+        return
+      }
+
+      if (
+        markedDates &&
+        markedDatesKeys.length > 0 &&
+        !areDatesEqual(markedDates, previousSelectedDatesRef.current)
+      ) {
+
+        const newButtonState = checkScheduleButtonStatus(markedDates)
+
+        if (scheduleButtonDisabled !== newButtonState) {
+          setScheduleButtonDisabled(newButtonState)
+        }
+
+        console.log('Selected Days Array:', selectedDaysArray.length)
+        previousSelectedDatesRef.current = { ...markedDates }
+        setSelectedDates(markedDates)
+      }
+    },
+    [scheduleButtonDisabled, previousSelectedDatesRef.current, selectedDates]
+  )
+
+  const areDatesEqual = (dates1: MarkedDates | null, dates2: MarkedDates | null): boolean => {
+    if (!dates1 && !dates2){
+      return true;
+    }
+    if (!dates1 || !dates2){
+      return false;
+    } 
+    return JSON.stringify(dates1) === JSON.stringify(dates2);
+  }
+
+  useEffect(() => {
+    if (calendarData && calendarData.length > 0) {
+      const handledData = handleDataToMarkedDate(calendarData)
+      console.log(handledData)
+      if (!areDatesEqual(handledData.dates, selectedDates)) {
+        setSelectedDates(handledData.dates)
+        previousSelectedDatesRef.current = handledData.dates
+        setNotificationAlert(handledData.notification)
+      }
+    }
+
+    setScheduleButtonDisabled(checkScheduleButtonStatus())
+  }, [calendarData])
+
+  const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } = useBottomSheet(
+    {
+      title: 'Notificação de treino',
+      openOnInit: false,
+    }
+  )
+
+  const bottomSheet = bottomSheetComponentRenderFunction(
+    <NotificationSheet
+      onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationAlert)}
+      bottomRef={bottomSheetRef}
+      notificationAlert={notificationAlert}
+    />
+  )
+
+  const handlePress = () => {
+    presentBottomSheet()
+  }
+
+  return {
+    handleSaveAction,
+    handleCallBack,
+    handlePress,
+    bottomSheet,
+    scheduleButtonDisabled,
+    selectedDates,
+    calendarData,
+    previousSelectedDatesRef,
+  }
+}

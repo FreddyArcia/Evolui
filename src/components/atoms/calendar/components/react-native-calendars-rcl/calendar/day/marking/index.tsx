@@ -43,7 +43,7 @@ export interface MarkingProps extends DotProps {
   disableTouchEvent?: boolean;
   activeOpacity?: number;
   textColor?: string;
-  selectedColor?: string;
+  selected_color?: string;
   selectedTextColor?: string;
   customTextStyle?: StyleProp<TextStyle>;
   customContainerStyle?: StyleProp<ViewStyle>;

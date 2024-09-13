@@ -1,53 +1,54 @@
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { Box, Button, Icon, Spacer, Text, shadows, switchColor } from '@Evolui/design-system'
+import { Box, Icon, Spacer, Text, fontSizes, shadows, switchColor } from '@Evolui/design-system'
 import { LandingHeader } from '@Evolui/components'
 import { useColorScheme } from '@Evolui/contexts'
-import { CalendarAtom } from '@Evolui/components/atoms/calendar'
-import { useState } from 'react'
-import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
-import { ButtonAtom } from '@Evolui/components/atoms/button'
-import { Dimensions } from 'react-native'
+import React from 'react'
+import { Dimensions, GestureResponderEvent } from 'react-native'
+import { IconAtom, ButtonAtom, CalendarAtom } from '@Evolui/components/atoms'
+import { useTrainingCalendar } from './hooks/useTrainingCalendar'
+import { handleScheduleButton } from './libs/handleScheduleButton'
 
 export const TrainingCalendar = () => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
-  const [selectedDates, _setSelectedDates] = useState<MarkedDates>({
-    '2024-07-10': {},
-    '2024-07-15': {},
-    '2024-07-18': {},
-  })
-  const handlSave = () => {
-    console.log('TrainingCalendar')
-  }
+  const { handleSaveAction, handleCallBack, handlePress, bottomSheet, scheduleButtonDisabled, selectedDates,calendarData,previousSelectedDatesRef } =
+    useTrainingCalendar()
 
-  const handleCallBack = (_markedDates: MarkedDates, selectedDaysArray: DateObject[]) => {
-    console.log('Selected Days Array:', selectedDaysArray.length)
-  }
   return (
     <StandardView
       topColor="body_secondary_bg"
       cta={
         <Box width={'100%'} px={20} mb={8} zIndex={1}>
-          <Button.Primary onPress={() => handlSave()} style={{ width: '100%' }}>
-            Guardar
-          </Button.Primary>
+          <ButtonAtom
+            variant={'primary'}
+            disabled={scheduleButtonDisabled}
+            onPress={() => (!scheduleButtonDisabled ? handleSaveAction() : null)}
+            style={{ width: '100%' }}
+          >
+            Agendar
+          </ButtonAtom>
         </Box>
       }
     >
-      <Box  >
+      <Box>
         <LandingHeader
-          title={<Text.H1Bold textAlign="center">Agendar treino</Text.H1Bold>}
+          title={<Text.H3Bold textAlign="center">Agendar treino</Text.H3Bold>}
           tools={
-            <ButtonAtom variant="link" onPress={() => {}} style={{ padding: 8 }}>
-              <Icon name="add-fill" size={24} />
+            <ButtonAtom
+              variant="icon"
+              disabled={selectedDates ? false : true}
+              onPress={selectedDates ? handlePress : undefined}
+            >
+              <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
             </ButtonAtom>
           }
         />
         <Box p={16} width={'100%'}>
-          <CalendarAtom defaultMarkedDates={selectedDates} onCallBack={handleCallBack} />
+          <CalendarAtom defaultMarkedDates={selectedDates!} onCallBack={handleCallBack} />
         </Box>
       </Box>
       <Spacer y={60} />
+      {bottomSheet}
     </StandardView>
   )
 }

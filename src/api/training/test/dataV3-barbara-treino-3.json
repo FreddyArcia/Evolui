@@ -11,7 +11,19 @@
         "days": "2",
         "difficulty_level": 2,
         "time": 45,
-        "weeks": "3"
+        "weeks": "3",
+        "schedule": [/* 
+          {
+            "id": 1,
+            "date": "2024-09-11",
+            "notification": "22:00"
+          },
+          {
+            "id": 2,
+            "date": "2024-09-13",
+            "notification": "22:00"
+          } */
+        ]
       },
       "training_stages": [
         {
@@ -73,7 +85,8 @@
                         "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_2_1cfc592b64%2FBox_Db_Lateral_Step_Up_2_1cfc592b64.mp4?alt=media&token=6326bc6b-98b4-4059-b734-9337b5c4c90b",
                         "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBox_Db_Lateral_Step_Up_28752da874%2FBox_Db_Lateral_Step_Up_28752da874.png?alt=media&token=24bb1f0d-b635-40a9-aff9-977d84cb8a2f"
                       }
-                    }, {
+                    },
+                    {
                       "id": 1,
                       "title": "Glute kick back asdasd ",
                       "type": "repeat",
@@ -336,32 +349,32 @@
         {
           "id": 1,
           "title": "Banco",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBanco_8873a1183d%2FBanco_8873a1183d.png?alt=media&token=afc2d216-c525-494e-9754-b07a33360720"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBanco_61742f93cb%2FBanco_61742f93cb.webp?alt=media&token=b95cce4b-639c-40d0-ae16-86c0757d5307"
         },
         {
           "id": 2,
           "title": "Corda",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCorda_ed85c53949%2FCorda_ed85c53949.png?alt=media&token=ee3c5b12-f2bb-4172-a4ee-74914636ecc8"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCorda_dbadeb79b3%2FCorda_dbadeb79b3.webp?alt=media&token=f4fd5df5-1cf7-4a2a-8938-57401495377e"
         },
         {
           "id": 3,
           "title": "Discos",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FDiscos_943ada0135%2FDiscos_943ada0135.png?alt=media&token=58fc2497-1e52-4009-a915-46f1dca14663"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FDiscos_eda64bcde0%2FDiscos_eda64bcde0.webp?alt=media&token=fe7b1f2d-0331-49d3-8948-a305ea4aeb7f"
         },
         {
           "id": 4,
           "title": "Escadas",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FEscadas_38a2175e89%2FEscadas_38a2175e89.png?alt=media&token=abc0bdf5-b34b-4cbd-a3b4-c3575901439d"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FEscadas_efe4447f15%2FEscadas_efe4447f15.webp?alt=media&token=aad438de-10a6-4c12-b213-1166d6a92004"
         },
         {
           "id": 5,
           "title": "Halteres",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FHalteres_f5cc941d1d%2FHalteres_f5cc941d1d.png?alt=media&token=3ef77a73-d1e3-4215-91b6-ff2fc51d43e5"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FHalteres_f646fef10f%2FHalteres_f646fef10f.webp?alt=media&token=29ac5491-8dc2-41e1-bbf4-8a774d442860"
         },
         {
           "id": 6,
           "title": "Ski",
-          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FSki_d3c9e07222%2FSki_d3c9e07222.png?alt=media&token=72eedc81-c945-4cd1-ab15-f7dc46fc9a02"
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FSki_de2115f023%2FSki_de2115f023.webp?alt=media&token=9e751686-59f4-4e6f-ac76-ee56db192280"
         }
       ],
       "muscles": [

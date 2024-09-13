@@ -52,6 +52,10 @@ type Color =
   | 'btn_disabled_bg'
   | 'btn_disabled_text'
   | 'btn_disabled_border'
+
+  | 'btn_icon_bg'
+  | 'btn_icon_text'
+  | 'btn_icon_border'
   
   | 'tab_primary_bg'
   | 'tab_primary_text'

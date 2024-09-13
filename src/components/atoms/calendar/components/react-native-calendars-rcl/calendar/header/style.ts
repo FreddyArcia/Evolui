@@ -15,6 +15,7 @@ export default function (theme: Theme = {}) {
       paddingRight: 0,
       marginTop: 0,
       alignItems: 'center',
+      gap: 8
     },
     partialHeader: {
       paddingHorizontal: 15,
@@ -25,11 +26,18 @@ export default function (theme: Theme = {}) {
       justifyContent: 'flex-start',
     },
     monthText: {
-      fontSize: appStyle.textMonthFontSize,
+      /* fontSize: appStyle.textMonthFontSize,
       fontFamily: appStyle.textMonthFontFamily,
       fontWeight: appStyle.textMonthFontWeight,
       color: appStyle.monthTextColor,
-      margin: 10,
+      margin: 10, */
+
+      color: "var(--Evolui-ref-secondary-secondary40, #666460)",
+      fontFamily: "Montserrat",
+      fontSize: 18,
+      fontStyle: "normal",
+      fontWeight: 700,
+      lineHeight: 24,
     },
 
     arrowBox: {

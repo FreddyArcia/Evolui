@@ -74,13 +74,13 @@ const BasicDay = (props: BasicDayProps) => {
   };
 
   const getContainerStyle = () => {
-    const {customStyles, selectedColor} = _marking;
+    const {customStyles, selected_color} = _marking;
     const styles = [style.current.base];
 
     if (isSelected) {
       styles.push(style.current.selected);
-      if (selectedColor) {
-        styles.push({backgroundColor: selectedColor});
+      if (selected_color) {
+        styles.push({backgroundColor: selected_color});
       }
     } else if (isToday) {
       styles.push(style.current.today);

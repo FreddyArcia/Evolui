@@ -75,7 +75,7 @@ const TimelineHours = (props: TimelineHoursProps) => {
   }, [start, end, format24h]);
 
   const handleBackgroundPress = useCallback(
-    event => {
+    (    event: { nativeEvent: { locationY: any; locationX: any; }; }) => {
       const yPosition = event.nativeEvent.locationY;
       const xPosition = event.nativeEvent.locationX;
       const {hour, minutes} = calcTimeByPosition(yPosition, HOUR_BLOCK_HEIGHT);
@@ -100,7 +100,7 @@ const TimelineHours = (props: TimelineHoursProps) => {
   return (
     <>
       <TouchableWithoutFeedback onLongPress={handleBackgroundPress} onPressOut={handlePressOut}>
-        <View style={StyleSheet.absoluteFillObject} />
+        <View style={{flex:1}/* StyleSheet.absoluteFillObject */} />
       </TouchableWithoutFeedback>
       {unavailableHoursBlocks.map((block, index) => (
         <View

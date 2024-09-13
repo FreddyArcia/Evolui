@@ -17,6 +17,9 @@ export const addAlphaToColor = (hex: string, alpha?: Alpha) => {
 }
 export const themeColors = {
   transparent: 'transparent',
+  brand: {
+    primary:'#3479F6'
+  },
   white: '#ffffff',
   black: '#000000',
   gray: {
@@ -50,7 +53,7 @@ export const themeColors = {
 export const lightModeColors: ModeColor = {
   brand: {
     primary: {
-     color: '#3479F6' 
+     color: themeColors.brand.primary 
     }
   },
   body: {
@@ -106,6 +109,11 @@ export const lightModeColors: ModeColor = {
       border: themeColors.transparent,
     },
     link: {
+      bg: themeColors.transparent,
+      text: themeColors.gray[100],
+      border: themeColors.transparent,
+    },
+    icon: {
       bg: themeColors.transparent,
       text: themeColors.gray[100],
       border: themeColors.transparent,
@@ -192,6 +200,11 @@ export const darkModeColors: ModeColor = {
       border: themeColors.transparent,
     },
     link: { bg: themeColors.transparent, text: themeColors.white, border: themeColors.transparent },
+    icon: {
+      bg: themeColors.transparent,
+      text: themeColors.white,
+      border: themeColors.transparent,
+    },
   },
   tab: {
     primary: {

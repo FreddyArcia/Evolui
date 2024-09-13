@@ -1,7 +1,7 @@
 import React, {useState, Fragment, useCallback, useMemo, useRef} from 'react';
 import {StyleSheet, View, ScrollView, Text, TouchableOpacity} from 'react-native';
-import {Calendar, CalendarUtils, DateData} from 'react-native-calendars';
 import testIDs from '../testIDs';
+import { Calendar, CalendarUtils, DateData } from './react-native-calendars-rcl';
 
 
 const INITIAL_DATE = '2022-07-06';
@@ -29,7 +29,7 @@ const CalendarScreen = () => {
       [selected]: {
         selected: true,
         disableTouchEvent: true,
-        selectedColor: 'orange',
+        selected_color: 'orange',
         selectedTextColor: 'red'
       }
     };

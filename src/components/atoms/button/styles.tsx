@@ -40,12 +40,17 @@ export const styles = (colorScheme: ColorSchemeName) =>
       color: switchColor(colorScheme, 'btn_link_text'),
     },
     disabled: {
-      backgroundColor: switchColor(colorScheme, 'btn_disabled_bg'),
-      borderBottomColor: switchColor(colorScheme, 'btn_disabled_border'),
-      color: switchColor(colorScheme, 'btn_disabled_text'),
+      opacity: 0.4
     },
     text: {
       backgroundColor: 'transparent',
       textAlign: 'center',
+    },
+    icon: {
+      backgroundColor: switchColor(colorScheme, 'btn_icon_bg'),
+      borderBottomColor: switchColor(colorScheme, 'btn_icon_border'),
+      color: switchColor(colorScheme, 'btn_icon_text'),
+      padding: 8,
+      borderRadius: 20,
     },
   })

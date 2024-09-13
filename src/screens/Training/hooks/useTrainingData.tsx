@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import useInternetConnection from '@Evolui/hooks/useInternetConnection'
@@ -7,6 +7,7 @@ import { TrainingData } from '@Evolui/api/training/type'
 import { checkTraining } from '../utils'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
+import { calendarDataAtom } from '@Evolui/store/training'
 
 export const useTrainingData = () => {
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -20,6 +21,8 @@ export const useTrainingData = () => {
   const localTD = useMemo((): TrainingData | null => {
     return appStore?.local_training ? appStore?.local_training[0] : null
   }, [appStore])
+
+  const [, setCalendarData] = useAtom(calendarDataAtom);
 
   useMemo(() => {
     if (!localTD) {
@@ -45,6 +48,14 @@ export const useTrainingData = () => {
       }
     }
   }, [localTD, onLineTD, isConnected, appStore])
+
+
+  useEffect(() => {
+    if (dataTR) {
+      const calendarData = dataTR.training_data?.schedule;
+      (calendarData) ? setCalendarData(calendarData) : setCalendarData(null);
+    }
+  }, [])
 
   const switchExercises = (title: 'warm_ups' | 'stretchings' | 'trainings', status: boolean) => {
     setDataTR((prev: TrainingData | null) => {
