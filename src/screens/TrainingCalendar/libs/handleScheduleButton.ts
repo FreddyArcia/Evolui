@@ -3,16 +3,16 @@ import { MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { handleDataToMarkedDate } from './handleDataToMarkedDate'
 
 interface HandleScheduleButtonProps {
-  previousSelectedDatesRef: React.MutableRefObject<MarkedDates | null>
+  //previousSelectedDatesRef: React.MutableRefObject<MarkedDates | null>
   calendarData: ScheduleEntry[] | null
-  selectedDates: MarkedDates | null
+  //selectedDates: MarkedDates | null
   markedDates?: MarkedDates
 }
 
 export const handleScheduleButton = ({
-  previousSelectedDatesRef,
+  //previousSelectedDatesRef,
   calendarData,
-  selectedDates,
+  //selectedDates,
   markedDates,
 }: HandleScheduleButtonProps): boolean => {
   if (!calendarData || calendarData.length === 0) {

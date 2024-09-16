@@ -11,7 +11,7 @@ import { handleScheduleButton } from './libs/handleScheduleButton'
 export const TrainingCalendar = () => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
-  const { handleSaveAction, handleCallBack, handlePress, bottomSheet, scheduleButtonDisabled, selectedDates,calendarData,previousSelectedDatesRef } =
+  const { handleSaveAction, handleCallBack, handlePress, bottomSheet, alertButtonDisabled, scheduleButtonDisabled, selectedDates,calendarData,previousSelectedDatesRef } =
     useTrainingCalendar()
 
   return (
@@ -36,8 +36,8 @@ export const TrainingCalendar = () => {
           tools={
             <ButtonAtom
               variant="icon"
-              disabled={selectedDates ? false : true}
-              onPress={selectedDates ? handlePress : undefined}
+              disabled={alertButtonDisabled}
+              onPress={!alertButtonDisabled ? handlePress : undefined}
             >
               <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
             </ButtonAtom>

@@ -1,7 +1,7 @@
 import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { calendarDataAtom } from '@Evolui/store/training'
 import { useAtom } from 'jotai'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { MutableRefObject, useCallback, useEffect, useRef, useState } from 'react'
 import { NotificationSheet } from '../component'
 import { useBottomSheet } from '@Evolui/design-system'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
@@ -9,10 +9,12 @@ import { handleSave } from '../libs/handleSave'
 import { handleDataToMarkedDate } from '../libs/handleDataToMarkedDate'
 import { useNavigation } from 'expo-router'
 import { handleScheduleButton } from '../libs/handleScheduleButton'
+import { handleAlertButton } from '../libs/handleAlertButton'
 
 export const useTrainingCalendar = () => {
   const [calendarData, setCalendarData] = useAtom(calendarDataAtom)
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
+  const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
   const [selectedDates, setSelectedDates] = useState<MarkedDates | null>(null)
   const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
   const previousSelectedDatesRef = useRef<MarkedDates | null>(null)
@@ -20,11 +22,18 @@ export const useTrainingCalendar = () => {
 
   const checkScheduleButtonStatus = (markedDates?: MarkedDates) =>
     handleScheduleButton({
-      previousSelectedDatesRef: previousSelectedDatesRef,
+      //previousSelectedDatesRef: previousSelectedDatesRef,
       calendarData: calendarData,
-      selectedDates: selectedDates,
+      //selectedDates: selectedDates,
       markedDates: markedDates,
     })
+
+  const checkAlertButtonStatus = (previousSelectedDatesRef: MutableRefObject<MarkedDates | null>) => handleAlertButton(
+    {
+      previousSelectedDatesRef: previousSelectedDatesRef
+    }
+  );
+  
 
   const handleSaveAction = () => {
     handleSave({
@@ -37,7 +46,7 @@ export const useTrainingCalendar = () => {
     })
     navigation.goBack()
   }
-
+  
   const handleCallBack = useCallback(
     (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => {
       
@@ -52,6 +61,8 @@ export const useTrainingCalendar = () => {
         console.log('Selected Days Array:', selectedDaysArray.length)
         setScheduleButtonDisabled(checkScheduleButtonStatus())
         previousSelectedDatesRef.current = null
+        
+        setAlertButtonDisabled(checkAlertButtonStatus(previousSelectedDatesRef))
 
         return
       }
@@ -70,6 +81,8 @@ export const useTrainingCalendar = () => {
 
         console.log('Selected Days Array:', selectedDaysArray.length)
         previousSelectedDatesRef.current = { ...markedDates }
+
+        setAlertButtonDisabled(checkAlertButtonStatus(previousSelectedDatesRef))
         setSelectedDates(markedDates)
       }
     },
@@ -97,6 +110,7 @@ export const useTrainingCalendar = () => {
       }
     }
 
+    setAlertButtonDisabled(checkAlertButtonStatus(previousSelectedDatesRef))
     setScheduleButtonDisabled(checkScheduleButtonStatus())
   }, [calendarData])
 
@@ -124,6 +138,7 @@ export const useTrainingCalendar = () => {
     handleCallBack,
     handlePress,
     bottomSheet,
+    alertButtonDisabled,
     scheduleButtonDisabled,
     selectedDates,
     calendarData,
