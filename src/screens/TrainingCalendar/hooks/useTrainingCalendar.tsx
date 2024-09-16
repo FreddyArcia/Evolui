@@ -10,6 +10,7 @@ import { handleDataToMarkedDate } from '../libs/handleDataToMarkedDate'
 import { useNavigation } from 'expo-router'
 import { handleScheduleButton } from '../libs/handleScheduleButton'
 import { handleAlertButton } from '../libs/handleAlertButton'
+import { checkDates } from '../libs/checkDates'
 
 export const useTrainingCalendar = () => {
   const [calendarData, setCalendarData] = useAtom(calendarDataAtom)
@@ -20,20 +21,19 @@ export const useTrainingCalendar = () => {
   const previousSelectedDatesRef = useRef<MarkedDates | null>(null)
   const navigation = useNavigation()
 
+  const areDatesEqual = (dates1:MarkedDates | null, dates2:MarkedDates | null) => checkDates({dates1, dates2})
+
   const checkScheduleButtonStatus = (markedDates?: MarkedDates) =>
     handleScheduleButton({
-      //previousSelectedDatesRef: previousSelectedDatesRef,
       calendarData: calendarData,
-      //selectedDates: selectedDates,
       markedDates: markedDates,
+      notificationAlert: notificationAlert,
     })
 
-  const checkAlertButtonStatus = (previousSelectedDatesRef: MutableRefObject<MarkedDates | null>) => handleAlertButton(
-    {
-      previousSelectedDatesRef: previousSelectedDatesRef
-    }
-  );
-  
+  const checkAlertButtonStatus = (previousSelectedDatesRef: MutableRefObject<MarkedDates | null>) =>
+    handleAlertButton({
+      previousSelectedDatesRef: previousSelectedDatesRef,
+    })
 
   const handleSaveAction = () => {
     handleSave({
@@ -42,14 +42,13 @@ export const useTrainingCalendar = () => {
       selectedDates,
       setSelectedDates,
       notificationAlert,
-      previousSelectedDatesRef
+      previousSelectedDatesRef,
     })
     navigation.goBack()
   }
-  
+
   const handleCallBack = useCallback(
     (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => {
-      
       const markedDatesKeys = Object.keys(markedDates)
 
       if (
@@ -61,7 +60,7 @@ export const useTrainingCalendar = () => {
         console.log('Selected Days Array:', selectedDaysArray.length)
         setScheduleButtonDisabled(checkScheduleButtonStatus())
         previousSelectedDatesRef.current = null
-        
+
         setAlertButtonDisabled(checkAlertButtonStatus(previousSelectedDatesRef))
 
         return
@@ -72,7 +71,6 @@ export const useTrainingCalendar = () => {
         markedDatesKeys.length > 0 &&
         !areDatesEqual(markedDates, previousSelectedDatesRef.current)
       ) {
-
         const newButtonState = checkScheduleButtonStatus(markedDates)
 
         if (scheduleButtonDisabled !== newButtonState) {
@@ -84,35 +82,27 @@ export const useTrainingCalendar = () => {
 
         setAlertButtonDisabled(checkAlertButtonStatus(previousSelectedDatesRef))
         setSelectedDates(markedDates)
+        return
       }
     },
     [scheduleButtonDisabled, previousSelectedDatesRef.current, selectedDates]
   )
 
-  const areDatesEqual = (dates1: MarkedDates | null, dates2: MarkedDates | null): boolean => {
-    if (!dates1 && !dates2){
-      return true;
-    }
-    if (!dates1 || !dates2){
-      return false;
-    } 
-    return JSON.stringify(dates1) === JSON.stringify(dates2);
-  }
-
   useEffect(() => {
     if (calendarData && calendarData.length > 0) {
       const handledData = handleDataToMarkedDate(calendarData)
-      console.log(handledData)
+      console.log('Handled data: ', handledData.dates, handledData.notification)
       if (!areDatesEqual(handledData.dates, selectedDates)) {
-        setSelectedDates(handledData.dates)
+        
         previousSelectedDatesRef.current = handledData.dates
         setNotificationAlert(handledData.notification)
+        setSelectedDates(handledData.dates)
       }
     }
 
     setAlertButtonDisabled(checkAlertButtonStatus(previousSelectedDatesRef))
     setScheduleButtonDisabled(checkScheduleButtonStatus())
-  }, [calendarData])
+  }, [calendarData, notificationAlert])
 
   const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } = useBottomSheet(
     {

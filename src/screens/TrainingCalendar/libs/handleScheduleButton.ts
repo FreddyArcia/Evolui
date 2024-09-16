@@ -2,18 +2,21 @@ import { ScheduleEntry } from '@Evolui/api/training/type'
 import { MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { handleDataToMarkedDate } from './handleDataToMarkedDate'
 
+/* 
+Handle the status of the scheduling button (disabled or enabled), accordingly to different conditions (specified in the logs)
+Uses two helper functions, one to compare dates and another to compare notifications
+*/
+
 interface HandleScheduleButtonProps {
-  //previousSelectedDatesRef: React.MutableRefObject<MarkedDates | null>
   calendarData: ScheduleEntry[] | null
-  //selectedDates: MarkedDates | null
   markedDates?: MarkedDates
+  notificationAlert: string | null
 }
 
 export const handleScheduleButton = ({
-  //previousSelectedDatesRef,
   calendarData,
-  //selectedDates,
   markedDates,
+  notificationAlert,
 }: HandleScheduleButtonProps): boolean => {
   if (!calendarData || calendarData.length === 0) {
     if (!markedDates || Object.keys(markedDates).length === 0) {
@@ -36,8 +39,12 @@ export const handleScheduleButton = ({
     }
 
     if (handledData && compareDates(handledData.dates, markedDates)) {
-      console.log('Calendar data and selected dates are the same')
-      return true
+      if (compareNotifications(notificationAlert ?? '', handledData.notification)) {
+        console.log('Calendar data and selected dates/notifications are the same')
+        return true
+      }
+      console.log('Dates are the same, but notification is different')
+      return false
     }
 
     if (handledData && !compareDates(handledData.dates, markedDates)) {
@@ -67,5 +74,12 @@ const compareDates = (object1: MarkedDates, object2: MarkedDates): boolean => {
     }
   }
 
+  return true
+}
+
+const compareNotifications = (savedTime: string, currentTime: string): boolean => {
+  if (savedTime !== currentTime) {
+    return false
+  }
   return true
 }

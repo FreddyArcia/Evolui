@@ -1,5 +1,10 @@
 import { MarkedDates } from "@Evolui/components/atoms/calendar/type"
 
+/* 
+Verifies if there is any date currently selected, controlling the enabling or disabling of the notification bell icon.
+Outputs a boolean value resulting from the evaluation 
+*/
+
 interface HandleAlertButtonProps {
     previousSelectedDatesRef: React.MutableRefObject<MarkedDates | null>
 }
