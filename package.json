@@ -23,6 +23,9 @@
   "author": "RACELAND Automação",
   "license": "MIT",
   "scripts": {
+    "start-branch": "node scripts/create-branch.js",
+    "end-branch": "node scripts/merge-delete-branch.js",
+
     "credentials": "eas credentials",
     "android:dev-client": "IS_DEV=1 npx expo run:android",
     "build:production:android": "yarn prepare:production && ANDROID_HOME=/home/racelandpc3/Android/Sdk eas build --platform android --profile production",
