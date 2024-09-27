@@ -25,6 +25,7 @@
   "scripts": {
     "start-branch": "node scripts/create-branch.js",
     "end-branch": "node scripts/merge-delete-branch.js",
+    "update-branch": "node scripts/update-branch-from-dev.js",
 
     "credentials": "eas credentials",
     "android:dev-client": "IS_DEV=1 npx expo run:android",
