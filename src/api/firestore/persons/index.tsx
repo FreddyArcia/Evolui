@@ -6,6 +6,7 @@ import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 // Crear una persona
 export const createPerson = async (personData: Person, user_uuid: string): Promise<boolean> => {
+  const name = 'createPerson'
   try {
     const docRef = doc(firestore, 'persons', user_uuid)
     await setDoc(docRef, personData)
@@ -20,13 +21,13 @@ export const createPerson = async (personData: Person, user_uuid: string): Promi
 
     return true
   } catch (error) {
-    logErrorToFirestore('[createPerson]', error)
-    console.error('Error creating person:', error)
+    logErrorToFirestore(`[${name}]`, error)
+    console.error(`[${name}]`, error)
 
     notify('info', {
       params: {
         title: 'ERROR',
-        description: 'Os dados da pessoa não foram guardados corretamente!',
+        description: `[${name}] Os dados da pessoa não foram guardados corretamente!`,
       },
     })
 
@@ -79,7 +80,7 @@ export const updatePerson = async (
         description: 'Os dados da pessoa não foram guardados corretamente!',
       },
     })
-    
+
     return false
   }
 }
