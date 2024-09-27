@@ -1,13 +1,8 @@
 import { TrainingIsolatedPopulate } from '../training-isolateds/type'
 import { StrapiImageData } from '../type'
 
-export type GetProgramsResponse = Program[]
-export type GetProgramByIdResponse = Program
 
-export type GetProgramsPopulateResponse = ProgramPopulate[]
-export type GetProgramByIdPopulateResponse = ProgramPopulate
-
-interface Program {
+export interface Program {
   data: {
     id: number
     attributes: ProgramAttributes
@@ -15,7 +10,7 @@ interface Program {
   meta: any
 }
 
-interface ProgramPopulate {
+export interface ProgramPopulate {
   data: {
     id: number
     attributes: ProgramAttributes

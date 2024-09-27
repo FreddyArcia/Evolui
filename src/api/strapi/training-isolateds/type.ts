@@ -1,11 +1,5 @@
 import { StrapiImageData, StrapiVideoData } from '../type'
 
-export type GetTraIsolatedsResponse = TrainingIsolated[]
-export type GetTraIsoByIdResponse = TrainingIsolated
-
-export type GetTraIsolatedsPopulateResponse = TrainingIsolatedPopulate[]
-export type GetTraIsoByIdPopulateResponse = TrainingIsolatedPopulate
-
 export interface TrainingIsolated {
   data: {
     id: number
@@ -86,7 +80,6 @@ interface SetData {
   rest_sets: number
   rest_final_round: number
   Type: string
-  Z_Exercise: [] // Refatory
   exercises: ExercisesData
 }
 
