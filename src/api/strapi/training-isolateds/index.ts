@@ -1,6 +1,6 @@
 const API_URL = 'https://evolui.raceland-sa.com/api/training-isolateds';
 
-// Función para obtener todos los training-isolateds
+// Function to obtain all training-isolateds
 export const getTrainingIsolateds = async (): Promise<any> => {
   try {
     const response = await fetch(`${API_URL}?populate=deep,10`);
@@ -15,7 +15,7 @@ export const getTrainingIsolateds = async (): Promise<any> => {
   }
 };
 
-// Función para obtener un training-isolated por ID
+// Function to obtain a training-isolated by ID
 export const getTrainingIsolatedById = async (id: number): Promise<any> => {
   try {
     const response = await fetch(`${API_URL}/${id}?populate=deep,10`);
@@ -30,7 +30,7 @@ export const getTrainingIsolatedById = async (id: number): Promise<any> => {
   }
 };
 
-// Función para actualizar un training-isolated
+// Function for updating a training-isolated
 export const updateTrainingIsolated = async (id: number, data: any): Promise<any> => {
   try {
     const response = await fetch(`${API_URL}/${id}`, {

@@ -1,6 +1,6 @@
 const API_URL = 'https://evolui.raceland-sa.com/api/programs';
 
-// Función para obtener todos los programas
+// Function to obtain all programs
 export const getPrograms = async (): Promise<any> => {
   try {
     const response = await fetch(`${API_URL}?populate=deep,10`);
@@ -15,7 +15,7 @@ export const getPrograms = async (): Promise<any> => {
   }
 };
 
-// Función para obtener un programa por su ID
+// Function to obtain a program by its ID
 export const getProgramById = async (id: number): Promise<any> => {
   try {
     const response = await fetch(`${API_URL}/${id}?populate=deep,10`);
@@ -30,7 +30,7 @@ export const getProgramById = async (id: number): Promise<any> => {
   }
 };
 
-// Función para actualizar un programa
+// Function to update a program
 export const updateProgram = async (id: number, data: any): Promise<any> => {
   try {
     const response = await fetch(`${API_URL}/${id}`, {
