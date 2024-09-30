@@ -1,10 +1,10 @@
-import { TrainerDetails } from '@Evolui/screens/Fitness/views/Trainers/trainerDetails'
+import { ProgramDetailsView } from '@Evolui/screens/Fitness/views/Programs'
 import { useLocalSearchParams } from 'expo-router'
 
-const TrainerDetail = () => {
-  const { trainer_uuid } = useLocalSearchParams()
+const ProgramDetail = () => {
+  const { program_uuid } = useLocalSearchParams()
 
-  return <TrainerDetails trainer_uuid={trainer_uuid as string} />
+  return <ProgramDetailsView program_uuid={program_uuid as string} />
 }
 
-export default TrainerDetail
+export default ProgramDetail

@@ -7,7 +7,7 @@ interface TrainerDetailsProps {
   trainer_uuid: string
 }
 
-export const TrainerDetails = ({ trainer_uuid }: TrainerDetailsProps) => {
+export const TrainerDetailsView = ({ trainer_uuid }: TrainerDetailsProps) => {
   const { colorScheme } = useColorScheme()
   return (
     <StandardView
