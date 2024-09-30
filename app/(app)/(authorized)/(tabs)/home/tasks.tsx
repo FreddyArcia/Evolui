@@ -1,4 +1,4 @@
-import { TasksScreen } from "@Evolui/screens/Tasks";
+import { TasksScreen } from "@Evolui/screens/Home/views/Tasks";
 
 
 export default TasksScreen

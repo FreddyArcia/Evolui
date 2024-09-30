@@ -1,4 +1,4 @@
-import { WeeklyPlanScreen } from "@Evolui/screens/WeeklyPlan";
+import { WeeklyPlanScreen } from "@Evolui/screens/Home/views/WeeklyPlan";
 
 
 export default WeeklyPlanScreen

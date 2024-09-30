@@ -4,7 +4,7 @@ import { useCallback } from 'react'
 const HomeRootName = 'home'
 const TrainingRootName = 'training'
 
-type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan'
+type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
 type TrainingViews =
   | typeof TrainingRootName
   | 'exercise-alternatives'
@@ -15,9 +15,15 @@ type TrainingViews =
 
 export const useNavigateTo = () => {
   // Home
-  const goToHomeViews = useCallback((subView: HomeViews) => {
+  const goToHomeViews = useCallback((subView: HomeViews, nestedView?: string) => {
+    let path = subView !== HomeRootName ? `${HomeRootName}/${subView}` : HomeRootName
+
+    if (nestedView) {
+      path = `${path}/${nestedView}`
+    }
+
     router.navigate({
-      pathname: subView !== HomeRootName ? `${HomeRootName}/${subView}` : HomeRootName,
+      pathname: path,
     })
   }, [])
 
