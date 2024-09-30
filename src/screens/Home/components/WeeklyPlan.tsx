@@ -3,12 +3,17 @@ import { Box, Column, Icon, Row, Text, switchColor } from '@Evolui/design-system
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { t } from 'i18next'
 import { useAtom } from 'jotai'
+import { Pressable } from 'react-native'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const WeeklyPlan = () => {
   const { colorScheme } = useColorScheme()
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
 
+  const { goToHomeViews } = useNavigateTo()
+
   return (
+    <Pressable onPress={() => goToHomeViews('weeklyPlan')}>
     <Box p={20} style={{ gap: 32 }}>
       <Text.H4Bold>
         {t('hello')} {appStore?.user?.person?.first_name} 👋
@@ -155,5 +160,6 @@ export const WeeklyPlan = () => {
         </Row>
       </Box>
     </Box>
+    </Pressable>
   )
 }

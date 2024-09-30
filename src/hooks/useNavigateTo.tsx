@@ -4,7 +4,7 @@ import { useCallback } from 'react'
 const HomeRootName = 'home'
 const TrainingRootName = 'training'
 
-type HomeViews = typeof HomeRootName | 'tasks'
+type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan'
 type TrainingViews =
   | typeof TrainingRootName
   | 'exercise-alternatives'
