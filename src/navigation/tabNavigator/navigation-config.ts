@@ -23,11 +23,11 @@ export const upperSideTabs: Tabs = [
     name: 'home',
   },
   {
-    displayedName: 'Training',
+    displayedName: 'Fitness',
     icon: 'weights-fill',
     iconFocused: 'weights-fill',
-    id: 'training',
-    name: 'training',
+    id: 'fitness',
+    name: 'fitness',
   },
   {
     displayedName: 'Nutrition',
