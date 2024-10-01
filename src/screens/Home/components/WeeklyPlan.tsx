@@ -14,8 +14,6 @@ export const WeeklyPlan = () => {
 
   const daysOfMonth = [7, 8, 9, 10, 11, 12, 13]
 
-  const teste = "teste"
-
   return (
     <Pressable
       onPress={() =>
