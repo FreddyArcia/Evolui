@@ -1,7 +1,7 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { useFitnessScreen } from './hooks/useFitnessScreen'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { Box, switchColor } from '@Evolui/design-system'
+import { Box, Text, switchColor } from '@Evolui/design-system'
 import { FitnessHeader } from './components/Header'
 import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 
@@ -18,6 +18,7 @@ export const FitnessScreen = () => {
       <Box py={20} style={{ gap: 32 }}>
         <TabViewMolecule step={step} setStep={setStep} data={tabViewData} />
       </Box>
+      <Text>Hola Mundo!!!!! </Text>
     </StandardView>
   )
 }
