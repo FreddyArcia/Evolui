@@ -10,7 +10,7 @@ export const useBottomSheet = ({
   titleNode
 }: {
   title?: string | undefined
-  openOnInit: boolean
+  openOnInit?: boolean
   rigthIcon?: React.ReactNode
   titleNode?: React.ReactNode
 }) => {
