@@ -1,18 +1,20 @@
 import { KeyboardAwareScrollView as KeyboardAwareScroll } from 'react-native-keyboard-aware-scroll-view'
-import { Box, Text, switchColor } from '@Evolui/design-system'
-import React, { useEffect } from 'react'
+import { Box } from '@Evolui/design-system'
+import React from 'react'
 import { useColorScheme } from '@Evolui/contexts'
 import { ProgramItem } from './programItem'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { Dimensions } from 'react-native'
 
 export const ProgramSlider = ({ data }: { data: Array<ProgramPopulate> }) => {
   const { colorScheme } = useColorScheme()
-  const baseSize = 320
+  const { width } = Dimensions.get('window')
+  const baseSize = width - 48
   const gapSize = 0
   const moveSize = baseSize + gapSize
 
-  if(!data) {
-    return;
+  if (!data) {
+    return
   }
 
   const snapToOffsets = () => {
@@ -24,15 +26,13 @@ export const ProgramSlider = ({ data }: { data: Array<ProgramPopulate> }) => {
     return [moveSize]
   }
 
-
-
   return (
     <Box>
       <KeyboardAwareScroll horizontal snapToAlignment="center" snapToOffsets={snapToOffsets()}>
-        <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={16}>
+        <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={8}>
           {data?.map((item: any, index: any) => {
             return (
-              <Box key={index + 1} p={8} style={{width: baseSize}}>
+              <Box key={index + 1} px={8} style={{ width: baseSize }}>
                 <ProgramItem data={item} />
               </Box>
             )

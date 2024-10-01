@@ -10,13 +10,18 @@ const rl = readline.createInterface({
 // Preguntar al usuario por el nombre de la nueva rama
 rl.question('Enter the name of the new branch: ', (branchName) => {
   try {
-    // Cambiar a la rama dev
+    // Switch to the dev branch
     execSync('git checkout dev');
     console.log('Changed to dev branch');
 
-    // Crear la nueva rama
+    // Pull the latest changes from origin/dev
+    console.log('Pulling the latest changes from origin/dev...');
+    execSync('git pull origin dev --no-rebase');
+    console.log('Local dev branch is up-to-date with origin/dev');
+
+    // Create the new branch from the updated dev
     execSync(`git checkout -b ${branchName}`);
-    console.log(`New branch '${branchName}' created from dev`);
+    console.log(`New branch '${branchName}' created from the updated dev`);
 
   } catch (error) {
     console.error('Error executing commands:', error.message);

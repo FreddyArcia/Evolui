@@ -31,6 +31,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
       backgroundColor: switchColor(colorScheme, 'btn_ghost_bg'),
       color: switchColor(colorScheme, 'btn_ghost_text'),
       borderRadius: 0,
+      padding: 0,
     },
     link: {
       padding: 0,
@@ -38,6 +39,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
       backgroundColor: switchColor(colorScheme, 'btn_link_bg'),
       borderBottomColor: switchColor(colorScheme, 'btn_link_border'),
       color: switchColor(colorScheme, 'btn_link_text'),
+      fontWeight: 400,
     },
     disabled: {
       opacity: 0.4
@@ -45,6 +47,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
     text: {
       backgroundColor: 'transparent',
       textAlign: 'center',
+      fontWeight: 700,
     },
     icon: {
       backgroundColor: switchColor(colorScheme, 'btn_icon_bg'),

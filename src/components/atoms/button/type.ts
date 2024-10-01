@@ -1,4 +1,4 @@
-import { StyleProp, ViewStyle } from "react-native"
+import { StyleProp, TextStyle, ViewStyle } from "react-native"
 
 type ButtonVariants = 'primary' | 'secondary' | 'ghost' | 'link' | 'outline' | 'disabled' | 'icon'
 export interface ButtonAtomProps {
@@ -8,4 +8,5 @@ export interface ButtonAtomProps {
   onPress?: () => void
   onLongPressCallBack?: () => void
   style?: StyleProp<ViewStyle>
+  styleText?: StyleProp<TextStyle>
 }

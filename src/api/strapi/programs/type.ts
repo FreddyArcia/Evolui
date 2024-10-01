@@ -32,6 +32,7 @@ interface ProgramAttributes {
   Objective: string
   Style: string
   Description: string
+  IsPopular: boolean
 }
 
 interface ProgramLevel {

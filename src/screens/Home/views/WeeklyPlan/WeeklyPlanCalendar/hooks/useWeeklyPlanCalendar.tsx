@@ -1,9 +1,7 @@
 import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
-import { calendarDataAtom } from '@Evolui/store/training'
 import { useAtom } from 'jotai'
 import { MutableRefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { NotificationSheet } from '@Evolui/screens/TrainingCalendar/component'
-import { useBottomSheet } from '@Evolui/design-system'
+import { useBottomSheet,Text } from '@Evolui/design-system'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleSave } from '../libs/handleSave'
 import { handleDataToMarkedDate } from '../libs/handleDataToMarkedDate'
@@ -11,15 +9,21 @@ import { useNavigation } from 'expo-router'
 import { handleScheduleButton } from '../libs/handleScheduleButton'
 import { handleAlertButton } from '../libs/handleAlertButton'
 import { checkDates } from '../libs/checkDates'
+import { DayPlanSheet } from '../components'
+import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
+import { calendarWeeklyDataAtom } from '@Evolui/store/weeklyplan/calendar'
 
 export const useWeeklyPlanCalendar = () => {
-  const [calendarData, setCalendarData] = useAtom(calendarDataAtom)
+  const [calendarData, setCalendarData] = useAtom(calendarWeeklyDataAtom)
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
   const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
   const [selectedDates, setSelectedDates] = useState<MarkedDates | null>(null)
   const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
   const previousSelectedDatesRef = useRef<MarkedDates | null>(null)
   const navigation = useNavigation()
+  const [currentView, setCurrentView] = useState<CurrenViewType>(
+    'training-selection'
+  )
 
   const areDatesEqual = (dates1:MarkedDates | null, dates2:MarkedDates | null) => checkDates({dates1, dates2})
 
@@ -106,16 +110,18 @@ export const useWeeklyPlanCalendar = () => {
 
   const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } = useBottomSheet(
     {
-      title: 'Notificação de treino',
+      titleNode: currentView === "notification-scheduling" ? <><Text>Notificação de treino</Text></> : <Text></Text>,
       openOnInit: false,
     }
   )
 
   const bottomSheet = bottomSheetComponentRenderFunction(
-    <NotificationSheet
+    <DayPlanSheet
       onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationAlert)}
       bottomRef={bottomSheetRef}
       notificationAlert={notificationAlert}
+      currentView={currentView}
+      setCurrentView={setCurrentView}
     />
   )
 

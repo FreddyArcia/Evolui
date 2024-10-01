@@ -49,6 +49,18 @@ export const ItemList = ({
           borderColor: switchColor(colorScheme, 'tab_secondary_border'),
           borderStyle: 'solid',
         },
+        variant === 'smallList' && {
+          borderWidth: 1,
+          backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+          borderColor: switchColor(colorScheme, 'tab_secondary_border'),
+          borderStyle: 'solid',
+        },
+        variant === 'simpleList' && {
+          borderWidth: 1,
+          backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
+          borderColor: switchColor(colorScheme, 'tab_secondary_border'),
+          borderStyle: 'solid',
+        }
       ]}
     >
       <Row

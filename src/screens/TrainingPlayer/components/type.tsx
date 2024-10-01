@@ -3,7 +3,7 @@ import { ActionsPlayer } from '../type'
 import { Dispatch, SetStateAction } from 'react'
 import { ExCounterType } from '@Evolui/store/training/egerciciosCounter'
 export type ActionsPlayerOnCallBackType = 'open' | 'close' | 'exercise-aditional_info' | 'exercise-alternatives'
-export type ActionsPlayerVariants = 'listPlayer' | 'itemPlayer'
+export type ActionsPlayerVariants = 'listPlayer' | 'itemPlayer' | 'smallList' | 'simpleList'
 
 export interface CommandsPlayerProps {
   exCounterType: ExCounterType

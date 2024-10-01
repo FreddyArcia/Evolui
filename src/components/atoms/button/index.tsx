@@ -7,6 +7,7 @@ import { ButtonAtomProps } from './type';
 
 export const ButtonAtom = ({
   style,
+  styleText,
   children,
   variant,
   disabled,
@@ -18,14 +19,15 @@ export const ButtonAtom = ({
   const renderChildren = (child: ReactNode | string) => {
     if (typeof child === 'string') {
       return (
-        <Text.BodyBold
+        <Text
           style={[
-            styles(colorScheme)[variant ?? 'primary'],
             styles(colorScheme).text,
+            styles(colorScheme)[variant ?? 'primary'],
+            styleText
           ]}
         >
           {child}
-        </Text.BodyBold>
+        </Text>
       );
     }
     return child;

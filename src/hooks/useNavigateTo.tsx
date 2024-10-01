@@ -13,9 +13,15 @@ type TrainingViews =
   | 'training-calendar'
   | 'training-end'
 
+type GoToHomeViewsProps = {
+  subView: HomeViews
+  nestedView?: string
+  params?: Record<string, any>
+} 
+
 export const useNavigateTo = () => {
   // Home
-  const goToHomeViews = useCallback((subView: HomeViews, nestedView?: string) => {
+  const goToHomeViews = useCallback(({subView, nestedView, params}: GoToHomeViewsProps) => {
     let path = subView !== HomeRootName ? `${HomeRootName}/${subView}` : HomeRootName
 
     if (nestedView) {
@@ -24,6 +30,7 @@ export const useNavigateTo = () => {
 
     router.navigate({
       pathname: path,
+      params,
     })
   }, [])
 
