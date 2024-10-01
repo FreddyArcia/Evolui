@@ -30,7 +30,7 @@ export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFa
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
   useEffect(() => {
-    if (data) console.log('[ProgramItem]', data, { hola: 'ok' })
+    if (data) console.log('[ProgramItem]', data)
   }, [data])
 
   return (
@@ -42,13 +42,14 @@ export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFa
           source={image}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
-        <Absolute bottom={0} left={0} zIndex={1} style={{ height: '90%', width: '100%' }}>
+        <Absolute bottom={0} left={0} zIndex={1} style={{ height: '80%', width: '100%' }}>
           <GradientBox
             height={'100%'}
             width={'100%'}
             colors={[
-              addAlphaToColor(themeColors.gray[200], 'transparent'),
-              addAlphaToColor(themeColors.gray[200], 30),
+              addAlphaToColor(themeColors.gray[900], 'transparent'),
+              addAlphaToColor(themeColors.black, 10),
+              addAlphaToColor(themeColors.black, 40),
             ]}
           />
         </Absolute>

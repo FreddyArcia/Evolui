@@ -1,24 +1,23 @@
-import { StrapiImageData, StrapiVideoData } from '../type'
+import { MetaData, StrapiImageData, StrapiVideoData } from '../type'
+
+export interface getProgramsResponse {
+  data: Array<TrainingIsolated> | Array<TrainingIsolatedPopulate>
+  meta: MetaData
+}
 
 export interface TrainingIsolated {
-  data: {
-    id: number
-    attributes: TraIsoAttributes
-  }
-  meta: any
+  id: number
+  attributes: TraIsoAttributes
 }
 
 export interface TrainingIsolatedPopulate {
-  data: {
-    id: number
-    attributes: TraIsoAttributes & {
-      muscles: MusclesData
-      equipment: EquipmentData
-      Picture: StrapiImageData
-      Stages: StagesData
-    }
-  } | null
-  meta: any
+  id: number
+  attributes: TraIsoAttributes & {
+    muscles: MusclesData
+    equipment: EquipmentData
+    Picture: StrapiImageData
+    Stages: StagesData
+  }
 }
 
 export interface TraIsoAttributes {
@@ -33,6 +32,7 @@ export interface TraIsoAttributes {
   RefName: string
   Objective: string
   Location: string
+  IsPopular: boolean
 }
 
 interface MusclesData {

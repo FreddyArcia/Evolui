@@ -26,9 +26,7 @@ export const TrainerItem = ({ data }: { data?: any }) => {
 
   // const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
-  useEffect(() => {
-    if (data) console.log('[ProgramItem]', data, { hola: 'ok' })
-  }, [data])
+
 
   return (
     <Box>
