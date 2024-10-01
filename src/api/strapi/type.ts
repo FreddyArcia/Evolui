@@ -2,7 +2,7 @@ export interface StrapiImageData {
   data: {
     id: number
     attributes: ImageAttributes
-  }
+  } | null
 }
 
 interface ImageAttributes {
@@ -63,4 +63,13 @@ interface VideoAttributes {
   provider_metadata: string | null
   createdAt: string
   updatedAt: string
+}
+
+export interface MetaData {
+  pagination: {
+    page: number
+    pageSize: number
+    pageCount: number
+    total: number
+  }
 }

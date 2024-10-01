@@ -1,2 +1,1 @@
-type IconAtomName = "bell-notification-evolui"
-| "home-evolui"
+type IconAtomName = 'bell-notification-evolui' | 'home-evolui' | 'medal-evolui'

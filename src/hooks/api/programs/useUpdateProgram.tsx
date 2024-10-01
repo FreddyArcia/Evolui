@@ -1,4 +1,5 @@
-import { updateProgram } from '@Evolui/api/strapi/programs/inedx';
+
+import { updateProgram } from '@Evolui/api/strapi/programs';
 import { useState } from 'react';
 
 export const useUpdateProgram = () => {

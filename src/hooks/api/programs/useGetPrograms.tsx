@@ -1,28 +1,33 @@
-import { getPrograms } from '@Evolui/api/strapi/programs/inedx';
-import { useState } from 'react';
+import { getPrograms } from '@Evolui/api/strapi/programs'
+import { Program, ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { useState } from 'react'
 
-export const useGetPrograms = () => {
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
-  const [programs, setPrograms] = useState<any[]>([]);
+export const useGetPrograms = ({ populate }: { populate?: boolean }) => {
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<string | null>(null)
+  const [programs, setPrograms] = useState<ProgramPopulate[] | Program[] | null>(null)
 
   const handleGetPrograms = async () => {
-    setLoading(true);
-    setError(null);
+    setLoading(true)
+    setError(null)
     try {
-      const data = await getPrograms();
-      setPrograms(data.data); // Asumiendo que los datos están en `data`
+      const response = await getPrograms({ populate: populate })
+      const data = populate
+        ? ((await response) as ProgramPopulate[])
+        : ((await response) as Program[])
+        
+      setPrograms(data)
     } catch (error) {
-      setError((error as Error).message);
+      setError((error as Error).message)
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return {
     handleGetPrograms,
     programs,
     loading,
     error,
-  };
-};
+  }
+}

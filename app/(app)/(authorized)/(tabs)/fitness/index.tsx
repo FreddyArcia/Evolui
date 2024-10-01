@@ -1,3 +1,3 @@
-import { TrainingScreen } from '@Evolui/screens'
+import { FitnessScreen } from '@Evolui/screens/Fitness'
 
-export default TrainingScreen
+export default FitnessScreen

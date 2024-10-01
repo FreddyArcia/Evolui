@@ -1,25 +1,24 @@
 import { TrainingIsolatedPopulate } from '../training-isolateds/type'
-import { StrapiImageData } from '../type'
+import { MetaData, StrapiImageData } from '../type'
 
+export interface getProgramsResponse {
+  data: Array<Program> | Array<ProgramPopulate>
+  meta: MetaData
+}
 
 export interface Program {
-  data: {
-    id: number
-    attributes: ProgramAttributes
-  }
-  meta: any
+  id: number
+  attributes: ProgramAttributes
 }
 
 export interface ProgramPopulate {
-  data: {
-    id: number
-    attributes: ProgramAttributes
+  id: number
+  attributes: ProgramAttributes & {
     Picture: StrapiImageData
     beginner_level: ProgramLevel[] | []
     middle_level: ProgramLevel[] | []
     advanced_level: ProgramLevel[] | []
   }
-  meta: any
 }
 
 interface ProgramAttributes {

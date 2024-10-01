@@ -75,10 +75,10 @@ export const lightModeColors: ModeColor = {
     },
     contrast: {
       bg: themeColors.black,
-      title: themeColors.gray[900],
+      title: themeColors.white,
       subtitle: themeColors.gray[900],
-      text: themeColors.gray[900],
-      icon: themeColors.gray[900],
+      text: themeColors.white,
+      icon: themeColors.white,
       border: themeColors.gray[100],
     },
   },
