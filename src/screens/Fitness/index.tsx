@@ -18,7 +18,7 @@ export const FitnessScreen = () => {
       <Box py={20} style={{ gap: 32 }}>
         <TabViewMolecule step={step} setStep={setStep} data={tabViewData} />
       </Box>
-      <Text>Hola Mundo!!!!! </Text>
+      <Text>Chao Mundo!!!!! </Text>
     </StandardView>
   )
 }
