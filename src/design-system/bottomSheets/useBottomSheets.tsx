@@ -7,10 +7,12 @@ export const useBottomSheet = ({
   title,
   openOnInit,
   rigthIcon,
+  titleNode
 }: {
-  title: string
+  title?: string | undefined
   openOnInit: boolean
   rigthIcon?: React.ReactNode
+  titleNode?: React.ReactNode
 }) => {
   const bottomSheetRef = useRef<BottomSheetModal>(null)
   const { height } = Dimensions.get('window')
@@ -31,7 +33,7 @@ export const useBottomSheet = ({
 
   const bottomSheetComponentRenderFunction = (children: JSX.Element | JSX.Element[]) => {
     return (
-      <BottomSheet rigthIcon={rigthIcon} title={title} bottomSheetRef={bottomSheetRef}>
+      <BottomSheet rigthIcon={rigthIcon} title={title} titleNode={titleNode} bottomSheetRef={bottomSheetRef}>
         {children}
       </BottomSheet>
     )
