@@ -16,17 +16,18 @@ import { Pressable } from '@bacons/react-views'
 import { useEffect } from 'react'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 
-export const ProgramItem = ({ data }: { data?: ProgramPopulate }) => {
+export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFavorite?: boolean }) => {
+  const { colorScheme } = useColorScheme()
+
   if (!data) {
     return
   }
 
   const { attributes } = data
   const { beginner_level, middle_level, advanced_level, Picture } = attributes
-  const weeks = beginner_level?.length + middle_level.length + advanced_level.length ?? 0
 
+  const weeks = beginner_level?.length + middle_level.length + advanced_level.length ?? 0
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
-  const { colorScheme } = useColorScheme()
 
   useEffect(() => {
     if (data) console.log('[ProgramItem]', data, { hola: 'ok' })
@@ -34,12 +35,12 @@ export const ProgramItem = ({ data }: { data?: ProgramPopulate }) => {
 
   return (
     <Box>
-      <Box style={[styles(colorScheme).card, { height: 197, width: '100%', position: 'relative' }]}>
+      <Box style={[styles(colorScheme).card, { height: 182, width: '100%', position: 'relative' }]}>
         <Image
           resizeMethod="resize"
           resizeMode="cover"
           source={image}
-          style={{ width: '100%', height: 197, objectFit: 'cover' }}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
         <Absolute bottom={0} left={0} zIndex={1} style={{ height: '90%', width: '100%' }}>
           <GradientBox
@@ -51,7 +52,7 @@ export const ProgramItem = ({ data }: { data?: ProgramPopulate }) => {
             ]}
           />
         </Absolute>
-        <Absolute top={0} left={0} zIndex={2} style={{ height: 197, width: '100%' }}>
+        <Absolute top={0} left={0} zIndex={2} style={{ height: '100%', width: '100%' }}>
           <Box
             flex={1}
             alignItems="flex-end"
@@ -70,7 +71,7 @@ export const ProgramItem = ({ data }: { data?: ProgramPopulate }) => {
                 }}
               >
                 <Icon
-                  name="heart-fill"
+                  name={isFavorite ? "heart-fill" : 'heart-line'}
                   size={20}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
@@ -94,8 +95,8 @@ export const ProgramItem = ({ data }: { data?: ProgramPopulate }) => {
               style={{
                 width: 'auto',
                 borderRadius: 16,
-                paddingVertical: 6,
-                paddingHorizontal: 12,
+                paddingVertical: 4,
+                paddingHorizontal: 10,
                 backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
               }}
             >
