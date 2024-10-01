@@ -29,6 +29,7 @@ rl.question('Enter the name of the branch to merge and delete: ', (branchName) =
     const currentBranch = execSync('git branch --show-current').toString().trim();
     if (currentBranch !== 'dev') {
       console.log('You are not on the dev branch. Switching to dev...');
+      execSync('git pull origin dev');
       execSync('git checkout dev');
     }
 
