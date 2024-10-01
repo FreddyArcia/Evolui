@@ -1,20 +1,27 @@
-import { ButtonAtom } from '@Evolui/components/atoms'
-import { Box } from '@Evolui/design-system'
-import React, { useEffect, useState } from 'react'
+import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
+import { Box, Row } from '@Evolui/design-system'
+import React, { Dispatch, SetStateAction, useEffect, useState } from 'react'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { SafeAreaView } from 'react-native'
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types'
+import { Text } from '@Evolui/design-system'
+import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
+import testData from '@Evolui/api/training/test/dataV3-barbara-treino-3.json'
+import { ItemList } from '@Evolui/components/atoms/ItemList'
 
 interface DayPlanSheetProps {
   onSave: (selectedTime: string) => void
   bottomRef: React.RefObject<BottomSheetModalMethods>
   notificationAlert: string | null
+  currentView: CurrenViewType
+  setCurrentView: Dispatch<SetStateAction<CurrenViewType>>
 }
 
 export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
   onSave,
   bottomRef,
   notificationAlert,
+  setCurrentView,
 }) => {
   const parseTime = (time: string | null) => {
     if (!time) {
@@ -31,7 +38,7 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
 
   const [date, setDate] = useState<Date>(parseTime(notificationAlert))
   const [selectedTime, setSelectedTime] = useState(notificationAlert || '')
-  const [view, setView] = useState<'training-selection' | 'notification-scheduling'>('training-selection')
+  const [view, setView] = useState<CurrenViewType>('training-selection')
 
   useEffect(() => {
     if (notificationAlert) {
@@ -63,28 +70,59 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
     }
   }
 
-  const handleChangeView = (type: String) => {
-    if (type === 'training-selection') {
-      setView('training-selection')
-    } else {
-      setView('notification-scheduling')
+  function handleSaveNotification(): void {
+    if (selectedTime) {
+      onSave(selectedTime)
     }
+    setView('training-selection')
+    setCurrentView('training-selection')
   }
 
-  return (
-    <Box>
-      <SafeAreaView>
-        <DateTimePicker
-          testID="dateTimePicker"
-          value={date}
-          mode="time"
-          is24Hour={true}
-          onChange={onChange}
-          display="spinner"
-          textColor="#3C3C4399"
-        />
-      </SafeAreaView>
-      <ButtonAtom onPress={handleSave}>Guardar</ButtonAtom>
-    </Box>
-  )
+  const handleChangeView = (type: CurrenViewType) => {
+    setView(type === 'training-selection' ? 'training-selection' : 'notification-scheduling')
+    setCurrentView(type)
+  }
+
+  if (view === 'training-selection') {
+    return (
+      <Box>
+        <Row alignItems="center" justifyContent="space-between" px={8} py={8} pt={12}>
+          <Box>
+            <Text.Body>Dia da semana</Text.Body>
+          </Box>
+          <Box>
+            <ButtonAtom variant="icon" onPress={() => handleChangeView('notification-scheduling')}>
+              <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
+            </ButtonAtom>
+          </Box>
+        </Row>
+        <Box flex={1} style={{ gap: 20 }}>
+          {
+            /* AQUI VAI SER TREINOS */
+          }
+        </Box>
+        <ButtonAtom onPress={handleSave}>Guardar</ButtonAtom>
+      </Box>
+    )
+  }
+
+  if (view === 'notification-scheduling') {
+    return (
+      <Box>
+        <Text textAlign='center'>data</Text>
+        <SafeAreaView>
+          <DateTimePicker
+            testID="dateTimePicker"
+            value={date}
+            mode="time"
+            is24Hour={true}
+            onChange={onChange}
+            display="spinner"
+            textColor="#3C3C4399"
+          />
+        </SafeAreaView>
+        <ButtonAtom onPress={handleSaveNotification}>Guardar</ButtonAtom>
+      </Box>
+    )
+  }
 }

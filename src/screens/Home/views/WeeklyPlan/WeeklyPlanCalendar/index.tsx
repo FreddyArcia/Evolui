@@ -5,7 +5,7 @@ import { Box, Text } from "@Evolui/design-system"
 import { ButtonAtom, CalendarAtom } from "@Evolui/components/atoms"
 import { LandingHeader } from "@Evolui/components"
 import { useWeeklyPlanCalendar } from "./hooks/useWeeklyPlanCalendar"
-
+import { IconAtom } from "@Evolui/components/atoms"
 
 
 export const WeeklyPlanCalendar = () => {
@@ -23,9 +23,10 @@ export const WeeklyPlanCalendar = () => {
           title={<Text.H3Bold textAlign="center">Plano</Text.H3Bold>}
         />
         <Box p={16} width={'100%'}>
-          <CalendarAtom  defaultMarkedDates={selectedDates!} onCallBack={handleCallBack} />
+          <CalendarAtom  defaultMarkedDates={selectedDates!} onCallBack={handleCallBack} onDayPress={handlePress} />
         </Box>
       </Box>
+      {bottomSheet}
     </StandardView>
   )
 }
