@@ -36,7 +36,7 @@ export const TasksList = () => {
   }, [tasksStore])
 
   return (
-    <Pressable onPress={()=>goToHomeViews('tasks')}>
+    <Pressable onPress={()=>goToHomeViews({subView:'tasks'})}>
       <Box p={16} style={[styles(colorScheme).card, { height: 266 }]}>
         <Text.CaptionBold width={'100%'}>Tarefas</Text.CaptionBold>
         <Box style={{ height: 225 }}>

@@ -4,13 +4,26 @@ import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { Box, Icon, Row, Text, switchColor } from '@Evolui/design-system'
+import { useLocalSearchParams } from 'expo-router'
+import { handleDataToParsedData } from './libs/handleDataToParsedData'
+import { handleWeekDates } from './libs/handleWeekDates'
 
 export const WeeklyPlanScreen = () => {
   const { colorScheme } = useColorScheme()
   const { goToHomeViews } = useNavigateTo()
 
-  const weekDays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+  const handleDataToParsed = handleDataToParsedData
+  const handleDates = handleWeekDates
 
+  const weekDays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+  
+  const { data } = useLocalSearchParams()
+
+  const parsedData = handleDataToParsed({ dataToParse: data })
+
+  console.log(data)
+
+  // const week = handleDates({ data: parsedData })
 
   return (
     <StandardView
@@ -24,7 +37,9 @@ export const WeeklyPlanScreen = () => {
             tools={
               <ButtonAtom
                 variant="icon"
-                onPress={() => goToHomeViews({subView:'weeklyPlan', nestedView:'weeklyPlanCalendar'})}
+                onPress={() =>
+                  goToHomeViews({ subView: 'weeklyPlan', nestedView: 'weeklyPlanCalendar' })
+                }
               >
                 <Icon name="calendar-line" size={24} />
               </ButtonAtom>
@@ -34,7 +49,7 @@ export const WeeklyPlanScreen = () => {
         <Box style={{ paddingHorizontal: 16, gap: 8 }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Box style={{ padding: 6 }}>
-              <Text.H4>Week</Text.H4>
+              <Text.H4>week</Text.H4>
             </Box>
             <Box style={{ flexDirection: 'row', alignItems: 'center', padding: 4 }}>
               <Icon

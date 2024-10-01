@@ -5,6 +5,10 @@ import { t } from 'i18next'
 import { useAtom } from 'jotai'
 import { Pressable } from 'react-native'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { useEffect, useState } from 'react'
+import CalendarStrip from 'react-native-calendar-strip'
+import moment from 'moment'
+import 'moment/locale/pt'
 
 export const WeeklyPlan = () => {
   const { colorScheme } = useColorScheme()
@@ -12,15 +16,22 @@ export const WeeklyPlan = () => {
 
   const { goToHomeViews } = useNavigateTo()
 
-  const daysOfMonth = [7, 8, 9, 10, 11, 12, 13]
+  const [selectedDate, setSelectedDate] = useState(moment())
 
-  console.log()
+  // Function to handle date selection
+  const handleDateSelected = (date: moment.Moment) => {
+    setSelectedDate(date)
+  }
+  const getStartingMonday = (date: moment.Moment) => {
+    return moment(date).startOf('isoWeek') // Align to Monday
+  }
+
+  useEffect(() => {
+    moment.locale('pt') // Set moment to use Portuguese locale
+  }, [])
+
   return (
-    <Pressable
-      onPress={() =>
-        goToHomeViews({ subView: 'weeklyPlan', params: { daysOfMonth } })
-      }
-    >
+    <Pressable onPress={() => goToHomeViews({ subView: 'weeklyPlan' })}>
       <Box p={20} style={{ gap: 32 }}>
         <Text.H4Bold>
           {t('hello')} {appStore?.user?.person?.first_name} 👋
@@ -29,142 +40,43 @@ export const WeeklyPlan = () => {
           p={8}
           style={{ gap: 8, borderRadius: 16 }}
           backgroundColor={switchColor(colorScheme, 'body_primary_bg')}
+          overflow="visible"
         >
           <Row justifyContent="space-between" alignItems="center">
             <Column>
               <Text.H4Bold>Plano Semanal</Text.H4Bold>
-              <Text.Small>Janeiro 2025</Text.Small>
+              <Text.Small
+                style={{ marginTop: 4, color: switchColor(colorScheme, 'body_secondary_text') }}
+              >
+                {selectedDate.format('MMMM YYYY')}
+              </Text.Small>
             </Column>
             <Column px={8}>
               <Icon name="calendar-line" size={24} />
             </Column>
           </Row>
-          <Row justifyContent="space-between">
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
-              }}
-            >
-              <Text.SmallBold style={{ color: switchColor(colorScheme, 'btn_primary_text') }}>
-                Seg
-              </Text.SmallBold>
-              <Icon
-                color={switchColor(colorScheme, 'btn_primary_text')}
-                name="check-line"
-                size={12}
-              />
-              <Text.SmallBold style={{ color: switchColor(colorScheme, 'btn_primary_text') }}>
-                07
-              </Text.SmallBold>
-            </Column>
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: 'transparent',
-              }}
-            >
-              <Text.SmallBold>Ter</Text.SmallBold>
-              <Icon name="checkbox-blank-circle-fill" size={6} />
-              <Text.SmallBold>08</Text.SmallBold>
-            </Column>
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: 'transparent',
-              }}
-            >
-              <Text.SmallBold>Qua</Text.SmallBold>
-              <Text.SmallBold>09</Text.SmallBold>
-            </Column>
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: 'transparent',
-              }}
-            >
-              <Text.SmallBold>Qui</Text.SmallBold>
-              <Icon name="checkbox-blank-circle-fill" size={6} />
-              <Text.SmallBold>10</Text.SmallBold>
-            </Column>
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: 'transparent',
-              }}
-            >
-              <Text.SmallBold>Sex</Text.SmallBold>
-              <Text.SmallBold>11</Text.SmallBold>
-            </Column>
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: 'transparent',
-              }}
-            >
-              <Text.SmallBold>Sáb</Text.SmallBold>
-              <Icon name="check-line" size={12} />
-              <Text.SmallBold>12</Text.SmallBold>
-            </Column>
-            <Column
-              alignItems="center"
-              justifyContent="space-between"
-              style={{
-                height: 98,
-                borderRadius: 56,
-                paddingHorizontal: 6,
-                gap: 4,
-                flex: 1,
-                paddingVertical: 16,
-                backgroundColor: 'transparent',
-              }}
-            >
-              <Text.SmallBold>Dom</Text.SmallBold>
-              <Text.SmallBold>13</Text.SmallBold>
-            </Column>
-          </Row>
+          <CalendarStrip
+            scrollable={true} // Enable scrolling
+            scrollerPaging={true} // Scroll by full week
+            startingDate={getStartingMonday(moment())} // Always start the week on Monday
+            selectedDate={selectedDate}
+            style={{ width: '100%' }}
+            showMonth={false}
+            iconLeft={null}
+            iconRight={null}
+            iconContainer={null}
+            highlightDateContainerStyle={{
+              backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
+              borderRadius: 56,
+              height: 98, // Adjusted height
+              alignItems: 'center', // Center the content
+            }}
+            dayContainerStyle={{
+              height: 98, // Ensure all date containers have the same height
+              alignItems: 'center', // Center content in both highlighted and unhighlighted dates
+              justifyContent: 'center',
+            }}
+          />
         </Box>
       </Box>
     </Pressable>
