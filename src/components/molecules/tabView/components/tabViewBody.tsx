@@ -26,13 +26,10 @@ export const TabViewBody = ({ step, data }: { step: number; data: Array<TabViewD
 
   return (
     <Animated.View
-      style={[
-        { flexDirection: 'row', width: windowWidth * data.length },
-        animatedStyle,
-      ]}
+      style={[{ flexDirection: 'row', width: windowWidth * data.length }, animatedStyle]}
     >
       {data.map((item, index) => (
-        <Box key={index} style={{ width: windowWidth }}>
+        <Box key={index} style={{ width: windowWidth, height: step === index ? 'auto' : 10 }}>
           {item.content}
         </Box>
       ))}

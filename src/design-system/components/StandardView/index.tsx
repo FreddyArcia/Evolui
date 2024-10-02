@@ -28,7 +28,7 @@ export const StandardView = ({
   cta,
   topColor,
   hookTop,
-  withBottomBar,
+  withBottomBar = false,
   useFlatList = false,
   lightBox,
   hookBottom,
@@ -49,8 +49,8 @@ export const StandardView = ({
           style={[
             style,
             {
-              minHeight: height - (withBottomBar ? 50 : 0),
-              height: height - (withBottomBar ? 50 : 0),
+              minHeight: withBottomBar ? height - 50 : height,
+              height: withBottomBar ? height - 50 : height,
               backgroundColor: switchColor(colorScheme, topColor ?? 'body_primary_bg'),
             },
           ]}
@@ -81,7 +81,7 @@ export const StandardView = ({
         zIndex={1}
         style={{
           minHeight: withBottomBar ? height - 50 : height,
-          paddingBottom: 50,
+          paddingBottom: withBottomBar ? 50 : 0,
           backgroundColor: topColor ?? 'transparent',
         }}
       >
@@ -116,28 +116,30 @@ export const StandardView = ({
           <Spacer y={16} />
         </Absolute>
       )}
-      <Absolute zIndex={2} bottom={-10} left={0} height={height - (height - 50)} width={'100%'}>
-        <GradientBox
-          height={'100%'}
-          width={'100%'}
-          colors={[
-            addAlphaToColor(
-              switchColor(
-                colorScheme,
-                withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+      {!!cta && (
+        <Absolute zIndex={2} bottom={-10} left={0} height={height - (height - 50)} width={'100%'}>
+          <GradientBox
+            height={'100%'}
+            width={'100%'}
+            colors={[
+              addAlphaToColor(
+                switchColor(
+                  colorScheme,
+                  withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+                ),
+                withBottomBar ? 90 : 'transparent'
               ),
-              withBottomBar ? 90 : 'transparent'
-            ),
-            addAlphaToColor(
-              switchColor(
-                colorScheme,
-                withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+              addAlphaToColor(
+                switchColor(
+                  colorScheme,
+                  withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+                ),
+                withBottomBar ? 90 : 10
               ),
-              withBottomBar ? 90 : 10
-            ),
-          ]}
-        />
-      </Absolute>
+            ]}
+          />
+        </Absolute>
+      )}
       {lightBox}
       {hookBottom}
     </View>
