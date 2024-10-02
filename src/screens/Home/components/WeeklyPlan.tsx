@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react'
 import CalendarStrip from 'react-native-calendar-strip'
 import moment from 'moment'
 import 'moment/locale/pt'
+import { ButtonAtom } from '@Evolui/components/atoms'
 
 export const WeeklyPlan = () => {
   const { colorScheme } = useColorScheme()
@@ -23,26 +24,172 @@ export const WeeklyPlan = () => {
     setSelectedDate(date)
   }
   const getStartingMonday = (date: moment.Moment) => {
-    return moment(date).startOf('isoWeek') // Align to Monday
+    return moment(date).isoWeekday(1) // Align to Monday
   }
-
   useEffect(() => {
     moment.locale('pt') // Set moment to use Portuguese locale
   }, [])
 
+  const data = { firstDay: getStartingMonday(moment()).format('YYYY-MM-DD') }
+
   return (
-    <Pressable onPress={() => goToHomeViews({ subView: 'weeklyPlan' })}>
-      <Box p={20} style={{ gap: 32 }}>
-        <Text.H4Bold>
-          {t('hello')} {appStore?.user?.person?.first_name} 👋
-        </Text.H4Bold>
-        <Box
-          p={8}
-          style={{ gap: 8, borderRadius: 16 }}
-          backgroundColor={switchColor(colorScheme, 'body_primary_bg')}
-          overflow="visible"
-        >
-          <Row justifyContent="space-between" alignItems="center">
+    <Box p={20} style={{ gap: 32 }}>
+      <Text.H4Bold>
+        {t('hello')} {appStore?.user?.person?.first_name} 👋
+      </Text.H4Bold>
+      <Box
+        p={8}
+        style={{ gap: 8, borderRadius: 16 }}
+        backgroundColor={switchColor(colorScheme, 'body_primary_bg')}
+        overflow="visible"
+      >
+        <Row justifyContent="space-between" alignItems="center">
+          <Column>
+            <Text.H4Bold>Plano Semanal</Text.H4Bold>
+            <Text.Small
+              style={{ marginTop: 4, color: switchColor(colorScheme, 'body_secondary_text') }}
+            >
+              Janeiro 20025{/* {selectedDate.format('MMMM YYYY')} */}
+            </Text.Small>
+          </Column>
+          <Column px={8}>
+            <ButtonAtom
+              variant="icon"
+              onPress={() =>
+                goToHomeViews({ subView: 'weeklyPlan', params: { data: JSON.stringify(data) } })
+              }
+            >
+              <Icon name="calendar-line" size={24} />
+            </ButtonAtom>
+          </Column>
+        </Row>
+        <Row justifyContent="space-between">
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
+            }}
+          >
+            <Text.SmallBold style={{ color: switchColor(colorScheme, 'btn_primary_text') }}>
+              Seg
+            </Text.SmallBold>
+            <Icon
+              color={switchColor(colorScheme, 'btn_primary_text')}
+              name="check-line"
+              size={12}
+            />
+            <Text.SmallBold style={{ color: switchColor(colorScheme, 'btn_primary_text') }}>
+              07
+            </Text.SmallBold>
+          </Column>
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: 'transparent',
+            }}
+          >
+            <Text.SmallBold>Ter</Text.SmallBold>
+            <Icon name="checkbox-blank-circle-fill" size={6} />
+            <Text.SmallBold>08</Text.SmallBold>
+          </Column>
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: 'transparent',
+            }}
+          >
+            <Text.SmallBold>Qua</Text.SmallBold>
+            <Text.SmallBold>09</Text.SmallBold>
+          </Column>
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: 'transparent',
+            }}
+          >
+            <Text.SmallBold>Qui</Text.SmallBold>
+            <Icon name="checkbox-blank-circle-fill" size={6} />
+            <Text.SmallBold>10</Text.SmallBold>
+          </Column>
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: 'transparent',
+            }}
+          >
+            <Text.SmallBold>Sex</Text.SmallBold>
+            <Text.SmallBold>11</Text.SmallBold>
+          </Column>
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: 'transparent',
+            }}
+          >
+            <Text.SmallBold>Sáb</Text.SmallBold>
+            <Icon name="check-line" size={12} />
+            <Text.SmallBold>12</Text.SmallBold>
+          </Column>
+          <Column
+            alignItems="center"
+            justifyContent="space-between"
+            style={{
+              height: 98,
+              borderRadius: 56,
+              paddingHorizontal: 6,
+              gap: 4,
+              flex: 1,
+              paddingVertical: 16,
+              backgroundColor: 'transparent',
+            }}
+          >
+            <Text.SmallBold>Dom</Text.SmallBold>
+            <Text.SmallBold>13</Text.SmallBold>
+          </Column>
+        </Row>
+        {/*<Row justifyContent="space-between" alignItems="center">
             <Column>
               <Text.H4Bold>Plano Semanal</Text.H4Bold>
               <Text.Small
@@ -76,9 +223,8 @@ export const WeeklyPlan = () => {
               alignItems: 'center', // Center content in both highlighted and unhighlighted dates
               justifyContent: 'center',
             }}
-          />
-        </Box>
+          />*/}
       </Box>
-    </Pressable>
+    </Box>
   )
 }

@@ -1,6 +1,5 @@
 interface ParsedData {
-  daysOfWeek: number[]
-  month: string
+  firstDay?: string; // Add more properties as needed
 }
 
 interface HandleDataToParsedDataProps {
@@ -17,7 +16,7 @@ export const handleDataToParsedData = ({ dataToParse }: HandleDataToParsedDataPr
 
   if (typeof dataToParse === 'string') {
     try {
-      parsedData = JSON.parse(dataToParse) as ParsedData
+      parsedData = JSON.parse(dataToParse)
     } catch (error) {
       console.error('Failed to parse data:', error)
     }

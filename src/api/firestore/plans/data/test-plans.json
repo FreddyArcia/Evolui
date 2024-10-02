@@ -1,65 +1,511 @@
 {
-    "data": [
-        { "id": 1, "date": "2024-09-30", "exercise": ["sem treino"], "notification": "" },
-        { "id": 2, "date": "2024-10-01", "exercise": ["treino"], "notification": "" },
-        { "id": 3, "date": "2024-10-02", "exercise": ["sem treino"], "notification": "" },
-        { "id": 4, "date": "2024-10-03", "exercise": ["treino"], "notification": "10:00" },
-        { "id": 5, "date": "2024-10-04", "exercise": ["treino"], "notification": "20:00" },
-        { "id": 6, "date": "2024-10-05", "exercise": ["sem treino"], "notification": "" },
-        { "id": 7, "date": "2024-10-06", "exercise": ["sem treino"], "notification": "" },
-        { "id": 8, "date": "2024-10-07", "exercise": ["treino"], "notification": "07:30" },
-        { "id": 9, "date": "2024-10-08", "exercise": ["sem treino"], "notification": "" },
-        { "id": 10, "date": "2024-10-09", "exercise": ["treino", "treino"], "notification": "18:00" },
-        { "id": 11, "date": "2024-10-10", "exercise": ["sem treino"], "notification": "" },
-        { "id": 12, "date": "2024-10-11", "exercise": ["treino"], "notification": "" },
-        { "id": 13, "date": "2024-10-12", "exercise": ["treino"], "notification": "09:00" },
-        { "id": 14, "date": "2024-10-13", "exercise": ["sem treino"], "notification": "" },
-        { "id": 15, "date": "2024-10-14", "exercise": ["treino"], "notification": "" },
-        { "id": 16, "date": "2024-10-15", "exercise": ["sem treino"], "notification": "" },
-        { "id": 17, "date": "2024-10-16", "exercise": ["treino"], "notification": "12:00" },
-        { "id": 18, "date": "2024-10-17", "exercise": ["treino", "treino"], "notification": "" },
-        { "id": 19, "date": "2024-10-18", "exercise": ["sem treino"], "notification": "" },
-        { "id": 20, "date": "2024-10-19", "exercise": ["treino"], "notification": "07:00" },
-        { "id": 21, "date": "2024-10-20", "exercise": ["treino"], "notification": "" },
-        { "id": 22, "date": "2024-10-21", "exercise": ["sem treino"], "notification": "" },
-        { "id": 23, "date": "2024-10-22", "exercise": ["treino", "treino"], "notification": "" },
-        { "id": 24, "date": "2024-10-23", "exercise": ["sem treino"], "notification": "" },
-        { "id": 25, "date": "2024-10-24", "exercise": ["treino"], "notification": "15:00" },
-        { "id": 26, "date": "2024-10-25", "exercise": ["sem treino"], "notification": "" },
-        { "id": 27, "date": "2024-10-26", "exercise": ["treino"], "notification": "09:30" },
-        { "id": 28, "date": "2024-10-27", "exercise": ["treino", "treino"], "notification": "" },
-        { "id": 29, "date": "2024-10-28", "exercise": ["sem treino"], "notification": "" },
-        { "id": 30, "date": "2024-10-29", "exercise": ["treino"], "notification": "20:00" },
-        { "id": 31, "date": "2024-10-30", "exercise": ["sem treino"], "notification": "" },
-        { "id": 32, "date": "2024-10-31", "exercise": ["treino"], "notification": "" },
-        { "id": 33, "date": "2024-11-01", "exercise": ["treino"], "notification": "17:00" },
-        { "id": 34, "date": "2024-11-02", "exercise": ["sem treino"], "notification": "" },
-        { "id": 35, "date": "2024-11-03", "exercise": ["treino"], "notification": "" },
-        { "id": 36, "date": "2024-11-04", "exercise": ["treino", "treino"], "notification": "14:30" },
-        { "id": 37, "date": "2024-11-05", "exercise": ["sem treino"], "notification": "" },
-        { "id": 38, "date": "2024-11-06", "exercise": ["treino"], "notification": "" },
-        { "id": 39, "date": "2024-11-07", "exercise": ["sem treino"], "notification": "" },
-        { "id": 40, "date": "2024-11-08", "exercise": ["treino"], "notification": "07:00" },
-        { "id": 41, "date": "2024-11-09", "exercise": ["treino"], "notification": "" },
-        { "id": 42, "date": "2024-11-10", "exercise": ["sem treino"], "notification": "" },
-        { "id": 43, "date": "2024-11-11", "exercise": ["treino"], "notification": "18:30" },
-        { "id": 44, "date": "2024-11-12", "exercise": ["treino", "treino"], "notification": "" },
-        { "id": 45, "date": "2024-11-13", "exercise": ["sem treino"], "notification": "" },
-        { "id": 46, "date": "2024-11-14", "exercise": ["treino"], "notification": "" },
-        { "id": 47, "date": "2024-11-15", "exercise": ["sem treino"], "notification": "" },
-        { "id": 48, "date": "2024-11-16", "exercise": ["treino"], "notification": "12:00" },
-        { "id": 49, "date": "2024-11-17", "exercise": ["treino", "treino"], "notification": "" },
-        { "id": 50, "date": "2024-11-18", "exercise": ["sem treino"], "notification": "" },
-        { "id": 51, "date": "2024-11-19", "exercise": ["treino"], "notification": "19:00" },
-        { "id": 52, "date": "2024-11-20", "exercise": ["treino"], "notification": "" },
-        { "id": 53, "date": "2024-11-21", "exercise": ["sem treino"], "notification": "" },
-        { "id": 54, "date": "2024-11-22", "exercise": ["treino"], "notification": "08:00" },
-        { "id": 55, "date": "2024-11-23", "exercise": ["sem treino"], "notification": "" },
-        { "id": 56, "date": "2024-11-24", "exercise": ["treino", "treino"], "notification": "" },
-        { "id": 57, "date": "2024-11-25", "exercise": ["sem treino"], "notification": "" },
-        { "id": 58, "date": "2024-11-26", "exercise": ["treino"], "notification": "13:00" },
-        { "id": 59, "date": "2024-11-27", "exercise": ["sem treino"], "notification": "" },
-        { "id": 60, "date": "2024-11-28", "exercise": ["treino"], "notification": "20:00" },
-        { "id": 61, "date": "2024-11-29", "exercise": ["treino", "treino"], "notification": "" }
-    ]
+    "data":[
+        {
+            "id": 1,
+            "date": "2024-09-20",
+            "trainings": [
+              {
+                "uuid": "x1",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Título do treino 1",
+                "weeks": "3",
+                "time": 30
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 2,
+            "date": "2024-09-21",
+            "trainings": [
+              {
+                "uuid": "x2",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "2",
+                "time": 45
+              }
+            ],
+            "notification": "07:00"
+          },
+          {
+            "id": 3,
+            "date": "2024-09-22",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 4,
+            "date": "2024-09-23",
+            "trainings": [
+              {
+                "uuid": "x3",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino cardiovascular",
+                "weeks": "4",
+                "time": 60
+              }
+            ],
+            "notification": "15:00"
+          },
+          {
+            "id": 5,
+            "date": "2024-09-24",
+            "trainings": [
+              {
+                "uuid": "x4",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de resistência",
+                "weeks": "3",
+                "time": 30
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 6,
+            "date": "2024-09-25",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 7,
+            "date": "2024-09-26",
+            "trainings": [
+              {
+                "uuid": "x5",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino funcional",
+                "weeks": "5",
+                "time": 40
+              }
+            ],
+            "notification": "09:00"
+          },
+          {
+            "id": 8,
+            "date": "2024-09-27",
+            "trainings": [
+              {
+                "uuid": "x6",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de mobilidade",
+                "weeks": "2",
+                "time": 35
+              },
+              {
+                "uuid": "x7",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de flexibilidade",
+                "weeks": "2",
+                "time": 20
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 9,
+            "date": "2024-09-28",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 10,
+            "date": "2024-09-29",
+            "trainings": [
+              {
+                "uuid": "x8",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força avançado",
+                "weeks": "6",
+                "time": 50
+              }
+            ],
+            "notification": "20:00"
+          },
+          {
+            "id": 11,
+            "date": "2024-09-30",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 12,
+            "date": "2024-10-01",
+            "trainings": [
+              {
+                "uuid": "x9",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de resistência",
+                "weeks": "4",
+                "time": 45
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 13,
+            "date": "2024-10-02",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 14,
+            "date": "2024-10-03",
+            "trainings": [
+              {
+                "uuid": "x10",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino funcional",
+                "weeks": "3",
+                "time": 35
+              }
+            ],
+            "notification": "10:00"
+          },
+          {
+            "id": 15,
+            "date": "2024-10-04",
+            "trainings": [
+              {
+                "uuid": "x11",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "2",
+                "time": 60
+              }
+            ],
+            "notification": "20:00"
+          },
+          {
+            "id": 16,
+            "date": "2024-10-05",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 17,
+            "date": "2024-10-06",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 18,
+            "date": "2024-10-07",
+            "trainings": [
+              {
+                "uuid": "x12",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de resistência",
+                "weeks": "5",
+                "time": 30
+              }
+            ],
+            "notification": "07:30"
+          },
+          {
+            "id": 19,
+            "date": "2024-10-08",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 20,
+            "date": "2024-10-09",
+            "trainings": [
+              {
+                "uuid": "x13",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "2",
+                "time": 45
+              },
+              {
+                "uuid": "x14",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino cardiovascular",
+                "weeks": "3",
+                "time": 50
+              }
+            ],
+            "notification": "18:00"
+          },
+          {
+            "id": 21,
+            "date": "2024-10-10",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 22,
+            "date": "2024-10-11",
+            "trainings": [
+              {
+                "uuid": "x15",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de mobilidade",
+                "weeks": "4",
+                "time": 30
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 23,
+            "date": "2024-10-12",
+            "trainings": [
+              {
+                "uuid": "x16",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de flexibilidade",
+                "weeks": "3",
+                "time": 25
+              }
+            ],
+            "notification": "09:00"
+          },
+          {
+            "id": 24,
+            "date": "2024-10-13",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 25,
+            "date": "2024-10-14",
+            "trainings": [
+              {
+                "uuid": "x17",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "6",
+                "time": 50
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 26,
+            "date": "2024-10-15",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 27,
+            "date": "2024-10-16",
+            "trainings": [
+              {
+                "uuid": "x18",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de resistência",
+                "weeks": "2",
+                "time": 45
+              }
+            ],
+            "notification": "12:00"
+          },
+          {
+            "id": 28,
+            "date": "2024-10-17",
+            "trainings": [
+              {
+                "uuid": "x19",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino funcional",
+                "weeks": "5",
+                "time": 35
+              },
+              {
+                "uuid": "x20",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "4",
+                "time": 40
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 29,
+            "date": "2024-10-18",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 30,
+            "date": "2024-10-19",
+            "trainings": [
+              {
+                "uuid": "x21",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de resistência",
+                "weeks": "3",
+                "time": 50
+              }
+            ],
+            "notification": "07:00"
+          },
+          {
+            "id": 31,
+            "date": "2024-10-20",
+            "trainings": [
+              {
+                "uuid": "x22",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino cardiovascular",
+                "weeks": "2",
+                "time": 55
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 32,
+            "date": "2024-10-21",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 33,
+            "date": "2024-10-22",
+            "trainings": [
+              {
+                "uuid": "x23",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino funcional",
+                "weeks": "4",
+                "time": 60
+              },
+              {
+                "uuid": "x24",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força avançado",
+                "weeks": "3",
+                "time": 35
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 34,
+            "date": "2024-10-23",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 35,
+            "date": "2024-10-24",
+            "trainings": [
+              {
+                "uuid": "x25",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de flexibilidade",
+                "weeks": "3",
+                "time": 30
+              }
+            ],
+            "notification": "15:00"
+          },
+          {
+            "id": 36,
+            "date": "2024-10-25",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 37,
+            "date": "2024-10-26",
+            "trainings": [
+              {
+                "uuid": "x26",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "6",
+                "time": 45
+              }
+            ],
+            "notification": "09:30"
+          },
+          {
+            "id": 38,
+            "date": "2024-10-27",
+            "trainings": [
+              {
+                "uuid": "x27",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de resistência",
+                "weeks": "4",
+                "time": 40
+              },
+              {
+                "uuid": "x28",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino cardiovascular",
+                "weeks": "5",
+                "time": 50
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 39,
+            "date": "2024-10-28",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 40,
+            "date": "2024-10-29",
+            "trainings": [
+              {
+                "uuid": "x29",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de força",
+                "weeks": "3",
+                "time": 55
+              }
+            ],
+            "notification": "20:00"
+          },
+          {
+            "id": 41,
+            "date": "2024-10-30",
+            "trainings": [],
+            "notification": ""
+          },
+          {
+            "id": 42,
+            "date": "2024-10-31",
+            "trainings": [
+              {
+                "uuid": "x30",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino de flexibilidade",
+                "weeks": "2",
+                "time": 40
+              }
+            ],
+            "notification": ""
+          },
+          {
+            "id": 43,
+            "date": "2024-11-01",
+            "trainings": [
+              {
+                "uuid": "x31",
+                "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+                "title": "Treino funcional",
+                "weeks": "4",
+                "time": 60
+              }
+            ],
+            "notification": "17:00"
+          },
+          {
+            "id": 44,
+            "date": "2024-11-02",
+            "trainings": [],
+            "notification": ""
+          }
+    ]    
 }

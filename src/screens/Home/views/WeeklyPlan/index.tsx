@@ -3,10 +3,14 @@ import { useColorScheme } from '@Evolui/contexts'
 import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
-import { Box, Icon, Row, Text, switchColor } from '@Evolui/design-system'
+import { Box, Icon, Row, ScrollView, Text, switchColor } from '@Evolui/design-system'
 import { useLocalSearchParams } from 'expo-router'
 import { handleDataToParsedData } from './libs/handleDataToParsedData'
 import { handleWeekDates } from './libs/handleWeekDates'
+import { handleGetFullWeekData } from './libs/handleGetFullWeekData'
+import { useState } from 'react'
+import { CalendarItemList } from './components/CalendarItemList'
+import { styles } from '../../styles'
 
 export const WeeklyPlanScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -14,17 +18,39 @@ export const WeeklyPlanScreen = () => {
 
   const handleDataToParsed = handleDataToParsedData
   const handleDates = handleWeekDates
+  const getFullWeekData = handleGetFullWeekData
 
   const weekDays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
-  
+
   const { data } = useLocalSearchParams()
 
   const parsedData = handleDataToParsed({ dataToParse: data })
 
-  console.log(data)
+  const [currentStartDate, setCurrentStartDate] = useState(() => {
+    const initialDate = parsedData?.firstDay ? new Date(parsedData.firstDay) : new Date()
+    return initialDate
+  })
 
-  // const week = handleDates({ data: parsedData })
+  const handlePreviousWeek = () => {
+    const previousWeekStart = new Date(currentStartDate)
+    previousWeekStart.setDate(currentStartDate.getDate() - 7)
+    setCurrentStartDate(previousWeekStart)
+  }
 
+  const handleNextWeek = () => {
+    const nextWeekStart = new Date(currentStartDate)
+    nextWeekStart.setDate(currentStartDate.getDate() + 7)
+    setCurrentStartDate(nextWeekStart)
+  }
+
+  const week = handleDates(currentStartDate)
+
+  const fullWeekData =
+    getFullWeekData({
+      startingDay: currentStartDate.toISOString().split('T')[0],
+    }) || []
+
+  console.log(fullWeekData)
   return (
     <StandardView
       topColor="body_secondary_bg"
@@ -49,44 +75,98 @@ export const WeeklyPlanScreen = () => {
         <Box style={{ paddingHorizontal: 16, gap: 8 }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Box style={{ padding: 6 }}>
-              <Text.H4>week</Text.H4>
+              <Text.H4>{week}</Text.H4>
             </Box>
             <Box style={{ flexDirection: 'row', alignItems: 'center', padding: 4 }}>
-              <Icon
-                name="arrow-left-s-line"
-                size={24}
-                color={switchColor(colorScheme, 'btn_primary_bg')}
-                style={{ padding: 4 }}
-              />
-
-              <Icon
-                name="arrow-right-s-line"
-                size={24}
-                color={switchColor(colorScheme, 'btn_primary_bg')}
-                style={{ padding: 4 }}
-              />
+              <ButtonAtom variant="icon" onPress={handlePreviousWeek}>
+                <Icon
+                  name="arrow-left-s-line"
+                  size={24}
+                  color={switchColor(colorScheme, 'btn_primary_bg')}
+                  style={{ padding: 4 }}
+                />
+              </ButtonAtom>
+              <ButtonAtom variant="icon" onPress={handleNextWeek}>
+                <Icon
+                  name="arrow-right-s-line"
+                  size={24}
+                  color={switchColor(colorScheme, 'btn_primary_bg')}
+                  style={{ padding: 4 }}
+                />
+              </ButtonAtom>
             </Box>
           </Row>
-          <Box style={{ gap: 16 }}>
-            {weekDays.map((day) => (
-              <Row
-                key={day}
+          <Box>
+            {weekDays.map((day, index) => (
+              <Box
                 style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
+                  display: 'flex',
                   paddingBottom: 16,
+                  flexDirection: 'column',
+                  alignItems: 'flex-start',
+                  gap: 16,
                 }}
               >
-                <Text fontSize={16}>{day}</Text>
-                <Box style={{ flex: 1 }}></Box>
-                <ButtonAtom variant="icon" onPress={() => console.log(`Notification for ${day}`)}>
-                  <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
-                </ButtonAtom>
-                <ButtonAtom variant="icon" onPress={() => console.log(`Add action for ${day}`)}>
-                  <Icon name="add-line" size={24} color="#67645E" />
-                </ButtonAtom>
-              </Row>
+                <Row
+                  key={day}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingBottom: 16,
+                  }}
+                >
+                  <Box
+                    style={{
+                      display: 'flex',
+                      width: 40,
+                      height: 46,
+                      flexDirection: 'column',
+                      justifyContent: 'center',
+                      alignItems: 'flex-start',
+                      gap: 16,
+                    }}
+                  >
+                    <Text fontSize={16}>{day}</Text>
+                  </Box>
+                  {fullWeekData &&
+                  fullWeekData[index] &&
+                  fullWeekData[index].trainings!.length > 0 ? (
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                      <CalendarItemList data={fullWeekData[index].trainings} />
+                    </ScrollView>
+                  ) : (
+                    <Box
+                      style={{
+                        display: 'flex',
+                        width: 220,
+                        height: 44,
+                        paddingRight: 4,
+                        alignItems: 'center',
+                        gap: 8,
+                        flexShrink: 0,
+                        borderRadius: 4,
+                      }}
+                    />
+                  )}
+
+                  <ButtonAtom variant="icon" onPress={() => console.log(`Notification for ${day}`)}>
+                    <IconAtom
+                      name={
+                        fullWeekData && fullWeekData[index]?.notification
+                          ? 'bell-notification-evolui'
+                          : 'bell-notification-line-evolui'
+                      }
+                      size={24}
+                      color="#67645E"
+                    />
+                  </ButtonAtom>
+                  <ButtonAtom variant="icon" onPress={() => console.log(`Add action for ${day}`)}>
+                    <Icon name="add-line" size={24} color="#67645E" />
+                  </ButtonAtom>
+                </Row>
+              </Box>
             ))}
           </Box>
         </Box>
