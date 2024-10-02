@@ -11,7 +11,7 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
   const { colorScheme } = useColorScheme()
 
   const filterDataToGym = useMemo(
-    () => data.filter((item) => item.attributes.Location !== 'Casa'),
+    () => data.filter((item) => item.attributes.Location === 'Ginásio'),
     [data]
   )
 
@@ -91,7 +91,7 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
               Ver mais
             </ButtonAtom>
           </Row>
-          <TrainingIsolatedsSlider data={data} />
+          <TrainingIsolatedsSlider data={filterDataToGym} />
         </Box>
       )}
       {filterDataToHouse.length > 0 && (

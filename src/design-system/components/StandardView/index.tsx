@@ -10,7 +10,14 @@ import {
 } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
-import { View, Dimensions, KeyboardAvoidingView, Platform } from 'react-native'
+import {
+  View,
+  Dimensions,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  RefreshControl,
+} from 'react-native'
 import { BottomBar } from '@Evolui/navigation/tabNavigator/components'
 import { styles } from './styles'
 import { StandardViewProps } from './type'
@@ -25,13 +32,39 @@ export const StandardView = ({
   useFlatList = false,
   lightBox,
   hookBottom,
-}: StandardViewProps) => {
+  refreshing,
+  onRefresh,
+}: Partial<StandardViewProps>) => {
   const { height } = Dimensions.get('window')
   const { colorScheme } = useColorScheme()
   const { top } = useSafeAreaInsets()
   useScreenOptions({ title: 'Training', headerShown: false })
 
   const content = <Box zIndex={1}>{children}</Box>
+
+  const OnRefreshBuildNode = ({ children }: { children: React.JSX.Element }): React.JSX.Element => {
+    if (!!onRefresh) {
+      return (
+        <ScrollView
+          style={[
+            style,
+            {
+              minHeight: height,
+              backgroundColor: switchColor(colorScheme, topColor ?? 'body_primary_bg'),
+            },
+          ]}
+          contentContainerStyle={{ flexGrow: 1 }}
+          refreshControl={<RefreshControl refreshing={refreshing!} onRefresh={onRefresh} />}
+        >
+          {children}
+        </ScrollView>
+      )
+    } else {
+      return (
+        <KeyboardAwareScrollView style={{ height: '100%' }}>{children}</KeyboardAwareScrollView>
+      )
+    }
+  }
 
   return (
     <View
@@ -67,7 +100,7 @@ export const StandardView = ({
             {content}
           </KeyboardAvoidingView>
         ) : (
-          <KeyboardAwareScrollView style={{ height: '100%' }}>{content}</KeyboardAwareScrollView>
+          <OnRefreshBuildNode>{content}</OnRefreshBuildNode>
         )}
       </Box>
       {withBottomBar ? (

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { ScrollView, RefreshControl } from 'react-native'
 import { useColorScheme } from '@Evolui/contexts'
 import { useFitnessScreen } from './hooks/useFitnessScreen'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
@@ -8,11 +10,14 @@ import { ButtonAtom } from '@Evolui/components/atoms'
 import { TrainerSlider } from './components/trainers/trainerSlider'
 
 export const FitnessScreen = () => {
-  const { step, setStep, tabViewData } = useFitnessScreen()
+  const { step, setStep, tabViewData, refreshing, refreshData } = useFitnessScreen()
   const { colorScheme } = useColorScheme()
+
   return (
     <StandardView
       withBottomBar
+      refreshing={refreshing}
+      onRefresh={refreshData}
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
