@@ -13,11 +13,13 @@ export function LandingHeader({
   leftTools,
   title,
   customCallBack,
+  bkIcon = true,
 }: Readonly<{
   tools?: JSX.Element
   leftTools?: JSX.Element
   title?: JSX.Element
   isHome?: boolean
+  bkIcon?: boolean
   customCallBack?: () => void
 }>) {
   const { top } = useSafeAreaInsets()
@@ -35,7 +37,7 @@ export function LandingHeader({
   return (
     <View
       style={[
-        { height, paddingTop: top },
+        { height, paddingTop: top + 10, alignItems: 'center', display: 'flex' },
         jsStyles.appHeader,
         Platform.select({ default: {}, web: { display: 'flex' } }),
       ]}
@@ -45,11 +47,11 @@ export function LandingHeader({
           <Box
             p={8}
             borderRadius={60}
-            backgroundColor={switchColor(colorScheme, 'btn_secondary_bg')}
+            backgroundColor={bkIcon ? switchColor(colorScheme, 'btn_secondary_bg') : undefined}
           >
             <Icon
               name="arrow-left-s-line"
-              size={20}
+              size={24}
               color={switchColor(colorScheme, 'btn_secondary_text')}
             />
           </Box>

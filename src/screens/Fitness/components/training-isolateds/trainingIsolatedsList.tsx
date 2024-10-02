@@ -6,12 +6,14 @@ import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { InputTextAtom } from '@Evolui/components/atoms/inputText'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPopulate> }) => {
   const { colorScheme } = useColorScheme()
+  const { goToFitnessViews } = useNavigateTo()
 
   const filterDataToGym = useMemo(
-    () => data.filter((item) => item.attributes.Location !== 'Casa'),
+    () => data.filter((item) => item.attributes.Location === 'Ginásio'),
     [data]
   )
 
@@ -43,7 +45,11 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
             <Column flex={1}>
               <InputTextAtom placeholder="Pesquisar treinos" onChange={() => {}} />
             </Column>
-            <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
+            <ButtonAtom
+              variant="ghost"
+              style={{ padding: 8, borderRadius: 18 }}
+              onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'training-isolateds' } })}
+            >
               <IconAtom
                 name="filter-evolui"
                 color={switchColor(colorScheme, 'body_primary_text')}
@@ -91,7 +97,7 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
               Ver mais
             </ButtonAtom>
           </Row>
-          <TrainingIsolatedsSlider data={data} />
+          <TrainingIsolatedsSlider data={filterDataToGym} />
         </Box>
       )}
       {filterDataToHouse.length > 0 && (

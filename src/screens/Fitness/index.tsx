@@ -8,11 +8,14 @@ import { ButtonAtom } from '@Evolui/components/atoms'
 import { TrainerSlider } from './components/trainers/trainerSlider'
 
 export const FitnessScreen = () => {
-  const { step, setStep, tabViewData } = useFitnessScreen()
+  const { step, setStep, tabViewData, refreshing, refreshData } = useFitnessScreen()
   const { colorScheme } = useColorScheme()
+
   return (
     <StandardView
       withBottomBar
+      refreshing={refreshing}
+      onRefresh={refreshData}
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >

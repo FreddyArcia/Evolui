@@ -10,7 +10,14 @@ import {
 } from '@Evolui/design-system'
 import { useSafeAreaInsets, useScreenOptions } from '@Evolui/hooks'
 import React from 'react'
-import { View, Dimensions, KeyboardAvoidingView, Platform } from 'react-native'
+import {
+  View,
+  Dimensions,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  RefreshControl,
+} from 'react-native'
 import { BottomBar } from '@Evolui/navigation/tabNavigator/components'
 import { styles } from './styles'
 import { StandardViewProps } from './type'
@@ -21,17 +28,44 @@ export const StandardView = ({
   cta,
   topColor,
   hookTop,
-  withBottomBar,
+  withBottomBar = false,
   useFlatList = false,
   lightBox,
   hookBottom,
-}: StandardViewProps) => {
+  refreshing,
+  onRefresh,
+}: Partial<StandardViewProps>) => {
   const { height } = Dimensions.get('window')
   const { colorScheme } = useColorScheme()
   const { top } = useSafeAreaInsets()
   useScreenOptions({ title: 'Training', headerShown: false })
 
   const content = <Box zIndex={1}>{children}</Box>
+
+  const OnRefreshBuildNode = ({ children }: { children: React.JSX.Element }): React.JSX.Element => {
+    if (!!onRefresh) {
+      return (
+        <ScrollView
+          style={[
+            style,
+            {
+              minHeight: withBottomBar ? height - 50 : height,
+              height: withBottomBar ? height - 50 : height,
+              backgroundColor: switchColor(colorScheme, topColor ?? 'body_primary_bg'),
+            },
+          ]}
+          contentContainerStyle={{ flexGrow: 1 }}
+          refreshControl={<RefreshControl refreshing={refreshing!} onRefresh={onRefresh} />}
+        >
+          {children}
+        </ScrollView>
+      )
+    } else {
+      return (
+        <KeyboardAwareScrollView style={{ height: '100%' }}>{children}</KeyboardAwareScrollView>
+      )
+    }
+  }
 
   return (
     <View
@@ -47,7 +81,7 @@ export const StandardView = ({
         zIndex={1}
         style={{
           minHeight: withBottomBar ? height - 50 : height,
-          paddingBottom: 50,
+          paddingBottom: withBottomBar ? 50 : 0,
           backgroundColor: topColor ?? 'transparent',
         }}
       >
@@ -67,7 +101,7 @@ export const StandardView = ({
             {content}
           </KeyboardAvoidingView>
         ) : (
-          <KeyboardAwareScrollView style={{ height: '100%' }}>{content}</KeyboardAwareScrollView>
+          <OnRefreshBuildNode>{content}</OnRefreshBuildNode>
         )}
       </Box>
       {withBottomBar ? (
@@ -82,28 +116,30 @@ export const StandardView = ({
           <Spacer y={16} />
         </Absolute>
       )}
-      <Absolute zIndex={2} bottom={-10} left={0} height={height - (height - 50)} width={'100%'}>
-        <GradientBox
-          height={'100%'}
-          width={'100%'}
-          colors={[
-            addAlphaToColor(
-              switchColor(
-                colorScheme,
-                withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+      {!!cta && (
+        <Absolute zIndex={2} bottom={-10} left={0} height={height - (height - 50)} width={'100%'}>
+          <GradientBox
+            height={'100%'}
+            width={'100%'}
+            colors={[
+              addAlphaToColor(
+                switchColor(
+                  colorScheme,
+                  withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+                ),
+                withBottomBar ? 90 : 'transparent'
               ),
-              withBottomBar ? 90 : 'transparent'
-            ),
-            addAlphaToColor(
-              switchColor(
-                colorScheme,
-                withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+              addAlphaToColor(
+                switchColor(
+                  colorScheme,
+                  withBottomBar ? 'body_primary_bg' : topColor ?? 'body_primary_bg'
+                ),
+                withBottomBar ? 90 : 10
               ),
-              withBottomBar ? 90 : 10
-            ),
-          ]}
-        />
-      </Absolute>
+            ]}
+          />
+        </Absolute>
+      )}
       {lightBox}
       {hookBottom}
     </View>

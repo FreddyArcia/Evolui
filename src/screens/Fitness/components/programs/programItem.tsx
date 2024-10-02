@@ -29,9 +29,9 @@ export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFa
   const weeks = beginner_level?.length + middle_level.length + advanced_level.length ?? 0
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
-  useEffect(() => {
-    if (data) console.log('[ProgramItem]', data)
-  }, [data])
+  // useEffect(() => {
+  //   if (data) console.log('[ProgramItem]', data)
+  // }, [data])
 
   return (
     <Box>

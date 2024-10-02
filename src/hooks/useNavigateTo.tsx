@@ -2,9 +2,13 @@ import { router } from 'expo-router'
 import { useCallback } from 'react'
 
 const HomeRootName = 'home'
+const FitnessRootName = 'fitness'
 const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
+type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers'
+type FitnessSubViews =  'filters-result' | string
+
 type TrainingViews =
   | typeof TrainingRootName
   | 'exercise-alternatives'
@@ -17,12 +21,32 @@ type GoToHomeViewsProps = {
   subView: HomeViews
   nestedView?: string
   params?: Record<string, any>
-} 
+}
+
+type GoToFitnessViewsProps = {
+  subView: FitnessViews
+  nestedView?: FitnessSubViews
+  params?: {view?: 'programs' | 'training-isolateds'}
+}
 
 export const useNavigateTo = () => {
   // Home
-  const goToHomeViews = useCallback(({subView, nestedView, params}: GoToHomeViewsProps) => {
+  const goToHomeViews = useCallback(({ subView, nestedView, params }: GoToHomeViewsProps) => {
     let path = subView !== HomeRootName ? `${HomeRootName}/${subView}` : HomeRootName
+
+    if (nestedView) {
+      path = `${path}/${nestedView}`
+    }
+
+    router.navigate({
+      pathname: path,
+      params,
+    })
+  }, [])
+
+  // Fitness
+  const goToFitnessViews = useCallback(({ subView, nestedView, params }: GoToFitnessViewsProps) => {
+    let path = subView !== FitnessRootName ? `${FitnessRootName}/${subView}` : FitnessRootName
 
     if (nestedView) {
       path = `${path}/${nestedView}`
@@ -44,5 +68,6 @@ export const useNavigateTo = () => {
   return {
     goToHomeViews,
     goToTrainingViews,
+    goToFitnessViews,
   }
 }

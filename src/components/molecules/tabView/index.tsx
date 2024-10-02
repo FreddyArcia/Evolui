@@ -2,6 +2,7 @@ import { View } from 'react-native'
 import { Box } from '@Evolui/design-system'
 import { TabViewBody } from './components/tabViewBody'
 import { TabViewHeader } from './components/tabViewHeader'
+import { useState } from 'react'
 
 type TabViewData = {
   title: string
@@ -9,12 +10,13 @@ type TabViewData = {
 }
 
 interface TabViewMoleculeProps {
-  step: number
   data: Array<TabViewData>
-  setStep: React.Dispatch<React.SetStateAction<number>>
+  step?: number
+  setStep?: React.Dispatch<React.SetStateAction<number>>
 }
 
-export const TabViewMolecule = ({ data, step, setStep }: TabViewMoleculeProps) => {
+export const TabViewMolecule = ({ data }: TabViewMoleculeProps) => {
+  const [step, setStep] = useState(0)
   return (
     <View style={{ gap: 16 }}>
       <Box px={16}>

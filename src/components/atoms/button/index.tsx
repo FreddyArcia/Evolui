@@ -1,9 +1,9 @@
-import React, { ReactNode } from 'react';
-import { RectButton } from 'react-native-gesture-handler';
-import { useColorScheme } from '@Evolui/contexts';
-import { Text } from '@Evolui/design-system';
-import { styles } from './styles';
-import { ButtonAtomProps } from './type';
+import React, { ReactNode } from 'react'
+import { RectButton } from 'react-native-gesture-handler'
+import { useColorScheme } from '@Evolui/contexts'
+import { Text } from '@Evolui/design-system'
+import { styles } from './styles'
+import { ButtonAtomProps, ButtonVariants } from './type'
 
 export const ButtonAtom = ({
   style,
@@ -11,40 +11,44 @@ export const ButtonAtom = ({
   children,
   variant,
   disabled,
+  isFocus,
   onPress,
   onLongPressCallBack,
-}: ButtonAtomProps) => {
-  const { colorScheme } = useColorScheme();
+}: Partial<ButtonAtomProps>) => {
+  const { colorScheme } = useColorScheme()
 
-  const renderChildren = (child: ReactNode | string) => {
+  const renderChildren = (child: ReactNode | string, variant: ButtonVariants = 'primary') => {
     if (typeof child === 'string') {
       return (
         <Text
           style={[
             styles(colorScheme).text,
-            styles(colorScheme)[variant ?? 'primary'],
-            styleText
+            styles(colorScheme)[variant !== 'primary' ? 'text_secondary' : 'text_primary'],
+            styleText,
           ]}
+          numberOfLines={1}
+          ellipsizeMode="tail"
         >
           {child}
         </Text>
-      );
+      )
     }
-    return child;
-  };
+    return child
+  }
 
   return (
     <RectButton
       style={[
         styles(colorScheme).btnGeneralStyle,
         styles(colorScheme)[variant ?? 'primary'],
-        disabled ? styles(colorScheme).disabled : undefined,
+        isFocus ? styles(colorScheme).isFocus : {},
+        disabled ? styles(colorScheme).disabled : {},
         style,
       ]}
       onPress={onPress}
       onLongPress={onLongPressCallBack}
     >
-      {renderChildren(children)}
+      {renderChildren(children, variant!)}
     </RectButton>
-  );
-};
+  )
+}

@@ -29,9 +29,9 @@ export const TrainingIsolatedsItem = ({ data, isFavorite }: { data?: TrainingIso
 
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
-  useEffect(() => {
-    if (data) console.log('[TrainingIsolatedsItem]', data)
-  }, [data])
+  // useEffect(() => {
+  //   if (data) console.log('[TrainingIsolatedsItem]', data)
+  // }, [data])
 
   return (
     <Box>

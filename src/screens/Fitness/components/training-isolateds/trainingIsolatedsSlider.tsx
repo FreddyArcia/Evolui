@@ -10,7 +10,7 @@ import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/
 export const TrainingIsolatedsSlider = ({ data }: { data: Array<TrainingIsolatedPopulate> }) => {
   const { colorScheme } = useColorScheme()
   const { width } = Dimensions.get('window')
-  const baseSize = width / 2.1
+  const baseSize = width / 2.2
   const gapSize = 0
   const moveSize = baseSize + gapSize
 
