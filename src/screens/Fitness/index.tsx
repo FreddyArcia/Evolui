@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { ScrollView, RefreshControl } from 'react-native'
 import { useColorScheme } from '@Evolui/contexts'
 import { useFitnessScreen } from './hooks/useFitnessScreen'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
