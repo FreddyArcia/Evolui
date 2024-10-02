@@ -46,7 +46,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
             <ButtonAtom
               variant="ghost"
               style={{ padding: 8, borderRadius: 18 }}
-              onPress={() => goToFitnessViews({ subView: 'filters' })}
+              onPress={() => goToFitnessViews({ subView: 'filters', params: {view: 'programs'}})}
             >
               <IconAtom
                 name="filter-evolui"

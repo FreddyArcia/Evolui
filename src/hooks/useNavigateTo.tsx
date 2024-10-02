@@ -26,7 +26,7 @@ type GoToHomeViewsProps = {
 type GoToFitnessViewsProps = {
   subView: FitnessViews
   nestedView?: FitnessSubViews
-  params?: Record<string, any>
+  params?: {view?: 'programs' | 'training-isolateds'}
 }
 
 export const useNavigateTo = () => {
