@@ -5,10 +5,11 @@ import { Box, Column, Icon, Input, Row, Spacer, Text, switchColor } from '@Evolu
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { InputTextAtom } from '@Evolui/components/atoms/inputText'
 import { useColorScheme } from '@Evolui/contexts'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   const { colorScheme } = useColorScheme()
-
+  const { goToFitnessViews } = useNavigateTo()
   const filterDataToGym = useMemo(
     () => data.filter((item) => item.attributes.Location !== 'Casa'),
     [data]
@@ -42,7 +43,11 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
             <Column flex={1}>
               <InputTextAtom placeholder="Pesquisar programas" onChange={() => {}} />
             </Column>
-            <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
+            <ButtonAtom
+              variant="ghost"
+              style={{ padding: 8, borderRadius: 18 }}
+              onPress={() => goToFitnessViews({ subView: 'filters' })}
+            >
               <IconAtom
                 name="filter-evolui"
                 color={switchColor(colorScheme, 'body_primary_text')}

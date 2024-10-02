@@ -49,7 +49,8 @@ export const StandardView = ({
           style={[
             style,
             {
-              minHeight: height,
+              minHeight: height - (withBottomBar ? 50 : 0),
+              height: height - (withBottomBar ? 50 : 0),
               backgroundColor: switchColor(colorScheme, topColor ?? 'body_primary_bg'),
             },
           ]}

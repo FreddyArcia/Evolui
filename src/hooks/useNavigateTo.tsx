@@ -6,7 +6,7 @@ const FitnessRootName = 'fitness'
 const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
-type FitnessViews = 'filters' | 'programs' | 'trainers'
+type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers'
 type FitnessSubViews =  'filters-result' | string
 
 type TrainingViews =
@@ -25,8 +25,8 @@ type GoToHomeViewsProps = {
 
 type GoToFitnessViewsProps = {
   subView: FitnessViews
-  nestedView: FitnessSubViews
-  params: Record<string, any>
+  nestedView?: FitnessSubViews
+  params?: Record<string, any>
 }
 
 export const useNavigateTo = () => {
@@ -45,8 +45,8 @@ export const useNavigateTo = () => {
   }, [])
 
   // Fitness
-  const goToFitnessViews = useCallback(({ subView, nestedView, params }: Partial<GoToFitnessViewsProps>) => {
-    let path = subView ? `${FitnessRootName}/${subView}` : FitnessRootName
+  const goToFitnessViews = useCallback(({ subView, nestedView, params }: GoToFitnessViewsProps) => {
+    let path = subView !== FitnessRootName ? `${FitnessRootName}/${subView}` : FitnessRootName
 
     if (nestedView) {
       path = `${path}/${nestedView}`
