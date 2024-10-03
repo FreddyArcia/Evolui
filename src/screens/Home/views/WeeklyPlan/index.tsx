@@ -11,6 +11,7 @@ import { handleGetFullWeekData } from './libs/handleGetFullWeekData'
 import { useState } from 'react'
 import { CalendarItemList } from './components/CalendarItemList'
 import { styles } from '../../styles'
+import { useActionSheet } from '@expo/react-native-action-sheet'
 
 export const WeeklyPlanScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -50,6 +51,24 @@ export const WeeklyPlanScreen = () => {
       startingDay: currentStartDate.toISOString().split('T')[0],
     }) || []
 
+  const { showActionSheetWithOptions } = useActionSheet()
+
+  const handleItemPress = (dayIndex: number) => {
+    console.log(`Item pressed for day index: ${dayIndex}`) // Debugging line
+
+    const options = ['Ver treino', 'Retirar do plano', 'Cancelar']
+    const cancelButtonIndex = 2
+    showActionSheetWithOptions({ options, cancelButtonIndex }, (buttonIndex) => {
+      if (buttonIndex === 0) {
+        console.log(`View action for ${weekDays[dayIndex]}`)
+        // Add your view logic here
+      } else if (buttonIndex === 1) {
+        console.log(`Remove action for ${weekDays[dayIndex]}`)
+        // Add your remove logic here
+      }
+    })
+  }
+
   console.log(fullWeekData)
   return (
     <StandardView
@@ -73,25 +92,66 @@ export const WeeklyPlanScreen = () => {
           />
         </Box>
         <Box style={{ paddingHorizontal: 16, gap: 8 }}>
-          <Row style={{ justifyContent: 'space-between' }}>
+          <Row
+            style={{
+              justifyContent: 'space-between',
+              backgroundColor: '#FFFFFF',
+              display: 'flex',
+              alignItems: 'center',
+              alignSelf: 'stretch',
+              borderRadius: 12,
+              gap: 8,
+              paddingHorizontal: 8,
+            }}
+          >
             <Box style={{ padding: 6 }}>
               <Text.H4>{week}</Text.H4>
             </Box>
             <Box style={{ flexDirection: 'row', alignItems: 'center', padding: 4 }}>
-              <ButtonAtom variant="icon" onPress={handlePreviousWeek}>
+              <ButtonAtom
+                variant="icon"
+                onPress={handlePreviousWeek}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
                 <Icon
                   name="arrow-left-s-line"
                   size={24}
                   color={switchColor(colorScheme, 'btn_primary_bg')}
-                  style={{ padding: 4 }}
+                  style={{
+                    gap: 8,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
                 />
               </ButtonAtom>
-              <ButtonAtom variant="icon" onPress={handleNextWeek}>
+              <ButtonAtom
+                variant="icon"
+                onPress={handleNextWeek}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  padding: 4,
+                  gap: 10,
+                }}
+              >
                 <Icon
                   name="arrow-right-s-line"
                   size={24}
                   color={switchColor(colorScheme, 'btn_primary_bg')}
-                  style={{ padding: 4 }}
+                  style={{
+                    padding: 4,
+                    gap: 8,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}
                 />
               </ButtonAtom>
             </Box>
@@ -115,6 +175,8 @@ export const WeeklyPlanScreen = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     paddingBottom: 16,
+                    borderBottomWidth: 1,
+                    borderBottomColor: '#E3E2DF',
                   }}
                 >
                   <Box
@@ -130,41 +192,69 @@ export const WeeklyPlanScreen = () => {
                   >
                     <Text fontSize={16}>{day}</Text>
                   </Box>
-                  {fullWeekData &&
-                  fullWeekData[index] &&
-                  fullWeekData[index].trainings!.length > 0 ? (
-                    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                      <CalendarItemList data={fullWeekData[index].trainings} />
-                    </ScrollView>
-                  ) : (
-                    <Box
-                      style={{
-                        display: 'flex',
-                        width: 220,
-                        height: 44,
-                        paddingRight: 4,
-                        alignItems: 'center',
-                        gap: 8,
-                        flexShrink: 0,
-                        borderRadius: 4,
-                      }}
-                    />
-                  )}
+                  <Box
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 8,
+                      flex: 1,
+                    }}
+                  >
+                    {fullWeekData &&
+                    fullWeekData[index] &&
+                    fullWeekData[index].trainings!.length > 0 ? (
+                      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                        <CalendarItemList
+                          data={fullWeekData[index].trainings}
+                          onPress={() => handleItemPress(index)}
+                        />
+                      </ScrollView>
+                    ) : (
+                      <Box
+                        style={{
+                          height: 44,
+                          paddingRight: 4,
+                          alignItems: 'center',
+                          gap: 8,
+                          flexShrink: 0,
+                          borderRadius: 4,
+                        }}
+                      />
+                    )}
+                  </Box>
+                  <Box
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 8,
+                      justifyContent: 'flex-end',
+                      paddingRight: 10,
+                    }}
+                  >
+                    <ButtonAtom
+                      variant="icon"
+                      style={{ padding: 4 }}
+                      onPress={() => console.log(`Notification for ${day}`)}
+                    >
+                      <IconAtom
+                        name={
+                          fullWeekData && fullWeekData[index]?.notification
+                            ? 'bell-notification-evolui'
+                            : 'bell-notification-line-evolui'
+                        }
+                        size={24}
+                        color="#67645E"
+                      />
+                    </ButtonAtom>
 
-                  <ButtonAtom variant="icon" onPress={() => console.log(`Notification for ${day}`)}>
-                    <IconAtom
-                      name={
-                        fullWeekData && fullWeekData[index]?.notification
-                          ? 'bell-notification-evolui'
-                          : 'bell-notification-line-evolui'
-                      }
-                      size={24}
-                      color="#67645E"
-                    />
-                  </ButtonAtom>
-                  <ButtonAtom variant="icon" onPress={() => console.log(`Add action for ${day}`)}>
-                    <Icon name="add-line" size={24} color="#67645E" />
-                  </ButtonAtom>
+                    <ButtonAtom
+                      variant="icon"
+                      style={{ padding: 4, backgroundColor: '#FFFFFF', borderRadius: 16 }}
+                      onPress={() => console.log(`Add action for ${day}`)}
+                    >
+                      <Icon name="add-line" size={24} color="#67645E" />
+                    </ButtonAtom>
+                  </Box>
                 </Row>
               </Box>
             ))}

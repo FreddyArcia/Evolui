@@ -4,6 +4,7 @@ export interface Training {
     title: string
     weeks: string
     time: number
+    is_done: boolean
 }
 
 export interface PlanData {
