@@ -116,7 +116,7 @@ export const StandardView = ({
           <Spacer y={16} />
         </Absolute>
       )}
-      {!!cta && (
+      {!!cta || withBottomBar && (
         <Absolute zIndex={2} bottom={-10} left={0} height={height - (height - 50)} width={'100%'}>
           <GradientBox
             height={'100%'}

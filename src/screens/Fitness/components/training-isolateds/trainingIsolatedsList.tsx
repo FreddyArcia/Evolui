@@ -34,7 +34,17 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
           style={{ backgroundColor: switchColor(colorScheme, 'body_primary_bg'), borderRadius: 10 }}
         >
           <Row style={{ gap: 8 }} alignItems="center">
-            <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
+            <ButtonAtom
+              variant="ghost"
+              style={{ padding: 8, borderRadius: 18 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'training-isolateds' },
+                })
+              }
+            >
               <IconAtom
                 name="magnifying-glass-evolui"
                 color={switchColor(colorScheme, 'body_primary_text')}
@@ -43,8 +53,29 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
             </ButtonAtom>
 
             <Column flex={1}>
-              <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
-                <TextInputAtom placeholder="Pesquisar treinos" onChange={() => {}} />
+              <ButtonAtom
+                onPress={() =>
+                  goToFitnessViews({
+                    subView: 'filters',
+                    nestedView: 'filtering-result',
+                    params: { view: 'training-isolateds' },
+                  })
+                }
+                variant="ghost"
+                style={{
+                  alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  width: '100%',
+                  height: 44,
+                  flex: 1,
+                }}
+                styleText={{
+                  fontSize: 16,
+                  fontWeight: 400,
+                  color: '#91918E',
+                }}
+              >
+                Pesquisar treinos
               </ButtonAtom>
             </Column>
             <ButtonAtom

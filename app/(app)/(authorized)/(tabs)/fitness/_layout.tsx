@@ -1,5 +1,5 @@
-import { TrainingProvider } from '@Evolui/contexts/TrainingContextProps';
-import { useScreenOptions } from '@Evolui/hooks';
+import { TrainingProvider } from '@Evolui/contexts/TrainingContextProps'
+import { useScreenOptions } from '@Evolui/hooks'
 import { Stack } from 'expo-router'
 
 export const unstable_settings = {
@@ -7,12 +7,5 @@ export const unstable_settings = {
 }
 
 export default function DynamicLayout() {
-  useScreenOptions({
-    headerShown: false,
-  })
-  return (
-    <TrainingProvider>
-      <Stack />
-    </TrainingProvider>
-  );
+  return <Stack />
 }

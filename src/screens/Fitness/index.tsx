@@ -1,7 +1,7 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { useFitnessScreen } from './hooks/useFitnessScreen'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { Box, Row, Text, switchColor } from '@Evolui/design-system'
+import { Box, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { FitnessHeader } from './components/Header'
 import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 import { ButtonAtom } from '@Evolui/components/atoms'
@@ -43,6 +43,7 @@ export const FitnessScreen = () => {
           { id: 10 },
         ]}
       />
+      <Spacer y={60} />
     </StandardView>
   )
 }

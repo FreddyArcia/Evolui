@@ -1,16 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { ProgramSlider } from './programSlider'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { Box, Column, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { useColorScheme } from '@Evolui/contexts'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
-import Input from '@Evolui/components/molecules/Field/Inputs'
 
 export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
-  
+
   const filterDataToGym = useMemo(
     () => data.filter((item) => item.attributes.Location !== 'Casa'),
     [data]
@@ -33,7 +32,17 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
           style={{ backgroundColor: switchColor(colorScheme, 'body_primary_bg'), borderRadius: 10 }}
         >
           <Row style={{ gap: 8 }} alignItems="center">
-            <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
+            <ButtonAtom
+              variant="ghost"
+              style={{ padding: 8, borderRadius: 18 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'programs' },
+                })
+              }
+            >
               <IconAtom
                 name="magnifying-glass-evolui"
                 color={switchColor(colorScheme, 'body_primary_text')}
@@ -43,7 +52,13 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
 
             <Column flex={1}>
               <ButtonAtom
-              onPress={()=>goToFitnessViews({ subView: 'filters', nestedView: 'filters-result', params: { view: 'programs' } })}
+                onPress={() =>
+                  goToFitnessViews({
+                    subView: 'filters',
+                    nestedView: 'filtering-result',
+                    params: { view: 'programs' },
+                  })
+                }
                 variant="ghost"
                 style={{
                   alignItems: 'center',
@@ -55,6 +70,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
                 styleText={{
                   fontSize: 16,
                   fontWeight: 400,
+                  color: '#91918E',
                 }}
               >
                 Pesquisar programas
