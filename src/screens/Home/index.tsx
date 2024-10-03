@@ -13,7 +13,6 @@ export const HomeScreen = () => {
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
-
       <HomeHeader />
       <WeeklyPlan />
 

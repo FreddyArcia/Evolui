@@ -6,7 +6,7 @@ export interface CalendarItemListProps {
   children?: React.ReactNode | string
   variant?: CalendarItemListVariants
   disabled?: boolean
-  onPress?: () => void
+  onPress?: (index: number) => void
   onLongPressCallBack?: () => void
   style?: StyleProp<ViewStyle>
   styleText?: StyleProp<TextStyle>
