@@ -76,7 +76,7 @@ export const SignInScreen = () => {
   const googleSignIn = async () => {
     await promptAsyncGoogle()
   }
-  if (!isConnected && !appStore?.user?.uid) {
+  if (!isConnected && !appStore?.user?.user_uuid) {
     return (
       <Center style={{height: '100%'}}>
         <Text bold mb={4}>

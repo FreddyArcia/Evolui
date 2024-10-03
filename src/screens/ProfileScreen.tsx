@@ -26,7 +26,7 @@ export const ProfileScreen = () => {
       <Text.H3Bold textAlign="center">MODO: <Text.H3Bold style={{color: isConnected ? '#00bb00' : '#bb0000' }} textAlign="center">{isConnected ? 'online': 'offline'}</Text.H3Bold></Text.H3Bold>
       <Spacer y={5}/>
       <Text.Body textAlign="center">Nome: {appStore?.user?.person?.first_name} {appStore?.user?.person?.last_name}</Text.Body>
-      <Spacer y="8" />
+      <Spacer y={8} />
       <Button onPress={navigateToEditProfile}>Editar mi perfil</Button>
     </Center>
   )

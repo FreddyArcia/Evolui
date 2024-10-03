@@ -10,7 +10,7 @@ export const styles = (colorScheme: ColorSchemeName) =>
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
-      borderRadius: 22,
+      borderRadius: 20,
     },
     primary: {
       backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),

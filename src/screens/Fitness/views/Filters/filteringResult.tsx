@@ -2,19 +2,11 @@ import { LandingHeader } from '@Evolui/components'
 import { useColorScheme } from '@Evolui/contexts'
 import { switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
+import { useLocalSearchParams } from 'expo-router'
 
-interface FilteringResultProps {
-  filterData: {
-    objetive: string
-    style: string
-    trainer: string
-    place: string
-  }
-}
-
-export const FilteringResult = ({ filterData }: FilteringResultProps) => {
+export const FilteringResult = () => {
   const { colorScheme } = useColorScheme()
-  const { objetive, style, trainer, place } = filterData
+  const { view, objetive, style, trainer, place } = useLocalSearchParams()
 
   return (
     <StandardView
@@ -22,10 +14,11 @@ export const FilteringResult = ({ filterData }: FilteringResultProps) => {
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
       <LandingHeader title={<Text textAlign="center">Treina no ginásio</Text>} />
-      <Text textAlign="center">objetive: {objetive}</Text>
-      <Text textAlign="center">style: {style}</Text>
-      <Text textAlign="center">trainer: {trainer}</Text>
-      <Text textAlign="center">place: {place}</Text>
+      {/* <Text textAlign="center">view: {view}</Text>
+      <Text textAlign="center">objetive: {objetive!}</Text>
+      <Text textAlign="center">style: {style!}</Text>
+      <Text textAlign="center">trainer: {trainer!}</Text>
+      <Text textAlign="center">place: {place!}</Text> */}
     </StandardView>
   )
 }

@@ -1,7 +1,7 @@
 import {
   FormErrorMessage,
   FormLabel,
-  Input as BaseInput,
+  InputOld as BaseInput,
   Box,
 } from '@Evolui/design-system/components'
 import { forwardRef, useCallback, useImperativeHandle, useRef, useMemo } from 'react'
@@ -36,7 +36,7 @@ const layoutPropsKeys = [
   'py',
 ]
 
-export const InputOls = forwardRef<Partial<TextInput>, FieldInputProps>(
+export const InputOld = forwardRef<Partial<TextInput>, FieldInputProps>(
   (
     {
       isRequired,

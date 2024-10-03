@@ -43,12 +43,16 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
             </ButtonAtom>
 
             <Column flex={1}>
-              <TextInputAtom placeholder="Pesquisar treinos" onChange={() => {}} />
+              <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
+                <TextInputAtom placeholder="Pesquisar treinos" onChange={() => {}} />
+              </ButtonAtom>
             </Column>
             <ButtonAtom
               variant="ghost"
               style={{ padding: 8, borderRadius: 18 }}
-              onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'training-isolateds' } })}
+              onPress={() =>
+                goToFitnessViews({ subView: 'filters', params: { view: 'training-isolateds' } })
+              }
             >
               <IconAtom
                 name="filter-evolui"

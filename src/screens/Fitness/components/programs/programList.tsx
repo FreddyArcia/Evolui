@@ -10,7 +10,7 @@ import Input from '@Evolui/components/molecules/Field/Inputs'
 export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
-  const [searchValue, setSearchValue] = useState('')
+  
   const filterDataToGym = useMemo(
     () => data.filter((item) => item.attributes.Location !== 'Casa'),
     [data]
@@ -42,12 +42,23 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
             </ButtonAtom>
 
             <Column flex={1}>
-              <Input.search
-                value={searchValue}
-                placeholder="Pesquisar programas"
-                onChange={setSearchValue}
-                onSubmit={() => console.log('Buscar')}
-              />
+              <ButtonAtom
+              onPress={()=>goToFitnessViews({ subView: 'filters', nestedView: 'filters-result', params: { view: 'programs' } })}
+                variant="ghost"
+                style={{
+                  alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  width: '100%',
+                  height: 44,
+                  flex: 1,
+                }}
+                styleText={{
+                  fontSize: 16,
+                  fontWeight: 400,
+                }}
+              >
+                Pesquisar programas
+              </ButtonAtom>
             </Column>
             <ButtonAtom
               variant="ghost"

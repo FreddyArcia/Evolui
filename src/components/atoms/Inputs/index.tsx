@@ -58,6 +58,7 @@ export const SearchInputAtom = ({
   value,
   onChange,
   placeholder,
+  style,
   onSubmit,
 }: Partial<ImputGeneralProps> & {
   onSubmit: () => void
@@ -65,7 +66,7 @@ export const SearchInputAtom = ({
   return (
     <SafeAreaView>
       <TextInput
-        style={styles.input}
+        style={[styles.input, style]}
         onChangeText={onChange}
         value={value}
         placeholder={placeholder}
@@ -111,5 +112,8 @@ const styles = StyleSheet.create({
     height: 44,
     padding: 11,
     fontSize: 16,
+    textAlign: 'left',
+    width: '100%',
+    flex: 1
   },
 })

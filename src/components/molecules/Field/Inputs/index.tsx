@@ -1,7 +1,7 @@
 import { EmailInputAtom, NumericInputAtom, PasswordInputAtom, SearchInputAtom, TextInputAtom } from '@Evolui/components/atoms/Inputs'
 import React from 'react'
 
-export const Input = (props: any) => {
+const Input = (props: any) => {
   // Retorna Input.text por defecto
   return <TextInputAtom {...props} />
 }
