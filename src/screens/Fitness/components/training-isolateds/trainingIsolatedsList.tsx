@@ -1,12 +1,12 @@
 import { useEffect, useMemo } from 'react'
 import { TrainingIsolatedsSlider } from './trainingIsolatedsSlider'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { Box, Column, Icon, Input, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
+import { Box, Column, Icon, InputOld, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
-import { InputTextAtom } from '@Evolui/components/atoms/inputText'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { TextInputAtom } from '@Evolui/components/atoms/Inputs'
 
 export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPopulate> }) => {
   const { colorScheme } = useColorScheme()
@@ -43,7 +43,7 @@ export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPo
             </ButtonAtom>
 
             <Column flex={1}>
-              <InputTextAtom placeholder="Pesquisar treinos" onChange={() => {}} />
+              <TextInputAtom placeholder="Pesquisar treinos" onChange={() => {}} />
             </Column>
             <ButtonAtom
               variant="ghost"

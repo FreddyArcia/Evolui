@@ -1,6 +1,6 @@
 import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 import { useColorScheme } from '@Evolui/contexts'
-import { Box, Icon, Input, Spacer, Text, switchColor, useBottomSheet } from '@Evolui/design-system'
+import { Box, Icon, InputOld, Spacer, Text, switchColor, useBottomSheet } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { useCallback, useState } from 'react'
 import { LandingHeader } from '@Evolui/components'
@@ -38,7 +38,7 @@ export const TasksScreen = () => {
 
   const bottomSheet = bottomSheetComponentRenderFunction(
     <Box height={keyboardVisible ? height : 'auto'} p={20} style={{ gap: 24 }}>
-      <Input
+      <InputOld
         placeholder="Descreve a nova tarefa"
         onChange={(event) => {
           const value = event.nativeEvent.text

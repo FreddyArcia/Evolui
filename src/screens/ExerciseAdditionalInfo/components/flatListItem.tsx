@@ -1,5 +1,5 @@
 import { TableRowStructure } from './tableRowStructure'
-import { Box, Input, Text, switchColor } from '@Evolui/design-system'
+import { Box, InputOld, Text, switchColor } from '@Evolui/design-system'
 import { SetsData } from '@Evolui/api/firestore/records/type'
 import { useState } from 'react'
 import { useColorScheme } from '@Evolui/contexts'
@@ -29,7 +29,7 @@ export const FlatListItem = ({
         paddingRight: 16,
       }}
     >
-      <Input
+      <InputOld
         type="text"
         fontSize="sm"
         textAlign="center"
@@ -58,7 +58,7 @@ export const FlatListItem = ({
         paddingHorizontal: 16,
       }}
     >
-      <Input
+      <InputOld
         type="text"
         fontSize="sm"
         textAlign="center"

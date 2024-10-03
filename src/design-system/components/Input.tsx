@@ -152,7 +152,7 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
   return <TextInput {...props} style={[inputTextStyle, style, props.style]} ref={ref} />
 })
 
-export const Input = forwardRef<TextInput, InputProps>(
+export const InputOld = forwardRef<TextInput, InputProps>(
   (
     {
       isDisabled,

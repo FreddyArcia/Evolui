@@ -1,15 +1,16 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ProgramSlider } from './programSlider'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { Box, Column, Icon, Input, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
+import { Box, Column, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
-import { InputTextAtom } from '@Evolui/components/atoms/inputText'
 import { useColorScheme } from '@Evolui/contexts'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import Input from '@Evolui/components/molecules/Field/Inputs'
 
 export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
+  const [searchValue, setSearchValue] = useState('')
   const filterDataToGym = useMemo(
     () => data.filter((item) => item.attributes.Location !== 'Casa'),
     [data]
@@ -41,12 +42,17 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
             </ButtonAtom>
 
             <Column flex={1}>
-              <InputTextAtom placeholder="Pesquisar programas" onChange={() => {}} />
+              <Input.search
+                value={searchValue}
+                placeholder="Pesquisar programas"
+                onChange={setSearchValue}
+                onSubmit={() => console.log('Buscar')}
+              />
             </Column>
             <ButtonAtom
               variant="ghost"
               style={{ padding: 8, borderRadius: 18 }}
-              onPress={() => goToFitnessViews({ subView: 'filters', params: {view: 'programs'}})}
+              onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'programs' } })}
             >
               <IconAtom
                 name="filter-evolui"

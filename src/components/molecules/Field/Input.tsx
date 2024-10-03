@@ -36,7 +36,7 @@ const layoutPropsKeys = [
   'py',
 ]
 
-export const Input = forwardRef<Partial<TextInput>, FieldInputProps>(
+export const InputOls = forwardRef<Partial<TextInput>, FieldInputProps>(
   (
     {
       isRequired,

@@ -7,7 +7,7 @@ const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
 type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers'
-type FitnessSubViews =  'filters-result' | string
+type FitnessSubViews = 'filters-result' | string
 
 type TrainingViews =
   | typeof TrainingRootName
@@ -23,10 +23,19 @@ type GoToHomeViewsProps = {
   params?: Record<string, any>
 }
 
+type FitnessParams = {
+  view: 'programs' | 'training-isolateds'
+  place: string
+  level: string
+  style: string
+  opjetive: string
+  trainer: string
+}
+
 type GoToFitnessViewsProps = {
   subView: FitnessViews
   nestedView?: FitnessSubViews
-  params?: {view?: 'programs' | 'training-isolateds'}
+  params?: Partial<FitnessParams>
 }
 
 export const useNavigateTo = () => {
