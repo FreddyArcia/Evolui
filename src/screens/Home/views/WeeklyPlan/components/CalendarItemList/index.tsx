@@ -17,7 +17,7 @@ import { Training } from '@Evolui/api/firestore/plans/type'
 import { internalStyles } from './styles'
 import { useColorScheme } from '@Evolui/contexts'
 import { KeyboardAwareScrollView as KeyboardAwareScroll } from 'react-native-keyboard-aware-scroll-view'
-// import { useActionSheet } from '@expo/react-native-action-sheet'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const CalendarItemList = ({
   data,
@@ -31,6 +31,7 @@ export const CalendarItemList = ({
 }: CalendarItemListProps) => {
   const { colorScheme } = useColorScheme()
   const { width } = Dimensions.get('window')
+  const { goToTrainingViews } = useNavigateTo()
 
   const baseSize = width - 200
   const gapSize = 8
@@ -48,7 +49,30 @@ export const CalendarItemList = ({
     }
     return [moveSize]
   }
-  console.log(data)
+
+  const showActionSheet = (trainingUuid: string) => {
+    const options = ['Ver treino', 'Retirar do plano', 'Cancelar']
+    ActionSheetIOS.showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex: 2,
+        userInterfaceStyle: 'light',
+      },
+      (buttonIndex) => {
+        switch (buttonIndex) {
+          case 0:
+            goToTrainingViews({ subView: 'training', params: { uuid: trainingUuid } })
+            break
+          case 1:
+            // Handle Delete Training
+            console.log('Delete Training:', trainingUuid)
+            break
+          default:
+            break
+        }
+      }
+    )
+  }
 
   return (
     <>
@@ -62,7 +86,7 @@ export const CalendarItemList = ({
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" px={8}>
           {data.map((training: Training, index: number) => (
             <Box key={index + 1} style={{ width: baseSize }}>
-              <Pressable onPress={() => onPress && onPress(index)}>
+              <Pressable onPress={() => showActionSheet(training.uuid)}>
                 <Row
                   style={[
                     internalStyles(colorScheme).card,

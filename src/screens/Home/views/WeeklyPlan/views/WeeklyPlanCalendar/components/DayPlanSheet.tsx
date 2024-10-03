@@ -1,28 +1,46 @@
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
-import { Box, Row } from '@Evolui/design-system'
+import {
+  Absolute,
+  addAlphaToColor,
+  Box,
+  Center,
+  Column,
+  Icon,
+  Row,
+  switchColor,
+} from '@Evolui/design-system'
 import React, { Dispatch, SetStateAction, useEffect, useState } from 'react'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
-import { SafeAreaView } from 'react-native'
+import { SafeAreaView, Image } from 'react-native'
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types'
 import { Text } from '@Evolui/design-system'
 import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
 import testData from '@Evolui/api/training/test/dataV3-barbara-treino-3.json'
 import { ItemList } from '@Evolui/components/atoms/ItemList'
+import { PlanData, Training } from '@Evolui/api/firestore/plans/type'
+import { internalStyles } from '../../../components/CalendarItemList/styles'
+import { useColorScheme } from '@Evolui/contexts'
 
 interface DayPlanSheetProps {
   onSave: (selectedTime: string) => void
   bottomRef: React.RefObject<BottomSheetModalMethods>
   notificationAlert: string | null
+  trainings: Training[]
   currentView: CurrenViewType
   setCurrentView: Dispatch<SetStateAction<CurrenViewType>>
+  dayData: PlanData | undefined
 }
 
 export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
   onSave,
   bottomRef,
   notificationAlert,
+  trainings,
   setCurrentView,
+  dayData,
 }) => {
+  const { colorScheme } = useColorScheme()
+
   const parseTime = (time: string | null) => {
     if (!time) {
       return new Date()
@@ -97,9 +115,83 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
           </Box>
         </Row>
         <Box flex={1} style={{ gap: 20 }}>
-          {
-            /* AQUI VAI SER TREINOS */
-          }
+          {dayData &&
+            dayData.trainings?.map((training, index) => (
+              <Box key={index + 1} /* style={{ width: baseSize }} */>
+                <Row
+                  style={[
+                    internalStyles(colorScheme).card,
+                    { minWidth: '100%', maxWidth: '100%', width: '100%' },
+                  ]}
+                >
+                  <Column
+                    style={{
+                      display: 'flex',
+                      height: '100%',
+                      minWidth: 44,
+                      maxWidth: 44,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                      flex: 1,
+                      position: 'relative',
+                      borderTopLeftRadius: 4,
+                      borderBottomLeftRadius: 4,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <Image
+                      resizeMethod="resize"
+                      resizeMode="cover"
+                      source={{ uri: training.image }}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                    {training.is_done && (
+                      <Absolute zIndex={2} width={'100%'} height={'100%'}>
+                        <Center
+                          h={'100%'}
+                          style={{
+                            backgroundColor: addAlphaToColor(
+                              switchColor(colorScheme, 'body_contrast_bg'),
+                              30
+                            ),
+                            borderBottomLeftRadius: 4,
+                            borderTopLeftRadius: 4,
+                          }}
+                        >
+                          <Icon
+                            size={20}
+                            name="check-fill"
+                            color={switchColor(colorScheme, 'body_primary_bg')}
+                          />
+                        </Center>
+                      </Absolute>
+                    )}
+                  </Column>
+                  <Column
+                    style={{
+                      display: 'flex',
+                      height: '100%',
+                      paddingHorizontal: 4,
+                      justifyContent: 'center',
+                      gap: 8,
+                      flex: 3,
+                      borderRadius: 4,
+                    }}
+                  >
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        overflow: 'hidden',
+                        fontSize: 11,
+                      }}
+                    >
+                      {training.title}
+                    </Text>
+                  </Column>
+                </Row>
+              </Box>
+            ))}
         </Box>
         <ButtonAtom onPress={handleSave}>Guardar</ButtonAtom>
       </Box>
@@ -109,7 +201,7 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
   if (view === 'notification-scheduling') {
     return (
       <Box>
-        <Text textAlign='center'>data</Text>
+        <Text textAlign="center">data</Text>
         <SafeAreaView>
           <DateTimePicker
             testID="dateTimePicker"

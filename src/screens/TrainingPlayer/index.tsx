@@ -82,7 +82,7 @@ export const TrainingPlayerScreen = () => {
     resetTrainingState()
     setTrainingData({ ...trainingData, formattedTime: formattedTime })
     handleCloseSheet()
-    goBack ? back() : goToTrainingViews('training-end')
+    goBack ? back() : goToTrainingViews({subView:'training-end'})
   }
 
   useEffect(() => {

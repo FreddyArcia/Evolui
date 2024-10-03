@@ -15,7 +15,6 @@ export const handleGetFullWeekData = ({
   const range = getWeekRange(startingDay)
 
   const weekData = data.filter((item) => range.includes(item.date))
-  //console.log(weekData)
 
   return weekData
 }

@@ -38,6 +38,12 @@ type GoToFitnessViewsProps = {
   params?: Partial<FitnessParams>
 }
 
+type GoToTrainingViewsProps = {
+  subView: TrainingViews
+  nestedView?: string
+  params?: {uuid: string}
+}
+
 export const useNavigateTo = () => {
   // Home
   const goToHomeViews = useCallback(({ subView, nestedView, params }: GoToHomeViewsProps) => {
@@ -68,7 +74,7 @@ export const useNavigateTo = () => {
   }, [])
 
   // Training
-  const goToTrainingViews = useCallback((subView?: TrainingViews) => {
+  const goToTrainingViews = useCallback(({ subView, nestedView, params }: GoToTrainingViewsProps) => {
     router.navigate({
       pathname: subView !== TrainingRootName ? `${TrainingRootName}/${subView}` : TrainingRootName,
     })

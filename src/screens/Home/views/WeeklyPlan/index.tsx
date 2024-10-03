@@ -9,9 +9,7 @@ import { handleWeekDates } from './libs/handleWeekDates'
 import { handleGetFullWeekData } from './libs/handleGetFullWeekData'
 import { useState } from 'react'
 import { CalendarItemList } from './components/CalendarItemList'
-import { styles } from '../../styles'
 import { useColorScheme } from '@Evolui/contexts'
-//import { useActionSheet } from '@expo/react-native-action-sheet'
 
 export const WeeklyPlanScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -51,25 +49,6 @@ export const WeeklyPlanScreen = () => {
       startingDay: currentStartDate.toISOString().split('T')[0],
     }) || []
 
-  //const { showActionSheetWithOptions } = useActionSheet()
-
-  const handleItemPress = (dayIndex: number) => {
-    console.log(`Item pressed for day index: ${dayIndex}`) // Debugging line
-
-    const options = ['Ver treino', 'Retirar do plano', 'Cancelar']
-    const cancelButtonIndex = 2
-    // showActionSheetWithOptions({ options, cancelButtonIndex }, (buttonIndex) => {
-    //   if (buttonIndex === 0) {
-    //     console.log(`View action for ${weekDays[dayIndex]}`)
-    //     // Add your view logic here
-    //   } else if (buttonIndex === 1) {
-    //     console.log(`Remove action for ${weekDays[dayIndex]}`)
-    //     // Add your remove logic here
-    //   }
-    // })
-  }
-
-  console.log(fullWeekData)
   return (
     <StandardView
       topColor="body_secondary_bg"
@@ -203,13 +182,10 @@ export const WeeklyPlanScreen = () => {
                     {fullWeekData &&
                     fullWeekData[index] &&
                     fullWeekData[index].trainings!.length > 0 ? (
-                      // <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                       <CalendarItemList
                         data={fullWeekData[index].trainings}
-                        onPress={() => handleItemPress(index)}
                       />
                     ) : (
-                      // </ScrollView>
                       <Box
                         style={{
                           height: 44,

@@ -48,7 +48,7 @@ export const Hero = (data: TrainingData) => {
           </Box>
         </Pressable>
 
-        <Pressable onPress={() => goToTrainingViews('training-calendar')}>
+        <Pressable onPress={() => goToTrainingViews({subView:'training-calendar'})}>
           <Box
             p={8}
             borderRadius={60}

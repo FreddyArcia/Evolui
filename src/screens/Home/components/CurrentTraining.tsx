@@ -16,7 +16,7 @@ export const CurrentTraining = () => {
       <Text.H4Bold>Treino de hoje</Text.H4Bold>
       <Box flex={1} style={{ gap: 10 }}>
         {testData?.data?.map((training) => (
-          <ButtonAtom key={training.id} variant="link" onPress={() => goToTrainingViews('training')}>
+          <ButtonAtom key={training.id} variant="link" onPress={() => goToTrainingViews({subView:'training'})}>
             <Box style={[styles(colorScheme).card, { height: 95 }]}>
               <Row alignItems="center">
                 <Column flex={1} maxW={92}>
@@ -65,7 +65,7 @@ export const CurrentTraining = () => {
           </ButtonAtom>
         ))}
 
-        <ButtonAtom variant="link" onPress={() => goToTrainingViews('training')}>
+        <ButtonAtom variant="link" onPress={() => goToTrainingViews({subView: 'training'})}>
           <Box style={[styles(colorScheme).card, { height: 95 }]}>
             <Row alignItems="center">
               <Column flex={1} maxW={92} style={{}}>

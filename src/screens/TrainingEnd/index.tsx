@@ -61,7 +61,7 @@ export const TrainingEndScreen = () => {
           </Row>
           <Spacer y={56}></Spacer>
           <Row justifyContent="center">
-            <Pressable onPress={()=>goToTrainingViews('training')}>
+            <Pressable onPress={()=>goToTrainingViews({subView:'training'})}>
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
@@ -72,7 +72,7 @@ export const TrainingEndScreen = () => {
           </Row>
           <Spacer y={24}></Spacer>
           <Row justifyContent="center">
-            <Pressable onPress={()=>goToTrainingViews('training')}>
+            <Pressable onPress={()=>goToTrainingViews({subView:'training'})}>
                 <Text.H5 style={{}}>Ignorar</Text.H5>
             </Pressable>
           </Row>

@@ -173,12 +173,12 @@ export const ActionsPlayerCommands = ({
             toAlternatives={() => {
               variant === 'itemPlayer'
                 ? onCallBack!('exercise-alternatives')
-                : goToTrainingViews('exercise-alternatives')
+                : goToTrainingViews({subView:'exercise-alternatives'})
             }}
             toAdditionalInfo={() => {
               variant === 'itemPlayer'
                 ? onCallBack!('exercise-aditional_info')
-                : goToTrainingViews('exercise-aditional_info')
+                : goToTrainingViews({subView:'exercise-aditional_info'})
             }}
           />
           {variant === 'itemPlayer' && (

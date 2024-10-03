@@ -21,7 +21,7 @@ export const StartButton = (dataTR: TrainingData | null) => {
           ...newDataTR,
         },
       })
-      goToTrainingViews('training-player')
+      goToTrainingViews({subView:'training-player'})
     }
   }
   return (

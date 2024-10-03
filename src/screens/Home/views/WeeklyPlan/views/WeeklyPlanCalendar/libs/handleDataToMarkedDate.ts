@@ -1,3 +1,4 @@
+import { PlanData, Training } from '@Evolui/api/firestore/plans/type'
 import { MarkedDates } from '@Evolui/components/atoms/calendar/type'
 
 /* 
@@ -33,13 +34,14 @@ The output of this function is an object { dates, notification }, with the follo
 }
 */
 
-
 export const handleDataToMarkedDate = (
-  data: { date: string; notification: string }[]
-): { dates: MarkedDates; notification: string } => {
-  const dates = data.reduce((acc, entry) => {
+  data: PlanData[]
+): { dates: MarkedDates; trainings: Training[]; notification: string } => {
+  const filteredData = data.filter((entry) => entry.trainings && entry.trainings.length > 0)
+
+  const dates = filteredData.reduce((acc, entry) => {
     if (entry.date) {
-      const newDate: string | undefined = entry.date
+      const newDate: string = entry.date
 
       acc[newDate] = {
         selected: true,
@@ -49,11 +51,16 @@ export const handleDataToMarkedDate = (
     return acc
   }, {} as MarkedDates)
 
-  const notificationEntry = data.find(
+  const notificationEntry = filteredData.find(
     (entry) => entry.notification && entry.notification.length > 0
   )
 
-  const notification = notificationEntry ? notificationEntry.notification : ''
+  const notification: string =
+    notificationEntry && typeof notificationEntry.notification === 'string'
+      ? notificationEntry.notification
+      : ''
 
-  return { dates, notification }
+  const trainings: Training[] = filteredData.flatMap((entry) => entry.trainings || [])
+
+  return { dates, trainings, notification }
 }
