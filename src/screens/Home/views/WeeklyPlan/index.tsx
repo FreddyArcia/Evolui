@@ -159,6 +159,7 @@ export const WeeklyPlanScreen = () => {
           <Box>
             {weekDays.map((day, index) => (
               <Box
+                key={index + 1}
                 style={{
                   display: 'flex',
                   paddingBottom: 16,
@@ -168,7 +169,6 @@ export const WeeklyPlanScreen = () => {
                 }}
               >
                 <Row
-                  key={day}
                   style={{
                     display: 'flex',
                     flexDirection: 'row',
@@ -203,13 +203,13 @@ export const WeeklyPlanScreen = () => {
                     {fullWeekData &&
                     fullWeekData[index] &&
                     fullWeekData[index].trainings!.length > 0 ? (
-                      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                        <CalendarItemList
-                          data={fullWeekData[index].trainings}
-                          onPress={() => handleItemPress(index)}
-                        />
-                      </ScrollView>
+                      // <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                      <CalendarItemList
+                        data={fullWeekData[index].trainings}
+                        onPress={() => handleItemPress(index)}
+                      />
                     ) : (
+                      // </ScrollView>
                       <Box
                         style={{
                           height: 44,
