@@ -4,52 +4,17 @@ import Input from '@Evolui/components/molecules/Field/Inputs'
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Row, Spacer, switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { useGetPrograms } from '@Evolui/hooks/api/programs'
-import { useGetTrainingIsolateds } from '@Evolui/hooks/api/training-isolateds'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
-import { useLocalSearchParams } from 'expo-router'
-import { useEffect, useMemo, useState } from 'react'
 import { ProgramItem } from '../../components/programs/programItem'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedsItem } from '../../components/training-isolateds/trainingIsolatedsItem'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
-import { TextInput } from 'react-native'
+import { useFilteringResult } from '../../hooks/useFilteringResult'
 
 export const FilteringResult = () => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
-  const [searchValue, setSearchValue] = useState('')
-  const { view, objetive, style, trainer, place } = useLocalSearchParams()
-
-  const { handleGetPrograms, programs } = useGetPrograms({ populate: true })
-  const { handleGetTrainingIsolateds, trainingIsolateds } = useGetTrainingIsolateds({
-    populate: true,
-  })
-
-  // Fetch data on mount
-  useEffect(() => {
-    if (!programs && view === 'programs') handleGetPrograms()
-    if (!trainingIsolateds && view === 'training-isolateds') handleGetTrainingIsolateds()
-  }, [])
-
-  const switchData = () => {
-    if (programs && view === 'programs') {
-      return programs
-    } else if (trainingIsolateds && view === 'training-isolateds') {
-      return trainingIsolateds
-    } else {
-      return []
-    }
-  }
-
-  const cleanData = useMemo(
-    () =>
-      switchData().filter((item) => {
-        const name = item.attributes.Name
-        return name.toLowerCase().includes(searchValue.toLowerCase())
-      }),
-    [programs, trainingIsolateds]
-  )
+  const { view, searchValue, setSearchValue, cleanData } = useFilteringResult()
 
   return (
     <StandardView
@@ -106,7 +71,7 @@ export const FilteringResult = () => {
         {cleanData.map((item, index) => {
           if (view === 'programs') {
             return (
-              <Box key={index + 1} style={{ flex: 1, width: '100%' }}>
+              <Box key={index + 1} style={{ flex: 1, minWidth: '60%' }}>
                 <ProgramItem data={item as ProgramPopulate} />
               </Box>
             )

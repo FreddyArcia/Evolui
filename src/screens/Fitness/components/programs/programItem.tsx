@@ -13,7 +13,6 @@ import { useColorScheme } from '@Evolui/contexts'
 import { Image } from 'react-native'
 import { imgPrograms } from '@Evolui/constants'
 import { Pressable } from '@bacons/react-views'
-import { useEffect } from 'react'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 
 export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFavorite?: boolean }) => {

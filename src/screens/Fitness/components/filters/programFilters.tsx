@@ -5,10 +5,18 @@ import { Box, Row, Spacer, switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { useEffect, useState } from 'react'
 import { FilterGrupTags } from '../../components/filters/filterGrupTags'
-import { programsItialFilterData, objertiveData, placeData, styleData, trainerData } from '../../views/Filters/libs'
+import {
+  programsItialFilterData,
+  objertiveData,
+  placeData,
+  styleData,
+  trainerData,
+} from '../../views/Filters/libs'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const ProgramsFilters = () => {
   const { colorScheme } = useColorScheme()
+  const { goToFitnessViews } = useNavigateTo()
   const [canContinue, setCanContinue] = useState(false)
   const [canReset, setCanReset] = useState(false)
   const [filterData, setFilterData] = useState(programsItialFilterData)
@@ -17,10 +25,19 @@ export const ProgramsFilters = () => {
   const handleReset = () => {
     setFilterData(programsItialFilterData)
     setSelectedFData(programsItialFilterData)
+    setCanContinue(false)
+    setCanReset(false)
   }
 
   const handleContinue = () => {
     setFilterData(selectedFilterData)
+    setCanContinue(false)
+    setCanReset(false)
+    goToFitnessViews({
+      subView: 'filters',
+      nestedView: 'filtering-result',
+      params: { view: 'programs', ...selectedFilterData },
+    })
   }
 
   useEffect(() => {

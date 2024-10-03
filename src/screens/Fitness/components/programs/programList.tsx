@@ -11,7 +11,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   const { goToFitnessViews } = useNavigateTo()
 
   const filterDataToGym = useMemo(
-    () => data.filter((item) => item.attributes.Location !== 'Casa'),
+    () => data.filter((item) => item.attributes.Location === 'Ginásio'),
     [data]
   )
 
