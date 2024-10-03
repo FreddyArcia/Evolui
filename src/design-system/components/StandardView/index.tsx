@@ -101,7 +101,7 @@ export const StandardView = ({
             {content}
           </KeyboardAvoidingView>
         ) : (
-          <OnRefreshBuildNode>{content}</OnRefreshBuildNode>
+          <KeyboardAwareScrollView style={{ height: '100%' }}>{content}</KeyboardAwareScrollView>
         )}
       </Box>
       {withBottomBar ? (

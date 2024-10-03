@@ -1,5 +1,4 @@
 import { StandardView } from '@Evolui/design-system/components/StandardView'
-import { useColorScheme } from '@Evolui/contexts'
 import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
@@ -11,7 +10,8 @@ import { handleGetFullWeekData } from './libs/handleGetFullWeekData'
 import { useState } from 'react'
 import { CalendarItemList } from './components/CalendarItemList'
 import { styles } from '../../styles'
-import { useActionSheet } from '@expo/react-native-action-sheet'
+import { useColorScheme } from '@Evolui/contexts'
+//import { useActionSheet } from '@expo/react-native-action-sheet'
 
 export const WeeklyPlanScreen = () => {
   const { colorScheme } = useColorScheme()
@@ -51,22 +51,22 @@ export const WeeklyPlanScreen = () => {
       startingDay: currentStartDate.toISOString().split('T')[0],
     }) || []
 
-  const { showActionSheetWithOptions } = useActionSheet()
+  //const { showActionSheetWithOptions } = useActionSheet()
 
   const handleItemPress = (dayIndex: number) => {
     console.log(`Item pressed for day index: ${dayIndex}`) // Debugging line
 
     const options = ['Ver treino', 'Retirar do plano', 'Cancelar']
     const cancelButtonIndex = 2
-    showActionSheetWithOptions({ options, cancelButtonIndex }, (buttonIndex) => {
-      if (buttonIndex === 0) {
-        console.log(`View action for ${weekDays[dayIndex]}`)
-        // Add your view logic here
-      } else if (buttonIndex === 1) {
-        console.log(`Remove action for ${weekDays[dayIndex]}`)
-        // Add your remove logic here
-      }
-    })
+    // showActionSheetWithOptions({ options, cancelButtonIndex }, (buttonIndex) => {
+    //   if (buttonIndex === 0) {
+    //     console.log(`View action for ${weekDays[dayIndex]}`)
+    //     // Add your view logic here
+    //   } else if (buttonIndex === 1) {
+    //     console.log(`Remove action for ${weekDays[dayIndex]}`)
+    //     // Add your remove logic here
+    //   }
+    // })
   }
 
   console.log(fullWeekData)
@@ -95,7 +95,7 @@ export const WeeklyPlanScreen = () => {
           <Row
             style={{
               justifyContent: 'space-between',
-              backgroundColor: '#FFFFFF',
+              backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
               display: 'flex',
               alignItems: 'center',
               alignSelf: 'stretch',
