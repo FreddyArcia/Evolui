@@ -47,6 +47,7 @@ export const FilteringResult = () => {
 
             <Column flex={1}>
               <Input.search
+                autoFocus
                 onChange={setSearchValue}
                 value={searchValue}
                 placeholder={`Pesquisar ${view === 'programs' ? 'programas' : 'treinos'}`}

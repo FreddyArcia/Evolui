@@ -3,7 +3,6 @@ import { Box } from '@Evolui/design-system'
 import React from 'react'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingIsolatedsItem } from './trainingIsolatedsItem'
-import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { Dimensions } from 'react-native'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 
@@ -29,7 +28,12 @@ export const TrainingIsolatedsSlider = ({ data }: { data: Array<TrainingIsolated
 
   return (
     <Box>
-      <KeyboardAwareScroll horizontal snapToAlignment="center" snapToOffsets={snapToOffsets()}>
+      <KeyboardAwareScroll
+        showsHorizontalScrollIndicator={false}
+        horizontal
+        snapToAlignment="center"
+        snapToOffsets={snapToOffsets()}
+      >
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={8}>
           {data?.map((item: any, index: any) => {
             return (

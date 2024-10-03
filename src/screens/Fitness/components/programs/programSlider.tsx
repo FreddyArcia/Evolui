@@ -28,7 +28,12 @@ export const ProgramSlider = ({ data }: { data: Array<ProgramPopulate> }) => {
 
   return (
     <Box>
-      <KeyboardAwareScroll horizontal snapToAlignment="center" snapToOffsets={snapToOffsets()}>
+      <KeyboardAwareScroll
+        showsHorizontalScrollIndicator={false}
+        horizontal
+        snapToAlignment="center"
+        snapToOffsets={snapToOffsets()}
+      >
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={8}>
           {data?.map((item: any, index: any) => {
             return (
