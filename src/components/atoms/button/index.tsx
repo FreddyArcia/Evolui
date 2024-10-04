@@ -35,6 +35,8 @@ export const ButtonAtom = ({
     }
     return child
   }
+  
+  const noTouchEffect = variant === 'ghost' || variant === 'link'
 
   return (
     <RectButton
@@ -45,8 +47,10 @@ export const ButtonAtom = ({
         disabled ? styles(colorScheme).disabled : {},
         style,
       ]}
-      onPress={onPress}
-      onLongPress={onLongPressCallBack}
+      enabled={!disabled}
+      onPress={!disabled ? onPress : undefined}
+      onLongPress={!disabled ? onLongPressCallBack : undefined}
+      rippleColor={noTouchEffect ? 'transparent' : undefined} //
     >
       {renderChildren(children, variant!)}
     </RectButton>

@@ -13,9 +13,11 @@ import {
   levelData,
   styleData,
 } from '../../views/Filters/libs'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TrainingIsolatedsFilters = () => {
   const { colorScheme } = useColorScheme()
+  const { goToFitnessViews } = useNavigateTo()
   const [canContinue, setCanContinue] = useState(false)
   const [canReset, setCanReset] = useState(false)
   const [filterData, setFilterData] = useState(trainingIsolatedsItialFilterData)
@@ -32,6 +34,11 @@ export const TrainingIsolatedsFilters = () => {
     setFilterData(selectedFilterData)
     setCanContinue(false)
     setCanReset(false)
+    goToFitnessViews({
+      subView: 'filters',
+      nestedView: 'filtering-result',
+      params: { view: 'training-isolateds', ...selectedFilterData },
+    })
   }
 
   useEffect(() => {

@@ -10,6 +10,7 @@ interface ImputGeneralProps {
   textAlign: 'center' | 'left' | 'rigth'
   onChange: React.Dispatch<React.SetStateAction<string>>
   style: StyleProp<TextStyle>
+  autoFocus: boolean
 }
 
 export const TextInputAtom = ({
@@ -18,10 +19,12 @@ export const TextInputAtom = ({
   placeholder,
   style,
   defaultValue,
+  autoFocus,
 }: Partial<ImputGeneralProps>) => {
   return (
     <SafeAreaView>
       <TextInput
+        autoFocus={autoFocus}
         style={[styles.input, style]}
         onChangeText={onChange}
         value={value}
@@ -40,10 +43,12 @@ export const NumericInputAtom = ({
   placeholder,
   style,
   defaultValue,
+  autoFocus,
 }: Partial<ImputGeneralProps>) => {
   return (
     <SafeAreaView>
       <TextInput
+        autoFocus={autoFocus}
         style={[styles.input, style]}
         onChangeText={onChange}
         value={value}
@@ -61,7 +66,9 @@ export const SearchInputAtom = ({
   onChange,
   placeholder,
   style,
+  defaultValue,
   onSubmit,
+  autoFocus,
 }: Partial<ImputGeneralProps> & {
   onSubmit?: () => void
 }) => {
@@ -73,10 +80,12 @@ export const SearchInputAtom = ({
   return (
     <SafeAreaView>
       <TextInput
+        autoFocus={autoFocus}
         style={[styles.input, style]}
         onChangeText={onChange}
         value={value}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         keyboardType="web-search"
         returnKeyType="search"
         onSubmitEditing={onSubmit}
@@ -86,14 +95,23 @@ export const SearchInputAtom = ({
   )
 }
 
-export const PasswordInputAtom = ({ value, onChange, placeholder }: Partial<ImputGeneralProps>) => {
+export const PasswordInputAtom = ({
+  value,
+  onChange,
+  placeholder,
+  style,
+  defaultValue,
+  autoFocus,
+}: Partial<ImputGeneralProps>) => {
   return (
     <SafeAreaView>
       <TextInput
-        style={styles.input}
+        autoFocus={autoFocus}
+        style={[styles.input, style]}
         onChangeText={onChange}
         value={value}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         secureTextEntry={true} // Para ocultar el texto
         keyboardType="default"
         placeholderTextColor="#91918E"
@@ -102,14 +120,23 @@ export const PasswordInputAtom = ({ value, onChange, placeholder }: Partial<Impu
   )
 }
 
-export const EmailInputAtom = ({ value, onChange, placeholder }: Partial<ImputGeneralProps>) => {
+export const EmailInputAtom = ({
+  value,
+  onChange,
+  placeholder,
+  style,
+  defaultValue,
+  autoFocus,
+}: Partial<ImputGeneralProps>) => {
   return (
     <SafeAreaView>
       <TextInput
-        style={styles.input}
+        autoFocus={autoFocus}
+        style={[styles.input, style]}
         onChangeText={onChange}
         value={value}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         keyboardType="email-address"
         placeholderTextColor="#91918E"
       />

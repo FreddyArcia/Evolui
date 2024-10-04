@@ -7,7 +7,7 @@ export const useGetProgramById = ({populate}:{populate: boolean}) => {
   const [error, setError] = useState<string | null>(null);
   const [program, setProgram] = useState<any>(null);
 
-  const handleGetProgramById = async (id: number) => {
+  const handleGetProgramById = async (id: string) => {
     setLoading(true);
     setError(null);
     try {
