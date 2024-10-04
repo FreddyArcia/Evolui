@@ -2,12 +2,13 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { BottomSheet } from './BottomSheet'
 import { Dimensions, Keyboard } from 'react-native'
+import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
 
 export const useBottomSheet = ({
   title,
   openOnInit,
   rigthIcon,
-  titleNode
+  titleNode,
 }: {
   title?: string | undefined
   openOnInit?: boolean

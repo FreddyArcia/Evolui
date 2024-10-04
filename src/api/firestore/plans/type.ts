@@ -13,3 +13,15 @@ export interface PlanData {
     trainings?: Training[]
     notification?: string
 }
+
+export interface DateInfo {
+    day: string;
+    month: string;
+    year: number;
+}
+
+export interface DayData {
+    filteredData: PlanData | undefined;
+    weekDay: string;
+    dateInfo: DateInfo;
+}

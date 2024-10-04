@@ -11,6 +11,7 @@ import { RefObject, useCallback } from 'react'
 import { Dimensions } from 'react-native'
 import { BottomSheetHeader } from './BottomSheetHeader'
 import { BottomSheetContext } from './BottomSheetContext'
+import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
 
 const screenHeight = Dimensions.get('screen').height
 
@@ -33,7 +34,7 @@ export const BottomSheet = ({
   numberOfTitleLines,
   bottomSheetRef,
   rigthIcon,
-  titleNode
+  titleNode,
 }: Props) => {
   const { top } = useSafeAreaInsets()
 

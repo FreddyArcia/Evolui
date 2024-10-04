@@ -4,12 +4,21 @@ import { normalizeMarkedDates } from '../lib/index'
 import { switchColor } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
 
+interface NewSelectedDates {
+  [x: string]: {
+      selected?: boolean;
+      selected_color?: string;
+  };
+}
+
 const useCalendarSelection = ({
   defaultMarkedDates = {},
   onCallBack,
   onDayPress,
+  persistentData
 }: {
   defaultMarkedDates: MarkedDates
+  persistentData?: boolean
   onCallBack?: (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => void
   onDayPress?: (day: DateObject) => void
 }) => {
@@ -36,6 +45,13 @@ const useCalendarSelection = ({
     }
   }, [selectedDates, onCallBack])
 
+  const handlePersistentData = (newSelectedDates: NewSelectedDates) =>{
+    if(persistentData){
+      return defaultMarkedDates
+    }
+    return newSelectedDates
+  }
+
   const handleDayPress = (day: DateObject) => {
     const newSelectedDates = { ...selectedDates }
 
@@ -48,7 +64,7 @@ const useCalendarSelection = ({
       }
     }
 
-    setSelectedDates(newSelectedDates)
+    setSelectedDates(handlePersistentData(newSelectedDates))
 
     if (onDayPress) {
       onDayPress(day)

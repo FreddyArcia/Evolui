@@ -17,6 +17,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
   onMonthChange,
   defaultMarkedDates = {},
   onCallBack,
+  persistentData,
   ...calendarProps
 }) => {
   const { colorScheme } = useColorScheme()
@@ -24,6 +25,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
     defaultMarkedDates,
     onCallBack,
     onDayPress,
+    persistentData,
   })
 
   return (

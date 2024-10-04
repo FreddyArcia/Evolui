@@ -6,10 +6,10 @@ import { useAtom } from 'jotai'
 import { Pressable } from 'react-native'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useEffect, useState } from 'react'
-import CalendarStrip from 'react-native-calendar-strip'
 import moment from 'moment'
 import 'moment/locale/pt'
 import { ButtonAtom } from '@Evolui/components/atoms'
+import CalendarStrip from '@Evolui/components/atoms/calendarWeek/src/CalendarStrip'
 
 export const WeeklyPlan = () => {
   const { colorScheme } = useColorScheme()
@@ -18,19 +18,30 @@ export const WeeklyPlan = () => {
   const { goToHomeViews } = useNavigateTo()
 
   const [selectedDate, setSelectedDate] = useState(moment())
+  const [visibleWeekStart, setVisibleWeekStart] = useState(moment().isoWeekday(1))
 
-  // Function to handle date selection
-  const handleDateSelected = (date: moment.Moment) => {
-    setSelectedDate(date)
-  }
   const getStartingMonday = (date: moment.Moment) => {
-    return moment(date).isoWeekday(1) // Align to Monday
+    return moment(date).isoWeekday(1)
   }
+
+  const handleDateSelected = (date: moment.Moment) => {
+    console.log('Date selected:', date.format('YYYY-MM-DD'))
+  }
+
+  const handleWeekChanged = (newDate: moment.Moment) => {
+    const newMonday = getStartingMonday(newDate)
+    setVisibleWeekStart(newMonday)
+  }
+
   useEffect(() => {
     moment.locale('pt') // Set moment to use Portuguese locale
   }, [])
+  
+  const date = { firstDay: visibleWeekStart.format('YYYY-MM-DD') }
 
-  const data = { firstDay: getStartingMonday(moment()).format('YYYY-MM-DD') }
+  const capitalizeFirstLetter = (string: string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1)
+  }
 
   return (
     <Box p={20} style={{ gap: 32 }}>
@@ -49,7 +60,61 @@ export const WeeklyPlan = () => {
             <Text.Small
               style={{ marginTop: 4, color: switchColor(colorScheme, 'body_secondary_text') }}
             >
-              Janeiro 20025{/* {selectedDate.format('MMMM YYYY')} */}
+              {capitalizeFirstLetter(visibleWeekStart.format('MMMM YYYY'))}
+            </Text.Small>
+          </Column>
+          <Column px={8}>
+            <ButtonAtom
+              variant="icon"
+              onPress={() =>
+                goToHomeViews({ subView: 'weeklyPlan', params: { data: JSON.stringify(date) } })
+              }
+            >
+              <Icon name="calendar-line" size={24} />
+            </ButtonAtom>
+          </Column>
+        </Row>
+        <CalendarStrip
+          scrollable={true}
+          scrollerPaging={true}
+          startingDate={getStartingMonday(moment())}
+          selectedDate={selectedDate}
+          style={{ width: '100%' }}
+          showMonth={false}
+          onWeekChanged={handleWeekChanged}
+          onDateSelected={handleDateSelected}
+          scrollToOnSetSelectedDate={false}
+          iconLeft={null}
+          iconRight={null}
+        />
+      </Box>
+    </Box>
+  )
+}
+
+
+
+/* 
+            iconContainer={null}
+            highlightDateContainerStyle={{
+              backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
+              borderRadius: 56,
+              height: 98, // Adjusted height
+              alignItems: 'center', // Center the content
+            }}
+            dayContainerStyle={{
+              height: 98, // Ensure all date containers have the same height
+              alignItems: 'center', // Center content in both highlighted and unhighlighted dates
+              justifyContent: 'center',
+            }} */
+{
+  /*<Row justifyContent="space-between" alignItems="center">
+          <Column>
+            <Text.H4Bold>Plano Semanal</Text.H4Bold>
+            <Text.Small
+              style={{ marginTop: 4, color: switchColor(colorScheme, 'body_secondary_text') }}
+            >
+              Janeiro 20025
             </Text.Small>
           </Column>
           <Column px={8}>
@@ -63,7 +128,7 @@ export const WeeklyPlan = () => {
             </ButtonAtom>
           </Column>
         </Row>
-        <Row justifyContent="space-between">
+         <Row justifyContent="space-between">
           <Column
             alignItems="center"
             justifyContent="space-between"
@@ -188,43 +253,5 @@ export const WeeklyPlan = () => {
             <Text.SmallBold>Dom</Text.SmallBold>
             <Text.SmallBold>13</Text.SmallBold>
           </Column>
-        </Row>
-        {/*<Row justifyContent="space-between" alignItems="center">
-            <Column>
-              <Text.H4Bold>Plano Semanal</Text.H4Bold>
-              <Text.Small
-                style={{ marginTop: 4, color: switchColor(colorScheme, 'body_secondary_text') }}
-              >
-                {selectedDate.format('MMMM YYYY')}
-              </Text.Small>
-            </Column>
-            <Column px={8}>
-              <Icon name="calendar-line" size={24} />
-            </Column>
-          </Row>
-          <CalendarStrip
-            scrollable={true} // Enable scrolling
-            scrollerPaging={true} // Scroll by full week
-            startingDate={getStartingMonday(moment())} // Always start the week on Monday
-            selectedDate={selectedDate}
-            style={{ width: '100%' }}
-            showMonth={false}
-            iconLeft={null}
-            iconRight={null}
-            iconContainer={null}
-            highlightDateContainerStyle={{
-              backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
-              borderRadius: 56,
-              height: 98, // Adjusted height
-              alignItems: 'center', // Center the content
-            }}
-            dayContainerStyle={{
-              height: 98, // Ensure all date containers have the same height
-              alignItems: 'center', // Center content in both highlighted and unhighlighted dates
-              justifyContent: 'center',
-            }}
-          />*/}
-      </Box>
-    </Box>
-  )
+        </Row> */
 }

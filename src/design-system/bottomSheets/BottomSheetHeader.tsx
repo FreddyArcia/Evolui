@@ -27,19 +27,7 @@ export const BottomSheetHeader = ({
   }
 
   if (titleNode) {
-    return (
-      <Row alignItems="center" px={8} py={8} pt={12}>
-        <Box flex={1} px={4}>
-          <Text.Body
-            style={{ textAlign: 'center' }}
-            numberOfLines={numberOfLines}
-            allowFontScaling={false}
-          >
-            {titleNode}
-          </Text.Body>
-        </Box>
-      </Row>
-    )
+    return titleNode
   }
 
   return (
@@ -50,13 +38,13 @@ export const BottomSheetHeader = ({
         </Touchable>
       )}
       <Box flex={1} px={4}>
-        <Text.Body
+        <Text.H4Bold
           style={{ textAlign: 'center' }}
           numberOfLines={numberOfLines}
           allowFontScaling={false}
         >
           {title}
-        </Text.Body>
+        </Text.H4Bold>
       </Box>
       {showCloseButton && (
         <Box hitSlop={10} p={rigthIcon ? 0 : 6} pl={rigthIcon ? 0 : 8}>

@@ -86,10 +86,10 @@ export const CalendarItemList = ({
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" px={8}>
           {data.map((training: Training, index: number) => (
             <Box key={index + 1} style={{ width: baseSize }}>
-              <Pressable onPress={() => showActionSheet(training.uuid)}>
+              <Pressable onPress={!training.is_done? () => showActionSheet(training.uuid) : undefined}>
                 <Row
                   style={[
-                    internalStyles(colorScheme).card,
+                    internalStyles(colorScheme).cardSmall,
                     { minWidth: '100%', maxWidth: '100%', width: '100%' },
                   ]}
                 >

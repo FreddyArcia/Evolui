@@ -1,7 +1,7 @@
 import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { useAtom } from 'jotai'
 import { MutableRefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useBottomSheet, Text } from '@Evolui/design-system'
+import { useBottomSheet, Text, Row, Box } from '@Evolui/design-system'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleSave } from '../libs/handleSave'
 import { handleDataToMarkedDate } from '../libs/handleDataToMarkedDate'
@@ -13,44 +13,24 @@ import { DayPlanSheet } from '../components'
 import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
 import { calendarWeeklyDataAtom } from '@Evolui/store/weeklyplan/calendar'
 import { data } from '../../../../../../../api/firestore/plans/data/test-plans.json'
-import { PlanData, Training } from '@Evolui/api/firestore/plans/type'
+import { DayData, PlanData, Training } from '@Evolui/api/firestore/plans/type'
 import { handleGetDayData } from '../libs/handleGetDayData'
+import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 
 export const useWeeklyPlanCalendar = () => {
   const [calendarData, setCalendarData] = useState(data)
-  const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
-  const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
+  /* const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
+  const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true) */
   const [selectedDates, setSelectedDates] = useState<MarkedDates | null>(null)
   const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
   const [trainings, setTrainings] = useState<Training[]>([])
   const previousSelectedDatesRef = useRef<MarkedDates | null>(null)
   const navigation = useNavigation()
   const [currentView, setCurrentView] = useState<CurrenViewType>('training-selection')
-  const [selectedDayData, setSelectedDayData] = useState<PlanData | undefined>();
+  const [selectedDayData, setSelectedDayData] = useState<DayData | undefined>()
 
-  const dateDataMap = useMemo(() => {
-    const map: { [key: string]: any } = {};
-    for (const item of calendarData) {
-      // Ensure item.date matches day.dateString format ('YYYY-MM-DD')
-      map[item.date] = item;
-    }
-    return map;
-  }, [calendarData])
-  
   const areDatesEqual = (dates1: MarkedDates | null, dates2: MarkedDates | null) =>
     checkDates({ dates1, dates2 })
-
-  const checkScheduleButtonStatus = (markedDates?: MarkedDates) =>
-    handleScheduleButton({
-      calendarData: calendarData,
-      markedDates: markedDates,
-      notificationAlert: notificationAlert,
-    })
-
-  const checkAlertButtonStatus = (previousSelectedDatesRef: MutableRefObject<MarkedDates | null>) =>
-    handleAlertButton({
-      previousSelectedDatesRef: previousSelectedDatesRef,
-    })
 
   /* const handleSaveAction = () => {
     handleSave({
@@ -63,38 +43,60 @@ export const useWeeklyPlanCalendar = () => {
     })
     navigation.goBack()
   } */
-  const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } = useBottomSheet(
-    {
-      titleNode:
-        currentView === 'notification-scheduling' ? (
-          <>
-            <Text>Notificação de treino</Text>
-          </>
-        ) : (
-          <Text></Text>
-        ),
-      openOnInit: false,
-    }
+
+  const handleChangeView = useCallback(
+    (type: CurrenViewType) => {
+      setCurrentView(type)
+    },
+    [setCurrentView]
   )
 
-  /* const handleCallBack = useCallback(
-    (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => {},
-    [selectedDates, presentBottomSheet]
+  const titleOptions = useMemo(
+    () => ({
+      ...(currentView === 'notification-scheduling'
+        ? { titleNode:<Text.H4Bold style={{textAlign: 'center', paddingVertical: 8}}>Notificação de treino</Text.H4Bold>  }
+        : {
+            titleNode: (
+              <Row
+                alignItems="center"
+                justifyContent="space-between"
+                pt={12}
+                style={{ alignSelf: 'stretch', paddingVertical: 4, paddingHorizontal: 16 }}
+              >
+                <Box>
+                  <Text.H4Bold>
+                    {selectedDayData?.weekDay}, {selectedDayData?.dateInfo.day}/
+                    {selectedDayData?.dateInfo.month}{' '}
+                  </Text.H4Bold>
+                </Box>
+                <Box>
+                  <ButtonAtom
+                    variant="icon"
+                    onPress={() => handleChangeView('notification-scheduling')}
+                  >
+                    <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
+                  </ButtonAtom>
+                </Box>
+              </Row>
+            ),
+          }),
+      openOnInit: false,
+    }),
+    [currentView, selectedDayData]
   )
- */
+
+  const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } =
+    useBottomSheet(titleOptions)
+
   const handleDayPress = (day: DateObject) => {
-    
-    const isAlreadySelected = selectedDates && selectedDates[day.dateString];
+    const isAlreadySelected = selectedDates && selectedDates[day.dateString]
 
     if (isAlreadySelected) {
-      console.log(`${day.dateString} was already selected.`)
       const dayData = handleGetDayData(calendarData, day)
-      setSelectedDayData(dayData);
+      setSelectedDayData(dayData)
+      setCurrentView('training-selection')
       presentBottomSheet()
-    } else {
-      console.log(`${day.dateString} is was not selected.`)
     }
-    
   }
 
   useEffect(() => {
@@ -122,19 +124,9 @@ export const useWeeklyPlanCalendar = () => {
     />
   )
 
-  /* const handlePress = () => {
-    presentBottomSheet()
-  } */
-
   return {
-    // handleSaveAction,
-    // handleCallBack,
     handleDayPress,
     bottomSheet,
-    alertButtonDisabled,
-    scheduleButtonDisabled,
     selectedDates,
-    calendarData,
-    previousSelectedDatesRef,
   }
 }

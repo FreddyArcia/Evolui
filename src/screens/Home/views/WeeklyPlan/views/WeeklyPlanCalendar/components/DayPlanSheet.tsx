@@ -1,4 +1,4 @@
-import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
+import { ButtonAtom } from '@Evolui/components/atoms'
 import {
   Absolute,
   addAlphaToColor,
@@ -6,6 +6,7 @@ import {
   Center,
   Column,
   Icon,
+  Pressable,
   Row,
   switchColor,
 } from '@Evolui/design-system'
@@ -15,11 +16,10 @@ import { SafeAreaView, Image } from 'react-native'
 import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/types'
 import { Text } from '@Evolui/design-system'
 import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
-import testData from '@Evolui/api/training/test/dataV3-barbara-treino-3.json'
-import { ItemList } from '@Evolui/components/atoms/ItemList'
-import { PlanData, Training } from '@Evolui/api/firestore/plans/type'
+import { DayData, Training } from '@Evolui/api/firestore/plans/type'
 import { internalStyles } from '../../../components/CalendarItemList/styles'
 import { useColorScheme } from '@Evolui/contexts'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 interface DayPlanSheetProps {
   onSave: (selectedTime: string) => void
@@ -28,7 +28,7 @@ interface DayPlanSheetProps {
   trainings: Training[]
   currentView: CurrenViewType
   setCurrentView: Dispatch<SetStateAction<CurrenViewType>>
-  dayData: PlanData | undefined
+  dayData: DayData | undefined
 }
 
 export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
@@ -38,8 +38,10 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
   trainings,
   setCurrentView,
   dayData,
+  currentView,
 }) => {
   const { colorScheme } = useColorScheme()
+  const { goToTrainingViews } = useNavigateTo()
 
   const parseTime = (time: string | null) => {
     if (!time) {
@@ -56,7 +58,6 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
 
   const [date, setDate] = useState<Date>(parseTime(notificationAlert))
   const [selectedTime, setSelectedTime] = useState(notificationAlert || '')
-  const [view, setView] = useState<CurrenViewType>('training-selection')
 
   useEffect(() => {
     if (notificationAlert) {
@@ -78,7 +79,7 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
     }
   }
 
-  function handleSave(): void {
+  const handleSave = (): void => {
     if (selectedTime) {
       onSave(selectedTime)
     }
@@ -88,133 +89,181 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
     }
   }
 
-  function handleSaveNotification(): void {
+  const handleSaveNotification = (): void => {
     if (selectedTime) {
       onSave(selectedTime)
     }
-    setView('training-selection')
     setCurrentView('training-selection')
   }
 
-  const handleChangeView = (type: CurrenViewType) => {
-    setView(type === 'training-selection' ? 'training-selection' : 'notification-scheduling')
-    setCurrentView(type)
+  const handleNavigation = (uuid: string): void => {
+    if (bottomRef.current) {
+      bottomRef.current.snapToPosition(-1)
+    }
+    goToTrainingViews({ subView: 'training', params: { uuid: uuid } })
   }
 
-  if (view === 'training-selection') {
+  if (currentView === 'training-selection') {
     return (
-      <Box>
-        <Row alignItems="center" justifyContent="space-between" px={8} py={8} pt={12}>
-          <Box>
-            <Text.Body>Dia da semana</Text.Body>
-          </Box>
-          <Box>
-            <ButtonAtom variant="icon" onPress={() => handleChangeView('notification-scheduling')}>
-              <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
-            </ButtonAtom>
-          </Box>
-        </Row>
-        <Box flex={1} style={{ gap: 20 }}>
-          {dayData &&
-            dayData.trainings?.map((training, index) => (
-              <Box key={index + 1} /* style={{ width: baseSize }} */>
-                <Row
-                  style={[
-                    internalStyles(colorScheme).card,
-                    { minWidth: '100%', maxWidth: '100%', width: '100%' },
-                  ]}
-                >
-                  <Column
-                    style={{
-                      display: 'flex',
-                      height: '100%',
-                      minWidth: 44,
-                      maxWidth: 44,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 8,
-                      flex: 1,
-                      position: 'relative',
-                      borderTopLeftRadius: 4,
-                      borderBottomLeftRadius: 4,
-                      overflow: 'hidden',
-                    }}
+      <SafeAreaView>
+        <Box style={{ gap: 24, paddingBottom: 48, paddingHorizontal: 16 }}>
+          <Box
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              paddingVertical: 12,
+              alignItems: 'flex-start',
+              alignSelf: 'stretch',
+              gap: 20,
+            }}
+          >
+            <Box style={{ gap: 20 }}>
+              {dayData &&
+                dayData.filteredData &&
+                dayData.filteredData.trainings?.map((training, index) => (
+                  <Box
+                    key={index + 1}
+                    style={{ display: 'flex', paddingRight: 4, alignItems: 'center', gap: 8 }}
                   >
-                    <Image
-                      resizeMethod="resize"
-                      resizeMode="cover"
-                      source={{ uri: training.image }}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                    {training.is_done && (
-                      <Absolute zIndex={2} width={'100%'} height={'100%'}>
-                        <Center
-                          h={'100%'}
+                    <Pressable
+                      onPress={
+                        !training.is_done ? () => handleNavigation(training.uuid) : undefined
+                      }
+                    >
+                      <Row
+                        style={[
+                          internalStyles(colorScheme).cardMedium,
+                          { minWidth: '100%', maxWidth: '100%', width: '100%' },
+                        ]}
+                      >
+                        <Column
                           style={{
-                            backgroundColor: addAlphaToColor(
-                              switchColor(colorScheme, 'body_contrast_bg'),
-                              30
-                            ),
-                            borderBottomLeftRadius: 4,
+                            display: 'flex',
+                            height: '100%',
+                            minWidth: 60,
+                            maxWidth: 60,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: 8,
+                            flex: 1,
+                            position: 'relative',
                             borderTopLeftRadius: 4,
+                            borderBottomLeftRadius: 4,
+                            overflow: 'hidden',
                           }}
                         >
-                          <Icon
-                            size={20}
-                            name="check-fill"
-                            color={switchColor(colorScheme, 'body_primary_bg')}
+                          <Image
+                            resizeMethod="resize"
+                            resizeMode="cover"
+                            source={{ uri: training.image }}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                           />
-                        </Center>
-                      </Absolute>
-                    )}
-                  </Column>
-                  <Column
-                    style={{
-                      display: 'flex',
-                      height: '100%',
-                      paddingHorizontal: 4,
-                      justifyContent: 'center',
-                      gap: 8,
-                      flex: 3,
-                      borderRadius: 4,
-                    }}
-                  >
-                    <Text
-                      numberOfLines={1}
-                      style={{
-                        overflow: 'hidden',
-                        fontSize: 11,
-                      }}
-                    >
-                      {training.title}
-                    </Text>
-                  </Column>
-                </Row>
-              </Box>
-            ))}
+                          {training.is_done && (
+                            <Absolute zIndex={2} width={'100%'} height={'100%'}>
+                              <Center
+                                h={'100%'}
+                                style={{
+                                  backgroundColor: addAlphaToColor(
+                                    switchColor(colorScheme, 'body_contrast_bg'),
+                                    30
+                                  ),
+                                  borderBottomLeftRadius: 4,
+                                  borderTopLeftRadius: 4,
+                                }}
+                              >
+                                <Icon
+                                  size={20}
+                                  name="check-fill"
+                                  color={switchColor(colorScheme, 'body_primary_bg')}
+                                />
+                              </Center>
+                            </Absolute>
+                          )}
+                        </Column>
+                        <Column
+                          style={{
+                            display: 'flex',
+                            height: '100%',
+                            paddingHorizontal: 4,
+                            justifyContent: 'center',
+                            gap: 8,
+                            flex: 3,
+                            borderRadius: 4,
+                          }}
+                        >
+                          <Text
+                            numberOfLines={1}
+                            style={{
+                              overflow: 'hidden',
+                              fontSize: 11,
+                            }}
+                          >
+                            {training.title}
+                          </Text>
+                        </Column>
+                      </Row>
+                    </Pressable>
+                  </Box>
+                ))}
+            </Box>
+          </Box>
+          <ButtonAtom
+            onPress={handleSave}
+            style={{
+              display: 'flex',
+              alignSelf: 'stretch',
+              paddingVertical: 8,
+              paddingHorizontal: 32,
+              gap: 32,
+            }}
+            styleText={{ fontSize: 18 }}
+          >
+            Guardar
+          </ButtonAtom>
         </Box>
-        <ButtonAtom onPress={handleSave}>Guardar</ButtonAtom>
-      </Box>
+      </SafeAreaView>
     )
   }
 
-  if (view === 'notification-scheduling') {
+  if (currentView === 'notification-scheduling') {
     return (
-      <Box>
-        <Text textAlign="center">data</Text>
-        <SafeAreaView>
-          <DateTimePicker
-            testID="dateTimePicker"
-            value={date}
-            mode="time"
-            is24Hour={true}
-            onChange={onChange}
-            display="spinner"
-            textColor="#3C3C4399"
-          />
-        </SafeAreaView>
-        <ButtonAtom onPress={handleSaveNotification}>Guardar</ButtonAtom>
-      </Box>
+      <SafeAreaView>
+        <Box style={{ gap: 24, paddingBottom: 48, paddingHorizontal: 16 }}>
+          <Box
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignSelf: 'stretch',
+            }}
+          >
+            <Text textAlign="center">
+              {dayData?.dateInfo.day}/{dayData?.dateInfo.month}/{dayData?.dateInfo.year}
+            </Text>
+            <DateTimePicker
+              testID="dateTimePicker"
+              value={date}
+              mode="time"
+              is24Hour={true}
+              onChange={onChange}
+              display="spinner"
+              textColor="#3C3C4399"
+            />
+          </Box>
+          <ButtonAtom
+            onPress={handleSaveNotification}
+            style={{
+              display: 'flex',
+              alignSelf: 'stretch',
+              paddingVertical: 8,
+              paddingHorizontal: 32,
+              gap: 32,
+            }}
+            styleText={{ fontSize: 18 }}
+          >
+            Guardar
+          </ButtonAtom>
+        </Box>
+      </SafeAreaView>
     )
   }
 }
