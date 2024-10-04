@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TabBarItemWrapper } from './TabBarItemWrapper'
 import { bottomTabs, TabColorsStrings } from '../navigation-config'
 import { cns } from '../utils'
+import { IconAtom } from '@Evolui/components/atoms'
 
 export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
   const { colorScheme } = useColorScheme()
@@ -20,9 +21,9 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
       height: 50,
       justifyContent: 'space-around',
       paddingHorizontal: 16,
-      elevation: TabColorsStrings.elevation
+      elevation: TabColorsStrings.elevation,
     },
-  
+
     tabIcon: {
       paddingHorizontal: 8,
     },
@@ -31,12 +32,13 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
       transform: [{ scale: 0.9 }],
     },
   })
+  
   return (
     <View
       style={[
         {
           paddingBottom: useSafeAreaInsets().bottom,
-          width: '100%'
+          width: '100%',
         },
         Platform.select({
           default: {
@@ -51,7 +53,16 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
           <TabBarItemWrapper key={i + 1} name={tab.name} id={tab.id} params={tab.params}>
             {({ focused, pressed, hovered }) => (
               <>
-              <Icon
+                {/* <IconAtom
+                  name={focused ? tab.iconFocused : tab.icon}
+                  size={24}
+                  color={
+                    focused
+                      ? switchColor(colorScheme, 'body_primary_icon')
+                      : switchColor(colorScheme, 'body_secondary_icon')
+                  }
+                /> */}
+                <Icon
                 name={focused ? tab.iconFocused : tab.icon}
                 size={24}
                 color={focused ? switchColor(colorScheme, 'body_primary_icon') : switchColor(colorScheme, 'body_secondary_icon')}
@@ -66,8 +77,8 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
                   }),
                 ]}
               />
-              {/* {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>} */}
-            </>
+                {/* {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>} */}
+              </>
             )}
           </TabBarItemWrapper>
         ))}
@@ -75,4 +86,3 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
     </View>
   )
 }
-
