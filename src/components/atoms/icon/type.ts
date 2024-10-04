@@ -5,3 +5,7 @@ type IconAtomName =
   | 'medal-evolui'
   | 'magnifying-glass-evolui'
   | 'filter-evolui'
+  | 'calendar-evolui' 
+  | 'calendar-week-evolui' 
+  | 'stopwatch-evolui' 
+  | 'dumbbells-evolui' 

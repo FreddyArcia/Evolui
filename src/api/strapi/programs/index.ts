@@ -1,4 +1,4 @@
-import { Program, ProgramPopulate } from './type'
+import { Program, ProgramPopulate, getProgramsResponse } from './type'
 
 const API_URL = 'https://evolui.raceland-sa.com/api/programs'
 const populateVar = '?populate=deep,10'
@@ -37,26 +37,59 @@ export const getProgramById = async ({
   id,
   populate,
 }: {
-  id: number
+  id: string
   populate?: boolean
-}): Promise<any> => {
+}): Promise<ProgramPopulate | Program> => {
   const fullUrl = `${API_URL}/${id}${populate ? populateVar : ''}`
 
   try {
-    const response = await fetch(fullUrl)
+    console.log('[PREV] [getProgramById]', { id: id, populate: populate })
+    const response = await fetch(fullUrl, {
+      headers: {
+        Authorization: `Bearer ${YOUR_TOKEN}`,
+      },
+    })
     if (!response.ok) {
       throw new Error('Error fetching program by ID')
     }
 
     const data = await response.json()
-
+    console.log('[RESPONSE] [getProgramById]', data)
     return data
   } catch (error: any) {
     console.error(error)
     throw new Error(`Error fetching program by ID: ${error.message}`)
   }
 }
+// Function to obtain a program by its UUID
+export const getProgramByUuid = async ({
+  uuid,
+  populate,
+}: {
+  uuid: string
+  populate?: boolean
+}): Promise<ProgramPopulate | Program> => {
+  const fullUrl = `${API_URL}${populate ? populateVar : '?'}&filters[uuid][$eq]=${uuid}`
 
+  try {
+    console.log('[PREV] [getProgramByUuid]', { uuid: uuid, populate: populate })
+    const response = await fetch(fullUrl, {
+      headers: {
+        Authorization: `Bearer ${YOUR_TOKEN}`,
+      },
+    })
+    if (!response.ok) {
+      throw new Error('Error fetching program by UUID')
+    }
+
+    const data = await response.json()as getProgramsResponse
+    console.log('[RESPONSE] [getProgramByUuid]', data)
+    return data.data[0]
+  } catch (error: any) {
+    console.error(error)
+    throw new Error(`Error fetching program by UUID: ${error.message}`)
+  }
+}
 // Function to update a program
 export const updateProgram = async (id: number, data: any): Promise<any> => {
   try {

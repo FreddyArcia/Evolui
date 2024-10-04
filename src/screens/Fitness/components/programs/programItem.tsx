@@ -14,16 +14,24 @@ import { Image } from 'react-native'
 import { imgPrograms } from '@Evolui/constants'
 import { Pressable } from '@bacons/react-views'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
-export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFavorite?: boolean }) => {
+export const ProgramItem = ({
+  data,
+  isFavorite,
+}: {
+  data?: ProgramPopulate
+  isFavorite?: boolean
+}) => {
   const { colorScheme } = useColorScheme()
+  const { goToFitnessViews } = useNavigateTo()
 
   if (!data) {
     return
   }
 
   const { attributes } = data
-  const { beginner_level, middle_level, advanced_level, Picture } = attributes
+  const { beginner_level, middle_level, advanced_level, Picture, uuid } = attributes
 
   const weeks = beginner_level?.length + middle_level.length + advanced_level.length ?? 0
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
@@ -71,40 +79,47 @@ export const ProgramItem = ({ data, isFavorite }: { data?: ProgramPopulate, isFa
                 }}
               >
                 <Icon
-                  name={isFavorite ? "heart-fill" : 'heart-line'}
+                  name={isFavorite ? 'heart-fill' : 'heart-line'}
                   size={20}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
               </Box>
             </Pressable>
           </Box>
-          <Box
-            flex={1}
-            alignItems="flex-start"
-            justifyContent="flex-end"
-            style={{
-              gap: 4,
-              paddingVertical: 12,
-              paddingHorizontal: 16,
+          <Pressable
+            style={{ flex: 1 }}
+            onPress={() => {
+              goToFitnessViews({ subView: 'programs', params: { program_uuid: uuid } })
             }}
           >
-            <Text.BodyBold color={switchColor(colorScheme, 'body_contrast_text')}>
-              {attributes.Name}
-            </Text.BodyBold>
             <Box
+              flex={1}
+              alignItems="flex-start"
+              justifyContent="flex-end"
               style={{
-                width: 'auto',
-                borderRadius: 16,
-                paddingVertical: 4,
-                paddingHorizontal: 10,
-                backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+                gap: 4,
+                paddingVertical: 12,
+                paddingHorizontal: 16,
               }}
             >
-              <Text.Small color={switchColor(colorScheme, 'body_secondary_text')}>
-                {weeks} semanas
-              </Text.Small>
+              <Text.BodyBold color={switchColor(colorScheme, 'body_contrast_text')}>
+                {attributes.Name}
+              </Text.BodyBold>
+              <Box
+                style={{
+                  width: 'auto',
+                  borderRadius: 16,
+                  paddingVertical: 4,
+                  paddingHorizontal: 10,
+                  backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+                }}
+              >
+                <Text.Small color={switchColor(colorScheme, 'body_secondary_text')}>
+                  {weeks} semanas
+                </Text.Small>
+              </Box>
             </Box>
-          </Box>
+          </Pressable>
         </Absolute>
       </Box>
     </Box>

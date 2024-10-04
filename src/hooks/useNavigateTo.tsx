@@ -30,6 +30,9 @@ type FitnessParams = {
   style: string
   opjetive: string
   trainer: string
+  program_uuid: string
+  trainer_uuid: string
+  training_uuid: string
 }
 
 type GoToFitnessViewsProps = {
