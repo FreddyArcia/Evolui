@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
 import moment from 'moment'
 import 'moment/locale/pt'
 import { ButtonAtom } from '@Evolui/components/atoms'
-import CalendarStrip from '@Evolui/components/atoms/calendarWeek/src/CalendarStrip'
+import CalendarStrip from '@Evolui/components/atoms/calendarWeek/test/CalendarStrip'
 
 export const WeeklyPlan = () => {
   const { colorScheme } = useColorScheme()
@@ -79,13 +79,14 @@ export const WeeklyPlan = () => {
           scrollerPaging={true}
           startingDate={getStartingMonday(moment())}
           selectedDate={selectedDate}
-          style={{ width: '100%' }}
+          style={{  }}
           showMonth={false}
           onWeekChanged={handleWeekChanged}
           onDateSelected={handleDateSelected}
           scrollToOnSetSelectedDate={false}
           iconLeft={null}
           iconRight={null}
+          upperCaseDays={false}
         />
       </Box>
     </Box>

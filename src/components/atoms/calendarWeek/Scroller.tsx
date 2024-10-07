@@ -1,18 +1,56 @@
-import React, { useState, useEffect, useRef } from "react";
-import { View } from "react-native";
-import PropTypes from "prop-types";
-import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
-import moment from "moment";
+import React, { useState, useEffect, useRef, useCallback, forwardRef, useImperativeHandle } from 'react'
+import { LayoutChangeEvent, View } from 'react-native'
+import { RecyclerListView, DataProvider, LayoutProvider } from 'recyclerlistview'
+import moment, { Moment } from 'moment'
 
-interface CalendarScollerProps {
-
+interface CalendarScrollerProps {
+  data: any //PropTypes.array.isRequired,
+  initialRenderIndex?: number //PropTypes.number,
+  renderDay?: any //PropTypes.func,
+  renderDayParams: any //PropTypes.object.isRequired,
+  minDate?: any //PropTypes.any,
+  maxDate?: any //PropTypes.any,
+  maxSimultaneousDays?: number | undefined //PropTypes.number,
+  updateMonthYear?: any //PropTypes.func,
+  onWeekChanged?: any //PropTypes.func,
+  onWeekScrollStart?: any //PropTypes.func,
+  onWeekScrollEnd?: any //PropTypes.func,
+  externalScrollView?: any //PropTypes.func,
+  pagingEnabled?: boolean //PropTypes.bool,
 }
 
-const CalendarScroller = ({
-  data,
+interface VisibleDates {
+  visibleStartDate: Moment | null
+  visibleEndDate: Moment | null
+  visibleStartIndex: number
+}
+
+interface PrevDates {
+  prevStartDate: Moment | null
+  prevEndDate: Moment | null
+}
+
+interface DaysData {
+  data: DayItem[]
+  numDays: number
+  dataProvider: DataProvider
+}
+
+interface DayItem {
+  date: Moment
+}
+
+export interface CalendarScrollerHandle {
+  scrollToDate: (date: Moment | string | number) => void;
+  scrollLeft: () => void;
+  scrollRight: () => void;
+}
+
+const CalendarScroller = forwardRef<CalendarScrollerHandle, CalendarScrollerProps>(({
+  data = [],
   initialRenderIndex,
   renderDay,
-  renderDayParams,
+  renderDayParams = {},
   minDate,
   maxDate,
   maxSimultaneousDays,
@@ -22,258 +60,379 @@ const CalendarScroller = ({
   onWeekScrollEnd,
   externalScrollView,
   pagingEnabled,
-}: Ca) => {
-  const [state, setState] = useState({
-    layoutProvider: null,
-    itemHeight: null,
-    itemWidth: null,
-    dataProvider: new DataProvider((r1, r2) => r1 !== r2).cloneWithRows(data),
-    data: data,
-    numDays: data.length,
-    numVisibleItems: 1,
-    visibleStartIndex: 0,
-    visibleStartDate: moment(),
-    visibleEndDate: moment(),
-    prevStartDate: null,
-    prevEndDate: null,
-  });
-
-  const rlvRef = useRef(null);
-  const timeoutResetPositionId = useRef(null);
-  const shifting = useRef(false);
-
-  const updateLayout = (renderDayParams) => {
-    const itemHeight = renderDayParams.height;
-    const itemWidth = renderDayParams.width + renderDayParams.marginHorizontal * 2;
+}, ref) => {
+  const [layout, setLayout] = useState(() => {
+    const itemHeight = renderDayParams.height
+    const itemWidth = renderDayParams.width + (renderDayParams.marginHorizontal || 0) * 2
 
     const layoutProvider = new LayoutProvider(
       () => 0, // only 1 view type
       (type, dim) => {
-        dim.width = itemWidth;
-        dim.height = itemHeight;
+        dim.width = itemWidth
+        dim.height = itemHeight
       }
-    );
+    )
 
-    return { layoutProvider, itemHeight, itemWidth };
-  };
+    return { layoutProvider, itemHeight, itemWidth }
+  })
 
-  const updateDaysData = (data) => ({
-    data,
-    numDays: data.length,
-    dataProvider: state.dataProvider.cloneWithRows(data),
-  });
-
-  const scrollLeft = () => {
-    if (state.visibleStartIndex === 0) {
-      return;
-    }
-    const newIndex = Math.max(state.visibleStartIndex - state.numVisibleItems, 0);
-    rlvRef.current.scrollToIndex(newIndex, true);
-  };
-
-  const scrollRight = () => {
-    const newIndex = state.visibleStartIndex + state.numVisibleItems;
-    if (newIndex >= state.numDays - 1) {
-      rlvRef.current.scrollToEnd(true); // scroll to the very end, including padding
-      return;
-    }
-    rlvRef.current.scrollToIndex(newIndex, true);
-  };
-
-  const scrollToDate = (date) => {
-    let targetDate = moment(date).subtract(Math.round(state.numVisibleItems / 2) - 1, "days");
-
-    // Falls back to min or max date when the given date exceeds the available dates
-    if (minDate && targetDate.isBefore(minDate, "day")) {
-      targetDate = minDate;
-    } else if (maxDate && targetDate.isAfter(maxDate, "day")) {
-      targetDate = maxDate;
-    }
-
-    for (let i = 0; i < state.data.length; i++) {
-      if (state.data[i].date.isSame(targetDate, "day")) {
-        rlvRef.current?.scrollToIndex(i, true);
-        break;
-      }
-    }
-  };
-
-  const shiftDaysForward = (visibleStartDate) => {
-    const prevVisStart = visibleStartDate.clone();
-    const newStartDate = prevVisStart.clone().subtract(Math.floor(state.numDays / 3), "days");
-    updateDays(prevVisStart, newStartDate);
-  };
-
-  const shiftDaysBackward = (visibleStartDate) => {
-    const prevVisStart = visibleStartDate.clone();
-    const newStartDate = prevVisStart.clone().subtract(Math.floor(state.numDays * 2 / 3), "days");
-    updateDays(prevVisStart, newStartDate);
-  };
-
-  const updateDays = (prevVisStart, newStartDate) => {
-    if (shifting.current) {
-      return;
-    }
-    const data = [];
-    let _newStartDate = newStartDate;
-    if (minDate && newStartDate.isBefore(minDate, "day")) {
-      _newStartDate = moment(minDate);
-    }
-    for (let i = 0; i < state.numDays; i++) {
-      let date = _newStartDate.clone().add(i, "days");
-      if (maxDate && date.isAfter(maxDate, "day")) {
-        break;
-      }
-      data.push({ date });
-    }
-    // Prevent reducing range when the minDate - maxDate range is small.
-    if (data.length < maxSimultaneousDays) {
-      return;
-    }
-
-    for (let i = 0; i < data.length; i++) {
-      if (data[i].date.isSame(prevVisStart, "day")) {
-        shifting.current = true;
-        rlvRef.current.scrollToIndex(i, false);
-        timeoutResetPositionId.current = setTimeout(() => {
-          timeoutResetPositionId.current = null;
-          rlvRef.current.scrollToIndex(i, false);
-          shifting.current = false; // debounce
-        }, 800);
-        break;
-      }
-    }
-    setState((prev) => ({
-      ...prev,
+  // daysData state remains the same
+  const [daysData, setDaysData] = useState<DaysData>(() => {
+    const dataProvider = new DataProvider(
+      (r1: DayItem, r2: DayItem) => !r1.date.isSame(r2.date, 'day')
+    ).cloneWithRows(data)
+    return {
       data,
-      dataProvider: prev.dataProvider.cloneWithRows(data),
-    }));
-  };
-
-  const onVisibleIndicesChanged = (all) => {
-    const { data, numDays, numVisibleItems } = state;
-    const visibleStartIndex = all[0];
-    const visibleStartDate = data[visibleStartIndex] ? data[visibleStartIndex].date : moment();
-    const visibleEndIndex = Math.min(visibleStartIndex + numVisibleItems - 1, data.length - 1);
-    const visibleEndDate = data[visibleEndIndex] ? data[visibleEndIndex].date : moment();
-
-    // Fire month/year update on both week and month changes.
-    if (!state.visibleStartDate || !state.visibleEndDate ||
-      !visibleStartDate.isSame(state.visibleStartDate, "week") ||
-      !visibleEndDate.isSame(state.visibleEndDate, "week") ||
-      !visibleStartDate.isSame(state.visibleStartDate, "month") ||
-      !visibleEndDate.isSame(state.visibleEndDate, "month")) {
-      const visStart = visibleStartDate && visibleStartDate.clone();
-      const visEnd = visibleEndDate && visibleEndDate.clone();
-      onWeekChanged && onWeekChanged(visStart, visEnd);
+      numDays: data.length,
+      dataProvider,
     }
+  })
 
-    updateMonthYear && updateMonthYear(visibleStartDate, visibleEndDate);
+  const [numVisibleItems, setNumVisibleItems] = useState<number>(1)
 
-    if (visibleStartIndex === 0) {
-      shiftDaysBackward(visibleStartDate);
-    } else {
-      const minEndOffset = numDays - numVisibleItems;
-      if (minEndOffset > numVisibleItems) {
-        for (let a of all) {
-          if (a > minEndOffset) {
-            shiftDaysForward(visibleStartDate);
-            break;
+  // Initialize visibleDates with the VisibleDates interface
+  const [visibleDates, setVisibleDates] = useState<VisibleDates>({
+    visibleStartDate: null,
+    visibleEndDate: null,
+    visibleStartIndex: 0,
+  })
+
+  // Initialize prevDates with the PrevDates interface
+  const [prevDates, setPrevDates] = useState<PrevDates>({
+    prevStartDate: null,
+    prevEndDate: null,
+  })
+
+  // Refs with correct typing
+  const rlvRef = useRef<RecyclerListView<any, any> | null>(null)
+  const timeoutResetPositionId = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const shiftingRef = useRef<boolean>(false)
+
+  // Update layout when renderDayParams change
+  useEffect(() => {
+    const { width, height, marginHorizontal = 0 } = renderDayParams
+    if (width && height) {
+      const itemHeight = height
+      const itemWidth = width + marginHorizontal * 2
+
+      const layoutProvider = new LayoutProvider(
+        () => 0,
+        (type, dim) => {
+          dim.width = itemWidth
+          dim.height = itemHeight
+        }
+      )
+
+      setLayout({ layoutProvider, itemHeight, itemWidth })
+    }
+  }, [renderDayParams])
+
+  // Update data when props.data change
+  useEffect(() => {
+    const dataProvider = new DataProvider(
+      (r1: DayItem, r2: DayItem) => !r1.date.isSame(r2.date, 'day')
+    ).cloneWithRows(data)
+    setDaysData({
+      data,
+      numDays: data.length,
+      dataProvider,
+    })
+  }, [data])
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutResetPositionId.current !== null) {
+        clearTimeout(timeoutResetPositionId.current)
+      }
+    }
+  }, [])
+
+  const updateDays = useCallback(
+    (prevVisStart: Moment, newStartDate: Moment) => {
+      if (shiftingRef.current) {
+        return
+      }
+
+      let _newStartDate = moment(newStartDate)
+      if (minDate && _newStartDate.isBefore(minDate, 'day')) {
+        _newStartDate = moment(minDate)
+      }
+
+      const newData: DayItem[] = []
+      for (let i = 0; i < daysData.numDays; i++) {
+        const date = _newStartDate.clone().add(i, 'days')
+        if (maxDate && date.isAfter(maxDate, 'day')) {
+          break
+        }
+        newData.push({ date })
+      }
+
+      // Prevent reducing range when the minDate - maxDate range is small.
+      if (newData.length < (maxSimultaneousDays || 0)) {
+        return
+      }
+
+      // Find the index to scroll to
+      const scrollToIndex = newData.findIndex((item) => item.date.isSame(prevVisStart, 'day'))
+
+      if (scrollToIndex !== -1 && rlvRef.current) {
+        shiftingRef.current = true
+        rlvRef.current.scrollToIndex(scrollToIndex, false)
+
+        // Handle RecyclerListView's position reset
+        timeoutResetPositionId.current = setTimeout(() => {
+          if (rlvRef.current) {
+            rlvRef.current.scrollToIndex(scrollToIndex, false)
+          }
+          shiftingRef.current = false
+          timeoutResetPositionId.current = null
+        }, 800)
+      }
+
+      setDaysData((prevDaysData) => ({
+        ...prevDaysData,
+        data: newData,
+        numDays: newData.length,
+        dataProvider: prevDaysData.dataProvider.cloneWithRows(newData),
+      }))
+    },
+    [daysData.numDays, maxDate, maxSimultaneousDays, minDate]
+  )
+
+  const shiftDaysForward = useCallback(
+    (visibleStartDate: Moment | null = visibleDates.visibleStartDate) => {
+      if (!visibleStartDate) {
+        console.warn('Cannot shift days forward: visibleStartDate is null.')
+        return
+      }
+
+      const newStartDate = visibleStartDate
+        .clone()
+        .subtract(Math.floor(daysData.numDays / 3), 'days')
+      updateDays(visibleStartDate, newStartDate)
+    },
+    [updateDays, visibleDates.visibleStartDate, daysData.numDays]
+  )
+
+  const shiftDaysBackward = useCallback(
+    (visibleStartDate: Moment | null = visibleDates.visibleStartDate) => {
+      if (!visibleStartDate) {
+        console.warn('Cannot shift days backward: visibleStartDate is null.')
+        return
+      }
+
+      const newStartDate = visibleStartDate
+        .clone()
+        .subtract(Math.floor((daysData.numDays * 2) / 3), 'days')
+      updateDays(visibleStartDate, newStartDate)
+    },
+    [updateDays, visibleDates.visibleStartDate, daysData.numDays]
+  )
+
+  const scrollLeft = useCallback(() => {
+    const { visibleStartIndex } = visibleDates
+    if (visibleStartIndex === 0) return
+
+    const newIndex = Math.max(visibleStartIndex - numVisibleItems, 0)
+    rlvRef.current?.scrollToIndex(newIndex, true)
+  }, [visibleDates.visibleStartIndex, numVisibleItems])
+
+  // Function to scroll right
+  const scrollRight = useCallback(() => {
+    const { visibleStartIndex } = visibleDates
+    const newIndex = visibleStartIndex + numVisibleItems
+    if (newIndex >= daysData.numDays - 1) {
+      rlvRef.current?.scrollToEnd(true)
+      return
+    }
+    rlvRef.current?.scrollToIndex(newIndex, true)
+  }, [visibleDates.visibleStartIndex, numVisibleItems, daysData.numDays])
+
+  const scrollToDate = useCallback(
+    (date: Moment | string | number) => {
+      let targetDate = moment(date).subtract(Math.round(numVisibleItems / 2) - 1, 'days')
+
+      if (minDate && targetDate.isBefore(minDate, 'day')) {
+        targetDate = moment(minDate)
+      } else if (maxDate && targetDate.isAfter(maxDate, 'day')) {
+        targetDate = moment(maxDate)
+      }
+
+      const index = daysData.data.findIndex((item) => item.date.isSame(targetDate, 'day'))
+      if (index !== -1 && rlvRef.current) {
+        rlvRef.current.scrollToIndex(index, true)
+      }
+    },
+    [daysData.data, maxDate, minDate, numVisibleItems]
+  )
+
+  useImperativeHandle(ref, () => ({
+    scrollToDate,
+    scrollLeft,
+    scrollRight,
+  }));
+
+
+  const onVisibleIndicesChanged = useCallback(
+    (all: number[], now: number[], notNow: number[]) => {
+      if (!all.length) return
+
+      const visibleStartIndex = all[0]
+      const visibleStartDate = daysData.data[visibleStartIndex]?.date || moment()
+      const visibleEndIndex = Math.min(
+        visibleStartIndex + numVisibleItems - 1,
+        daysData.numDays - 1
+      )
+      const visibleEndDateComputed = daysData.data[visibleEndIndex]?.date || moment()
+
+      // Check for week or month changes
+      if (
+        !visibleDates.visibleStartDate ||
+        !visibleDates.visibleEndDate ||
+        !visibleStartDate.isSame(visibleDates.visibleStartDate, 'week') ||
+        !visibleEndDateComputed.isSame(visibleDates.visibleEndDate, 'week') ||
+        !visibleStartDate.isSame(visibleDates.visibleStartDate, 'month') ||
+        !visibleEndDateComputed.isSame(visibleDates.visibleEndDate, 'month')
+      ) {
+        const visStart = visibleStartDate.clone()
+        const visEnd = visibleEndDateComputed.clone()
+        if (onWeekChanged) {
+          onWeekChanged(visStart, visEnd)
+        }
+      }
+
+      // Always update month/year for WeekSelectors
+      if (updateMonthYear) {
+        updateMonthYear(visibleStartDate, visibleEndDateComputed)
+      }
+
+      // Handle shifting
+      if (visibleStartIndex === 0) {
+        shiftDaysBackward(visibleStartDate)
+      } else {
+        const minEndOffset = daysData.numDays - numVisibleItems
+        if (minEndOffset > numVisibleItems) {
+          for (let index of all) {
+            if (index > minEndOffset) {
+              shiftDaysForward(visibleStartDate)
+              break
+            }
           }
         }
       }
+
+      setVisibleDates({
+        visibleStartDate,
+        visibleEndDate: visibleEndDateComputed,
+        visibleStartIndex,
+      })
+    },
+    [
+      daysData.data,
+      daysData.numDays,
+      numVisibleItems,
+      onWeekChanged,
+      shiftDaysBackward,
+      shiftDaysForward,
+      updateMonthYear,
+      visibleDates.visibleEndDate,
+      visibleDates.visibleStartDate,
+    ]
+  )
+
+  // Function to handle scroll start
+  const onScrollStartHandler = useCallback(() => {
+    if (onWeekScrollStart && prevDates.prevStartDate && prevDates.prevEndDate) {
+      onWeekScrollStart(prevDates.prevStartDate.clone(), prevDates.prevEndDate.clone())
     }
-    setState((prev) => ({
-      ...prev,
-      visibleStartDate,
-      visibleEndDate,
-      visibleStartIndex,
-    }));
-  };
+  }, [onWeekScrollStart, prevDates])
 
-  const onScrollStart = () => {
-    const { onWeekScrollStart } = props;
-    const { prevStartDate, prevEndDate } = state;
-
-    if (onWeekScrollStart && prevStartDate && prevEndDate) {
-      onWeekScrollStart(prevStartDate.clone(), prevEndDate.clone());
-    }
-  };
-
-  const onScrollEnd = () => {
-    const { onWeekScrollEnd } = props;
-    const { visibleStartDate, visibleEndDate, prevEndDate } = state;
-
-    if (onWeekScrollEnd && visibleStartDate && visibleEndDate) {
-      if (!visibleEndDate.isSame(prevEndDate, "day")) {
-        onWeekScrollEnd(visibleStartDate.clone(), visibleEndDate.clone());
+  // Function to handle scroll end
+  const onScrollEndHandler = useCallback(() => {
+    if (onWeekScrollEnd && visibleDates.visibleStartDate && visibleDates.visibleEndDate) {
+      if (!visibleDates.visibleEndDate.isSame(prevDates.prevEndDate, 'day')) {
+        onWeekScrollEnd(visibleDates.visibleStartDate.clone(), visibleDates.visibleEndDate.clone())
       }
     }
-  };
+  }, [onWeekScrollEnd, visibleDates, prevDates.prevEndDate])
 
-  const onScrollBeginDrag = () => {
-    const { onWeekScrollStart, onWeekScrollEnd } = props;
-    if (!onWeekScrollStart && !onWeekScrollEnd) {
-      return;
-    }
-    const { data, visibleStartDate, visibleEndDate, visibleStartIndex } = state;
-    const prevStartDate = visibleStartDate || (data[visibleStartIndex] ? data[visibleStartIndex].date : moment());
-    const prevEndDate = visibleEndDate || (data[visibleStartIndex + state.numVisibleItems - 1] ? data[visibleStartIndex + state.numVisibleItems - 1].date : moment());
-
-    setState((prev) => ({
-      ...prev,
+  const onScrollBeginDragHandler = useCallback(() => {
+    if (!onWeekScrollStart && !onWeekScrollEnd) return;
+  
+    // Destructure 'data' from 'daysData'
+    const { data } = daysData;
+  
+    // Destructure from 'visibleDates'
+    const { visibleStartDate, visibleEndDate, visibleStartIndex } = visibleDates;
+  
+    // Compute 'visibleEndIndex' based on 'visibleStartIndex' and 'numVisibleItems'
+    const visibleEndIndex = Math.min(
+      visibleStartIndex + numVisibleItems - 1,
+      daysData.numDays - 1
+    );
+  
+    // Get the corresponding end date
+    const visibleEndDateComputed = daysData.data[visibleEndIndex]?.date || moment();
+  
+    // Determine previous start date
+    const prevStartDate = visibleStartDate
+      ? visibleStartDate.clone()
+      : (data[visibleStartIndex]?.date || moment());
+  
+    // Determine previous end date
+    const prevEndDate = visibleEndDate
+      ? visibleEndDate.clone()
+      : (daysData.data[visibleEndIndex]?.date || moment());
+  
+    // Update previous dates state
+    setPrevDates({
       prevStartDate,
       prevEndDate,
-    }));
-  };
+    });
+  }, [
+    daysData,
+    onWeekScrollStart,
+    onWeekScrollEnd,
+    visibleDates.visibleStartDate,
+    visibleDates.visibleEndDate,
+    visibleDates.visibleStartIndex,
+    numVisibleItems,
+  ]);
 
-  const onLayout = (event) => {
-    let width = event.nativeEvent.layout.width;
-    setState((prev) => ({
-      ...prev,
-      numVisibleItems: Math.round(width / prev.itemWidth),
-    }));
-  };
+  // Function to handle layout changes
+  const onLayoutHandler = useCallback(
+    (event: LayoutChangeEvent) => {
+      const width = event.nativeEvent.layout.width
+      setNumVisibleItems(Math.round(width / layout.itemWidth))
+    },
+    [layout.itemWidth]
+  )
 
-  const rowRenderer = (type, data, i) => {
-    return renderDay && renderDay({ ...data, ...state });
-  };
+  const rowRenderer = useCallback(
+    (type: number, dataItem: any, index: number, extendedState: any) => {
+      return renderDay && renderDay({ ...dataItem, ...extendedState })
+    },
+    [renderDay]
+  )
 
-  useEffect(() => {
-    setState((prev) => ({
-      ...prev,
-      ...updateLayout(renderDayParams),
-      ...updateDaysData(data),
-    }));
-  }, [renderDayParams, data]);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutResetPositionId.current) {
-        clearTimeout(timeoutResetPositionId.current);
-        timeoutResetPositionId.current = null;
-      }
-    };
-  }, []);
-
-  if (!state.data || state.numDays === 0 || !state.itemHeight) {
-    return null;
+  if (!daysData.data || daysData.numDays === 0 || !layout.itemHeight) {
+    return null
   }
 
-  const pagingProps = pagingEnabled ? {
-    decelerationRate: 0,
-    snapToInterval: state.itemWidth * state.numVisibleItems,
-  } : {};
+  const pagingPropsEnabled = pagingEnabled
+    ? {
+        decelerationRate: 0,
+        snapToInterval: layout.itemWidth * numVisibleItems,
+      }
+    : {}
 
   return (
-    <View
-      style={{ height: state.itemHeight, flex: 1 }}
-      onLayout={onLayout}
-    >
+    <View style={{ height: layout.itemHeight, flex: 1 }} onLayout={onLayoutHandler}>
       <RecyclerListView
         ref={rlvRef}
-        layoutProvider={state.layoutProvider}
-        dataProvider={state.dataProvider}
+        layoutProvider={layout.layoutProvider}
+        dataProvider={daysData.dataProvider}
         rowRenderer={rowRenderer}
         extendedState={renderDayParams}
         initialRenderIndex={initialRenderIndex}
@@ -282,36 +441,15 @@ const CalendarScroller = ({
         externalScrollView={externalScrollView}
         scrollViewProps={{
           showsHorizontalScrollIndicator: false,
-          contentContainerStyle: { paddingRight: state.itemWidth / 2 },
-          onMomentumScrollBegin: onScrollStart,
-          onMomentumScrollEnd: onScrollEnd,
-          onScrollBeginDrag: onScrollBeginDrag,
-          ...pagingProps,
+          contentContainerStyle: { paddingRight: layout.itemWidth / 2 },
+          onMomentumScrollBegin: onScrollStartHandler,
+          onMomentumScrollEnd: onScrollEndHandler,
+          onScrollBeginDrag: onScrollBeginDragHandler,
+          ...pagingPropsEnabled,
         }}
       />
     </View>
-  );
-};
+  )
+})
 
-CalendarScroller.propTypes = {
-  data: PropTypes.array.isRequired,
-  initialRenderIndex: PropTypes.number,
-  renderDay: PropTypes.func,
-  renderDayParams: PropTypes.object.isRequired,
-  minDate: PropTypes.any,
-  maxDate: PropTypes.any,
-  maxSimultaneousDays: PropTypes.number,
-  updateMonthYear: PropTypes.func,
-  onWeekChanged: PropTypes.func,
-  onWeekScrollStart: PropTypes.func,
-  onWeekScrollEnd: PropTypes.func,
-  externalScrollView: PropTypes.func,
-  pagingEnabled: PropTypes.bool,
-};
-
-CalendarScroller.defaultProps = {
-  data: [],
-  renderDayParams: {},
-};
-
-export default CalendarScroller;
+export default CalendarScroller
