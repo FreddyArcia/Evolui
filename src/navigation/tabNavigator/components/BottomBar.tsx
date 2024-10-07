@@ -32,7 +32,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
       transform: [{ scale: 0.9 }],
     },
   })
-  
+
   return (
     <View
       style={[
@@ -53,7 +53,7 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
           <TabBarItemWrapper key={i + 1} name={tab.name} id={tab.id} params={tab.params}>
             {({ focused, pressed, hovered }) => (
               <>
-                {/* <IconAtom
+                <IconAtom
                   name={focused ? tab.iconFocused : tab.icon}
                   size={24}
                   color={
@@ -61,22 +61,26 @@ export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
                       ? switchColor(colorScheme, 'body_primary_icon')
                       : switchColor(colorScheme, 'body_secondary_icon')
                   }
+                />
+                {/* <Icon
+                  name={focused ? tab.iconFocused : tab.icon}
+                  size={24}
+                  color={
+                    focused
+                      ? switchColor(colorScheme, 'body_primary_icon')
+                      : switchColor(colorScheme, 'body_secondary_icon')
+                  }
+                  style={[
+                    jsStyles.tabIcon,
+                    pressed && jsStyles.tabIconPressed,
+                    Platform.select({
+                      web: {
+                        transitionDuration: '200ms',
+                        transform: hovered ? [{ scale: 1.2 }] : [{ scale: 1 }],
+                      },
+                    }),
+                  ]}
                 /> */}
-                <Icon
-                name={focused ? tab.iconFocused : tab.icon}
-                size={24}
-                color={focused ? switchColor(colorScheme, 'body_primary_icon') : switchColor(colorScheme, 'body_secondary_icon')}
-                style={[
-                  jsStyles.tabIcon,
-                  pressed && jsStyles.tabIconPressed,
-                  Platform.select({
-                    web: {
-                      transitionDuration: '200ms',
-                      transform: hovered ? [{ scale: 1.2 }] : [{ scale: 1 }],
-                    },
-                  }),
-                ]}
-              />
                 {/* {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>} */}
               </>
             )}

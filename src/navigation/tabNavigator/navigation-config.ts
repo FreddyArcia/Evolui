@@ -1,3 +1,4 @@
+import { IconAtomName } from '@Evolui/components/atoms/icon/type'
 import { switchColor, themeColors } from '@Evolui/design-system'
 import { IconNames } from '@Evolui/types/icon'
 import { hex2rgba } from '@Evolui/utils'
@@ -5,8 +6,8 @@ import { hex2rgba } from '@Evolui/utils'
 
 type Tab = {
   displayedName: string
-  icon: IconNames
-  iconFocused: IconNames
+  icon: IconAtomName
+  iconFocused: IconAtomName
   id: string
   name: string
   params?: Record<string, string>
@@ -17,29 +18,29 @@ type Tabs = Tab[]
 export const upperSideTabs: Tabs = [
   {
     displayedName: 'Início',
-    icon: 'home-3-fill',
-    iconFocused: 'home-3-fill',
+    icon: 'home-evolui',
+    iconFocused: 'home-evolui',
     id: 'home',
     name: 'home',
   },
   {
     displayedName: 'Fitness',
-    icon: 'weights-fill',
-    iconFocused: 'weights-fill',
+    icon: 'dumbbells-evolui',
+    iconFocused: 'dumbbells-evolui',
     id: 'fitness',
     name: 'fitness',
   },
   {
     displayedName: 'Nutrition',
-    icon: 'apple-fill',
-    iconFocused: 'apple-fill',
+    icon: 'apple-evolui',
+    iconFocused: 'apple-evolui',
     id: 'nutrition',
     name: 'nutrition',
   },
   {
     displayedName: 'Progress',
-    icon: 'bar-chart-line',
-    iconFocused: 'bar-chart-fill',
+    icon: 'dashboard-evolui',
+    iconFocused: 'dashboard-evolui',
     id: 'progress',
     name: 'progress',
   },

@@ -1,4 +1,4 @@
-type IconAtomName =
+export type IconAtomName =
   | 'home-evolui'
   | 'apple-evolui'
   | 'dashboard-evolui'
@@ -11,3 +11,4 @@ type IconAtomName =
   | 'calendar-week-evolui'
   | 'stopwatch-evolui'
   | 'dumbbells-evolui'
+  | 'logout-box-line'

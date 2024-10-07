@@ -75,7 +75,7 @@ export function SideBar({ visible }: Readonly<{ visible: boolean }>) {
           <View>
             <SideBarTabItem
               icon="logout-box-line"
-              iconFocused="logout-box-fill"
+              iconFocused="logout-box-line"
               name="/sign-in"
               onPress={signOut}
               // eslint-disable-next-line react-native/no-raw-text
