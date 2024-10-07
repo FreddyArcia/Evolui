@@ -15,16 +15,26 @@ import { imgPrograms } from '@Evolui/constants'
 import { Pressable } from '@bacons/react-views'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { useEffect, useState } from 'react'
+import { addWishedProgram, deleteWishedProgram } from '@Evolui/api/firestore/wished'
+import { useAtom } from 'jotai'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 
 export const ProgramItem = ({
   data,
   isFavorite,
+  onCallBack
 }: {
   data?: ProgramPopulate
   isFavorite?: boolean
+  onCallBack: ()=> void
 }) => {
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const [wished, setWished] = useState(isFavorite)
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
+
+  useEffect(() => setWished(isFavorite), [isFavorite])
 
   if (!data) {
     return
@@ -32,13 +42,33 @@ export const ProgramItem = ({
 
   const { attributes } = data
   const { beginner_level, middle_level, advanced_level, Picture, uuid } = attributes
+  const weeks = beginner_level?.length! + middle_level?.length! + advanced_level?.length! ?? 0
 
-  const weeks = beginner_level?.length + middle_level.length + advanced_level.length ?? 0
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
-  // useEffect(() => {
-  //   if (data) console.log('[ProgramItem]', data)
-  // }, [data])
+  const handleWishItem = () => {
+    if (wished) {
+      deleteWishedProgram({
+        program_uuid: uuid || (data as any)?.uuid!,
+        user_uuid: appStore?.user?.user_uuid!,
+      }).then((response) => {
+        if (response) {
+          setWished(false)
+        }
+        onCallBack()
+      })
+    } else {
+      addWishedProgram({
+        program_uuid: uuid || (data as any)?.uuid!,
+        user_uuid: appStore?.user?.user_uuid!,
+      }).then((response) => {
+        if (response) {
+          setWished(true)
+        }
+        onCallBack()
+      })
+    }
+  }
 
   return (
     <Box>
@@ -68,9 +98,10 @@ export const ProgramItem = ({
             style={{
               paddingVertical: 12,
               paddingHorizontal: 16,
+              paddingBottom: 0,
             }}
           >
-            <Pressable onPress={() => {}}>
+            <Pressable onPress={handleWishItem}>
               <Box
                 p={8}
                 borderRadius={60}
@@ -79,7 +110,7 @@ export const ProgramItem = ({
                 }}
               >
                 <Icon
-                  name={isFavorite ? 'heart-fill' : 'heart-line'}
+                  name={wished ? 'heart-fill' : 'heart-line'}
                   size={20}
                   color={switchColor(colorScheme, 'btn_secondary_text')}
                 />
@@ -87,9 +118,13 @@ export const ProgramItem = ({
             </Pressable>
           </Box>
           <Pressable
-            style={{ flex: 1 }}
+            style={{ flex: 3 }}
             onPress={() => {
-              goToFitnessViews({ subView: 'programs', params: { program_uuid: uuid } })
+              console.log('attributes?.uuid:', attributes?.uuid!, (data as any)?.uuid!)
+              goToFitnessViews({
+                subView: 'programs',
+                params: { program_uuid: attributes?.uuid! || (data as any)?.uuid! },
+              })
             }}
           >
             <Box
@@ -103,7 +138,7 @@ export const ProgramItem = ({
               }}
             >
               <Text.BodyBold color={switchColor(colorScheme, 'body_contrast_text')}>
-                {attributes.Name}
+                {attributes?.Name ?? 'Title'}
               </Text.BodyBold>
               <Box
                 style={{

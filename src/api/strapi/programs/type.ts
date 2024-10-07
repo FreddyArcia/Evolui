@@ -33,9 +33,17 @@ interface ProgramAttributes {
   Style: string
   Description: string
   IsPopular: boolean
+  createdBy: CreatedBy
 }
 
-interface ProgramLevel {
+interface CreatedBy {
+  id: number
+  firstname: string
+  lastname: string
+  email: string
+}
+
+export interface ProgramLevel {
   id: number
   training_x_weeks: string
   Week: ProgramLevelWeek[] | []

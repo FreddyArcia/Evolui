@@ -5,8 +5,17 @@ import { useColorScheme } from '@Evolui/contexts'
 import { ProgramItem } from './programItem'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { Dimensions } from 'react-native'
+import { WishedProgramData } from '@Evolui/api/firestore/wished/type'
 
-export const ProgramSlider = ({ data }: { data: Array<ProgramPopulate> }) => {
+export const ProgramSlider = ({
+  data,
+  wishedUuids,
+  onCallBack,
+}: {
+  data: Array<ProgramPopulate>
+  wishedUuids: Array<WishedProgramData>
+  onCallBack: () => void
+}) => {
   const { colorScheme } = useColorScheme()
   const { width } = Dimensions.get('window')
   const baseSize = width - 48
@@ -15,6 +24,10 @@ export const ProgramSlider = ({ data }: { data: Array<ProgramPopulate> }) => {
 
   if (!data) {
     return
+  }
+
+  const isFavorite = (uuid: string): boolean => {
+    return wishedUuids?.some((wished) => wished.program_uuid === uuid) ?? false
   }
 
   const snapToOffsets = () => {
@@ -35,10 +48,14 @@ export const ProgramSlider = ({ data }: { data: Array<ProgramPopulate> }) => {
         snapToOffsets={snapToOffsets()}
       >
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={8}>
-          {data?.map((item: any, index: any) => {
+          {data?.map((item: ProgramPopulate, index: number) => {
             return (
               <Box key={index + 1} px={8} style={{ width: baseSize }}>
-                <ProgramItem data={item} />
+                <ProgramItem
+                  data={item}
+                  isFavorite={isFavorite(item.attributes.uuid)}
+                  onCallBack={onCallBack}
+                />
               </Box>
             )
           })}

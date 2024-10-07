@@ -6,11 +6,39 @@ import { FitnessHeader } from './components/Header'
 import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 import { ButtonAtom } from '@Evolui/components/atoms'
 import { TrainerSlider } from './components/trainers/trainerSlider'
+import { ActivityIndicator, Dimensions } from 'react-native'
+import { ProgramsList } from './components/programs/programList'
+import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { TrainingIsolatedsList } from './components/training-isolateds/trainingIsolatedsList'
+import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 
 export const FitnessScreen = () => {
-  const { step, setStep, tabViewData, refreshing, refreshData } = useFitnessScreen()
+  const { height } = Dimensions.get('window')
+  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds } = useFitnessScreen()
   const { colorScheme } = useColorScheme()
-
+  const tabViewData = [
+    {
+      title: 'Programas',
+      content: !programs ? (
+        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
+          <ActivityIndicator size={'large'} />
+        </Box>
+      ) : (
+        <ProgramsList data={programs as ProgramPopulate[]} />
+      ),
+    },
+    {
+      title: 'Treinos',
+      content: !trainingIsolateds ? (
+        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
+          <ActivityIndicator size={'large'} />
+        </Box>
+      ) : (
+        <TrainingIsolatedsList data={trainingIsolateds as TrainingIsolatedPopulate[]} />
+      ),
+    },
+  ]
+  
   return (
     <StandardView
       withBottomBar

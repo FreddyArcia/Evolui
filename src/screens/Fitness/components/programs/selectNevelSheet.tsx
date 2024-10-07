@@ -1,4 +1,4 @@
-import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { ProgramLevel, ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { ButtonAtom } from '@Evolui/components/atoms'
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
@@ -16,16 +16,57 @@ export const SelecteNivelSheet = ({
   const { colorScheme } = useColorScheme()
   const [selectedNivel, setSelectedNivel] = useState<number>(0)
   const [selectedWeek, setSelectedWeek] = useState<number>(0)
-  const [weeks, setWeeks] = useState<number[]>([])
+  const [weeks, setWeeks] = useState<number[] | null>(null)
 
-  const handleSelectedWeek = (selectedNivel: number) => {
-    if (selectedNivel === 1) {
-      const level = program?.attributes.beginner_level
-      level?.map((item) => {
-        setWeeks([...weeks, item.Week.length])
-      })
+  const formaingTrainingXWeeks = (value: string): number => {
+    const splitData = value.split(' ')[0]
+    switch (splitData) {
+      case 'Uma': {
+        return 1
+      }
+      case 'Duas': {
+        return 2
+      }
+      case 'Três': {
+        return 3
+      }
+      case 'Quatro': {
+        return 4
+      }
+      case 'Cinco': {
+        return 5
+      }
+      case 'Seis': {
+        return 6
+      }
+      case 'Sete': {
+        return 7
+      }
+      default:
+        return 0
     }
-    setSelectedWeek(0)
+  }
+
+  const handleSelectedWeek = async (selectedNivel: number) => {
+    setWeeks(null)
+
+    let level
+    if (selectedNivel === 1) {
+      level = program?.attributes.beginner_level
+    } else if (selectedNivel === 2) {
+      level = program?.attributes.middle_level
+    } else {
+      level = program?.attributes.advanced_level
+    }
+
+    await level?.map((item: ProgramLevel) => {
+      setWeeks((prev) => {
+        if (!prev) return [formaingTrainingXWeeks(item.training_x_weeks)]
+        return [...prev, formaingTrainingXWeeks(item.training_x_weeks)]
+      })
+    })
+
+    setSelectedWeek(formaingTrainingXWeeks(level![0].training_x_weeks))
   }
 
   useEffect(() => {
@@ -51,7 +92,7 @@ export const SelecteNivelSheet = ({
         <Row p={16} py={4} style={{ gap: 32 }} alignItems="center">
           <Column flex={1.3}>
             <Row style={{ gap: 32 }} justifyContent="space-between">
-              {nivels?.map((item, index) => {
+              {nivels?.sort()?.map((item, index) => {
                 if (item)
                   return (
                     <ButtonAtom
@@ -66,8 +107,8 @@ export const SelecteNivelSheet = ({
                         name="checkbox-blank-circle-fill"
                         size={19}
                         color={
-                          selectedNivel === index + 1
-                            ? switchColor(colorScheme, 'body_primary_text')
+                          selectedNivel >= index + 1
+                            ? switchColor(colorScheme, 'brand_primary_color')
                             : '#E3E2DF'
                         }
                       />
@@ -77,14 +118,16 @@ export const SelecteNivelSheet = ({
             </Row>
           </Column>
           <Column flex={1}>
-            <Text.Body>Intermédio</Text.Body>
+            <Text.Body>
+              {selectedNivel === 1 ? 'Iniciante' : selectedNivel === 2 ? 'Intermédio' : 'Avançado'}
+            </Text.Body>
           </Column>
         </Row>
       </Box>
       <Box style={{ gap: 4 }}>
         <Text.BodyBold>Treinos por semana</Text.BodyBold>
         <Row p={8} px={16} style={{ gap: 32 }}>
-          {weeks.map((item, index) => {
+          {weeks?.map((item, index) => {
             return (
               <ButtonAtom
                 onPress={() => setSelectedWeek(item)}
@@ -96,19 +139,19 @@ export const SelecteNivelSheet = ({
                     height: 28,
                   },
                   selectedWeek === item && {
-                    backgroundColor: '#F8F8F8',
-                    borderColor: '#F8F8F8',
+                    backgroundColor: switchColor(colorScheme, 'brand_primary_color'),
+                    borderColor: switchColor(colorScheme, 'brand_primary_color'),
                   },
                 ]}
               >
-                {item}
+                {String(item)}
               </ButtonAtom>
             )
           })}
         </Row>
       </Box>
       <Spacer y={1} />
-      <ButtonAtom onPress={() => onPress(selectedNivel, selectedWeek)}>Ver programa</ButtonAtom>
+      <ButtonAtom onPress={() => onPress(selectedNivel, selectedWeek)}>Continuar</ButtonAtom>
       <Spacer y={1} />
     </Box>
   )

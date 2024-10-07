@@ -47,7 +47,10 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
         topColor="body_secondary_bg"
         style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
       >
-        <LandingHeader title={<Text textAlign="center">Programs Details</Text>} />
+        <LandingHeader title={<Text textAlign="center"></Text>} />
+        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
+          <ActivityIndicator size={'large'} />
+        </Box>
       </StandardView>
     )
   }

@@ -24,14 +24,13 @@ export const useProgramDetails = (program_uuid: string) => {
         attributes.middle_level.length,
         attributes.advanced_level.length,
       ]
-
       setNivels(nivelData)
     }
   }, [program])
 
   const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
     useBottomSheet({
-      titleNode: <Text.H4Bold>Personalizar programa</Text.H4Bold>,
+      titleNode: <Text.H4Bold style={{ textAlign: 'center' }}>Personalizar programa</Text.H4Bold>,
     })
 
   const handleCloseSheet = useCallback(() => {
