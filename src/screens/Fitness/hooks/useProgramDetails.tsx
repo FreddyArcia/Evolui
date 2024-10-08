@@ -5,15 +5,18 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SelecteNivelSheet } from '../components/programs/selectNevelSheet'
 import { formaingTrainingXWeeks } from '../libs/formaingTrainingXWeeks'
 
+export interface ProgramSelected {
+  selectedNivel: number
+  selectedWeek: number
+  renderTrainingWeek?: number
+}
+
 export const useProgramDetails = (program_uuid: string) => {
   const { colorScheme } = useColorScheme()
   const { handleGetProgramByUuid, program, loading } = useGetProgramByUuid({ populate: true })
 
   const [nivels, setNivels] = useState<number[] | null>(null)
-  const [programSelected, setProgramSelected] = useState<{
-    selectedNivel: number
-    selectedWeek: number
-  } | null>(null)
+  const [programSelected, setProgramSelected] = useState<ProgramSelected | null>(null)
 
   useEffect(() => {
     if (!program) {
@@ -42,9 +45,17 @@ export const useProgramDetails = (program_uuid: string) => {
     bottomSheetRef?.current?.snapToPosition(-1)
   }, [bottomSheetRef])
 
-  const handleOnPressSheetBtn = (selectedNivel: number, selectedWeek: number) => {
-    console.log('[selectedNivel:]', selectedNivel, '[selectedWeek:]', selectedWeek)
-    setProgramSelected({ selectedNivel, selectedWeek })
+  const handleOnPressSheetBtn = (data: ProgramSelected) => {
+    const { selectedNivel, selectedWeek, renderTrainingWeek } = data
+    console.log(
+      '[selectedNivel:]',
+      selectedNivel,
+      '[selectedWeek:]',
+      selectedWeek,
+      '[renderTrainingWeek:]',
+      renderTrainingWeek
+    )
+    setProgramSelected({ selectedNivel, selectedWeek, renderTrainingWeek })
     handleCloseSheet()
   }
 

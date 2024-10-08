@@ -5,21 +5,22 @@ import { Box, Column, Row, switchColor, Text } from '@Evolui/design-system'
 import { useEffect, useMemo } from 'react'
 import { formaingTrainingXWeeks } from '../../libs/formaingTrainingXWeeks'
 import { getTimeRange } from '../../libs/getTimeRange'
+import { getOverallTimeRange } from '../../libs/getOverallTimeRange'
+import { getWeeksRange } from '../../libs/getWeeksRange'
+import { getTrainingDaysRange } from '../../libs/getTrainingDaysRange'
+import { getTrainingDaysRangeFromLevel } from '../../libs/getTrainingDaysRangeFromLevel'
+import { ProgramSelected } from '../../hooks/useProgramDetails'
 
 export const InfoBox = ({
   data,
   programSelected,
-  selectedData
+  selectedData,
 }: {
   data: ProgramPopulate
   selectedData: ProgramLevel | null
-  programSelected: {
-    selectedNivel: number
-    selectedWeek: number
-  } | null
+  programSelected: ProgramSelected | null
 }) => {
   const { colorScheme } = useColorScheme()
-
 
   return (
     <Box p={16}>
@@ -49,7 +50,9 @@ export const InfoBox = ({
                 {selectedData.Week.length}
               </Text.Small>
             ) : (
-              <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>4-6</Text.Small>
+              <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>
+                {getWeeksRange(data)}
+              </Text.Small>
             )}
             <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>Semanas</Text.Small>
           </Box>
@@ -67,10 +70,12 @@ export const InfoBox = ({
           <Box>
             {selectedData ? (
               <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>
-                {programSelected?.selectedWeek} treinos
+                {getTrainingDaysRangeFromLevel(selectedData)} treinos
               </Text.Small>
             ) : (
-              <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>3-5 treinos</Text.Small>
+              <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>
+                {getTrainingDaysRange(data)} treinos
+              </Text.Small>
             )}
             <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>por semana</Text.Small>
           </Box>
@@ -91,7 +96,9 @@ export const InfoBox = ({
                 {getTimeRange(selectedData.Week)} min
               </Text.Small>
             ) : (
-              <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>45-60 min</Text.Small>
+              <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>
+                {getOverallTimeRange(data)} min
+              </Text.Small>
             )}
             <Text.Small style={{ textAlign: 'center', lineHeight: 17 }}>cada treino</Text.Small>
           </Box>

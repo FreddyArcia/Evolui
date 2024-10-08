@@ -38,13 +38,28 @@ export const RenderWeekList = (selectedData: ProgramLevel | null) => {
           <Box key={index + 1} style={{ gap: 16 }}>
             <Text.H4Bold>Semana {index + 1}</Text.H4Bold>
             <Box p={2} style={{ backgroundColor: '#ffffff', borderRadius: 12 }}>
-              {renderTrainingDay(weekData.trainingDay1.data, 1)}
-              {renderTrainingDay(weekData.trainingDay2.data, 2)}
-              {renderTrainingDay(weekData.trainingDay3.data, 3)}
-              {renderTrainingDay(weekData.trainingDay4.data, 4)}
-              {renderTrainingDay(weekData.trainingDay5.data, 5)}
-              {renderTrainingDay(weekData.trainingDay6.data, 6)}
-              {renderTrainingDay(weekData.trainingDay7.data, 7)}
+              {(() => {
+                let dayCounter = 1 // Inicializa el contador de días
+
+                return (
+                  <>
+                    {weekData.trainingDay1.data &&
+                      renderTrainingDay(weekData.trainingDay1.data, dayCounter++)}
+                    {weekData.trainingDay2.data &&
+                      renderTrainingDay(weekData.trainingDay2.data, dayCounter++)}
+                    {weekData.trainingDay3.data &&
+                      renderTrainingDay(weekData.trainingDay3.data, dayCounter++)}
+                    {weekData.trainingDay4.data &&
+                      renderTrainingDay(weekData.trainingDay4.data, dayCounter++)}
+                    {weekData.trainingDay5.data &&
+                      renderTrainingDay(weekData.trainingDay5.data, dayCounter++)}
+                    {weekData.trainingDay6.data &&
+                      renderTrainingDay(weekData.trainingDay6.data, dayCounter++)}
+                    {weekData.trainingDay7.data &&
+                      renderTrainingDay(weekData.trainingDay7.data, dayCounter++)}
+                  </>
+                )
+              })()}
             </Box>
           </Box>
         )

@@ -20,7 +20,7 @@ export const ProgramHero = ({ data }: { data: ProgramPopulate; onCallBack: () =>
 
   const { goToTrainingViews } = useNavigateTo()
 
-  const { programWished, isProgramWished } = useGetWishedProgram()
+  const { isProgramWished } = useGetWishedProgram()
 
   const [wished, setWished] = useState(false)
 

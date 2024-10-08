@@ -1,15 +1,11 @@
 import { ProgramLevelDay, ProgramLevelWeek } from '@Evolui/api/strapi/programs/type'
 
-interface TraIsoAttributes {
-  Time: number // Suponiendo que este es el tipo correcto
-}
-
 // Función para calcular el rango de valores de Time
-export function getTimeRange(programs: ProgramLevelWeek[]): string | null {
+export function getTimeRange(weeks: ProgramLevelWeek[]): string | null {
   let minTime: number | null = null
   let maxTime: number | null = null
 
-  for (const program of programs) {
+  for (const program of weeks) {
     for (const day of Object.keys(program) as Array<keyof ProgramLevelDay>) {
       const trainingData = program[day].data
       if (trainingData && trainingData.attributes.Time !== undefined) {
