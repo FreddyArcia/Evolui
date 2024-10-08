@@ -76,12 +76,12 @@ export const WeeklyPlan = () => {
         </Row>
         <CalendarStrip
           scrollable={true}
-          scrollerPaging={true}
+          //scrollerPaging={true}
           startingDate={getStartingMonday(moment())}
           selectedDate={selectedDate}
           style={{  }}
           showMonth={false}
-          onWeekChanged={handleWeekChanged}
+          //onWeekChanged={handleWeekChanged}
           onDateSelected={handleDateSelected}
           scrollToOnSetSelectedDate={false}
           iconLeft={null}

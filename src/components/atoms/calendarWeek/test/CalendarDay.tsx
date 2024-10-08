@@ -117,9 +117,9 @@ const CalendarDay = ({
       const animation = createAnimation()
       registerAnimation(animation)
 
-      return () => {
+      /* return () => {
         animation?.stop()
-      }
+      } */
     }
   }, [scrollable, calendarAnimation])
 
