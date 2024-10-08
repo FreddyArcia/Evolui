@@ -3,7 +3,7 @@ import { doc, deleteDoc, collection, getDocs, addDoc, setDoc } from 'firebase/fi
 import { firestore } from '@Evolui/firebase/config'
 import { notify } from 'react-native-notificated'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
-import { WishedProgramData } from './type'
+import { WishedProgramData, WishedTrainingData } from './type'
 
 const program = 'fitness_programs'
 const training = 'fitness_training'
@@ -96,7 +96,7 @@ export const getWishedProgram = async (
 
 export const getWishedTraining = async (
   user_uuid: string
-): Promise<Array<{ training_uuid: string }> | null> => {
+): Promise<Array<WishedTrainingData> | null> => {
   const slug = `${training}/${user_uuid}/${collectionName}`
   console.log('[Firestore Path]:', slug);
   try {
@@ -104,7 +104,7 @@ export const getWishedTraining = async (
     const snapshot = await getDocs(collectionRef)
 
     if (!snapshot.empty) {
-      const trainingUUIDs: Array<{ training_uuid: string }> = []
+      const trainingUUIDs: Array<WishedTrainingData> = []
       snapshot.forEach((doc) => {
         const data = doc.data()
         if (data && data.training_uuid) {

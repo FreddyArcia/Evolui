@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { ProgramSlider } from './programSlider'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { Box, Column, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
@@ -7,22 +7,15 @@ import { useColorScheme } from '@Evolui/contexts'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useAtom } from 'jotai'
 import { AppStore, appStoreAtom } from '@Evolui/store'
-import { getWishedProgram } from '@Evolui/api/firestore/wished'
-import { WishedProgramData } from '@Evolui/api/firestore/wished/type'
 import React from 'react'
 import { ActivityIndicator, Dimensions } from 'react-native'
+import { useGetWishedProgram } from '@Evolui/hooks/api/wishedList/useGetWishedProgram'
 
 export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
-  const [wishedUuids, setWishedUuids] = useState<WishedProgramData[] | null>(null)
   const { height } = Dimensions.get('window')
 
-  const handleGetWishedList = () => {
-    getWishedProgram(appStore?.user?.user_uuid!).then((response) => {
-      console.log('[getWishedProgram]:', response)
-      setWishedUuids(response ?? [])
-    })
-  }
+  const { handleGetWishedProgram, programWished } = useGetWishedProgram()
 
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
@@ -43,26 +36,26 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
   )
 
   const filteredWishedPrograms = useMemo(() => {
-    if (!wishedUuids) return []
+    if (!programWished) return []
 
-    const wishedUuidsSet = new Set(wishedUuids.map((item) => item.program_uuid))
+    const wishedUuidsSet = new Set(programWished.map((item) => item.program_uuid))
     return data.filter((item) => wishedUuidsSet.has(item.attributes.uuid))
-  }, [data, wishedUuids])
+  }, [data, programWished])
 
   useEffect(() => {
-    if (!wishedUuids) handleGetWishedList()
+    if (!programWished) handleGetWishedProgram(appStore?.user?.user_uuid!)
   }, [])
 
-  if (!wishedUuids) {
+  if (!programWished) {
     return (
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
-        </Box>
+      <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
+        <ActivityIndicator size={'large'} />
+      </Box>
     )
   }
 
   const handleSliderCallBack = () => {
-    handleGetWishedList()
+    handleGetWishedProgram(appStore?.user?.user_uuid!)
   }
 
   return (
@@ -153,7 +146,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
           </Row>
           <ProgramSlider
             data={filteredWishedPrograms}
-            wishedUuids={wishedUuids!}
+            wishedUuids={programWished!}
             onCallBack={handleSliderCallBack}
           />
         </Box>
@@ -168,7 +161,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
           </Row>
           <ProgramSlider
             data={filterPopularData}
-            wishedUuids={wishedUuids!}
+            wishedUuids={programWished!}
             onCallBack={handleSliderCallBack}
           />
         </Box>
@@ -181,7 +174,11 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
               Ver mais
             </ButtonAtom>
           </Row>
-          <ProgramSlider data={data} wishedUuids={wishedUuids!} onCallBack={handleSliderCallBack} />
+          <ProgramSlider
+            data={data}
+            wishedUuids={programWished!}
+            onCallBack={handleSliderCallBack}
+          />
         </Box>
       )}
       {filterDataToHouse.length > 0 && (
@@ -194,7 +191,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
           </Row>
           <ProgramSlider
             data={filterDataToHouse}
-            wishedUuids={wishedUuids!}
+            wishedUuids={programWished!}
             onCallBack={handleSliderCallBack}
           />
         </Box>
@@ -206,7 +203,7 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
             Ver mais
           </ButtonAtom>
         </Row>
-        <ProgramSlider data={data} wishedUuids={wishedUuids!} onCallBack={handleSliderCallBack} />
+        <ProgramSlider data={data} wishedUuids={programWished!} onCallBack={handleSliderCallBack} />
       </Box>
     </Box>
   )

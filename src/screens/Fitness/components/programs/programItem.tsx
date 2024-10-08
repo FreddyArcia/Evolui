@@ -23,11 +23,11 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 export const ProgramItem = ({
   data,
   isFavorite,
-  onCallBack
+  onCallBack,
 }: {
   data?: ProgramPopulate
   isFavorite?: boolean
-  onCallBack: ()=> void
+  onCallBack: () => void
 }) => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [wished, setWished] = useState(isFavorite)
@@ -39,7 +39,6 @@ export const ProgramItem = ({
   if (!data) {
     return
   }
-
   const { attributes } = data
   const { beginner_level, middle_level, advanced_level, Picture, uuid } = attributes
   const weeks = beginner_level?.length! + middle_level?.length! + advanced_level?.length! ?? 0
@@ -49,7 +48,7 @@ export const ProgramItem = ({
   const handleWishItem = () => {
     if (wished) {
       deleteWishedProgram({
-        program_uuid: uuid || (data as any)?.uuid!,
+        program_uuid: uuid,
         user_uuid: appStore?.user?.user_uuid!,
       }).then((response) => {
         if (response) {
@@ -59,7 +58,7 @@ export const ProgramItem = ({
       })
     } else {
       addWishedProgram({
-        program_uuid: uuid || (data as any)?.uuid!,
+        program_uuid: uuid,
         user_uuid: appStore?.user?.user_uuid!,
       }).then((response) => {
         if (response) {

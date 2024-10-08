@@ -4,16 +4,53 @@ import { testImg } from '@Evolui/constants'
 import { useColorScheme } from '@Evolui/contexts'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { useMemo } from 'react'
+import { useEffect, useState } from 'react'
+import { useGetWishedProgram } from '@Evolui/hooks/api/wishedList/useGetWishedProgram'
+import { useAtom } from 'jotai'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { addWishedProgram, deleteWishedProgram } from '@Evolui/api/firestore/wished'
 
-export const ProgramHero = (data: ProgramPopulate) => {
+export const ProgramHero = ({ data }: { data: ProgramPopulate; onCallBack: () => void }) => {
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
 
   const { attributes } = data
-  const { Picture } = attributes
+  const { Picture, uuid } = attributes
   const imgHero = Picture.data?.attributes.url ?? testImg
   const { colorScheme } = useColorScheme()
 
   const { goToTrainingViews } = useNavigateTo()
+
+  const { programWished, isProgramWished } = useGetWishedProgram()
+
+  const [wished, setWished] = useState(false)
+
+  const handleWishItem = async () => {
+    if (wished) {
+      await deleteWishedProgram({
+        program_uuid: uuid,
+        user_uuid: appStore?.user?.user_uuid!,
+      }).then((response) => {
+        if (response) setWished(false)
+      })
+    } else {
+      await addWishedProgram({
+        program_uuid: uuid,
+        user_uuid: appStore?.user?.user_uuid!,
+      }).then((response) => {
+        if (response) setWished(true)
+      })
+    }
+    await isProgramWished({
+      program_uuid: data.attributes.uuid,
+      reload: true,
+    }).then((r) => setWished(r))
+  }
+
+  useEffect(() => {
+    isProgramWished({
+      program_uuid: data.attributes.uuid,
+    }).then((r) => setWished(r))
+  }, [])
 
   return (
     <Box
@@ -38,7 +75,7 @@ export const ProgramHero = (data: ProgramPopulate) => {
         width={'100%'}
         justifyContent="flex-end"
       >
-        <Pressable onPress={() => {}}>
+        <Pressable onPress={handleWishItem}>
           <Box
             p={8}
             borderRadius={60}
@@ -47,7 +84,7 @@ export const ProgramHero = (data: ProgramPopulate) => {
             }}
           >
             <Icon
-              name="heart-line"
+              name={wished ? 'heart-fill' : 'heart-line'}
               size={20}
               color={switchColor(colorScheme, 'btn_secondary_text')}
             />

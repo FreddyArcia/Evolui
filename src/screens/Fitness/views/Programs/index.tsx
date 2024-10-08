@@ -61,7 +61,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
       <LandingHeader title={<Text textAlign="center"></Text>} />
-      <ProgramHero {...(program as ProgramPopulate)} />
+      <ProgramHero data={program as ProgramPopulate} onCallBack={() => {}} />
       <Headline {...(program as ProgramPopulate)} />
       <InfoBox
         data={program as ProgramPopulate}
