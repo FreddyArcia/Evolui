@@ -49,13 +49,13 @@ export interface ProgramLevel {
   Week: ProgramLevelWeek[] | []
 }
 
-type ProgramLevelWeek = {
+export type ProgramLevelWeek = {
   id: number
   Order: number
   Name: string
 } & ProgramLevelDay
 
-type ProgramLevelDay = {
+export type ProgramLevelDay = {
   [key in
     | 'trainingDay1'
     | 'trainingDay2'
@@ -63,5 +63,5 @@ type ProgramLevelDay = {
     | 'trainingDay4'
     | 'trainingDay5'
     | 'trainingDay6'
-    | 'trainingDay7']: TrainingIsolatedPopulate
+    | 'trainingDay7']: {data: TrainingIsolatedPopulate | null}
 }

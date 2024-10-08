@@ -3,6 +3,7 @@ import { ButtonAtom } from '@Evolui/components/atoms'
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { useEffect, useState } from 'react'
+import { formaingTrainingXWeeks } from '../../libs/formaingTrainingXWeeks'
 
 export const SelecteNivelSheet = ({
   onPress,
@@ -17,35 +18,6 @@ export const SelecteNivelSheet = ({
   const [selectedNivel, setSelectedNivel] = useState<number>(0)
   const [selectedWeek, setSelectedWeek] = useState<number>(0)
   const [weeks, setWeeks] = useState<number[] | null>(null)
-
-  const formaingTrainingXWeeks = (value: string): number => {
-    const splitData = value.split(' ')[0]
-    switch (splitData) {
-      case 'Uma': {
-        return 1
-      }
-      case 'Duas': {
-        return 2
-      }
-      case 'Três': {
-        return 3
-      }
-      case 'Quatro': {
-        return 4
-      }
-      case 'Cinco': {
-        return 5
-      }
-      case 'Seis': {
-        return 6
-      }
-      case 'Sete': {
-        return 7
-      }
-      default:
-        return 0
-    }
-  }
 
   const handleSelectedWeek = async (selectedNivel: number) => {
     setWeeks(null)
