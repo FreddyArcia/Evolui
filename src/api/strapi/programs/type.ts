@@ -65,3 +65,19 @@ export type ProgramLevelDay = {
     | 'trainingDay6'
     | 'trainingDay7']: {data: TrainingIsolatedPopulate | null}
 }
+
+export interface TrainingDayData {
+  data: {
+    name: string
+    uuid: string
+    url: string | null
+    date?: string
+    notification?: string
+    is_done?: boolean
+  } | null
+}
+
+export interface FilteredTrainingDayData {
+  week: number
+  trainingDays: TrainingDayData[]
+}

@@ -4,6 +4,15 @@ import { useGetProgramByUuid } from '@Evolui/hooks/api/programs/useGetProgramByU
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SelecteNivelSheet } from '../components/programs/selectNevelSheet'
 import { formaingTrainingXWeeks } from '../libs/formaingTrainingXWeeks'
+import { useAtom } from 'jotai'
+import { calendarFitnessDataAtom } from '@Evolui/store/fitness/calendar'
+import {
+  FilteredTrainingDayData,
+  ProgramLevel,
+  ProgramLevelDay,
+  ProgramLevelWeek,
+  TrainingDayData,
+} from '@Evolui/api/strapi/programs/type'
 
 export interface ProgramSelected {
   selectedNivel: number
@@ -17,6 +26,8 @@ export const useProgramDetails = (program_uuid: string) => {
 
   const [nivels, setNivels] = useState<number[] | null>(null)
   const [programSelected, setProgramSelected] = useState<ProgramSelected | null>(null)
+
+  const [, setCalendarData] = useAtom(calendarFitnessDataAtom)
 
   useEffect(() => {
     if (!program) {
@@ -35,6 +46,8 @@ export const useProgramDetails = (program_uuid: string) => {
       setNivels(nivelData)
     }
   }, [program])
+
+  
 
   const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
     useBottomSheet({
@@ -79,6 +92,62 @@ export const useProgramDetails = (program_uuid: string) => {
     }
     return null
   }, [programSelected, program])
+  
+  useEffect(() => {
+    if (selectedData) {
+      const calendarData = handleCalendarData(selectedData);
+      (calendarData) ? setCalendarData(calendarData) : setCalendarData(null);
+    }
+  }, [selectedData])
+
+  const handleCalendarData = (selectedData: ProgramLevel):FilteredTrainingDayData[] | undefined => {
+    if (!selectedData?.Week || selectedData.Week.length === 0) {
+      console.log('No selected data available')
+      return
+    }
+
+    const trainingDayKeys: Array<keyof ProgramLevelDay> = [
+      'trainingDay1',
+      'trainingDay2',
+      'trainingDay3',
+      'trainingDay4',
+      'trainingDay5',
+      'trainingDay6',
+      'trainingDay7',
+    ]
+
+    const filteredData: FilteredTrainingDayData[] = selectedData.Week.map((week: ProgramLevelWeek, index: number) => {
+      const trainingDays: TrainingDayData[] = trainingDayKeys.map((dayKey) => {
+        const trainingDay = week[dayKey]
+
+        if (trainingDay && trainingDay.data) {
+          const { Name, uuid, Picture } = trainingDay.data.attributes
+          const pictureUrl = Picture?.data?.attributes?.url ?? null
+
+          return {
+            data: {
+              name: Name,
+              uuid: uuid,
+              url: pictureUrl,
+            },
+          }
+        } else {
+          return {
+            data: null,
+          } as TrainingDayData
+        }
+      })
+
+      return {
+        week: index + 1,
+        trainingDays: trainingDays,
+      } as FilteredTrainingDayData
+    })
+
+    console.log(filteredData)
+    return filteredData
+  }
+
   return {
     program,
     loading,

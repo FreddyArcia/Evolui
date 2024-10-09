@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react'
 import moment from 'moment'
 import 'moment/locale/pt'
 import { ButtonAtom } from '@Evolui/components/atoms'
-import CalendarStrip from '@Evolui/components/atoms/calendarWeek/test/CalendarStrip'
+import CalendarStrip from '@Evolui/components/atoms/calendarWeek/src/CalendarStrip'
 
 export const WeeklyPlan = () => {
   const { colorScheme } = useColorScheme()

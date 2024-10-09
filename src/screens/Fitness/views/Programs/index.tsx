@@ -11,6 +11,7 @@ import { InfoBox } from '../../components/programs/infoBox'
 import { CtaView } from '../../components/programs/ctaView'
 import { AboutProgram } from '../../components/programs/aboutProgram'
 import { RenderWeekList } from '../../components/programs/renderWeekList'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 interface ProgramDetailsProps {
   program_uuid: string
 }
@@ -26,6 +27,8 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
     programSelected,
     selectedData,
   } = useProgramDetails(program_uuid)
+
+  const { goToFitnessViews } = useNavigateTo()
 
   if (loading) {
     return (
@@ -56,7 +59,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
 
   return (
     <StandardView
-      cta={<CtaView onCallBack={presentBottomSheet} programSelected={!!programSelected} />}
+      cta={<CtaView onCallBack={!!programSelected ? ()=> goToFitnessViews({ subView: 'programs', nestedView: 'fitness-calendar' }) : presentBottomSheet} programSelected={!!programSelected} />}
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
