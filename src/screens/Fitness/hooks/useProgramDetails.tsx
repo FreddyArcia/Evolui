@@ -24,13 +24,15 @@ export const useProgramDetails = (program_uuid: string) => {
     }
   }, [])
 
+  useEffect(() => console.log('[nivels]', nivels), [nivels])
+
   useEffect(() => {
     if (program) {
       const { attributes } = program
       const nivelData = [
-        attributes.beginner_level.length,
-        attributes.middle_level.length,
-        attributes.advanced_level.length,
+        attributes.beginner_level.length > 0 ? 1 : 0,
+        attributes.middle_level.length > 0 ? 2 : 0,
+        attributes.advanced_level.length > 0 ? 3 : 0,
       ]
       setNivels(nivelData)
     }
@@ -80,6 +82,7 @@ export const useProgramDetails = (program_uuid: string) => {
     return null
   }, [programSelected, program])
   return {
+    nivels,
     program,
     loading,
     height,

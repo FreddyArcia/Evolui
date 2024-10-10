@@ -3,10 +3,9 @@ import { Box } from '@Evolui/design-system'
 import React from 'react'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainerItem } from './trainerItem'
-import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { Dimensions } from 'react-native'
+import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 
-export const TrainerSlider = ({ data }: { data: Array<any> }) => {
+export const TrainerSlider = ({ data }: { data: Array<TrainerPopulate> }) => {
   const { colorScheme } = useColorScheme()
   // const { width } = Dimensions.get('window')
   const baseSize = 88
@@ -35,7 +34,7 @@ export const TrainerSlider = ({ data }: { data: Array<any> }) => {
         snapToOffsets={snapToOffsets()}
       >
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={8}>
-          {data?.map((item: any, index: any) => {
+          {data?.map((item: TrainerPopulate, index: any) => {
             return (
               <Box key={index + 1} px={8} style={{ width: baseSize }}>
                 <TrainerItem data={item} />

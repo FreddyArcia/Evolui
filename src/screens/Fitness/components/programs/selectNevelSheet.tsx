@@ -29,6 +29,7 @@ export const SelecteNivelSheet = ({
     setRendererWeek(null)
 
     let level
+
     if (selectedNivel === 1) {
       level = program?.attributes.beginner_level
     } else if (selectedNivel === 2) {
@@ -50,8 +51,12 @@ export const SelecteNivelSheet = ({
 
     setSelectedWeek(formaingTrainingXWeeks(level![0].training_x_weeks))
   }
-
+  function checkZeros(arr: number[]): boolean {
+    const zeroCount = arr.filter((num) => num === 0).length
+    return zeroCount !== 2
+  }
   useEffect(() => {
+    console.log('[selectedNivel]', selectedNivel)
     if (selectedNivel) {
       handleSelectedWeek(selectedNivel)
     }
@@ -61,7 +66,8 @@ export const SelecteNivelSheet = ({
     if (nivels) {
       setSelectedNivel(
         nivels.find((item, index) => {
-          if (item > 0) return index
+          console.log('[nivel item]', item)
+          if (item > 0) return item
         }) ?? 0
       )
     }
@@ -72,36 +78,44 @@ export const SelecteNivelSheet = ({
       <Box style={{ gap: 4 }}>
         <Text.BodyBold>Nível de atividade</Text.BodyBold>
         <Row p={16} py={4} style={{ gap: 32 }} alignItems="center">
-          <Column flex={1.3}>
-            <Row style={{ gap: 32 }} justifyContent="space-between">
-              {nivels?.sort()?.map((item, index) => {
-                if (item)
-                  return (
-                    <ButtonAtom
-                      key={index + 1}
-                      variant="icon"
-                      style={{ padding: 4 }}
-                      onPress={() => {
-                        setSelectedNivel(index + 1)
-                      }}
-                    >
-                      <Icon
-                        name="checkbox-blank-circle-fill"
-                        size={19}
-                        color={
-                          selectedNivel >= index + 1
-                            ? switchColor(colorScheme, 'brand_primary_color')
-                            : '#E3E2DF'
-                        }
-                      />
-                    </ButtonAtom>
-                  )
-              })}
-            </Row>
-          </Column>
+          {checkZeros(nivels!) && (
+            <Column flex={1.3}>
+              <Row style={{ gap: 32 }}>
+                {nivels?.sort()?.map((item, index) => {
+                  if (item > 0)
+                    return (
+                      <ButtonAtom
+                        key={index + 1}
+                        variant="icon"
+                        style={{ padding: 4 }}
+                        onPress={() => {
+                          setSelectedNivel(item)
+                        }}
+                      >
+                        <Icon
+                          name="checkbox-blank-circle-fill"
+                          size={19}
+                          color={
+                            selectedNivel >= item
+                              ? switchColor(colorScheme, 'brand_primary_color')
+                              : '#E3E2DF'
+                          }
+                        />
+                      </ButtonAtom>
+                    )
+                })}
+              </Row>
+            </Column>
+          )}
           <Column flex={1}>
             <Text.Body>
-              {selectedNivel === 1 ? 'Iniciante' : selectedNivel === 2 ? 'Intermédio' : 'Avançado'}
+              {selectedNivel === 1
+                ? 'Iniciante'
+                : selectedNivel === 2
+                  ? 'Intermédio'
+                  : selectedNivel === 3
+                    ? 'Avançado'
+                    : ''}
             </Text.Body>
           </Column>
         </Row>
@@ -119,11 +133,13 @@ export const SelecteNivelSheet = ({
                 key={index + 1}
                 style={[
                   {
-                    width: 28,
                     padding: 0,
+                    paddingHorizontal: 8,
                     height: 28,
+                    minWidth: 28,
                     backgroundColor: '#F8F8F8',
                     borderColor: '#F8F8F8',
+                    borderRadius: 14
                   },
                   selectedWeek === item && {
                     backgroundColor: switchColor(colorScheme, 'brand_primary_color'),

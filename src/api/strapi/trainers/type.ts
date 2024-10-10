@@ -1,0 +1,29 @@
+import { MetaData, StrapiImageData } from '../type'
+
+export interface getProgramsResponse {
+  data: Array<Trainer> | Array<TrainerPopulate>
+  meta: MetaData
+}
+
+export interface Trainer {
+  id: number
+  attributes: TrainerAttributes
+}
+
+export interface TrainerPopulate {
+  id: number
+  attributes: TrainerAttributes & {
+    Picture: StrapiImageData
+  }
+}
+
+interface TrainerAttributes {
+  name: string
+  updatedAt: string
+  createdAt: string
+  publishedAt: string
+  uuid: string
+  InstagramTag: string
+  Description: string
+  IsPopular: boolean
+}

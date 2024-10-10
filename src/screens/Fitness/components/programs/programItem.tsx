@@ -90,22 +90,38 @@ export const ProgramItem = ({
           />
         </Absolute>
         <Absolute top={0} left={0} zIndex={2} style={{ height: '100%', width: '100%' }}>
-          <Box
-            flex={1}
+          <Absolute
+            right={0}
+            top={0}
             alignItems="flex-end"
             justifyContent="flex-start"
             style={{
-              paddingVertical: 12,
-              paddingHorizontal: 16,
               paddingBottom: 0,
+              height: 60,
+              width: 68,
+              zIndex: 2,
             }}
           >
-            <Pressable onPress={handleWishItem}>
+            <Pressable
+              onPress={handleWishItem}
+              style={{
+                paddingVertical: 12,
+                paddingHorizontal: 16,
+                height: '100%',
+                width: '100%',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
               <Box
                 p={8}
                 borderRadius={60}
+                alignItems="center"
+                justifyContent="center"
                 style={{
                   backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
+                  width: 36,
+                  height: 36,
                 }}
               >
                 <Icon
@@ -115,9 +131,9 @@ export const ProgramItem = ({
                 />
               </Box>
             </Pressable>
-          </Box>
+          </Absolute>
           <Pressable
-            style={{ flex: 3 }}
+            style={{ flex: 1, zIndex: 1 }}
             onPress={() => {
               console.log('attributes?.uuid:', attributes?.uuid!, (data as any)?.uuid!)
               goToFitnessViews({
