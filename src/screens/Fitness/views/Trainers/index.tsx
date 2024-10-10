@@ -3,7 +3,10 @@ import { useColorScheme } from '@Evolui/contexts'
 import { switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 
-export const TrainersListView = () => {
+interface TrainersListViewProps {
+  trainer_uuid: string
+}
+export const TrainersListView = ({ trainer_uuid }: TrainersListViewProps) => {
   const { colorScheme } = useColorScheme()
   return (
     <StandardView

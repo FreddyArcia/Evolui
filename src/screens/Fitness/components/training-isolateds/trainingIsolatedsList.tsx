@@ -1,16 +1,40 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { TrainingIsolatedsSlider } from './trainingIsolatedsSlider'
-import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { Box, Column, Icon, InputOld, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
+import { Box, Column, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
-import { TextInputAtom } from '@Evolui/components/atoms/Inputs'
+import { TrainingIsolatedsItem } from './trainingIsolatedsItem'
+import { Dimensions } from 'react-native'
 
-export const TrainingIsolatedsList = ({ data }: { data: Array<TrainingIsolatedPopulate> }) => {
+export const TrainingIsolatedsList = ({
+  data,
+  seeAll,
+}: {
+  data: Array<TrainingIsolatedPopulate>
+  seeAll?: boolean
+}) => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
+  const { width } = Dimensions.get('window')
+  const baseGap = 16
+  const basePaging = 16
+  const baseSize = width / 2 - basePaging - baseGap / 2
+
+  if (seeAll) {
+    return (
+      <Row style={{ flexWrap: 'wrap', gap: baseGap }} p={basePaging}>
+        {data?.map((item: TrainingIsolatedPopulate, index: number) => {
+          return (
+            <Box key={index + 1} style={{ minWidth: baseSize, maxWidth: baseSize, flex: 1 }}>
+              <TrainingIsolatedsItem data={item} />
+            </Box>
+          )
+        })}
+      </Row>
+    )
+  }
 
   const filterDataToGym = useMemo(
     () => data.filter((item) => item.attributes.Location === 'Ginásio'),

@@ -14,6 +14,7 @@ import {
   MagnifyingGlassIcon,
   MedalIcon,
   StopwatchIcon,
+  InstagramIcon,
 } from 'assets/icons/general'
 
 export const IconAtom = (props: {
@@ -60,6 +61,9 @@ export const IconAtom = (props: {
     }
     case 'logout-box-line': {
       return <LogoutIcon {...props} />
+    }
+    case 'instagram': {
+      return <InstagramIcon {...props} />
     }
     default: {
       return (

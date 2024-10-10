@@ -10,8 +10,15 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import React from 'react'
 import { ActivityIndicator, Dimensions } from 'react-native'
 import { useGetWishedProgram } from '@Evolui/hooks/api/wishedList/useGetWishedProgram'
+import { ProgramItem } from './programItem'
 
-export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
+export const ProgramsList = ({
+  data,
+  seeAll,
+}: {
+  data: Array<ProgramPopulate>
+  seeAll?: boolean
+}) => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const { height } = Dimensions.get('window')
 
@@ -56,6 +63,28 @@ export const ProgramsList = ({ data }: { data: Array<ProgramPopulate> }) => {
 
   const handleSliderCallBack = () => {
     handleGetWishedProgram(appStore?.user?.user_uuid!)
+  }
+
+  const isFavorite = (uuid: string): boolean => {
+    return programWished?.some((wished) => wished.program_uuid === uuid) ?? false
+  }
+
+  if (seeAll) {
+    return (
+      <Box style={{padding: 16, gap: 16}}>
+        {data?.map((item: ProgramPopulate, index: number) => {
+            return (
+              <Box key={index + 1} style={{ width: '100%' }}>
+                <ProgramItem
+                  data={item}
+                  isFavorite={isFavorite(item.attributes.uuid)}
+                  onCallBack={handleSliderCallBack}
+                />
+              </Box>
+            )
+          })}
+      </Box>
+    )
   }
 
   return (

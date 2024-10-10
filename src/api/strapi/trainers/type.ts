@@ -14,9 +14,13 @@ export interface TrainerPopulate {
   id: number
   attributes: TrainerAttributes & {
     Picture: StrapiImageData
+    TrainingType: TrainingType[]
   }
 }
-
+export interface TrainingType {
+  id: number
+  Type: string
+}
 interface TrainerAttributes {
   name: string
   updatedAt: string

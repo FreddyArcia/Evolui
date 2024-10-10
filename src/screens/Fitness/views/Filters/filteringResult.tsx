@@ -73,7 +73,7 @@ export const FilteringResult = () => {
           if (view === 'programs') {
             return (
               <Box key={index + 1} style={{ flex: 1, minWidth: '60%' }}>
-                <ProgramItem data={item as ProgramPopulate} />
+                <ProgramItem data={item as ProgramPopulate} onCallBack={()=>{}} />
               </Box>
             )
           }

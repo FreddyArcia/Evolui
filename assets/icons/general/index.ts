@@ -7,6 +7,7 @@ export * from './dashboard';
 export * from './dumbbells';
 export * from './filter';
 export * from './home';
+export * from './instagram';
 export * from './logout';
 export * from './magnifying-glass';
 export * from './medal';

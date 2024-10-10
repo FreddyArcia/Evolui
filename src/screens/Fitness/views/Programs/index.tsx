@@ -31,28 +31,15 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
 
   const { goToFitnessViews } = useNavigateTo()
 
-  if (loading) {
-    return (
-      <StandardView
-        topColor="body_secondary_bg"
-        style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
-      >
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
-        </Box>
-      </StandardView>
-    )
-  }
-
-  if (!program || !program.attributes) {
+  if (!program || !program.attributes || loading) {
     return (
       <StandardView
         topColor="body_secondary_bg"
         style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
       >
         <LandingHeader title={<Text textAlign="center"></Text>} />
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
+        <Box style={{ height: height - 200 }} justifyContent="center" alignItems="center">
+          <ActivityIndicator color={switchColor(colorScheme, 'brand_primary_color')} size={'large'} />
         </Box>
       </StandardView>
     )

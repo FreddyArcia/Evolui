@@ -12,3 +12,4 @@ export type IconAtomName =
   | 'stopwatch-evolui'
   | 'dumbbells-evolui'
   | 'logout-box-line'
+  | 'instagram'
