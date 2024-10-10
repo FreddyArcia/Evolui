@@ -10,7 +10,7 @@ import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleGetSubtitle } from '../libs/handleGetSubtitle'
 import { handleSave } from '../libs/handleSave'
 
-export const useFitnessCalendar = () => {
+export const useFitnessCalendar = (program_uuid: string) => {
   const [calendarData, setCalendarData] = useAtom(calendarFitnessDataAtom)
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
   const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
@@ -26,6 +26,7 @@ export const useFitnessCalendar = () => {
   const handleSaveAction = () => {
     handleSave({
       calendarData,
+      program_uuid
     })
   }
 

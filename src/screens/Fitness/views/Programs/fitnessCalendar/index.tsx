@@ -6,7 +6,7 @@ import { ButtonAtom, CalendarAtom, IconAtom } from '@Evolui/components/atoms'
 import { LandingHeader } from '@Evolui/components'
 import { useFitnessCalendar } from '@Evolui/screens/Fitness/hooks/useFitnessCalendar'
 
-export const FitnessCalendar = () => {
+export const FitnessCalendar = ({program_uuid}:{program_uuid: string}) => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
   const {
@@ -17,7 +17,7 @@ export const FitnessCalendar = () => {
     handlePress,
     bottomSheet,
     handleSaveAction,
-  } = useFitnessCalendar()
+  } = useFitnessCalendar(program_uuid)
 
   return (
     <StandardView
