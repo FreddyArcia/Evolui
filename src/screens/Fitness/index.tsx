@@ -11,28 +11,38 @@ import { ProgramsList } from './components/programs/programList'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedsList } from './components/training-isolateds/trainingIsolatedsList'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
-import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
-import { useEffect } from 'react'
 import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
+import { LandingHeader } from '@Evolui/components'
 
 export const FitnessScreen = () => {
   const { height } = Dimensions.get('window')
-  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds } = useFitnessScreen()
-  const {handleGetTrainers, trainers} = useGetTrainers({populate: true})
+  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading } =
+    useFitnessScreen()
+
   const { colorScheme } = useColorScheme()
 
-  useEffect(()=>{
-    if(!trainers){
-      handleGetTrainers()
-    }
-  },[trainers])
-
+  if (loading) {
+    return (
+      <StandardView
+        topColor="body_secondary_bg"
+        style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
+      >
+        <LandingHeader title={<Text textAlign="center"></Text>} />
+        <Box style={{ height: height - 200 }} justifyContent="center" alignItems="center">
+          <ActivityIndicator
+            color={switchColor(colorScheme, 'brand_primary_color')}
+            size={'large'}
+          />
+        </Box>
+      </StandardView>
+    )
+  }
   const tabViewData = [
     {
       title: 'Programas',
       content: !programs ? (
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
+        <Box p={171} px={16} pt={16} alignItems="center">
+          <Text.Body>Nenhum programa encontrado!</Text.Body>
         </Box>
       ) : (
         <ProgramsList data={programs as ProgramPopulate[]} />
@@ -41,15 +51,15 @@ export const FitnessScreen = () => {
     {
       title: 'Treinos',
       content: !trainingIsolateds ? (
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
+        <Box p={171} px={16} pt={16} alignItems="center">
+          <Text.Body>Nenhum treino encontrado!</Text.Body>
         </Box>
       ) : (
         <TrainingIsolatedsList data={trainingIsolateds as TrainingIsolatedPopulate[]} />
       ),
     },
   ]
-  
+
   return (
     <StandardView
       withBottomBar
@@ -68,9 +78,7 @@ export const FitnessScreen = () => {
           Ver mais
         </ButtonAtom>
       </Row>
-      <TrainerSlider
-        data={trainers as TrainerPopulate[]}
-      />
+      <TrainerSlider data={trainers as TrainerPopulate[]} />
       <Spacer y={0} />
     </StandardView>
   )
