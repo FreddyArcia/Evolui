@@ -7,7 +7,6 @@ import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 
 export const TrainerSlider = ({ data }: { data: Array<TrainerPopulate> }) => {
   const { colorScheme } = useColorScheme()
-  // const { width } = Dimensions.get('window')
   const baseSize = 88
   const gapSize = 16
   const moveSize = baseSize + gapSize

@@ -71,7 +71,7 @@ export const FitnessScreen = () => {
       <TrainerSlider
         data={trainers as TrainerPopulate[]}
       />
-      <Spacer y={60} />
+      <Spacer y={0} />
     </StandardView>
   )
 }

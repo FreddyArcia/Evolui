@@ -1,3 +1,4 @@
+import { CreatedBy } from '../programs/type'
 import { MetaData, StrapiImageData } from '../type'
 
 export interface getProgramsResponse {
@@ -30,4 +31,5 @@ interface TrainerAttributes {
   InstagramTag: string
   Description: string
   IsPopular: boolean
+  createdBy: CreatedBy
 }

@@ -119,7 +119,7 @@ export const TrainingIsolatedsList = ({
         </Box>
         <Spacer y={32} />
       </Box>
-      <Box>
+      {/* <Box>
         <Row px={16} justifyContent="space-between" alignItems="center">
           <Text.H4Bold>Ativo</Text.H4Bold>
           <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
@@ -127,8 +127,8 @@ export const TrainingIsolatedsList = ({
           </ButtonAtom>
         </Row>
         <TrainingIsolatedsSlider data={data} />
-      </Box>
-      <Box>
+      </Box> */}
+      {/* <Box>
         <Row px={16} justifyContent="space-between" alignItems="center">
           <Text.H4Bold>Favoritos</Text.H4Bold>
           <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
@@ -136,7 +136,7 @@ export const TrainingIsolatedsList = ({
           </ButtonAtom>
         </Row>
         <TrainingIsolatedsSlider data={data} />
-      </Box>
+      </Box> */}
       {filterPopularData.length > 0 && (
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">

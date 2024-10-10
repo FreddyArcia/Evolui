@@ -8,23 +8,28 @@ const YOUR_TOKEN =
 // Function to obtain all programs
 export const getPrograms = async ({
   populate,
+  createdBy,
 }: {
   populate?: boolean
+  createdBy?: number
 }): Promise<ProgramPopulate[] | Program[]> => {
-  const fullUrl = `${API_URL}${populate ? populateVar : ''}`
+  const fullUrl = `${API_URL}${populate ? populateVar + '&' : '?'}${createdBy ? 'createdBy=' + createdBy : ''}`
 
   try {
-    console.log('[PREV] [getPrograms]', { populate: populate })
+    console.log('[PREV] [getPrograms]', {fullUrl: fullUrl, populate: populate, createdBy: createdBy })
     const response = await fetch(fullUrl, {
       headers: {
         Authorization: `Bearer ${YOUR_TOKEN}`,
       },
     })
+    
     if (!response) {
       throw new Error('Error fetching programs')
     }
+
     const data = await response.json()
     console.log('[RESPONSE] [getPrograms]', data)
+
     return data.data
   } catch (error: any) {
     console.error(error)
@@ -82,7 +87,7 @@ export const getProgramByUuid = async ({
       throw new Error('Error fetching program by UUID')
     }
 
-    const data = await response.json()as getProgramsResponse
+    const data = (await response.json()) as getProgramsResponse
     console.log('[RESPONSE] [getProgramByUuid]', data)
     return data.data[0]
   } catch (error: any) {

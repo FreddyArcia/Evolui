@@ -11,16 +11,13 @@ export const useFitnessScreen = () => {
     populate: true,
   })
 
-  // Fetch data on mount
   useEffect(() => {
     console.log('[useFitnessScreen programs:]', programs)
     if (!programs) handleGetPrograms()
     if (!trainingIsolateds) handleGetTrainingIsolateds()
   }, [])
 
-  // Refresh function to be called when pulling down the screen
   const refreshData = async () => {
-    //setRefreshing(true)
     await Promise.all([handleGetPrograms(), handleGetTrainingIsolateds()])
     setRefreshing(false)
   }

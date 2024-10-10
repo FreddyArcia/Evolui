@@ -4,18 +4,16 @@ import { Box, switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { TrainerHero } from '../../components/trainers/trainerHero'
 import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
-import { useGetTrainerByUuid } from '@Evolui/hooks/api/trainers/useGettrainerByUuid'
-import { useEffect } from 'react'
 import { ActivityIndicator, Dimensions } from 'react-native'
 import { TrainerHeadline } from '../../components/trainers/trainerHeadline'
 import { AboutTrainer } from '../../components/trainers/aboutTrainer'
 import { TrainingTypeSlider } from '../../components/trainers/trainingTypeSlider'
 import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
-import { useFitnessScreen } from '../../hooks/useFitnessScreen'
 import { ProgramsList } from '../../components/programs/programList'
 import { TrainingIsolatedsList } from '../../components/training-isolateds/trainingIsolatedsList'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { useTrainerDetailsScreen } from '../../hooks/useTrainerDetailsScreen'
 
 interface TrainerDetailsProps {
   trainer_uuid: string
@@ -23,15 +21,10 @@ interface TrainerDetailsProps {
 
 export const TrainerDetailsView = ({ trainer_uuid }: TrainerDetailsProps) => {
   const { colorScheme } = useColorScheme()
-  const { handleGetTrainerByUuid, trainer, loading } = useGetTrainerByUuid({ populate: true })
   const { height } = Dimensions.get('window')
-  const { step, setStep, programs, trainingIsolateds } = useFitnessScreen()
 
-  useEffect(() => {
-    if (!trainer) {
-      handleGetTrainerByUuid(trainer_uuid)
-    }
-  }, [trainer])
+  const { step, setStep, programs, trainingIsolateds, trainer, loading } =
+    useTrainerDetailsScreen(trainer_uuid)
 
   if (!trainer || !trainer.attributes || loading) {
     return (
@@ -53,9 +46,9 @@ export const TrainerDetailsView = ({ trainer_uuid }: TrainerDetailsProps) => {
   const tabViewData = [
     {
       title: 'Programas',
-      content: !programs ? (
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
+      content: programs?.length! === 0 ? (
+        <Box p={171} px={16} pt={16} alignItems="center">
+          <Text.Body>Nenhum programa encontrado!</Text.Body>
         </Box>
       ) : (
         <ProgramsList data={programs as ProgramPopulate[]} seeAll={true} />
@@ -63,9 +56,9 @@ export const TrainerDetailsView = ({ trainer_uuid }: TrainerDetailsProps) => {
     },
     {
       title: 'Treinos',
-      content: !trainingIsolateds ? (
-        <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
+      content: trainingIsolateds?.length! === 0 ? (
+        <Box p={171} px={16} pt={16} alignItems="center">
+          <Text.Body>Nenhum treino encontrado!</Text.Body>
         </Box>
       ) : (
         <TrainingIsolatedsList

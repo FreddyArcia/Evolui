@@ -20,10 +20,11 @@ export const addWishedProgram = async ({
   const slug = `${program}/${user_uuid}/${collectionName}/${program_uuid}`
   try {
     const docRef = doc(firestore, slug)
+    console.log('[PREV] [addWishedProgram]', {program_uuid, user_uuid, slug})
     await setDoc(docRef, { program_uuid })
     return true
   } catch (error) {
-    logErrorToFirestore('[addWishedProgram]', error)
+    logErrorToFirestore('[api] [addWishedProgram]', error)
     console.error('[Error] [addWishedProgram]', error)
 
     notify('info', {
@@ -143,6 +144,7 @@ export const deleteWishedProgram = async ({
     return false
   }
 }
+
 export const deleteWishedTraining = async ({
   training_uuid,
   user_uuid,

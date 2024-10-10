@@ -10,27 +10,38 @@ export const TrainerHeadline = (data: TrainerPopulate) => {
 
   return (
     <Box px={16} pt={24} width={'100%'} style={{ gap: 4 }}>
-      <Text.H2Bold>{name}</Text.H2Bold>
-      <Row>
-        <ButtonAtom
-          onPress={() => {}}
-          variant="secondary"
-          style={{
-            padding: 0,
-            paddingHorizontal: 16,
-            height: 28,
-            minWidth: 28,
-            borderRadius: 14,
-            backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
-            borderColor: switchColor(colorScheme, 'body_primary_bg'),
-          }}
-        >
-          <Row style={{gap: 8}} alignItems='center'> 
-            <IconAtom name='instagram' color={switchColor(colorScheme, 'body_primary_text')} size={15} />
-            <Text>{InstagramTag}</Text>
-          </Row>
-        </ButtonAtom>
-      </Row>
+      <Text.H2Bold>
+        {name
+          .split(' ')
+          .map((w, inx) => (inx < 2 ? w : ''))
+          .join(' ')}
+      </Text.H2Bold>
+      {InstagramTag && (
+        <Row>
+          <ButtonAtom
+            onPress={() => {}}
+            variant="secondary"
+            style={{
+              padding: 0,
+              paddingHorizontal: 16,
+              height: 28,
+              minWidth: 28,
+              borderRadius: 14,
+              backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
+              borderColor: switchColor(colorScheme, 'body_primary_bg'),
+            }}
+          >
+            <Row style={{ gap: 8 }} alignItems="center">
+              <IconAtom
+                name="instagram"
+                color={switchColor(colorScheme, 'body_primary_text')}
+                size={15}
+              />
+              <Text>{InstagramTag}</Text>
+            </Row>
+          </ButtonAtom>
+        </Row>
+      )}
     </Box>
   )
 }

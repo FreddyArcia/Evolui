@@ -10,7 +10,7 @@ export const TrainingTypeSlider = ({ data }: { data: Array<TrainingType> }) => {
   const gapSize = 16
   const moveSize = baseSize + gapSize
 
-  if (!data) {
+  if (data?.length! === 0) {
     return
   }
 

@@ -15,8 +15,10 @@ export const useGetTrainerByUuid = ({ populate }: { populate: boolean }) => {
       const data = populate ? ((await response) as TrainerPopulate) : ((await response) as Trainer)
 
       setTrainer(data)
+      return data
     } catch (error) {
       setError((error as Error).message)
+      return (error as Error).message
     } finally {
       setLoading(false)
     }

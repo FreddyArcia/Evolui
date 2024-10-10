@@ -7,15 +7,15 @@ export const useGetPrograms = ({ populate }: { populate?: boolean }) => {
   const [error, setError] = useState<string | null>(null)
   const [programs, setPrograms] = useState<ProgramPopulate[] | Program[] | null>(null)
 
-  const handleGetPrograms = async () => {
+  const handleGetPrograms = async (createdBy?: number) => {
     setLoading(true)
     setError(null)
     try {
-      const response = await getPrograms({ populate: populate })
+      const response = await getPrograms({ populate: populate, createdBy: createdBy })
       const data = populate
         ? ((await response) as ProgramPopulate[])
         : ((await response) as Program[])
-        
+
       setPrograms(data)
     } catch (error) {
       setError((error as Error).message)

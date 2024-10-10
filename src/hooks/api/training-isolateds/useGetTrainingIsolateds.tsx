@@ -12,11 +12,11 @@ export const useGetTrainingIsolateds = ({ populate }: { populate?: boolean }) =>
     TrainingIsolatedPopulate[] | TrainingIsolated[] | null
   >(null)
 
-  const handleGetTrainingIsolateds = async () => {
+  const handleGetTrainingIsolateds = async (createdBy?: number) => {
     setLoading(true)
     setError(null)
     try {
-      const response = await getTrainingIsolateds({ populate: populate })
+      const response = await getTrainingIsolateds({ populate: populate, createdBy: createdBy })
       const data = populate
         ? ((await response) as TrainingIsolatedPopulate[])
         : ((await response) as TrainingIsolated[])

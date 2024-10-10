@@ -36,7 +36,7 @@ interface ProgramAttributes {
   createdBy: CreatedBy
 }
 
-interface CreatedBy {
+export interface CreatedBy {
   id: number
   firstname: string
   lastname: string

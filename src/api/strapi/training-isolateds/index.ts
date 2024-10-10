@@ -8,23 +8,27 @@ const YOUR_TOKEN =
 // Function to obtain all training-isolateds
 export const getTrainingIsolateds = async ({
   populate,
+  createdBy,
 }: {
   populate?: boolean
+  createdBy?: number
 }): Promise<TrainingIsolatedPopulate[] | TrainingIsolated[]> => {
-  const fullUrl = `${API_URL}${populate ? populateVar : ''}`
+  const fullUrl = `${API_URL}${populate ? populateVar + '&' : '?'}${createdBy ? 'createdBy=' + createdBy : ''}`
+
   try {
-    console.log('[PREV] [getTrainingIsolateds]', { populate: populate })
+    console.log('[PREV] [getTrainingIsolateds]', {fullUrl: fullUrl, populate: populate, createdBy: createdBy })
     const response = await fetch(fullUrl, {
       headers: {
         Authorization: `Bearer ${YOUR_TOKEN}`,
       },
     })
+
     if (!response.ok) {
       throw new Error('Error fetching training isolateds')
     }
 
     const data = await response.json()
-    console.log('[RESPONSE] [getTrainingIsolateds]', response)
+    console.log('[RESPONSE] [getTrainingIsolateds]', data)
 
     return data.data
   } catch (error: any) {
