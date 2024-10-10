@@ -62,22 +62,29 @@ export const useFitnessCalendar = () => {
 
   const handleCallBack = useCallback(
     (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => {
-      if (Object.keys(markedDates).length > 0) {
+        console.log(markedDates)
+      /* if (Object.keys(markedDates).length > 0) {
         const trainingDates = handleDaysSelection(markedDates);
 
         if (JSON.stringify(trainingDates) !== JSON.stringify(selectedDatesRef.current)) {
           setSelectedDates(trainingDates);
-          trainingDatesRef.current = trainingDates;
-          selectedDatesRef.current = trainingDates;
-
-          // Now we can call setScheduleButtonDisabled immediately
-          const isDisabled = checkScheduleButtonStatus(trainingDates, trainingDates);
-          setScheduleButtonDisabled(isDisabled);
+          trainingDatesRef.current = trainingDates;          
         }
-      }
+      } */
     },
     [handleDaysSelection, checkScheduleButtonStatus]
   );
+
+  useEffect((() => {
+
+
+    const isDisabled = checkScheduleButtonStatus(trainingDatesRef.current, selectedDatesRef.current);
+    
+    setScheduleButtonDisabled(isDisabled);
+
+    selectedDatesRef.current = trainingDatesRef.current;
+
+  }),[trainingDatesRef.current])
 
   useEffect(() => {
     if (calendarData && calendarData.length > 0) {

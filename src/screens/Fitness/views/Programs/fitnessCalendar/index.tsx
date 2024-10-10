@@ -44,7 +44,7 @@ export const FitnessCalendar = () => {
           }
         />
         <Box p={16} width={'100%'}>
-          <CalendarAtom defaultMarkedDates={selectedDates ?? {}} onCallBack={handleCallBack} />
+          <CalendarAtom defaultMarkedDates={selectedDates ?? {}} onCallBack={handleCallBack} persistentData={true}/>
         </Box>
       </Box>
       {/* {bottomSheet} */}
