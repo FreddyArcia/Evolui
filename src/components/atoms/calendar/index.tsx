@@ -18,6 +18,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
   defaultMarkedDates = {},
   onCallBack,
   persistentData,
+  disablePastDates,
   ...calendarProps
 }) => {
   const { colorScheme } = useColorScheme()
@@ -32,6 +33,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
     <Fragment>
       <Box width={'100%'} style={styles(colorScheme).calendarBox} {...shadows['8']}>
         <Calendar
+          disablePastDates={disablePastDates}
           renderArrow={(direction) => {
             const iconName = direction === 'right' ? 'arrow-right-s-line' : 'arrow-left-s-line'
             return (
@@ -64,7 +66,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
           hideExtraDays={false}
           onPressArrowLeft={(subtractMonth) => subtractMonth()}
           onPressArrowRight={(addMonth) => addMonth()}
-          markedDates={selectedDates}
+          markedDates={persistentData ? defaultMarkedDates : selectedDates}
           style={styles(colorScheme).calendar}
           theme={calendarTheme(colorScheme)}
           {...calendarProps}

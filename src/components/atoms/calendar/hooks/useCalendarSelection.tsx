@@ -46,9 +46,7 @@ const useCalendarSelection = ({
   }, [selectedDates, onCallBack])
 
   const handlePersistentData = (newSelectedDates: NewSelectedDates) =>{
-    if(persistentData){
-      return defaultMarkedDates
-    }
+    
     return newSelectedDates
   }
 
