@@ -4,8 +4,6 @@ import { Dimensions } from 'react-native'
 import { Box, Text } from '@Evolui/design-system'
 import { ButtonAtom, CalendarAtom, IconAtom } from '@Evolui/components/atoms'
 import { LandingHeader } from '@Evolui/components'
-import { useState } from 'react'
-import { MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { useFitnessCalendar } from '@Evolui/screens/Fitness/hooks/useFitnessCalendar'
 
 export const FitnessCalendar = () => {
@@ -16,6 +14,9 @@ export const FitnessCalendar = () => {
     alertButtonDisabled,
     scheduleButtonDisabled,
     handleCallBack,
+    handlePress,
+    bottomSheet,
+    handleSaveAction,
   } = useFitnessCalendar()
 
   return (
@@ -26,7 +27,7 @@ export const FitnessCalendar = () => {
           <ButtonAtom
             variant={'primary'}
             disabled={scheduleButtonDisabled}
-            onPress={() => (!scheduleButtonDisabled ? undefined : null)}
+            onPress={() => (!scheduleButtonDisabled ? handleSaveAction() : null)}
             style={{ width: '100%' }}
           >
             Agendar
@@ -38,22 +39,25 @@ export const FitnessCalendar = () => {
         <LandingHeader
           title={<Text.H3Bold textAlign="center">Início do programa</Text.H3Bold>}
           tools={
-            <ButtonAtom variant="icon" disabled={true} onPress={undefined}>
+            <ButtonAtom
+              variant="icon"
+              disabled={alertButtonDisabled}
+              onPress={!alertButtonDisabled ? handlePress : undefined}
+            >
               <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
             </ButtonAtom>
           }
         />
         <Box p={16} width={'100%'}>
-          <CalendarAtom defaultMarkedDates={selectedDates ?? {}} onCallBack={handleCallBack} />
+          <CalendarAtom
+            defaultMarkedDates={selectedDates}
+            disablePastDates={true}
+            persistentData={true}
+            onDayPress={handleCallBack}
+          />
         </Box>
       </Box>
-      {/* {bottomSheet} */}
+      {bottomSheet}
     </StandardView>
   )
-
-  
-     {/* <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator size={'large'} />
-        </Box> */} 
-  
 }
