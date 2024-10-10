@@ -19,6 +19,7 @@ interface ProgramDetailsProps {
 export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
   const { colorScheme } = useColorScheme()
   const {
+    nivels,
     program,
     loading,
     height,
@@ -70,6 +71,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
         data={program as ProgramPopulate}
         programSelected={programSelected}
         selectedData={selectedData}
+        nivels={nivels!}
       />
 
       <AboutProgram

@@ -15,12 +15,40 @@ export const InfoBox = ({
   data,
   programSelected,
   selectedData,
+  nivels
 }: {
+  nivels: number[]
   data: ProgramPopulate
   selectedData: ProgramLevel | null
   programSelected: ProgramSelected | null
 }) => {
   const { colorScheme } = useColorScheme()
+
+  function getLabel(arr: number[]): string {
+    const [a, b, c] = arr;
+    const key = `${a}${b}${c}`;
+  
+    switch (key) {
+      case '000':
+        return '---';
+      case '100':
+        return 'Iniciante';
+      case '020':
+        return 'Intermédio';
+      case '003':
+        return 'Avançado';
+      case '120':
+        return 'Iniciante e Intermédio';
+      case '103':
+        return 'Iniciante e Avançado';
+      case '023':
+        return 'Intermédio e Avançado';
+      case '123':
+        return 'Todos os níveis';
+      default:
+        return 'Todos os níveis'; // Caso por defecto
+    }
+  }
 
   return (
     <Box p={16}>
@@ -120,7 +148,7 @@ export const InfoBox = ({
                 ? 'Intermédio'
                 : programSelected?.selectedNivel === 3
                   ? 'Avançado'
-                  : 'Todos os níveis'}
+                  : getLabel(nivels)}
           </Text.Small>
         </Column>
       </Row>

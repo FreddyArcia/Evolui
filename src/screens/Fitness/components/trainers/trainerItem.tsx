@@ -1,32 +1,19 @@
-import {
-  Absolute,
-  Box,
-  Text,
-  GradientBox,
-  addAlphaToColor,
-  switchColor,
-  themeColors,
-  Icon,
-} from '@Evolui/design-system'
-import { styles } from '../../styles'
+import { Box, Text, switchColor } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
 import { Image } from 'react-native'
 import { imgPrograms } from '@Evolui/constants'
-import { Pressable } from '@bacons/react-views'
-import { useEffect } from 'react'
-import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 
-export const TrainerItem = ({ data }: { data?: any }) => {
+export const TrainerItem = ({ data }: { data?: TrainerPopulate }) => {
   const { colorScheme } = useColorScheme()
   if (!data) {
     return
   }
 
   const { attributes } = data
+  const { Picture } = attributes
 
-  // const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
-
-
+  const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
   return (
     <Box>
@@ -37,7 +24,7 @@ export const TrainerItem = ({ data }: { data?: any }) => {
         <Image
           resizeMethod="resize"
           resizeMode="cover"
-          source={imgPrograms}
+          source={image}
           style={{ width: 88, height: 88, objectFit: 'cover', borderRadius: 46 }}
         />
 
@@ -51,7 +38,7 @@ export const TrainerItem = ({ data }: { data?: any }) => {
             color={switchColor(colorScheme, 'body_primary_text')}
             style={{ textAlign: 'center' }}
           >
-            Nome {data.id}
+            {attributes.name}
           </Text.Small>
         </Box>
       </Box>

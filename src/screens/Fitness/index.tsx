@@ -11,11 +11,22 @@ import { ProgramsList } from './components/programs/programList'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedsList } from './components/training-isolateds/trainingIsolatedsList'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
+import { useEffect } from 'react'
+import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 
 export const FitnessScreen = () => {
   const { height } = Dimensions.get('window')
   const { step, setStep, refreshing, refreshData, programs, trainingIsolateds } = useFitnessScreen()
+  const {handleGetTrainers, trainers} = useGetTrainers({populate: true})
   const { colorScheme } = useColorScheme()
+
+  useEffect(()=>{
+    if(!trainers){
+      handleGetTrainers()
+    }
+  },[trainers])
+
   const tabViewData = [
     {
       title: 'Programas',
@@ -58,18 +69,7 @@ export const FitnessScreen = () => {
         </ButtonAtom>
       </Row>
       <TrainerSlider
-        data={[
-          { id: 1 },
-          { id: 2 },
-          { id: 3 },
-          { id: 4 },
-          { id: 5 },
-          { id: 6 },
-          { id: 7 },
-          { id: 8 },
-          { id: 9 },
-          { id: 10 },
-        ]}
+        data={trainers as TrainerPopulate[]}
       />
       <Spacer y={60} />
     </StandardView>
