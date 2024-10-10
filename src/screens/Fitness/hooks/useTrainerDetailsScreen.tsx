@@ -8,7 +8,7 @@ export const useTrainerDetailsScreen = (trainer_uuid: string) => {
   const [step, setStep] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
   const [loading, setLoading] = useState<boolean>(false)
-  const [errro, setError] = useState<boolean>(false)
+  const [error, setError] = useState<boolean>(false)
 
   const { handleGetTrainerByUuid, trainer } = useGetTrainerByUuid({ populate: true })
   const { handleGetPrograms, programs } = useGetPrograms({ populate: true })
@@ -59,6 +59,6 @@ export const useTrainerDetailsScreen = (trainer_uuid: string) => {
     trainingIsolateds,
     trainer,
     loading,
-    errro,
+    error,
   }
 }

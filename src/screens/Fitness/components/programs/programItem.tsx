@@ -84,8 +84,8 @@ export const ProgramItem = ({
             width={'100%'}
             colors={[
               addAlphaToColor(themeColors.gray[900], 'transparent'),
-              addAlphaToColor(themeColors.black, 10),
-              addAlphaToColor(themeColors.black, 40),
+              addAlphaToColor(themeColors.black, 20),
+              addAlphaToColor(themeColors.black, 50),
             ]}
           />
         </Absolute>
