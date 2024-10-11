@@ -81,3 +81,9 @@ export interface FilteredTrainingDayData {
   week: number
   trainingDays: TrainingDayData[]
 }
+
+export interface StoredDataCalendarFitness {
+  data: FilteredTrainingDayData[]
+  numberOfWeeks: number
+  level: number
+}

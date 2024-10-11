@@ -19,17 +19,12 @@ import { useEffect } from 'react'
 import SuccessAddedProgramAlert from '@Evolui/components/atoms/alert/successAddedProgram'
 
 export const FitnessScreen = () => {
-  const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
+  const [activeProgramAtom, setActiveProgram] = useAtom(hasActiveProgram)
   const { height } = Dimensions.get('window')
-  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, handlePopUpClose } =
+  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, handlePopUpClose, activeProgram } =
     useFitnessScreen()
 
   const { colorScheme } = useColorScheme()
-
-  useEffect(() => {
-    console.log("HAS ACTIVE PROGRAM: ", activeProgram)
-  },[activeProgram])
-
 
   if (loading) {
     return (
@@ -55,7 +50,7 @@ export const FitnessScreen = () => {
           <Text.Body>Nenhum programa encontrado!</Text.Body>
         </Box>
       ) : (
-        <ProgramsList data={programs as ProgramPopulate[]} />
+        <ProgramsList data={programs as ProgramPopulate[]} activeProgram={activeProgram} />
       ),
     },
     {
@@ -91,7 +86,7 @@ export const FitnessScreen = () => {
       <TrainerSlider data={trainers as TrainerPopulate[]} />
       <Spacer y={0} />
       <SuccessAddedProgramAlert
-        isVisible={!!activeProgram}
+        isVisible={!!activeProgramAtom}
         onClose={handlePopUpClose}
         onConfirm={handlePopUpClose}
       />

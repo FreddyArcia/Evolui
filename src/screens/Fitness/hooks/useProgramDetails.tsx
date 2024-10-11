@@ -11,6 +11,7 @@ import {
   ProgramLevel,
   ProgramLevelDay,
   ProgramLevelWeek,
+  StoredDataCalendarFitness,
   TrainingDayData,
 } from '@Evolui/api/strapi/programs/type'
 
@@ -102,7 +103,7 @@ export const useProgramDetails = (program_uuid: string) => {
     }
   }, [selectedData])
 
-  const handleCalendarData = (selectedData: ProgramLevel):FilteredTrainingDayData[] | undefined => {
+  const handleCalendarData = (selectedData: ProgramLevel):StoredDataCalendarFitness | undefined => {
     if (!selectedData?.Week || selectedData.Week.length === 0) {
       console.log('No selected data available')
       return
@@ -146,7 +147,8 @@ export const useProgramDetails = (program_uuid: string) => {
       } as FilteredTrainingDayData
     })
 
-    return filteredData
+
+    return {data: filteredData, numberOfWeeks: programSelected?.selectedWeek!, level: programSelected?.selectedNivel!}
   }
 
   return {

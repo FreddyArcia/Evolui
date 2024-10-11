@@ -1,5 +1,8 @@
 import { addProgramActive } from '@Evolui/api/firestore/fitness'
-import { FilteredTrainingDayData } from '@Evolui/api/strapi/programs/type'
+import {
+  FilteredTrainingDayData,
+  StoredDataCalendarFitness,
+} from '@Evolui/api/strapi/programs/type'
 import { AppStore } from '@Evolui/store'
 import moment from 'moment'
 
@@ -9,7 +12,7 @@ Handles saving the selected dates, using handleDataToJotai() as a helper functio
 */
 
 interface HandleSaveProps {
-  calendarData: FilteredTrainingDayData[] | null
+  calendarData: StoredDataCalendarFitness | null
   program_uuid: string
   appStore: AppStore | null
 }
@@ -19,6 +22,8 @@ interface HandleFirebaseSaveProps {
   program_uuid: string
   history_uuid: string
   weeks_uuid: string[]
+  number_of_weeks: number
+  level: number
   data: FilteredTrainingDayData[]
 }
 
@@ -36,7 +41,7 @@ export const handleSave = async ({ calendarData, program_uuid, appStore }: Handl
 
   const weeks_uuid = []
 
-  for (let i = 0; i < calendarData?.length; i++) {
+  for (let i = 0; i < calendarData?.data.length; i++) {
     const formattedIndex = String(i + 1).padStart(3, '0')
     weeks_uuid.push(`${base_uuid}-week-${formattedIndex}`)
   }
@@ -46,7 +51,9 @@ export const handleSave = async ({ calendarData, program_uuid, appStore }: Handl
     program_uuid: program_uuid,
     history_uuid: history_uuid,
     weeks_uuid: weeks_uuid,
-    data: calendarData,
+    data: calendarData.data,
+    number_of_weeks: calendarData.numberOfWeeks,
+    level: calendarData.level,
   })
 }
 
@@ -55,6 +62,8 @@ const handleFirebaseSave = async ({
   program_uuid,
   history_uuid,
   weeks_uuid,
+  number_of_weeks,
+  level,
   data,
 }: HandleFirebaseSaveProps) => {
   try {
@@ -64,6 +73,8 @@ const handleFirebaseSave = async ({
       history_uuid: history_uuid,
       weeks_uuid: weeks_uuid,
       data: data,
+      number_of_weeks: number_of_weeks,
+      level: level,
     })
     return response
   } catch (error) {

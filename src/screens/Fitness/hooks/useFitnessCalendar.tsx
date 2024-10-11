@@ -65,7 +65,7 @@ export const useFitnessCalendar = (program_uuid: string) => {
       const initialDate = date.dateString
       let currentDate = moment(initialDate)
 
-      calendarData.forEach((week) => {
+      calendarData.data.forEach((week) => {
         week.trainingDays.forEach((day) => {
           if (day.data) {
             day.data.date = currentDate.format('YYYY-MM-DD')
@@ -88,7 +88,7 @@ export const useFitnessCalendar = (program_uuid: string) => {
         console.log('no calendar data')
         return
       }
-      calendarData.forEach((week) => {
+      calendarData.data.forEach((week) => {
         week.trainingDays.forEach((day) => {
           if (day.data) {
             day.data.notification = notification

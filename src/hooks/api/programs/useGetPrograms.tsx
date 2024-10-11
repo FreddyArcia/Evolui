@@ -17,8 +17,10 @@ export const useGetPrograms = ({ populate }: { populate?: boolean }) => {
         : ((await response) as Program[])
 
       setPrograms(data)
+      return data
     } catch (error) {
       setError((error as Error).message)
+      return null
     } finally {
       setLoading(false)
     }

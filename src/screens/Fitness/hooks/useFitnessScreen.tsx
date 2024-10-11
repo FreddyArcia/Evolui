@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useGetPrograms } from '@Evolui/hooks/api/programs'
+import { useGetActiveProgram, useGetPrograms } from '@Evolui/hooks/api/programs'
 import { useGetTrainingIsolateds } from '@Evolui/hooks/api/training-isolateds'
 import { useGetTrainerByUuid } from '@Evolui/hooks/api/trainers/useGettrainerByUuid'
 import { Trainer } from '@Evolui/api/strapi/trainers/type'
@@ -7,17 +7,21 @@ import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useAtom } from 'jotai'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
+import { getProgramActive } from '@Evolui/api/firestore/fitness'
+import { act } from '@testing-library/react-native'
+import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 
 export const useFitnessScreen = () => {
-  const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
+  const [activeProgramAtom, setActiveProgram] = useAtom(hasActiveProgram)
 
   const [step, setStep] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<boolean>(false)
-  
+
   const { handleGetTrainers, trainers } = useGetTrainers({ populate: true })
   const { handleGetPrograms, programs } = useGetPrograms({ populate: true })
+  const { handleGetActiveProgram, activeProgram } = useGetActiveProgram()
   const { handleGetTrainingIsolateds, trainingIsolateds } = useGetTrainingIsolateds({
     populate: true,
   })
@@ -28,12 +32,16 @@ export const useFitnessScreen = () => {
     setLoading(true)
     setError(false)
     try {
+      if (!programs) {
+        await handleGetPrograms().then((programs) => {
+          const programsData = programs as ProgramPopulate[]
+          handleGetActiveProgram(programsData)
+        })
+      }
       if (!trainers) {
         await handleGetTrainers()
       }
-      if (!programs) {
-        await handleGetPrograms()
-      }
+
       if (!trainingIsolateds) {
         await handleGetTrainingIsolateds()
       }
@@ -51,16 +59,25 @@ export const useFitnessScreen = () => {
   }, [])
 
   const refreshData = async () => {
-    fetchData()
-    // await Promise.all([handleGetPrograms(), handleGetTrainingIsolateds()])
-    // setRefreshing(false)
+    handleGetActiveProgram(programs)
   }
 
-  const handlePopUpClose = () =>  {
-    console.log("FECHEEEEEI")
+  const handlePopUpClose = () => {
     setActiveProgram(false)
-    
+    refreshData()
   }
 
-  return { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, error, handlePopUpClose }
+  return {
+    step,
+    setStep,
+    refreshing,
+    refreshData,
+    programs,
+    trainingIsolateds,
+    trainers,
+    loading,
+    error,
+    handlePopUpClose,
+    activeProgram,
+  }
 }

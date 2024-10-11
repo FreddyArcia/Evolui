@@ -15,9 +15,11 @@ import { ProgramItem } from './programItem'
 export const ProgramsList = ({
   data,
   seeAll,
+  activeProgram,
 }: {
   data: Array<ProgramPopulate>
   seeAll?: boolean
+  activeProgram?: ProgramPopulate | undefined
 }) => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const { height } = Dimensions.get('window')
@@ -71,18 +73,18 @@ export const ProgramsList = ({
 
   if (seeAll) {
     return (
-      <Box style={{padding: 16, gap: 16}}>
+      <Box style={{ padding: 16, gap: 16 }}>
         {data?.map((item: ProgramPopulate, index: number) => {
-            return (
-              <Box key={index + 1} style={{ width: '100%' }}>
-                <ProgramItem
-                  data={item}
-                  isFavorite={isFavorite(item.attributes.uuid)}
-                  onCallBack={handleSliderCallBack}
-                />
-              </Box>
-            )
-          })}
+          return (
+            <Box key={index + 1} style={{ width: '100%' }}>
+              <ProgramItem
+                data={item}
+                isFavorite={isFavorite(item.attributes.uuid)}
+                onCallBack={handleSliderCallBack}
+              />
+            </Box>
+          )
+        })}
       </Box>
     )
   }
@@ -156,15 +158,16 @@ export const ProgramsList = ({
         </Box>
         <Spacer y={32} />
       </Box>
-      {/* <Box>
-        <Row px={16} justifyContent="space-between" alignItems="center">
-          <Text.H4Bold>Ativo</Text.H4Bold>
-          <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
-            Ver mais
-          </ButtonAtom>
-        </Row>
-        <ProgramSlider data={data} wishedUuids={wishedUuids!} onCallBack={handleSliderCallBack} />
-      </Box> */}
+      {activeProgram && (
+        <Box>
+          <Row px={16} justifyContent="space-between" alignItems="center">
+            <Text.H4Bold>Ativo</Text.H4Bold>
+          </Row>
+          <Column px={16} pb={24}>
+            <ProgramItem data={activeProgram} onCallBack={handleSliderCallBack} isFavorite={isFavorite(activeProgram.attributes.uuid)}></ProgramItem>
+          </Column>
+        </Box>
+      )}
       {filteredWishedPrograms.length > 0 && (
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
