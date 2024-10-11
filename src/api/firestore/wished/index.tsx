@@ -5,9 +5,9 @@ import { notify } from 'react-native-notificated'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { WishedProgramData, WishedTrainingData } from './type'
 
-const program = 'fitness_programs'
-const training = 'fitness_training'
-const collectionName = 'wished'
+const main = 'fitness'
+const program = 'wished_programs'
+const training = 'wished_trainings'
 
 // Crear
 export const addWishedProgram = async ({
@@ -17,7 +17,7 @@ export const addWishedProgram = async ({
   program_uuid: string
   user_uuid: string
 }): Promise<boolean> => {
-  const slug = `${program}/${user_uuid}/${collectionName}/${program_uuid}`
+  const slug = `${main}/${user_uuid}/${program}/${program_uuid}`
   try {
     const docRef = doc(firestore, slug)
     console.log('[PREV] [addWishedProgram]', {program_uuid, user_uuid, slug})
@@ -45,7 +45,7 @@ export const addWishedTraining = async ({
   training_uuid: string
   user_uuid: string
 }): Promise<boolean> => {
-  const slug = `${document}/${user_uuid}/${collectionName}/${training_uuid}`
+  const slug = `${main}/${user_uuid}/${training}/${training_uuid}`
   try {
     const docRef = doc(firestore, slug)
     await setDoc(docRef, { training_uuid })
@@ -69,7 +69,7 @@ export const addWishedTraining = async ({
 export const getWishedProgram = async (
   user_uuid: string
 ): Promise<Array<WishedProgramData> | null> => {
-  const slug = `${program}/${user_uuid}/${collectionName}`
+  const slug = `${main}/${user_uuid}/${program}`
 
   console.log('[Firestore Path]:', slug);
   try {
@@ -98,7 +98,7 @@ export const getWishedProgram = async (
 export const getWishedTraining = async (
   user_uuid: string
 ): Promise<Array<WishedTrainingData> | null> => {
-  const slug = `${training}/${user_uuid}/${collectionName}`
+  const slug = `${main}/${user_uuid}/${training}`
   console.log('[Firestore Path]:', slug);
   try {
     const collectionRef = collection(firestore, slug)
@@ -131,7 +131,7 @@ export const deleteWishedProgram = async ({
   program_uuid: string
   user_uuid: string
 }): Promise<boolean> => {
-  const slug = `${program}/${user_uuid}/${collectionName}/${program_uuid}`
+  const slug = `${main}/${user_uuid}/${program}/${program_uuid}`
   try {
     const docRef = doc(firestore, slug)
     await deleteDoc(docRef)
@@ -152,7 +152,7 @@ export const deleteWishedTraining = async ({
   training_uuid: string
   user_uuid: string
 }): Promise<boolean> => {
-  const slug = `${training}/${user_uuid}/${collectionName}/${training_uuid}`
+  const slug = `${main}/${user_uuid}/${training}/${training_uuid}`
   try {
     const docRef = doc(firestore, slug)
     await deleteDoc(docRef)

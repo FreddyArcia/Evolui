@@ -5,8 +5,17 @@ import { useColorScheme } from '@Evolui/contexts'
 import { TrainingIsolatedsItem } from './trainingIsolatedsItem'
 import { Dimensions } from 'react-native'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { WishedTrainingData } from '@Evolui/api/firestore/wished/type'
 
-export const TrainingIsolatedsSlider = ({ data }: { data: Array<TrainingIsolatedPopulate> }) => {
+export const TrainingIsolatedsSlider = ({
+  data,
+  wishedUuids,
+  onCallBack,
+}: {
+  data: Array<TrainingIsolatedPopulate>
+  wishedUuids: Array<WishedTrainingData>
+  onCallBack: () => void
+}) => {
   const { colorScheme } = useColorScheme()
   const { width } = Dimensions.get('window')
   const baseSize = width / 2.2
@@ -15,6 +24,10 @@ export const TrainingIsolatedsSlider = ({ data }: { data: Array<TrainingIsolated
 
   if (!data) {
     return
+  }
+
+  const isFavorite = (uuid: string): boolean => {
+    return wishedUuids?.some((wished) => wished.training_uuid === uuid) ?? false
   }
 
   const snapToOffsets = () => {
@@ -38,7 +51,11 @@ export const TrainingIsolatedsSlider = ({ data }: { data: Array<TrainingIsolated
           {data?.map((item: any, index: any) => {
             return (
               <Box key={index + 1} px={8} style={{ width: baseSize }}>
-                <TrainingIsolatedsItem data={item} />
+                <TrainingIsolatedsItem
+                  data={item}
+                  isFavorite={isFavorite(item.attributes.uuid)}
+                  onCallBack={onCallBack}
+                />
               </Box>
             )
           })}

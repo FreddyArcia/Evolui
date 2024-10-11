@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { TrainingIsolatedsSlider } from './trainingIsolatedsSlider'
 import { Box, Column, Row, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { ButtonAtom, IconAtom } from '@Evolui/components/atoms'
@@ -6,7 +6,10 @@ import { useColorScheme } from '@Evolui/contexts'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { TrainingIsolatedsItem } from './trainingIsolatedsItem'
-import { Dimensions } from 'react-native'
+import { ActivityIndicator, Dimensions } from 'react-native'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { useAtom } from 'jotai'
+import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedTraining'
 
 export const TrainingIsolatedsList = ({
   data,
@@ -15,26 +18,13 @@ export const TrainingIsolatedsList = ({
   data: Array<TrainingIsolatedPopulate>
   seeAll?: boolean
 }) => {
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { height } = Dimensions.get('window')
+
+  const { handleGetWishedTraining, trainingWished } = useGetWishedTraining()
+
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
-  const { width } = Dimensions.get('window')
-  const baseGap = 16
-  const basePaging = 16
-  const baseSize = width / 2 - basePaging - baseGap / 2
-
-  if (seeAll) {
-    return (
-      <Row style={{ flexWrap: 'wrap', gap: baseGap }} p={basePaging}>
-        {data?.map((item: TrainingIsolatedPopulate, index: number) => {
-          return (
-            <Box key={index + 1} style={{ minWidth: baseSize, maxWidth: baseSize, flex: 1 }}>
-              <TrainingIsolatedsItem data={item} />
-            </Box>
-          )
-        })}
-      </Row>
-    )
-  }
 
   const filterDataToGym = useMemo(
     () => data.filter((item) => item.attributes.Location === 'Ginásio'),
@@ -47,6 +37,52 @@ export const TrainingIsolatedsList = ({
   )
 
   const filterPopularData = useMemo(() => data.filter((item) => item.attributes.IsPopular), [data])
+
+  const filteredWishedPrograms = useMemo(() => {
+    if (!trainingWished) return []
+
+    const wishedUuidsSet = new Set(trainingWished.map((item) => item.training_uuid))
+    return data.filter((item) => wishedUuidsSet.has(item.attributes.uuid))
+  }, [data, trainingWished])
+
+  useEffect(() => {
+    if (!trainingWished) handleGetWishedTraining(appStore?.user?.user_uuid!)
+  }, [])
+
+  if (!trainingWished) {
+    return (
+      <Box style={{ height: height - 180 }} justifyContent="center" alignItems="center">
+        <ActivityIndicator size={'large'} />
+      </Box>
+    )
+  }
+
+  const handleSliderCallBack = () => {
+    handleGetWishedTraining(appStore?.user?.user_uuid!)
+  }
+
+  const isFavorite = (uuid: string): boolean => {
+    return trainingWished?.some((wished) => wished.training_uuid === uuid) ?? false
+  }
+
+  const { width } = Dimensions.get('window')
+  const baseGap = 16
+  const basePaging = 16
+  const baseSize = width / 2 - basePaging - baseGap / 2
+
+  if (seeAll) {
+    return (
+      <Row style={{ flexWrap: 'wrap', gap: baseGap }} p={basePaging}>
+        {data?.map((item: TrainingIsolatedPopulate, index: number) => {
+          return (
+            <Box key={index + 1} style={{ minWidth: baseSize, maxWidth: baseSize, flex: 1 }}>
+              <TrainingIsolatedsItem data={item} onCallBack={() => {}} />
+            </Box>
+          )
+        })}
+      </Row>
+    )
+  }
 
   return (
     <Box>
@@ -128,15 +164,19 @@ export const TrainingIsolatedsList = ({
         </Row>
         <TrainingIsolatedsSlider data={data} />
       </Box> */}
-      {/* <Box>
+      {filteredWishedPrograms.length > 0 && <Box>
         <Row px={16} justifyContent="space-between" alignItems="center">
           <Text.H4Bold>Favoritos</Text.H4Bold>
           <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
             Ver mais
           </ButtonAtom>
         </Row>
-        <TrainingIsolatedsSlider data={data} />
-      </Box> */}
+        <TrainingIsolatedsSlider
+          data={filteredWishedPrograms}
+          wishedUuids={trainingWished!}
+          onCallBack={handleSliderCallBack}
+        />
+      </Box>}
       {filterPopularData.length > 0 && (
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
@@ -145,7 +185,11 @@ export const TrainingIsolatedsList = ({
               Ver mais
             </ButtonAtom>
           </Row>
-          <TrainingIsolatedsSlider data={filterPopularData} />
+          <TrainingIsolatedsSlider
+            data={filterPopularData}
+            wishedUuids={trainingWished!}
+            onCallBack={handleSliderCallBack}
+          />
         </Box>
       )}
       {filterDataToGym.length > 0 && (
@@ -156,7 +200,11 @@ export const TrainingIsolatedsList = ({
               Ver mais
             </ButtonAtom>
           </Row>
-          <TrainingIsolatedsSlider data={filterDataToGym} />
+          <TrainingIsolatedsSlider
+            data={filterDataToGym}
+            wishedUuids={trainingWished!}
+            onCallBack={handleSliderCallBack}
+          />
         </Box>
       )}
       {filterDataToHouse.length > 0 && (
@@ -167,7 +215,11 @@ export const TrainingIsolatedsList = ({
               Ver mais
             </ButtonAtom>
           </Row>
-          <TrainingIsolatedsSlider data={filterDataToHouse} />
+          <TrainingIsolatedsSlider
+            data={filterDataToHouse}
+            wishedUuids={trainingWished!}
+            onCallBack={handleSliderCallBack}
+          />
         </Box>
       )}
       <Box>
@@ -177,7 +229,11 @@ export const TrainingIsolatedsList = ({
             Ver mais
           </ButtonAtom>
         </Row>
-        <TrainingIsolatedsSlider data={data} />
+        <TrainingIsolatedsSlider
+          data={data}
+          wishedUuids={trainingWished!}
+          onCallBack={handleSliderCallBack}
+        />
       </Box>
     </Box>
   )
