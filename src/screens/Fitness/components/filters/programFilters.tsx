@@ -13,11 +13,14 @@ import {
   trainerData,
 } from '../../views/Filters/libs'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
+import { Trainer, TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 
 export const ProgramsFilters = () => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
   const [canContinue, setCanContinue] = useState(false)
+  const [trainerData, setTrainerData] = useState([{ option: 'Todo', value: 'all' }])
   const [canReset, setCanReset] = useState(false)
   const [filterData, setFilterData] = useState(programsItialFilterData)
   const [selectedFilterData, setSelectedFData] = useState(programsItialFilterData)
@@ -44,7 +47,7 @@ export const ProgramsFilters = () => {
     if (
       selectedFilterData.place !== 'all' ||
       selectedFilterData.style !== 'all' ||
-      selectedFilterData.opjetive !== 'all' ||
+      selectedFilterData.objective !== 'all' ||
       selectedFilterData.trainer !== 'all'
     ) {
       setCanReset(true)
@@ -52,12 +55,36 @@ export const ProgramsFilters = () => {
     if (
       selectedFilterData.place !== filterData.place ||
       selectedFilterData.style !== filterData.style ||
-      selectedFilterData.opjetive !== filterData.opjetive ||
+      selectedFilterData.objective !== filterData.objective ||
       selectedFilterData.trainer !== filterData.trainer
     ) {
       setCanContinue(true)
     }
   }, [selectedFilterData])
+
+  const { handleGetTrainers, trainers } = useGetTrainers({ populate: false })
+
+  const handleCreateTrainerData = (trainers: TrainerPopulate[] | Trainer[] | null) => {
+    console.log()
+    if (trainers) {
+      const transfData = trainers.map((t, i) => ({
+        option: t.attributes.name,
+        value: String(t.attributes.createdBy.id),
+      }))
+      setTrainerData((prev) => {
+        const newData = prev.concat(transfData)
+        return newData
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (!trainers) {
+      handleGetTrainers().then((r) => handleCreateTrainerData(r))
+    } else {
+      handleCreateTrainerData(trainers)
+    }
+  }, [])
 
   return (
     <StandardView
@@ -85,8 +112,8 @@ export const ProgramsFilters = () => {
           <FilterGrupTags
             title="Objetivo"
             data={objertiveData}
-            currentValue={selectedFilterData.opjetive}
-            onPress={(value) => setSelectedFData((pref) => ({ ...pref, opjetive: value }))}
+            currentValue={selectedFilterData.objective}
+            onPress={(value) => setSelectedFData((pref) => ({ ...pref, objective: value }))}
           />
           <FilterGrupTags
             title="Treinadora"

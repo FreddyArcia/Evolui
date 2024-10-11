@@ -46,7 +46,7 @@ export const TrainingIsolatedsFilters = () => {
       selectedFilterData.place !== 'all' ||
       selectedFilterData.level !== 'all' ||
       selectedFilterData.style !== 'all' ||
-      selectedFilterData.opjetive !== 'all' ||
+      selectedFilterData.objective !== 'all' ||
       selectedFilterData.trainer !== 'all'
     ) {
       setCanReset(true)
@@ -55,7 +55,7 @@ export const TrainingIsolatedsFilters = () => {
       selectedFilterData.place !== filterData.place ||
       selectedFilterData.level !== filterData.level ||
       selectedFilterData.style !== filterData.style ||
-      selectedFilterData.opjetive !== filterData.opjetive ||
+      selectedFilterData.objective !== filterData.objective ||
       selectedFilterData.trainer !== filterData.trainer
     ) {
       setCanContinue(true)
@@ -94,8 +94,8 @@ export const TrainingIsolatedsFilters = () => {
           <FilterGrupTags
             title="Tempo"
             data={objertiveData}
-            currentValue={selectedFilterData.opjetive}
-            onPress={(value) => setSelectedFData((pref) => ({ ...pref, opjetive: value }))}
+            currentValue={selectedFilterData.objective}
+            onPress={(value) => setSelectedFData((pref) => ({ ...pref, objective: value }))}
           />
           <FilterGrupTags
             title="Treinadora"

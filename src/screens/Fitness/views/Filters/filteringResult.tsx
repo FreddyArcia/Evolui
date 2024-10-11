@@ -9,12 +9,17 @@ import { ProgramItem } from '../../components/programs/programItem'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedsItem } from '../../components/training-isolateds/trainingIsolatedsItem'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
-import { useFilteringResult } from '../../hooks/useFilteringResult'
+import { FilterData, useFilteringResult } from '../../hooks/useFilteringResult'
 
-export const FilteringResult = () => {
+interface FilteringResultProps {
+  filterData: Partial<FilterData>
+}
+
+export const FilteringResult = ({ filterData }: FilteringResultProps) => {
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
-  const { view, searchValue, setSearchValue, cleanData } = useFilteringResult()
+  const { view, searchValue, setSearchValue, cleanData, filtersAdded } =
+    useFilteringResult(filterData)
 
   return (
     <StandardView
@@ -32,12 +37,11 @@ export const FilteringResult = () => {
       <Box px={16}>
         <Spacer y={16} />
         <Box
-          pl={8}
-          pr={8}
+          px={16}
           style={{ backgroundColor: switchColor(colorScheme, 'body_primary_bg'), borderRadius: 10 }}
         >
           <Row style={{ gap: 8 }} alignItems="center">
-            <ButtonAtom variant="ghost" style={{ padding: 8, borderRadius: 18 }}>
+            <ButtonAtom variant="ghost" style={{ padding: 0, borderRadius: 18 }}>
               <IconAtom
                 name="magnifying-glass-evolui"
                 color={switchColor(colorScheme, 'body_primary_text')}
@@ -55,13 +59,26 @@ export const FilteringResult = () => {
             </Column>
             <ButtonAtom
               variant="ghost"
-              style={{ padding: 8, borderRadius: 18 }}
+              style={{ padding: 0, borderRadius: 18 }}
               onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'programs' } })}
             >
+              {filtersAdded && (
+                <Box
+                  style={{
+                    backgroundColor: switchColor(colorScheme, 'brand_primary_color'),
+                    width: 6,
+                    height: 6,
+                    borderRadius: 6,
+                    position: 'absolute',
+                    top: 1,
+                    right: -1,
+                  }}
+                />
+              )}
               <IconAtom
                 name="filter-evolui"
                 color={switchColor(colorScheme, 'body_primary_text')}
-                size={18}
+                size={20}
               />
             </ButtonAtom>
           </Row>
@@ -73,13 +90,16 @@ export const FilteringResult = () => {
           if (view === 'programs') {
             return (
               <Box key={index + 1} style={{ flex: 1, minWidth: '60%' }}>
-                <ProgramItem data={item as ProgramPopulate} onCallBack={()=>{}} />
+                <ProgramItem data={item as ProgramPopulate} onCallBack={() => {}} />
               </Box>
             )
           }
           return (
             <Box key={index + 1} style={{ flex: 1, minWidth: '40%' }}>
-              <TrainingIsolatedsItem key={index + 1} data={item as TrainingIsolatedPopulate} />
+              <TrainingIsolatedsItem
+                data={item as TrainingIsolatedPopulate}
+                onCallBack={() => {}}
+              />
             </Box>
           )
         })}

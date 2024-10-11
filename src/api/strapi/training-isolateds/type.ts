@@ -1,3 +1,4 @@
+import { CreatedBy } from '../programs/type'
 import { MetaData, StrapiImageData, StrapiVideoData } from '../type'
 
 export interface getProgramsResponse {
@@ -29,10 +30,12 @@ export interface TraIsoAttributes {
   Level: string
   Description: string
   Time: number
+  Style: string
   RefName: string
   Objective: string
   Location: string
   IsPopular: boolean
+  createdBy: CreatedBy
 }
 
 interface MusclesData {

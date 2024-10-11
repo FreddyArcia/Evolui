@@ -8,7 +8,7 @@ export const useGetTrainers = ({ populate }: { populate?: boolean }) => {
   const [error, setError] = useState<string | null>(null)
   const [trainers, setTrainers] = useState<TrainerPopulate[] | Trainer[] | null>(null)
 
-  const handleGetTrainers = async () => {
+  const handleGetTrainers = async (): Promise<TrainerPopulate[] | Trainer[] | null> => {
     setLoading(true)
     setError(null)
     try {
@@ -18,8 +18,10 @@ export const useGetTrainers = ({ populate }: { populate?: boolean }) => {
         : ((await response) as Trainer[])
 
       setTrainers(data)
+      return data
     } catch (error) {
       setError((error as Error).message)
+      return null
     } finally {
       setLoading(false)
     }
