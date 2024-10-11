@@ -28,7 +28,7 @@ type FitnessParams = {
   place: string
   level: string
   style: string
-  opjetive: string
+  objective: string
   trainer: string
   program_uuid: string
   trainer_uuid: string

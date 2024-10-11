@@ -62,14 +62,7 @@ export const useProgramDetails = (program_uuid: string) => {
 
   const handleOnPressSheetBtn = (data: ProgramSelected) => {
     const { selectedNivel, selectedWeek, renderTrainingWeek } = data
-    console.log(
-      '[selectedNivel:]',
-      selectedNivel,
-      '[selectedWeek:]',
-      selectedWeek,
-      '[renderTrainingWeek:]',
-      renderTrainingWeek
-    )
+
     setProgramSelected({ selectedNivel, selectedWeek, renderTrainingWeek })
     handleCloseSheet()
   }
