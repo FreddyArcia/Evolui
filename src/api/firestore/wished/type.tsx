@@ -1,6 +1,6 @@
 export interface WishedTrainingData {
-    training_uuid: string
+  training_uuid: string
 }
 export interface WishedProgramData {
-    program_uuid: string
+  program_uuid: string
 }

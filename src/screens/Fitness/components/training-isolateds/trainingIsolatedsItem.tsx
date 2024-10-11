@@ -1,44 +1,62 @@
-import {
-  Absolute,
-  Box,
-  Text,
-  GradientBox,
-  addAlphaToColor,
-  switchColor,
-  themeColors,
-  Icon,
-  Row,
-} from '@Evolui/design-system'
-import { styles } from '../../styles'
-import { useColorScheme } from '@Evolui/contexts'
-import { Image } from 'react-native'
-import { imgPrograms } from '@Evolui/constants'
-import { Pressable } from '@bacons/react-views'
-import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { useState } from 'react'
+import { Image, Pressable } from 'react-native'
+import { Absolute, Box, switchColor, Icon, Row } from '@Evolui/design-system'
+import { useColorScheme } from '@Evolui/contexts'
+import { imgPrograms } from '@Evolui/constants'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { addWishedTraining, deleteWishedTraining } from '@Evolui/api/firestore/wished'
+import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { useAtom } from 'jotai'
+import { GradientBoxItem, ItemBoxInfo, WishIcon } from '../generals'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { styles } from '../../styles'
 
 export const TrainingIsolatedsItem = ({
   data,
   isFavorite,
+  onCallBack,
 }: {
   data?: TrainingIsolatedPopulate
   isFavorite?: boolean
+  onCallBack: () => void
 }) => {
   const { colorScheme } = useColorScheme()
-  const [wished, setWished] = useState(isFavorite)
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const [wished, setWished] = useState(isFavorite ?? false)
+  const { goToFitnessViews } = useNavigateTo()
 
   if (!data) {
     return
   }
 
   const { attributes } = data
-  const { Time, Picture, Level } = attributes
+  const { Time, Picture, Level, uuid } = attributes
 
   const image = { uri: Picture?.data?.attributes.url } ?? imgPrograms
 
-  // useEffect(() => {
-  //   if (data) console.log('[TrainingIsolatedsItem]', data)
-  // }, [data])
+  const handleWishItem = () => {
+    if (wished) {
+      deleteWishedTraining({
+        training_uuid: uuid,
+        user_uuid: appStore?.user?.user_uuid!,
+      }).then((response) => {
+        if (response) {
+          setWished(false)
+        }
+        onCallBack()
+      })
+    } else {
+      addWishedTraining({
+        training_uuid: uuid,
+        user_uuid: appStore?.user?.user_uuid!,
+      }).then((response) => {
+        if (response) {
+          setWished(true)
+        }
+        onCallBack()
+      })
+    }
+  }
 
   return (
     <Box>
@@ -49,56 +67,9 @@ export const TrainingIsolatedsItem = ({
           source={image}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
-        <Absolute bottom={0} left={0} zIndex={1} style={{ height: '80%', width: '100%' }}>
-          <GradientBox
-            height={'100%'}
-            width={'100%'}
-            colors={[
-              addAlphaToColor(themeColors.gray[900], 'transparent'),
-              addAlphaToColor(themeColors.black, 20),
-              addAlphaToColor(themeColors.black, 50),
-            ]}
-          />
-        </Absolute>
+        <GradientBoxItem />
         <Absolute top={0} left={0} zIndex={2} style={{ height: '100%', width: '100%' }}>
-          <Absolute
-            right={8}
-            top={8}
-            alignItems="flex-end"
-            justifyContent="flex-start"
-            style={{
-              height: 36,
-              width: 36,
-              zIndex: 2,
-            }}
-          >
-            <Pressable
-              onPress={() => {}}
-              style={{
-                height: '100%',
-                width: '100%',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Box
-                borderRadius={60}
-                alignItems="center"
-                justifyContent="center"
-                style={{
-                  backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
-                  width: 36,
-                  height: 36,
-                }}
-              >
-                <Icon
-                  name={wished ? 'heart-fill' : 'heart-line'}
-                  size={20}
-                  color={switchColor(colorScheme, 'btn_secondary_text')}
-                />
-              </Box>
-            </Pressable>
-          </Absolute>
+          <WishIcon wished={wished} onCallBack={handleWishItem} />
           <Absolute
             left={8}
             top={8}
@@ -124,47 +95,42 @@ export const TrainingIsolatedsItem = ({
               <Icon
                 name="checkbox-blank-circle-fill"
                 size={16}
-                color={Level === '' ? switchColor(colorScheme, 'body_contrast_bg') : '#C7C6C4'}
+                color={
+                  Level === 'Avançado' || Level === 'Intermédio' || Level === 'Iniciante'
+                    ? switchColor(colorScheme, 'body_primary_title')
+                    : '#C7C6C4'
+                }
               />
               <Icon
                 name="checkbox-blank-circle-fill"
                 size={16}
-                color={Level === '' ? switchColor(colorScheme, 'brand_primary_color') : '#C7C6C4'}
+                color={
+                  Level === 'Avançado' || Level === 'Intermédio'
+                    ? switchColor(colorScheme, 'body_primary_title')
+                    : '#C7C6C4'
+                }
               />
               <Icon
                 name="checkbox-blank-circle-fill"
                 size={16}
-                color={Level === '' ? switchColor(colorScheme, 'brand_primary_color') : '#C7C6C4'}
+                color={
+                  Level === 'Avançado' ? switchColor(colorScheme, 'body_primary_title') : '#C7C6C4'
+                }
               />
             </Row>
           </Absolute>
-          <Box
-            flex={1}
-            alignItems="flex-start"
-            justifyContent="flex-end"
-            style={{
-              gap: 4,
-              padding: 8
+          <Pressable
+            style={{ flex: 1, zIndex: 1 }}
+            onPress={() => {
+              console.log('attributes?.uuid:', uuid)
+              // goToFitnessViews({
+              //   subView: 'programs',
+              //   params: { program_uuid: attributes?.uuid! || (data as any)?.uuid! },
+              // })
             }}
           >
-            <Text.CaptionBold color={switchColor(colorScheme, 'body_contrast_text')}>
-              {attributes.Name}
-            </Text.CaptionBold>
-            <Box
-              style={{
-                width: 'auto',
-                borderRadius: 16,
-                paddingVertical: 3,
-                paddingBottom: 1,
-                paddingHorizontal: 10,
-                backgroundColor: switchColor(colorScheme, 'body_primary_bg'),
-              }}
-            >
-              <Text.SmallBold color={switchColor(colorScheme, 'body_secondary_text')}>
-                {Time} min
-              </Text.SmallBold>
-            </Box>
-          </Box>
+            <ItemBoxInfo title={attributes.Name} time={String(Time)} />
+          </Pressable>
         </Absolute>
       </Box>
     </Box>
