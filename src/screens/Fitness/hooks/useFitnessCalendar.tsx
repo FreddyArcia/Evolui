@@ -1,17 +1,23 @@
 import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { useAtom } from 'jotai'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Box, Row, useBottomSheet, Text } from '@Evolui/design-system'
-import { useNavigation } from 'expo-router'
+import { Box, Row, useBottomSheet, Text, Center, Loader } from '@Evolui/design-system'
 import { calendarFitnessDataAtom } from '@Evolui/store/fitness/calendar'
 import moment from 'moment'
 import { NotificationSheet } from '../components/programs/notificationSheet'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleGetSubtitle } from '../libs/handleGetSubtitle'
 import { handleSave } from '../libs/handleSave'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const useFitnessCalendar = (program_uuid: string) => {
   const [calendarData, setCalendarData] = useAtom(calendarFitnessDataAtom)
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
+
+  const [isSaving, setIsSaving] = useState(false)
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
   const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
   const [selectedDates, setSelectedDates] = useState<MarkedDates | undefined>({})
@@ -19,15 +25,33 @@ export const useFitnessCalendar = (program_uuid: string) => {
 
   const trainingDatesRef = useRef<MarkedDates | undefined>(undefined)
   const selectedDatesRef = useRef<MarkedDates | undefined>(undefined)
-  const navigation = useNavigation()
+  const { goToFitnessViews } = useNavigateTo()
 
   const getSubTitle = handleGetSubtitle
 
-  const handleSaveAction = () => {
-    handleSave({
+  const handleSaveAction = async () => {
+    setIsSaving(true)
+    setAlertButtonDisabled(true)
+    setScheduleButtonDisabled(true)
+    await handleSave({
       calendarData,
-      program_uuid
+      program_uuid,
+      appStore,
     })
+      .then(() => {
+        // Save operation successful
+        setIsSaving(false)
+        setActiveProgram(true)
+        // NAVIGATION
+        goToFitnessViews({ subView: 'fitness' })
+      })
+      .catch((error) => {
+        // Handle errors here
+        console.error('Save failed:', error)
+        setIsSaving(false)
+        setAlertButtonDisabled(false)
+        setScheduleButtonDisabled(false)
+      })
   }
 
   const handleDaysSelection = useCallback(
@@ -143,5 +167,6 @@ export const useFitnessCalendar = (program_uuid: string) => {
     handlePress,
     bottomSheet,
     handleSaveAction,
+    isSaving,
   }
 }

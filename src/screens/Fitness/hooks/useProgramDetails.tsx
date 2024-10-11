@@ -146,7 +146,6 @@ export const useProgramDetails = (program_uuid: string) => {
       } as FilteredTrainingDayData
     })
 
-    console.log(filteredData)
     return filteredData
   }
 

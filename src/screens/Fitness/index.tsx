@@ -13,13 +13,23 @@ import { TrainingIsolatedsList } from './components/training-isolateds/trainingI
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 import { LandingHeader } from '@Evolui/components'
+import { useAtom } from 'jotai'
+import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
+import { useEffect } from 'react'
+import SuccessAddedProgramAlert from '@Evolui/components/atoms/alert/successAddedProgram'
 
 export const FitnessScreen = () => {
+  const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
   const { height } = Dimensions.get('window')
-  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading } =
+  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, handlePopUpClose } =
     useFitnessScreen()
 
   const { colorScheme } = useColorScheme()
+
+  useEffect(() => {
+    console.log("HAS ACTIVE PROGRAM: ", activeProgram)
+  },[activeProgram])
+
 
   if (loading) {
     return (
@@ -80,6 +90,11 @@ export const FitnessScreen = () => {
       </Row>
       <TrainerSlider data={trainers as TrainerPopulate[]} />
       <Spacer y={0} />
+      <SuccessAddedProgramAlert
+        isVisible={!!activeProgram}
+        onClose={handlePopUpClose}
+        onConfirm={handlePopUpClose}
+      />
     </StandardView>
   )
 }

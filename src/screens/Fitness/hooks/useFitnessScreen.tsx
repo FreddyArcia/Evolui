@@ -4,8 +4,13 @@ import { useGetTrainingIsolateds } from '@Evolui/hooks/api/training-isolateds'
 import { useGetTrainerByUuid } from '@Evolui/hooks/api/trainers/useGettrainerByUuid'
 import { Trainer } from '@Evolui/api/strapi/trainers/type'
 import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { useAtom } from 'jotai'
+import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 
 export const useFitnessScreen = () => {
+  const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
+
   const [step, setStep] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
   const [loading, setLoading] = useState<boolean>(false)
@@ -16,6 +21,8 @@ export const useFitnessScreen = () => {
   const { handleGetTrainingIsolateds, trainingIsolateds } = useGetTrainingIsolateds({
     populate: true,
   })
+
+  const { goToFitnessViews } = useNavigateTo()
 
   const fetchData = async () => {
     setLoading(true)
@@ -49,5 +56,11 @@ export const useFitnessScreen = () => {
     // setRefreshing(false)
   }
 
-  return { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, error }
+  const handlePopUpClose = () =>  {
+    console.log("FECHEEEEEI")
+    setActiveProgram(false)
+    
+  }
+
+  return { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, error, handlePopUpClose }
 }
