@@ -11,9 +11,13 @@ import {
   ProgramLevel,
   ProgramLevelDay,
   ProgramLevelWeek,
+  ProgramPopulate,
   StoredDataCalendarFitness,
   TrainingDayData,
 } from '@Evolui/api/strapi/programs/type'
+import { useGetActiveProgram } from '@Evolui/hooks/api/programs/useGetActiveProgram'
+import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
+import { rescheduleActiveProgram } from '@Evolui/store/fitness/rescheduleActiveProgram'
 
 export interface ProgramSelected {
   selectedNivel: number
@@ -22,6 +26,11 @@ export interface ProgramSelected {
 }
 
 export const useProgramDetails = (program_uuid: string) => {
+  const [currentActiveProgram, setCurrentActiveProgramAtom] = useAtom(currentActiveProgramAtom)
+  const [activeProgramData, setActiveProgramData] = useAtom(rescheduleActiveProgram)
+
+  const [isCurrentActiveProgram, setIsCurrentActiveProgram] = useState<boolean | null>(null)
+
   const { colorScheme } = useColorScheme()
   const { handleGetProgramByUuid, program, loading } = useGetProgramByUuid({ populate: true })
 
@@ -49,8 +58,6 @@ export const useProgramDetails = (program_uuid: string) => {
       setNivels(nivelData)
     }
   }, [program])
-
-  
 
   const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
     useBottomSheet({
@@ -88,15 +95,40 @@ export const useProgramDetails = (program_uuid: string) => {
     }
     return null
   }, [programSelected, program])
-  
+
   useEffect(() => {
     if (selectedData) {
-      const calendarData = handleCalendarData(selectedData);
-      (calendarData) ? setCalendarData(calendarData) : setCalendarData(null);
+      const calendarData = handleCalendarData(selectedData)
+      calendarData ? setCalendarData(calendarData) : setCalendarData(null)
     }
   }, [selectedData])
 
-  const handleCalendarData = (selectedData: ProgramLevel):StoredDataCalendarFitness | undefined => {
+  useEffect(() => {
+    if (
+      currentActiveProgram &&
+      currentActiveProgram.activeProgram.attributes.uuid === program_uuid
+    ) {
+      setIsCurrentActiveProgram(true)
+
+      const activeProgramData = {
+        selectedNivel: currentActiveProgram.level,
+        selectedWeek: currentActiveProgram.numberOfWeeks,
+      }
+      setProgramSelected(activeProgramData)
+    } else {
+      setIsCurrentActiveProgram(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if(currentActiveProgram){
+      setActiveProgramData(currentActiveProgram.history.weeks)
+    }
+  },[])
+
+  const handleCalendarData = (
+    selectedData: ProgramLevel
+  ): StoredDataCalendarFitness | undefined => {
     if (!selectedData?.Week || selectedData.Week.length === 0) {
       console.log('No selected data available')
       return
@@ -112,36 +144,41 @@ export const useProgramDetails = (program_uuid: string) => {
       'trainingDay7',
     ]
 
-    const filteredData: FilteredTrainingDayData[] = selectedData.Week.map((week: ProgramLevelWeek, index: number) => {
-      const trainingDays: TrainingDayData[] = trainingDayKeys.map((dayKey) => {
-        const trainingDay = week[dayKey]
+    const filteredData: FilteredTrainingDayData[] = selectedData.Week.map(
+      (week: ProgramLevelWeek, index: number) => {
+        const trainingDays: TrainingDayData[] = trainingDayKeys.map((dayKey) => {
+          const trainingDay = week[dayKey]
 
-        if (trainingDay && trainingDay.data) {
-          const { Name, uuid, Picture } = trainingDay.data.attributes
-          const pictureUrl = Picture?.data?.attributes?.url ?? null
+          if (trainingDay && trainingDay.data) {
+            const { Name, uuid, Picture } = trainingDay.data.attributes
+            const pictureUrl = Picture?.data?.attributes?.url ?? null
 
-          return {
-            data: {
-              name: Name,
-              uuid: uuid,
-              url: pictureUrl,
-            },
+            return {
+              data: {
+                name: Name,
+                training_uuid: uuid,
+                image_url: pictureUrl,
+              },
+            }
+          } else {
+            return {
+              data: null,
+            } as TrainingDayData
           }
-        } else {
-          return {
-            data: null,
-          } as TrainingDayData
-        }
-      })
+        })
 
-      return {
-        week: index + 1,
-        trainingDays: trainingDays,
-      } as FilteredTrainingDayData
-    })
+        return {
+          week: index + 1,
+          trainingDays: trainingDays,
+        } as FilteredTrainingDayData
+      }
+    )
 
-
-    return {data: filteredData, numberOfWeeks: programSelected?.selectedWeek!, level: programSelected?.selectedNivel!}
+    return {
+      data: filteredData,
+      numberOfWeeks: programSelected?.selectedWeek!,
+      level: programSelected?.selectedNivel!,
+    }
   }
 
   return {
@@ -153,5 +190,6 @@ export const useProgramDetails = (program_uuid: string) => {
     bottomSheet,
     programSelected,
     selectedData,
+    isCurrentActiveProgram,
   }
 }

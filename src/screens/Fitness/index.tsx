@@ -62,7 +62,7 @@ export const FitnessScreen = () => {
           <Text.Body>Nenhum programa encontrado!</Text.Body>
         </Box>
       ) : (
-        <ProgramsList data={programs as ProgramPopulate[]} activeProgram={activeProgram} />
+        <ProgramsList data={programs as ProgramPopulate[]} activeProgram={activeProgram?.activeProgram} />
       ),
     },
     {

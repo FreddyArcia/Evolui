@@ -1,7 +1,7 @@
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { useColorScheme } from '@Evolui/contexts'
 import { ActivityIndicator, Dimensions } from 'react-native'
-import { Box, Center, Loader, switchColor, Text } from '@Evolui/design-system'
+import { Box, Center, switchColor, Text } from '@Evolui/design-system'
 import { ButtonAtom, CalendarAtom, IconAtom } from '@Evolui/components/atoms'
 import { LandingHeader } from '@Evolui/components'
 import { useFitnessCalendar } from '@Evolui/screens/Fitness/hooks/useFitnessCalendar'

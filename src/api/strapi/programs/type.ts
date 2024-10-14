@@ -1,3 +1,4 @@
+import { ProgramHistory } from '@Evolui/api/firestore/fitness/type'
 import { TrainingIsolatedPopulate } from '../training-isolateds/type'
 import { MetaData, StrapiImageData } from '../type'
 
@@ -19,6 +20,13 @@ export interface ProgramPopulate {
     middle_level: ProgramLevel[] | []
     advanced_level: ProgramLevel[] | []
   }
+}
+
+export interface HandleGetActiveProgramResponse {
+  activeProgram: ProgramPopulate
+  numberOfWeeks: number
+  level: number
+  history: ProgramHistory
 }
 
 interface ProgramAttributes {
@@ -69,8 +77,8 @@ export type ProgramLevelDay = {
 export interface TrainingDayData {
   data: {
     name: string
-    uuid: string
-    url: string | null
+    training_uuid: string
+    image_url: string | null
     date?: string
     notification?: string
     is_done?: boolean

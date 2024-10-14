@@ -1,15 +1,15 @@
-import { FilteredTrainingDayData, TrainingDayData } from '@Evolui/api/strapi/programs/type'
 import { firestore } from '@Evolui/firebase/config'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore'
-import { ref } from 'firebase/storage'
 import { notify } from 'react-native-notificated'
+import { GetProgramActiveReturn, ProgramData, ProgramHistory, TrainingDay, Week } from './type'
+import { HandleFirebaseSaveProps } from '@Evolui/screens/Fitness/libs/handleSave'
 
 const fitnessCollection = 'fitness'
 const programsSubCollection = 'programs'
 const histories = 'histories'
 const weeks = 'weeks'
-const trainingDays = 'days'
+const trainings = 'trainings'
 
 //Create
 export const addProgramActive = async ({
@@ -18,17 +18,10 @@ export const addProgramActive = async ({
   history_uuid,
   weeks_uuid,
   number_of_weeks,
+  customTraining_uuid,
   level,
   data,
-}: {
-  user_uuid: string
-  program_uuid: string
-  history_uuid: string
-  weeks_uuid: string[]
-  number_of_weeks: number
-  level: number
-  data: FilteredTrainingDayData[]
-}): Promise<boolean> => {
+}: HandleFirebaseSaveProps): Promise<boolean> => {
   const documentPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}/${program_uuid}/${histories}/${history_uuid}`
 
   // Path to the program document
@@ -41,6 +34,7 @@ export const addProgramActive = async ({
       program_uuid,
       history_uuid,
       weeks_uuid,
+      customTraining_uuid,
       documentPath,
       programDocumentPath,
     })
@@ -55,12 +49,24 @@ export const addProgramActive = async ({
       {
         is_active: true,
         program_uuid: program_uuid,
-        number_of_weeks:number_of_weeks,
-        level: level
+        number_of_weeks: number_of_weeks,
+        level: level,
         // Add any other parameters you need here
       },
       { merge: true }
     )
+
+    // **Create the history document explicitly**
+    await setDoc(
+      doc(firestore, documentPath), // histories/{history_uuid}
+      {
+        history_uuid: history_uuid, // Optional fields
+      },
+      { merge: true }
+    )
+
+    // Initialize an index to track the current position in customTraining_uuid
+    let trainingUuidIndex = 0
 
     // Loop over each week in the data array
     for (let i = 0; i < data.length; i++) {
@@ -75,16 +81,47 @@ export const addProgramActive = async ({
       await setDoc(weekDocRef, { week: weekData.week }, { merge: true })
 
       // Now, iterate over each training day in the week
-      for (const trainingDay of weekData.trainingDays) {
-        if (trainingDay.data && trainingDay.data.uuid) {
-          const trainingDayUuid = trainingDay.data.uuid
-          const trainingDayDocPath = `${weekDocPath}/${trainingDays}/${trainingDayUuid}`
-          const trainingDayDocRef = doc(firestore, trainingDayDocPath)
+      for (let j = 0; j < weekData.trainingDays.length; j++) {
+        const trainingDay = weekData.trainingDays[j]
 
-          // Save the training day document
-          await setDoc(trainingDayDocRef, trainingDay, { merge: true })
+        if (!trainingDay.data) {
+          continue
         }
+
+        // Ensure that there's a corresponding customTraining_uuid
+        if (trainingUuidIndex >= customTraining_uuid.length) {
+          throw new Error(
+            `Insufficient customTraining_uuid provided for training day ${j + 1} in week ${i + 1}`
+          )
+        }
+
+        const trainingDayUuid = customTraining_uuid[trainingUuidIndex]
+        trainingUuidIndex += 1
+
+
+        // Construct the document path for the training day using the customTraining_uuid
+        const trainingDayDocPath = `${weekDocPath}/${trainings}/${trainingDayUuid}`
+        const trainingDayDocRef = doc(firestore, trainingDayDocPath)
+
+        // **Save the training day document using customTraining_uuid**
+        await setDoc(
+          trainingDayDocRef,
+          {
+            ...trainingDay,
+            data: {
+              ...trainingDay.data,
+              customTraining_uuid: trainingDayUuid, // Assign the UUID here
+            },
+            // Add any other fields if necessary
+          },
+          { merge: true }
+        )
       }
+    }
+
+    // Ensure that all customTraining_uuid have been used
+    if (trainingUuidIndex !== customTraining_uuid.length) {
+      throw new Error('Mismatch between customTraining_uuid provided and training days processed')
     }
 
     return true
@@ -103,41 +140,109 @@ export const addProgramActive = async ({
   }
 }
 
-export interface GetProgramActiveReturn {
-  is_active: boolean
-  program_uuid: string
-}
-
-// GET active program
 export const getProgramActive = async ({
   user_uuid,
 }: {
   user_uuid: string
 }): Promise<GetProgramActiveReturn | []> => {
+  // Construct the path to the programs collection for the user
   const programsCollectionPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}`
 
   try {
-    console.log('[getProgramActive] Fetching active program data for', {
-      user_uuid,
-    })
+    console.log('[getProgramActive] Fetching active program data for', { user_uuid })
 
-    // Construct the histories collection path
+    // Reference to the programs collection
     const programsCollectionRef = collection(firestore, programsCollectionPath)
 
-    // Create a query to find histories where is_active is true
+    // Query to find the active program
     const activeProgramQuery = query(programsCollectionRef, where('is_active', '==', true))
 
-    // Execute the query
-    const activeHistoriesSnapshot = await getDocs(activeProgramQuery)
+    // Execute the query to get active programs
+    const activeProgramsSnapshot = await getDocs(activeProgramQuery)
 
-    if (activeHistoriesSnapshot.empty) {
-      console.log('No active history found.')
+    if (activeProgramsSnapshot.empty) {
+      console.log('No active program found.')
       return []
     }
 
-    console.log('[getProgramActive] Active history found:', activeHistoriesSnapshot.docs[0].data())
+    // Assuming only one active program exists
+    const activeProgramDoc = activeProgramsSnapshot.docs[0]
+    const activeProgramData = activeProgramDoc.data() as ProgramData
+    console.log('[getProgramActive] Active program found:', activeProgramData)
 
-    return activeHistoriesSnapshot.docs[0].data() as GetProgramActiveReturn
+    // Construct the path to the histories subcollection within the active program
+    const historiesCollectionPath = `${programsCollectionPath}/${activeProgramDoc.id}/${histories}`
+
+    const historiesCollectionRef = collection(firestore, historiesCollectionPath)
+
+    // Query to get all histories related to the active program
+    const historiesSnapshot = await getDocs(historiesCollectionRef)
+
+    // If no histories found, return program data with empty histories
+    if (historiesSnapshot.empty) {
+      console.log('No histories found for the active program.')
+      return {
+        programData: activeProgramData,
+        histories: {} as ProgramHistory, // Casting to avoid TypeScript error
+      }
+    }
+
+    // Since there's only one active program and only one history, fetch the first history
+    const historyDoc = historiesSnapshot.docs[0]
+    console.log('Processing History Document:', historyDoc.id)
+
+    const historyData = historyDoc.data() as ProgramHistory
+    historyData.id = historyDoc.id
+
+    // Initialize weeks array
+    historyData.weeks = []
+
+    // Construct the path to the weeks subcollection within the history
+    const weeksCollectionPath = `${historiesCollectionPath}/${historyDoc.id}/${weeks}`
+    const weeksCollectionRef = collection(firestore, weeksCollectionPath)
+
+    // Fetch weeks
+    const weeksSnapshot = await getDocs(weeksCollectionRef)
+
+    if (!weeksSnapshot.empty) {
+      // Iterate through each week document
+      for (const weekDoc of weeksSnapshot.docs) {
+        const weekData = weekDoc.data() as Week
+        weekData.id = weekDoc.id
+        weekData.days = []
+
+        // Construct the path to the days subcollection within the week
+        const daysCollectionPath = `${weeksCollectionPath}/${weekDoc.id}/${trainings}`
+        const daysCollectionRef = collection(firestore, daysCollectionPath)
+
+        // Fetch training days
+        const daysSnapshot = await getDocs(daysCollectionRef)
+
+        if (!daysSnapshot.empty) {
+          // Iterate through each training day document
+          for (const dayDoc of daysSnapshot.docs) {
+            const dayData = dayDoc.data() as TrainingDay
+            dayData.id = dayDoc.id
+            weekData.days.push(dayData)
+          }
+        } else {
+          console.log(`No training days found for Week ${weekDoc.id}.`)
+        }
+
+        // Add the week to the history's weeks array
+        historyData.weeks.push(weekData)
+      }
+    } else {
+      console.log(`No weeks found for History ${historyDoc.id}.`)
+    }
+
+    console.log('[getProgramActive] Complete History Data:', historyData)
+
+    // Return both program data and the single history object
+    return {
+      programData: activeProgramData,
+      histories: historyData,
+    }
   } catch (error) {
     // Handle errors appropriately
     logErrorToFirestore('[api] [getProgramActive]', error) // Ensure this function is defined

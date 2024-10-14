@@ -10,9 +10,11 @@ import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { getProgramActive } from '@Evolui/api/firestore/fitness'
 import { act } from '@testing-library/react-native'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
 
 export const useFitnessScreen = () => {
   const [activeProgramAtom, setActiveProgram] = useAtom(hasActiveProgram)
+  const [currentActiveProgram, setCurrentActiveProgramAtom] = useAtom(currentActiveProgramAtom)
 
   const [step, setStep] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
@@ -59,13 +61,19 @@ export const useFitnessScreen = () => {
   }, [])
 
   const refreshData = async () => {
-    handleGetActiveProgram(programs)
+    if (programs) {
+      await handleGetActiveProgram(programs)
+    }
   }
 
   const handlePopUpClose = () => {
     setActiveProgram(false)
     refreshData()
   }
+
+  useEffect(() => {
+    setCurrentActiveProgramAtom(activeProgram)
+  }, [activeProgram])
 
   return {
     step,
