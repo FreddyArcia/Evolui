@@ -1,7 +1,7 @@
 import { CreatedBy } from '../programs/type'
 import { MetaData, StrapiImageData } from '../type'
 
-export interface getProgramsResponse {
+export interface getTrainingIsoResponse {
   data: Array<Trainer> | Array<TrainerPopulate>
   meta: MetaData
 }
