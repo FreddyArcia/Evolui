@@ -1,4 +1,4 @@
-import { Trainer, TrainerPopulate, getTrainingIsoResponse } from './type'
+import { Trainer, TrainerPopulate, getTrainersResponse } from './type'
 
 const API_URL = 'https://evolui.raceland-sa.com/api/trainer-profiles'
 const populateVar = '?populate=deep,10'
@@ -82,7 +82,7 @@ export const getTrainerByUuid = async ({
       throw new Error('Error fetching program by UUID')
     }
 
-    const data = (await response.json()) as getTrainingIsoResponse
+    const data = (await response.json()) as getTrainersResponse
     console.log('[RESPONSE] [getTrainerByUuid]', data)
     return data.data[0]
   } catch (error: any) {
