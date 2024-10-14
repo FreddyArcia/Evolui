@@ -27,6 +27,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
     bottomSheet,
     programSelected,
     selectedData,
+    isCurrentActiveProgram
   } = useProgramDetails(program_uuid)
 
   const { goToFitnessViews } = useNavigateTo()
@@ -47,7 +48,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
 
   return (
     <StandardView
-      cta={<CtaView onCallBack={!!programSelected ? ()=> goToFitnessViews({ subView: 'programs', nestedView: 'fitness-calendar', params: {program_uuid: program_uuid} }) : presentBottomSheet} programSelected={!!programSelected} />}
+      cta={!!!isCurrentActiveProgram && (<CtaView onCallBack={!!programSelected ? ()=> goToFitnessViews({ subView: 'programs', nestedView: 'fitness-calendar', params: {program_uuid: program_uuid} }) : presentBottomSheet} programSelected={!!programSelected} />)}
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >

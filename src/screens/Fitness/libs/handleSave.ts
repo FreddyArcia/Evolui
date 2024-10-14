@@ -17,11 +17,12 @@ interface HandleSaveProps {
   appStore: AppStore | null
 }
 
-interface HandleFirebaseSaveProps {
+export interface HandleFirebaseSaveProps {
   user_uuid: string
   program_uuid: string
   history_uuid: string
   weeks_uuid: string[]
+  customTraining_uuid: string[]
   number_of_weeks: number
   level: number
   data: FilteredTrainingDayData[]
@@ -40,41 +41,36 @@ export const handleSave = async ({ calendarData, program_uuid, appStore }: Handl
   const history_uuid = `${base_uuid}-${resultString}`
 
   const weeks_uuid = []
+  const customTraining_uuid = []
 
   for (let i = 0; i < calendarData?.data.length; i++) {
-    const formattedIndex = String(i + 1).padStart(3, '0')
-    weeks_uuid.push(`${base_uuid}-week-${formattedIndex}`)
+    const formattedWeekIndex = String(i + 1).padStart(3, '0')
+    weeks_uuid.push(`${base_uuid}-week-${formattedWeekIndex}`)
+    for (let j = 0; j < calendarData?.data[i].trainingDays.length; j++) {
+      if (!calendarData.data[i].trainingDays[j].data) {
+        continue
+      }
+      const formattedIndex = String(j + 1).padStart(3, '0')
+      customTraining_uuid.push(`${base_uuid}-training-${formattedWeekIndex}-${formattedIndex}`)
+    }
   }
 
   await handleFirebaseSave({
     user_uuid: appStore?.user?.user_uuid!,
-    program_uuid: program_uuid,
-    history_uuid: history_uuid,
-    weeks_uuid: weeks_uuid,
+    program_uuid,
+    history_uuid,
+    weeks_uuid,
+    customTraining_uuid,
     data: calendarData.data,
     number_of_weeks: calendarData.numberOfWeeks,
     level: calendarData.level,
   })
 }
 
-const handleFirebaseSave = async ({
-  user_uuid,
-  program_uuid,
-  history_uuid,
-  weeks_uuid,
-  number_of_weeks,
-  level,
-  data,
-}: HandleFirebaseSaveProps) => {
+const handleFirebaseSave = async (props: HandleFirebaseSaveProps) => {
   try {
     const response = await addProgramActive({
-      user_uuid: user_uuid,
-      program_uuid: program_uuid,
-      history_uuid: history_uuid,
-      weeks_uuid: weeks_uuid,
-      data: data,
-      number_of_weeks: number_of_weeks,
-      level: level,
+      ...props,
     })
     return response
   } catch (error) {

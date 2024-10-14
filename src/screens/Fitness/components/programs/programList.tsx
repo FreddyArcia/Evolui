@@ -160,7 +160,7 @@ export const ProgramsList = ({
       </Box>
       {activeProgram && (
         <Box>
-          <Row px={16} justifyContent="space-between" alignItems="center">
+          <Row px={16} pb={8} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Ativo</Text.H4Bold>
           </Row>
           <Column px={16} pb={24}>
