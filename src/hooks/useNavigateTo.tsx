@@ -7,7 +7,7 @@ const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
 type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers'
-type FitnessSubViews = 'filtering-result'| 'fitness-calendar' | 'detail'
+type FitnessSubViews = 'filtering-result' | 'fitness-calendar' | 'detail'
 
 type TrainingViews =
   | typeof TrainingRootName
@@ -22,10 +22,13 @@ type GoToHomeViewsProps = {
   nestedView?: string
   params?: Record<string, any>
 }
-
-type FitnessParams = {
-  view: 'programs' | 'training-isolateds'
-  place: string
+export type FitnessView = 'programs' | 'training-isolateds' | 'trainer'
+export type FitnessListBy = 'wished' | 'trainer' | 'popular' | 'all'
+export type FitnessPlace = 'Casa' | 'Ginásio' | 'all'
+export type FitnessParams = {
+  view: FitnessView
+  listBy: FitnessListBy
+  place?: FitnessPlace
   level: string
   style: string
   objective: string
@@ -44,7 +47,7 @@ type GoToFitnessViewsProps = {
 type GoToTrainingViewsProps = {
   subView: TrainingViews
   nestedView?: string
-  params?: {uuid: string}
+  params?: { uuid: string }
 }
 
 export const useNavigateTo = () => {
@@ -77,11 +80,15 @@ export const useNavigateTo = () => {
   }, [])
 
   // Training
-  const goToTrainingViews = useCallback(({ subView, nestedView, params }: GoToTrainingViewsProps) => {
-    router.navigate({
-      pathname: subView !== TrainingRootName ? `${TrainingRootName}/${subView}` : TrainingRootName,
-    })
-  }, [])
+  const goToTrainingViews = useCallback(
+    ({ subView, nestedView, params }: GoToTrainingViewsProps) => {
+      router.navigate({
+        pathname:
+          subView !== TrainingRootName ? `${TrainingRootName}/${subView}` : TrainingRootName,
+      })
+    },
+    []
+  )
 
   return {
     goToHomeViews,

@@ -17,14 +17,26 @@ import { useAtom } from 'jotai'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useEffect } from 'react'
 import SuccessAddedProgramAlert from '@Evolui/components/atoms/alert/successAddedProgram'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const FitnessScreen = () => {
   const [activeProgramAtom, setActiveProgram] = useAtom(hasActiveProgram)
   const { height } = Dimensions.get('window')
-  const { step, setStep, refreshing, refreshData, programs, trainingIsolateds, trainers, loading, handlePopUpClose, activeProgram } =
-    useFitnessScreen()
+  const {
+    step,
+    setStep,
+    refreshing,
+    refreshData,
+    programs,
+    trainingIsolateds,
+    trainers,
+    loading,
+    handlePopUpClose,
+    activeProgram,
+  } = useFitnessScreen()
 
   const { colorScheme } = useColorScheme()
+  const { goToFitnessViews } = useNavigateTo()
 
   if (loading) {
     return (
@@ -79,11 +91,21 @@ export const FitnessScreen = () => {
       </Box>
       <Row px={16} justifyContent="space-between" alignItems="center">
         <Text.H4Bold>Treinadoras</Text.H4Bold>
-        <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+        <ButtonAtom
+          variant="link"
+          styleText={{ color: '#ABABA9', padding: 8 }}
+          onPress={() => {
+            goToFitnessViews({
+              subView: 'trainers',
+            })
+          }}
+        >
           Ver mais
         </ButtonAtom>
       </Row>
-      <TrainerSlider data={trainers as TrainerPopulate[]} />
+      <Row px={16} justifyContent="space-between" alignItems="center">
+        <TrainerSlider data={trainers as TrainerPopulate[]} />
+      </Row>
       <Spacer y={0} />
       <SuccessAddedProgramAlert
         isVisible={!!activeProgramAtom}

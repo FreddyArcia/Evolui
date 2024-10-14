@@ -10,16 +10,29 @@ import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedsItem } from '../../components/training-isolateds/trainingIsolatedsItem'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { FilterData, useFilteringResult } from '../../hooks/useFilteringResult'
+import { ActivityIndicator, Dimensions } from 'react-native'
+import { isFavoriteProgram, isFavoriteTrainingIso } from '../../libs/isFavorite'
+import { FilterBox } from '../../components/filters/filterBox'
 
 interface FilteringResultProps {
   filterData: Partial<FilterData>
 }
 
 export const FilteringResult = ({ filterData }: FilteringResultProps) => {
+  const { height } = Dimensions.get('window')
+
   const { colorScheme } = useColorScheme()
   const { goToFitnessViews } = useNavigateTo()
-  const { view, searchValue, setSearchValue, cleanData, filtersAdded } =
-    useFilteringResult(filterData)
+  const {
+    view,
+    searchValue,
+    setSearchValue,
+    cleanData,
+    filtersAdded,
+    programWished,
+    trainingWished,
+  } = useFilteringResult(filterData)
+
 
   return (
     <StandardView
@@ -34,69 +47,29 @@ export const FilteringResult = ({ filterData }: FilteringResultProps) => {
           </Text.H3Bold>
         }
       />
-      <Box px={16}>
-        <Spacer y={16} />
-        <Box
-          px={16}
-          style={{ backgroundColor: switchColor(colorScheme, 'body_primary_bg'), borderRadius: 10 }}
-        >
-          <Row style={{ gap: 8 }} alignItems="center">
-            <ButtonAtom variant="ghost" style={{ padding: 0, borderRadius: 18 }}>
-              <IconAtom
-                name="magnifying-glass-evolui"
-                color={switchColor(colorScheme, 'body_primary_text')}
-                size={18}
-              />
-            </ButtonAtom>
-
-            <Column flex={1}>
-              <Input.search
-                autoFocus
-                onChange={setSearchValue}
-                value={searchValue}
-                placeholder={`Pesquisar ${view === 'programs' ? 'programas' : 'treinos'}`}
-              />
-            </Column>
-            <ButtonAtom
-              variant="ghost"
-              style={{ padding: 0, borderRadius: 18 }}
-              onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'programs' } })}
-            >
-              {filtersAdded && (
-                <Box
-                  style={{
-                    backgroundColor: switchColor(colorScheme, 'brand_primary_color'),
-                    width: 6,
-                    height: 6,
-                    borderRadius: 6,
-                    position: 'absolute',
-                    top: 1,
-                    right: -1,
-                  }}
-                />
-              )}
-              <IconAtom
-                name="filter-evolui"
-                color={switchColor(colorScheme, 'body_primary_text')}
-                size={20}
-              />
-            </ButtonAtom>
-          </Row>
-        </Box>
-        <Spacer y={32} />
-      </Box>
+      <FilterBox
+        searchValue={searchValue}
+        setSearchValue={setSearchValue}
+        view={view}
+        filtersAdded={filtersAdded}
+      />
       <Row px={16} style={{ gap: 16 }} flexWrap="wrap">
         {cleanData.map((item, index) => {
           if (view === 'programs') {
             return (
               <Box key={index + 1} style={{ flex: 1, minWidth: '60%' }}>
-                <ProgramItem data={item as ProgramPopulate} onCallBack={() => {}} />
+                <ProgramItem
+                  isFavorite={isFavoriteProgram(item.attributes.uuid, programWished!)}
+                  data={item as ProgramPopulate}
+                  onCallBack={() => {}}
+                />
               </Box>
             )
           }
           return (
             <Box key={index + 1} style={{ flex: 1, minWidth: '40%' }}>
               <TrainingIsolatedsItem
+                isFavorite={isFavoriteTrainingIso(item.attributes.uuid, trainingWished!)}
                 data={item as TrainingIsolatedPopulate}
                 onCallBack={() => {}}
               />

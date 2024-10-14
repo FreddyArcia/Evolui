@@ -30,12 +30,12 @@ export const ProgramsList = ({
   const { goToFitnessViews } = useNavigateTo()
 
   const filterDataToGym = useMemo(
-    () => data.filter((item) => item.attributes?.Location! === 'Ginásio'),
+    () => data.filter((item) => item.attributes.Location === 'Ginásio'),
     [data]
   )
 
   const filterDataToHouse = useMemo(
-    () => data.filter((item) => item.attributes?.Location! === 'Casa'),
+    () => data.filter((item) => item.attributes.Location === 'Casa'),
     [data]
   )
 
@@ -164,7 +164,11 @@ export const ProgramsList = ({
             <Text.H4Bold>Ativo</Text.H4Bold>
           </Row>
           <Column px={16} pb={24}>
-            <ProgramItem data={activeProgram} onCallBack={handleSliderCallBack} isFavorite={isFavorite(activeProgram.attributes.uuid)}></ProgramItem>
+            <ProgramItem
+              data={activeProgram}
+              onCallBack={handleSliderCallBack}
+              isFavorite={isFavorite(activeProgram.attributes.uuid)}
+            ></ProgramItem>
           </Column>
         </Box>
       )}
@@ -172,7 +176,17 @@ export const ProgramsList = ({
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Favoritos</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'programs', listBy: 'wished' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
@@ -187,7 +201,17 @@ export const ProgramsList = ({
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Mais populares</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'programs', listBy: 'popular' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
@@ -202,12 +226,22 @@ export const ProgramsList = ({
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Treina no ginásio</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'programs', place: 'Ginásio' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
           <ProgramSlider
-            data={data}
+            data={filterDataToGym}
             wishedUuids={programWished!}
             onCallBack={handleSliderCallBack}
           />
@@ -217,7 +251,17 @@ export const ProgramsList = ({
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Treina em casa</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'programs', place: 'Casa' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
@@ -228,7 +272,7 @@ export const ProgramsList = ({
           />
         </Box>
       )}
-      <Box>
+      {/* <Box>
         <Row px={16} justifyContent="space-between" alignItems="center">
           <Text.H4Bold>Desafios</Text.H4Bold>
           <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
@@ -236,7 +280,7 @@ export const ProgramsList = ({
           </ButtonAtom>
         </Row>
         <ProgramSlider data={data} wishedUuids={programWished!} onCallBack={handleSliderCallBack} />
-      </Box>
+      </Box> */}
     </Box>
   )
 }

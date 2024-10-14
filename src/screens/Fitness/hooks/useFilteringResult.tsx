@@ -1,13 +1,20 @@
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { useGetPrograms } from '@Evolui/hooks/api/programs'
 import { useGetTrainingIsolateds } from '@Evolui/hooks/api/training-isolateds'
+import { useGetWishedProgram } from '@Evolui/hooks/api/wishedList/useGetWishedProgram'
+import { FitnessListBy, FitnessPlace, FitnessView } from '@Evolui/hooks/useNavigateTo'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { useAtom } from 'jotai'
 import { useEffect, useMemo, useState } from 'react'
+import { filtersAddedFc } from '../libs/filtersAdded'
+import { switchData } from '../libs/switchData'
+import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedTraining'
 
 export interface FilterData {
-  view: string
-  place: string
+  view: FitnessView
+  listBy: FitnessListBy
+  place: FitnessPlace
   level: string
   style: string
   objective: string
@@ -16,14 +23,8 @@ export interface FilterData {
 }
 
 export const useFilteringResult = (filterData: Partial<FilterData>) => {
-  const { view, objective, style, trainer, place, level } = filterData
-
-  const filtersAdded =
-    (!!objective && objective !== 'all') ||
-    (!!style && style !== 'all') ||
-    (!!trainer && trainer !== 'all') ||
-    (!!place && place !== 'all') ||
-    (!!level && level !== 'all')
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { view } = filterData
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<boolean>(false)
@@ -34,6 +35,8 @@ export const useFilteringResult = (filterData: Partial<FilterData>) => {
   const { handleGetTrainingIsolateds, trainingIsolateds } = useGetTrainingIsolateds({
     populate: true,
   })
+  const { handleGetWishedProgram, programWished } = useGetWishedProgram()
+  const { handleGetWishedTraining, trainingWished } = useGetWishedTraining()
 
   // Fetch data on mount
   const fetchData = async () => {
@@ -42,9 +45,11 @@ export const useFilteringResult = (filterData: Partial<FilterData>) => {
     try {
       if (!programs && view === 'programs') {
         await handleGetPrograms()
+        await handleGetWishedProgram(appStore?.user?.user_uuid!)
       }
       if (!trainingIsolateds && view === 'training-isolateds') {
         await handleGetTrainingIsolateds()
+        await handleGetWishedTraining(appStore?.user?.user_uuid!)
       }
     } catch (error) {
       setError(true)
@@ -55,69 +60,17 @@ export const useFilteringResult = (filterData: Partial<FilterData>) => {
   }
 
   useEffect(() => {
-    console.log('\n[filtersAdded]', filtersAdded, objective)
     fetchData()
   }, [view])
 
-  const filterPrograms = (data: ProgramPopulate[] | TrainingIsolatedPopulate[]): ProgramPopulate[] | TrainingIsolatedPopulate[] => {
-    if (view === 'programs') {
-      return (data as ProgramPopulate[]).filter((item) => {
-        const matchesObjective =
-          objective && objective !== 'all'
-            ? item.attributes.Objective.toLowerCase() === objective.toLowerCase()
-            : true
-        const matchesStyle =
-          style && style !== 'all'
-            ? item.attributes.Style.toLowerCase() === style.toLowerCase()
-            : true
-        const matchesTrainer =
-          trainer && trainer !== 'all' ? String(item.attributes.createdBy.id) === trainer : true
-        const matchesPlace =
-          place && place !== 'all'
-            ? item.attributes.Location.toLowerCase() === place.toLowerCase()
-            : true
-  
-        return matchesObjective && matchesStyle && matchesTrainer && matchesPlace
-      })
-    } else {
-      return (data as TrainingIsolatedPopulate[]).filter((item) => {
-        const matchesObjective =
-          objective && objective !== 'all'
-            ? item.attributes.Objective.toLowerCase() === objective.toLowerCase()
-            : true
-        const matchesStyle =
-          style && style !== 'all'
-            ? item.attributes.Style.toLowerCase() === style.toLowerCase()
-            : true
-        const matchesTrainer =
-          trainer && trainer !== 'all' ? String(item.attributes.createdBy.id) === trainer : true
-        const matchesPlace =
-          place && place !== 'all'
-            ? item.attributes.Location.toLowerCase() === place.toLowerCase()
-            : true
-        const matchesLevel =
-          level && level !== 'all'
-            ? item.attributes.Level.toLowerCase() === level.toLowerCase()
-            : true
-  
-        return matchesObjective && matchesStyle && matchesTrainer && matchesPlace && matchesLevel
-      })
-    }
-  }
-  
-
-  const switchData = () => {
-    if (programs && view === 'programs') {
-      return filterPrograms(programs as ProgramPopulate[])
-    } else if (trainingIsolateds && view === 'training-isolateds') {
-      return filterPrograms(trainingIsolateds as TrainingIsolatedPopulate[])
-    } else {
-      return []
-    }
-  }
-
   const cleanData = useMemo(() => {
-    return switchData().filter((item) => {
+    return switchData({
+      filterData,
+      programs: programs as ProgramPopulate[],
+      trainingIsolateds: trainingIsolateds as TrainingIsolatedPopulate[],
+      programWished: programWished!,
+      trainingWished: trainingWished!,
+    }).filter((item) => {
       const name = item.attributes.Name
 
       // Normalizamos tanto el valor buscado como el nombre del programa
@@ -138,5 +91,18 @@ export const useFilteringResult = (filterData: Partial<FilterData>) => {
     fetchData()
   }
 
-  return { searchValue, setSearchValue, cleanData, view, loading, error, refreshData, filtersAdded }
+  const filtersAdded = useMemo(() => filtersAddedFc(filterData), [filterData])
+
+  return {
+    searchValue,
+    setSearchValue,
+    cleanData,
+    view,
+    loading,
+    error,
+    refreshData,
+    filtersAdded,
+    programWished,
+    trainingWished,
+  }
 }

@@ -1,7 +1,7 @@
 import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom } from '@Evolui/components/atoms'
 import { useColorScheme } from '@Evolui/contexts'
-import { Box, Row, Spacer, switchColor, Text } from '@Evolui/design-system'
+import { Box, Spacer, switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { useEffect, useState } from 'react'
 import { FilterGrupTags } from '../../components/filters/filterGrupTags'
@@ -10,9 +10,8 @@ import {
   objertiveData,
   placeData,
   styleData,
-  trainerData,
 } from '../../views/Filters/libs'
-import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { FitnessPlace, useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
 import { Trainer, TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 
@@ -65,7 +64,6 @@ export const ProgramsFilters = () => {
   const { handleGetTrainers, trainers } = useGetTrainers({ populate: false })
 
   const handleCreateTrainerData = (trainers: TrainerPopulate[] | Trainer[] | null) => {
-    console.log()
     if (trainers) {
       const transfData = trainers.map((t, i) => ({
         option: t.attributes.name,
@@ -100,25 +98,27 @@ export const ProgramsFilters = () => {
           <FilterGrupTags
             title="Local"
             data={placeData}
-            currentValue={selectedFilterData.place}
-            onPress={(value) => setSelectedFData((pref) => ({ ...pref, place: value }))}
+            currentValue={selectedFilterData.place!}
+            onPress={(value) =>
+              setSelectedFData((pref) => ({ ...pref, place: value as FitnessPlace }))
+            }
           />
           <FilterGrupTags
             title="Estilo"
             data={styleData}
-            currentValue={selectedFilterData.style}
+            currentValue={selectedFilterData.style!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, style: value }))}
           />
           <FilterGrupTags
             title="Objetivo"
             data={objertiveData}
-            currentValue={selectedFilterData.objective}
+            currentValue={selectedFilterData.objective!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, objective: value }))}
           />
           <FilterGrupTags
             title="Treinadora"
             data={trainerData}
-            currentValue={selectedFilterData.trainer}
+            currentValue={selectedFilterData.trainer!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, trainer: value }))}
           />
           <Box style={{ gap: 8 }}>

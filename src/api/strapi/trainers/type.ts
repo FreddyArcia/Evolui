@@ -29,6 +29,7 @@ interface TrainerAttributes {
   publishedAt: string
   uuid: string
   InstagramTag: string
+  IsActive: boolean
   Description: string
   IsPopular: boolean
   createdBy: CreatedBy

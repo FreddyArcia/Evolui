@@ -164,24 +164,46 @@ export const TrainingIsolatedsList = ({
         </Row>
         <TrainingIsolatedsSlider data={data} />
       </Box> */}
-      {filteredWishedPrograms.length > 0 && <Box>
-        <Row px={16} justifyContent="space-between" alignItems="center">
-          <Text.H4Bold>Favoritos</Text.H4Bold>
-          <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
-            Ver mais
-          </ButtonAtom>
-        </Row>
-        <TrainingIsolatedsSlider
-          data={filteredWishedPrograms}
-          wishedUuids={trainingWished!}
-          onCallBack={handleSliderCallBack}
-        />
-      </Box>}
+      {filteredWishedPrograms.length > 0 && (
+        <Box>
+          <Row px={16} justifyContent="space-between" alignItems="center">
+            <Text.H4Bold>Favoritos</Text.H4Bold>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'training-isolateds', listBy: 'wished' },
+                })
+              }
+            >
+              Ver mais
+            </ButtonAtom>
+          </Row>
+          <TrainingIsolatedsSlider
+            data={filteredWishedPrograms}
+            wishedUuids={trainingWished!}
+            onCallBack={handleSliderCallBack}
+          />
+        </Box>
+      )}
       {filterPopularData.length > 0 && (
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Mais populares</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'training-isolateds', listBy: 'popular' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
@@ -196,7 +218,17 @@ export const TrainingIsolatedsList = ({
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Treina no ginásio</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'training-isolateds', place: 'Ginásio' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
@@ -211,7 +243,17 @@ export const TrainingIsolatedsList = ({
         <Box>
           <Row px={16} justifyContent="space-between" alignItems="center">
             <Text.H4Bold>Treina em casa</Text.H4Bold>
-            <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
+            <ButtonAtom
+              variant="link"
+              styleText={{ color: '#ABABA9', padding: 8 }}
+              onPress={() =>
+                goToFitnessViews({
+                  subView: 'filters',
+                  nestedView: 'filtering-result',
+                  params: { view: 'training-isolateds', place: 'Casa' },
+                })
+              }
+            >
               Ver mais
             </ButtonAtom>
           </Row>
@@ -222,7 +264,7 @@ export const TrainingIsolatedsList = ({
           />
         </Box>
       )}
-      <Box>
+      {/* <Box>
         <Row px={16} justifyContent="space-between" alignItems="center">
           <Text.H4Bold>Desafios</Text.H4Bold>
           <ButtonAtom variant="link" styleText={{ color: '#ABABA9', padding: 8 }}>
@@ -234,7 +276,7 @@ export const TrainingIsolatedsList = ({
           wishedUuids={trainingWished!}
           onCallBack={handleSliderCallBack}
         />
-      </Box>
+      </Box> */}
     </Box>
   )
 }

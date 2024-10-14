@@ -13,7 +13,7 @@ import {
   levelData,
   styleData,
 } from '../../views/Filters/libs'
-import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { FitnessPlace, useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const TrainingIsolatedsFilters = () => {
   const { colorScheme } = useColorScheme()
@@ -76,31 +76,33 @@ export const TrainingIsolatedsFilters = () => {
           <FilterGrupTags
             title="Local"
             data={placeData}
-            currentValue={selectedFilterData.place}
-            onPress={(value) => setSelectedFData((pref) => ({ ...pref, place: value }))}
+            currentValue={selectedFilterData.place!}
+            onPress={(value) =>
+              setSelectedFData((pref) => ({ ...pref, place: value as FitnessPlace }))
+            }
           />
           <FilterGrupTags
             title="Nível de atividade"
             data={levelData}
-            currentValue={selectedFilterData.level}
+            currentValue={selectedFilterData.level!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, level: value }))}
           />
           <FilterGrupTags
             title="Estilo"
             data={styleData}
-            currentValue={selectedFilterData.style}
+            currentValue={selectedFilterData.style!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, style: value }))}
           />
           <FilterGrupTags
             title="Tempo"
             data={objertiveData}
-            currentValue={selectedFilterData.objective}
+            currentValue={selectedFilterData.objective!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, objective: value }))}
           />
           <FilterGrupTags
             title="Treinadora"
             data={trainerData}
-            currentValue={selectedFilterData.trainer}
+            currentValue={selectedFilterData.trainer!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, trainer: value }))}
           />
           <Box style={{ gap: 8 }}>

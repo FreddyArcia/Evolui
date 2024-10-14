@@ -1,11 +1,13 @@
-export const programsItialFilterData = {
+import { FitnessParams } from "@Evolui/hooks/useNavigateTo"
+
+export const programsItialFilterData: Partial<FitnessParams> = {
   place: 'all',
   style: 'all',
   objective: 'all',
   trainer: 'all',
 }
 
-export const trainingIsolatedsItialFilterData = {
+export const trainingIsolatedsItialFilterData: Partial<FitnessParams> = {
   place: 'all',
   style: 'all',
   level: 'all',

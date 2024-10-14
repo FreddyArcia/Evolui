@@ -32,8 +32,9 @@ export const TrainerSlider = ({ data }: { data: Array<TrainerPopulate> }) => {
         snapToAlignment="center"
         snapToOffsets={snapToOffsets()}
       >
-        <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={8}>
+        <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" pb={16} px={0}>
           {data?.map((item: TrainerPopulate, index: any) => {
+            if (!item.attributes.IsActive) return
             return (
               <Box key={index + 1} px={8} style={{ width: baseSize }}>
                 <TrainerItem data={item} />
