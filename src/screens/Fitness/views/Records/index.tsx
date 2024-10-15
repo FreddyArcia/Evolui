@@ -27,7 +27,7 @@ const ItemList = ({ item, index }: { item: ExerciseData; index: number }) => {
       )}
       <Row justifyContent="space-between" alignItems="center" style={{ flexWrap: 'wrap', gap: 8 }}>
         <Column>
-          <Text>{item.attributes.Name}</Text>
+          <Text.Body>{item.attributes.Name}</Text.Body>
         </Column>
         <Column>
           <Icon name="arrow-right-s-line" size={24} />
