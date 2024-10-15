@@ -233,7 +233,7 @@ export const ProgramsList = ({
                 goToFitnessViews({
                   subView: 'filters',
                   nestedView: 'filtering-result',
-                  params: { view: 'programs', place: 'Ginásio' },
+                  params: { view: 'programs', Location: 'Ginásio' },
                 })
               }
             >
@@ -258,7 +258,7 @@ export const ProgramsList = ({
                 goToFitnessViews({
                   subView: 'filters',
                   nestedView: 'filtering-result',
-                  params: { view: 'programs', place: 'Casa' },
+                  params: { view: 'programs', Location: 'Casa' },
                 })
               }
             >

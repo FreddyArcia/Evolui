@@ -1,3 +1,5 @@
+import { FitnessPlace } from '@Evolui/api/strapi/programs/type'
+import { TrainingLevel } from '@Evolui/api/strapi/training-isolateds/type'
 import { router } from 'expo-router'
 import { useCallback } from 'react'
 
@@ -24,14 +26,14 @@ type GoToHomeViewsProps = {
 }
 export type FitnessView = 'programs' | 'training-isolateds' | 'trainer'
 export type FitnessListBy = 'wished' | 'trainer' | 'popular' | 'all'
-export type FitnessPlace = 'Casa' | 'Ginásio' | 'all'
+
 export type FitnessParams = {
   view: FitnessView
   listBy: FitnessListBy
-  place?: FitnessPlace
-  level: string
-  style: string
-  objective: string
+  Location?: FitnessPlace | 'all'
+  level: TrainingLevel | 'all'
+  Style: string
+  Objective: string
   trainer: string
   program_uuid: string
   trainer_uuid: string

@@ -1,11 +1,8 @@
 import { getProgramActive } from '@Evolui/api/firestore/fitness'
 import { GetProgramActiveReturn } from '@Evolui/api/firestore/fitness/type'
-import {
-  HandleGetActiveProgramResponse,
-  Program,
-  ProgramPopulate,
-} from '@Evolui/api/strapi/programs/type'
+import { Program, ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { AppStore, appStoreAtom } from '@Evolui/store'
+import { CurrentActiveProgram } from '@Evolui/store/fitness/currentActiveProgram'
 import { useAtom } from 'jotai'
 import { useState } from 'react'
 
@@ -14,8 +11,7 @@ export const useGetActiveProgram = () => {
 
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
-  const [activeProgram, setActiveProgram] =
-    useState<HandleGetActiveProgramResponse | null>(null)
+  const [activeProgram, setActiveProgram] = useState<CurrentActiveProgram | null>(null)
 
   const handleGetActiveProgram = async (programs: ProgramPopulate[] | Program[] | null) => {
     setLoading(true)

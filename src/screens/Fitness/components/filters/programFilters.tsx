@@ -11,9 +11,10 @@ import {
   placeData,
   styleData,
 } from '../../views/Filters/libs'
-import { FitnessPlace, useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
 import { Trainer, TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
+import { FitnessPlace } from '@Evolui/api/strapi/programs/type'
 
 export const ProgramsFilters = () => {
   const { colorScheme } = useColorScheme()
@@ -44,17 +45,17 @@ export const ProgramsFilters = () => {
 
   useEffect(() => {
     if (
-      selectedFilterData.place !== 'all' ||
-      selectedFilterData.style !== 'all' ||
-      selectedFilterData.objective !== 'all' ||
+      selectedFilterData.Location !== 'all' ||
+      selectedFilterData.Style !== 'all' ||
+      selectedFilterData.Objective !== 'all' ||
       selectedFilterData.trainer !== 'all'
     ) {
       setCanReset(true)
     }
     if (
-      selectedFilterData.place !== filterData.place ||
-      selectedFilterData.style !== filterData.style ||
-      selectedFilterData.objective !== filterData.objective ||
+      selectedFilterData.Location !== filterData.Location ||
+      selectedFilterData.Style !== filterData.Style ||
+      selectedFilterData.Objective !== filterData.Objective ||
       selectedFilterData.trainer !== filterData.trainer
     ) {
       setCanContinue(true)
@@ -98,29 +99,29 @@ export const ProgramsFilters = () => {
           <FilterGrupTags
             title="Local"
             data={placeData}
-            currentValue={selectedFilterData.place!}
+            currentValue={selectedFilterData.Location!}
             onPress={(value) =>
-              setSelectedFData((pref) => ({ ...pref, place: value as FitnessPlace }))
+              setSelectedFData((pref) => ({ ...pref, Location: value as FitnessPlace }))
             }
           />
           <FilterGrupTags
             title="Estilo"
             data={styleData}
-            currentValue={selectedFilterData.style!}
-            onPress={(value) => setSelectedFData((pref) => ({ ...pref, style: value }))}
+            currentValue={selectedFilterData.Style!}
+            onPress={(value) => setSelectedFData((pref) => ({ ...pref, Style: value }))}
           />
           <FilterGrupTags
             title="Objetivo"
             data={objertiveData}
-            currentValue={selectedFilterData.objective!}
-            onPress={(value) => setSelectedFData((pref) => ({ ...pref, objective: value }))}
+            currentValue={selectedFilterData.Objective!}
+            onPress={(value) => setSelectedFData((pref) => ({ ...pref, Objective: value }))}
           />
-          <FilterGrupTags
+          {/* <FilterGrupTags
             title="Treinadora"
             data={trainerData}
             currentValue={selectedFilterData.trainer!}
             onPress={(value) => setSelectedFData((pref) => ({ ...pref, trainer: value }))}
-          />
+          /> */}
           <Box style={{ gap: 8 }}>
             <ButtonAtom onPress={handleContinue} disabled={!canContinue}>
               Aplicar

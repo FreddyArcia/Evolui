@@ -225,7 +225,7 @@ export const TrainingIsolatedsList = ({
                 goToFitnessViews({
                   subView: 'filters',
                   nestedView: 'filtering-result',
-                  params: { view: 'training-isolateds', place: 'Ginásio' },
+                  params: { view: 'training-isolateds', Location: 'Ginásio' },
                 })
               }
             >
@@ -250,7 +250,7 @@ export const TrainingIsolatedsList = ({
                 goToFitnessViews({
                   subView: 'filters',
                   nestedView: 'filtering-result',
-                  params: { view: 'training-isolateds', place: 'Casa' },
+                  params: { view: 'training-isolateds', Location: 'Casa' },
                 })
               }
             >

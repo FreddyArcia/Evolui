@@ -21,13 +21,15 @@ export interface TrainingIsolatedPopulate {
   }
 }
 
+export type TrainingLevel = 'Iniciante' | 'Intermédio' | 'Avançado'
+
 export interface TraIsoAttributes {
   Name: string
   updatedAt: string
   createdAt: string
   publishedAt: string
   uuid: string
-  Level: string
+  Level: TrainingLevel
   Description: string
   Time: number
   Style: string
@@ -73,8 +75,8 @@ interface EquipmentAttributes {
 
 interface StagesData {
   id: number
-  Z_Stage: string
-  Z_Set: SetData
+  Z_Stage?: string
+  Z_Set: Array<Partial<SetData>> | []
 }
 
 interface SetData {
@@ -83,11 +85,16 @@ interface SetData {
   rest_sets: number
   rest_final_round: number
   Type: string
-  exercises: ExercisesData
+  Exercise: Array<ExercisesData & { Alternative: ExercisesData | [] }>
 }
 
 interface ExercisesData {
-  data: ExerciseData[]
+  id: number
+  Type: string
+  repeats_by_sets: number
+  Main_exercise: {
+    data: ExerciseData[] | null
+  }
 }
 
 interface ExerciseData {
@@ -100,12 +107,8 @@ interface ExerciseAttributes {
   createdAt: string
   updatedAt: string
   uuid: string
-  Type: 'Time'
-  repeats_by_sets: number
-  Location: 'Casa'
-  Objective: 'Emagrecer'
-  RefName: string
-  Alternatives: []
+  Type: string
+  BodyParts: string
   Thumbnail: StrapiImageData
   Video: StrapiVideoData
   video_thumbnail: StrapiVideoData

@@ -1,17 +1,17 @@
 import { FitnessParams } from "@Evolui/hooks/useNavigateTo"
 
 export const programsItialFilterData: Partial<FitnessParams> = {
-  place: 'all',
-  style: 'all',
-  objective: 'all',
+  Location: 'all',
+  Style: 'all',
+  Objective: 'all',
   trainer: 'all',
 }
 
 export const trainingIsolatedsItialFilterData: Partial<FitnessParams> = {
-  place: 'all',
-  style: 'all',
+  Location: 'all',
+  Style: 'all',
   level: 'all',
-  objective: 'all',
+  Objective: 'all',
   trainer: 'all',
 }
 
@@ -33,7 +33,7 @@ export const styleData = [
 export const objertiveData = [
   { option: 'Todo', value: 'all' },
   { option: 'Emagrecer', value: 'Emagrecer' },
-  { option: 'Aumentar massa muscular', value: 'Aumentar massa' },
+  { option: 'Aumentar massa muscular', value: 'Aumentar massa muscular' },
   { option: 'Manter peso', value: 'Manter peso' },
   { option: 'Ser ativa', value: 'Ser ativa' },
 ]

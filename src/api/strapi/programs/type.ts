@@ -1,4 +1,3 @@
-import { ProgramHistory } from '@Evolui/api/firestore/fitness/type'
 import { TrainingIsolatedPopulate } from '../training-isolateds/type'
 import { MetaData, StrapiImageData } from '../type'
 
@@ -22,13 +21,6 @@ export interface ProgramPopulate {
   }
 }
 
-export interface HandleGetActiveProgramResponse {
-  activeProgram: ProgramPopulate
-  numberOfWeeks: number
-  level: number
-  history: ProgramHistory
-}
-
 interface ProgramAttributes {
   Name: string
   updatedAt: string
@@ -36,14 +28,14 @@ interface ProgramAttributes {
   publishedAt: string
   uuid: string
   RefName: string
-  Location: string
+  Location: FitnessPlace
   Objective: string
   Style: string
   Description: string
   IsPopular: boolean
   createdBy: CreatedBy
 }
-
+export type FitnessPlace = 'Casa' | 'Ginásio'
 export interface CreatedBy {
   id: number
   firstname: string
