@@ -7,10 +7,21 @@ import { useRecordsView } from '../../hooks/useRecordsView'
 import { FlashList } from '@shopify/flash-list'
 import { ExerciseData } from '@Evolui/api/strapi/exercises/type'
 import { Pressable } from 'react-native'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 const ItemList = ({ item, index }: { item: ExerciseData; index: number }) => {
+  const { goToFitnessViews } = useNavigateTo()
   return (
-    <Pressable style={{ padding: 4, paddingHorizontal: 16, gap: 8 }}>
+    <Pressable
+      onPress={() =>
+        goToFitnessViews({
+          subView: 'records',
+          nestedView: 'detail',
+          params: { exercise_uuid: item.attributes.uuid },
+        })
+      }
+      style={{ padding: 4, paddingHorizontal: 16, gap: 8 }}
+    >
       {index !== 0 && (
         <Box style={{ width: '100%', borderBottomWidth: 1, borderColor: '#E3E2DF' }} />
       )}

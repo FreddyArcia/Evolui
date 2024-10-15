@@ -8,13 +8,12 @@ const FitnessRootName = 'fitness'
 const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
-type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers'
+type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers' | 'records'
 type FitnessSubViews =
   | 'filtering-result'
   | 'fitness-calendar'
   | 'detail'
   | 'reschedule-fitness-calendar'
-  | 'records'
 
 type TrainingViews =
   | typeof TrainingRootName
@@ -43,6 +42,7 @@ export type FitnessParams = {
   program_uuid: string
   trainer_uuid: string
   training_uuid: string
+  exercise_uuid: string
 }
 
 type GoToFitnessViewsProps = {

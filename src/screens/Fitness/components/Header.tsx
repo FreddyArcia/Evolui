@@ -16,7 +16,7 @@ export const FitnessHeader = () => {
       leftTools={
         <Pressable
           onPress={() => {
-            goToFitnessViews({ subView: 'fitness', nestedView: 'records' })
+            goToFitnessViews({ subView: 'records' })
           }}
           style={{
             padding: 8,
