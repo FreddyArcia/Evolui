@@ -1,3 +1,4 @@
+import { ExercisesData } from '../exercises/type'
 import { CreatedBy } from '../programs/type'
 import { MetaData, StrapiImageData, StrapiVideoData } from '../type'
 
@@ -88,28 +89,3 @@ interface SetData {
   Exercise: Array<ExercisesData & { Alternative: ExercisesData | [] }>
 }
 
-interface ExercisesData {
-  id: number
-  Type: string
-  repeats_by_sets: number
-  Main_exercise: {
-    data: ExerciseData[] | null
-  }
-}
-
-interface ExerciseData {
-  id: number
-  attributes: ExerciseAttributes
-}
-
-interface ExerciseAttributes {
-  Name: string
-  createdAt: string
-  updatedAt: string
-  uuid: string
-  Type: string
-  BodyParts: string
-  Thumbnail: StrapiImageData
-  Video: StrapiVideoData
-  video_thumbnail: StrapiVideoData
-}

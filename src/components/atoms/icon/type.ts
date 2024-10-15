@@ -1,4 +1,5 @@
 export type IconAtomName =
+  | 'logo-evolui'
   | 'home-evolui'
   | 'apple-evolui'
   | 'dashboard-evolui'

@@ -13,7 +13,7 @@ export const FilterBox = ({
 }: {
   searchValue: string
   setSearchValue: Dispatch<SetStateAction<string>>
-  view?: FitnessView
+  view?: FitnessView | 'records'
   filtersAdded?: boolean
 }) => {
   const { colorScheme } = useColorScheme()
@@ -36,36 +36,38 @@ export const FilterBox = ({
 
           <Column flex={1}>
             <Input.search
-              autoFocus
+              autoFocus={view === 'programs' || view === 'training-isolateds'}
               onChange={setSearchValue}
               value={searchValue}
               placeholder={`Pesquisar ${view === 'programs' ? 'programas' : view === 'training-isolateds' ? 'treinos' : 'treinadora'}`}
             />
           </Column>
-          {view !== 'trainer' &&<ButtonAtom
-            variant="ghost"
-            style={{ padding: 0, borderRadius: 18 }}
-            onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'programs' } })}
-          >
-            {filtersAdded && (
-              <Box
-                style={{
-                  backgroundColor: switchColor(colorScheme, 'brand_primary_color'),
-                  width: 6,
-                  height: 6,
-                  borderRadius: 6,
-                  position: 'absolute',
-                  top: 1,
-                  right: -1,
-                }}
+          {(view === 'programs' || view === 'training-isolateds') && (
+            <ButtonAtom
+              variant="ghost"
+              style={{ padding: 0, borderRadius: 18 }}
+              onPress={() => goToFitnessViews({ subView: 'filters', params: { view: 'programs' } })}
+            >
+              {filtersAdded && (
+                <Box
+                  style={{
+                    backgroundColor: switchColor(colorScheme, 'brand_primary_color'),
+                    width: 6,
+                    height: 6,
+                    borderRadius: 6,
+                    position: 'absolute',
+                    top: 1,
+                    right: -1,
+                  }}
+                />
+              )}
+              <IconAtom
+                name="filter-evolui"
+                color={switchColor(colorScheme, 'body_primary_text')}
+                size={20}
               />
-            )}
-            <IconAtom
-              name="filter-evolui"
-              color={switchColor(colorScheme, 'body_primary_text')}
-              size={20}
-            />
-          </ButtonAtom>}
+            </ButtonAtom>
+          )}
         </Row>
       </Box>
       <Spacer y={32} />

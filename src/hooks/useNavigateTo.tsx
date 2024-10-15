@@ -9,7 +9,12 @@ const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
 type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers'
-type FitnessSubViews = 'filtering-result'| 'fitness-calendar' | 'detail' | 'reschedule-fitness-calendar'
+type FitnessSubViews =
+  | 'filtering-result'
+  | 'fitness-calendar'
+  | 'detail'
+  | 'reschedule-fitness-calendar'
+  | 'records'
 
 type TrainingViews =
   | typeof TrainingRootName

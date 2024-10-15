@@ -16,6 +16,7 @@ import {
   StopwatchIcon,
   InstagramIcon,
 } from 'assets/icons/general'
+import { LogoEvolui } from 'assets/icons/general/logoEvolui'
 
 export const IconAtom = (props: {
   name: IconAtomName
@@ -23,6 +24,9 @@ export const IconAtom = (props: {
   color: string
 }): JSX.Element => {
   switch (props.name) {
+    case 'logo-evolui': {
+      return <LogoEvolui {...props} />
+    }
     case 'bell-notification-evolui': {
       return <BellNotificationIcon {...props} />
     }

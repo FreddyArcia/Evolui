@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Box, Icon, Pressable, switchColor } from '@Evolui/design-system'
+import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
 import { useCallback, useTranslation } from '@Evolui/hooks'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
@@ -42,30 +42,36 @@ export function LandingHeader({
         Platform.select({ default: {}, web: { display: 'flex' } }),
       ]}
     >
-      {canGoBack() && !isHome && (
-        <Pressable onPress={() => (customCallBack ? customCallBack() : back())}>
-          <Box
-            p={8}
-            borderRadius={60}
-            backgroundColor={bkIcon ? switchColor(colorScheme, 'btn_secondary_bg') : undefined}
-          >
-            <Icon
-              name="arrow-left-s-line"
-              size={24}
-              color={switchColor(colorScheme, 'btn_secondary_text')}
-            />
-          </Box>
-        </Pressable>
-      )}
-      {leftTools && (
-        <Box p={0} minW={40} minH={30}>
-          {leftTools}
-        </Box>
-      )}
-      {title && <Box p={0}>{title}</Box>}
-      <Box p={0} minW={40} minH={30}>
-        {tools}
-      </Box>
+      <Row alignItems="center" justifyContent="space-between">
+        {canGoBack() && !isHome && (
+          <Pressable onPress={() => (customCallBack ? customCallBack() : back())}>
+            <Box
+              p={8}
+              borderRadius={60}
+              backgroundColor={bkIcon ? switchColor(colorScheme, 'btn_secondary_bg') : undefined}
+            >
+              <Icon
+                name="arrow-left-s-line"
+                size={24}
+                color={switchColor(colorScheme, 'btn_secondary_text')}
+              />
+            </Box>
+          </Pressable>
+        )}
+        {leftTools && (
+          <Column p={0} minW={40} minH={30}>
+            {leftTools}
+          </Column>
+        )}
+        {title && (
+          <Column flex={1} p={0} alignItems="center">
+            {title}
+          </Column>
+        )}
+        <Column p={0} minW={40} minH={30}>
+          {tools}
+        </Column>
+      </Row>
     </View>
   )
 }
