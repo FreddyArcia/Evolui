@@ -7,58 +7,65 @@ import moment from 'moment'
 import { NotificationSheet } from '../components/programs/notificationSheet'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleGetSubtitle } from '../libs/handleGetSubtitle'
-import { handleSave } from '../libs/handleSave'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { rescheduleActiveProgram } from '@Evolui/store/fitness/rescheduleActiveProgram'
 import { WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
+import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
+import { handleActiveProgramStateUpdate } from '../libs/handleActiveProgramStateUpdate'
+import { handleActiveProgramUpdate } from '../libs/handleActiveProgramUpdate'
+import { changesSaved } from '@Evolui/store/fitness/changesSaved'
 
 type TrainingStatus = { [key: string]: boolean }
 
-export const useFitnessRescheduleCalendar = () => {
+export const useFitnessRescheduleCalendar = (program_uuid: string) => {
   const [calendarData, setCalendarData] = useAtom(rescheduleActiveProgram)
 
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
+  const [cancelProgramAtom, setCancelProgramAtom] = useAtom(canceledProgram)
+  const [changesSavedAtom, setChangeSavedAtom] = useAtom(changesSaved)
 
   const [isSaving, setIsSaving] = useState(false)
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
   const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
   const [selectedDates, setSelectedDates] = useState<MarkedDates | undefined>({})
   const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
-  const [trainingIsDone, setTrainingIsDone] = useState<TrainingStatus | null>(null)
+  const [cancelProgramPopUp, setCancelProgramPopUp] = useState<boolean>(false)
 
   const trainingDatesRef = useRef<MarkedDates | undefined>(undefined)
   const selectedDatesRef = useRef<MarkedDates | undefined>(undefined)
+  const calendarDataRef = useRef<WeekTrainingData[] | null>(null)
+
   const { goToFitnessViews } = useNavigateTo()
 
   const getSubTitle = handleGetSubtitle
 
-  /* const handleSaveAction = async () => {
+  const handleUpdateAction = async () => {
     setIsSaving(true)
     setAlertButtonDisabled(true)
     setScheduleButtonDisabled(true)
-    await handleSave({
-      calendarData,
+    await handleActiveProgramUpdate({
+      calendarData: calendarDataRef,
       program_uuid,
       appStore,
     })
       .then(() => {
-        // Save operation successful
+        // Update operation successful
         setIsSaving(false)
-        setActiveProgram(true)
+        setChangeSavedAtom(true)
         // NAVIGATION
         goToFitnessViews({ subView: 'fitness' })
       })
       .catch((error) => {
         // Handle errors here
-        console.error('Save failed:', error)
+        console.error('Update failed:', error)
         setIsSaving(false)
         setAlertButtonDisabled(false)
         setScheduleButtonDisabled(false)
       })
-  } */
+  }
 
   /* const handleDaysSelection = useCallback(
     (date: DateObject) => {
@@ -88,22 +95,27 @@ export const useFitnessRescheduleCalendar = () => {
     [calendarData]
   ) */
 
-  /* const handleNotificationStorage = useCallback(
+  const handleNotificationStorage = useCallback(
     (notification: string) => {
-      if (!calendarData) {
+      console.log('entrei aqui!', notification)
+      if (!calendarDataRef.current) {
         console.log('no calendar data')
         return
       }
-      calendarData.data.forEach((week) => {
-        week.trainingDays.forEach((day) => {
+      console.log('antes',calendarDataRef.current[0].days[0].data?.notification)
+
+      calendarDataRef.current.forEach((week) =>
+        week.days.forEach((day) => {
           if (day.data) {
             day.data.notification = notification
           }
         })
-      })
+      )
+      console.log('depois',calendarDataRef.current[0].days[0].data?.notification)
+      setScheduleButtonDisabled(false)
     },
-    [calendarData]
-  ) */
+    [calendarDataRef.current]
+  )
 
   /* const handleCallBack = useCallback(
     (pressedDay: DateObject) => {
@@ -122,66 +134,63 @@ export const useFitnessRescheduleCalendar = () => {
     [handleDaysSelection]
   ) */
 
-  /* useEffect(() => {
-    if (trainingDatesRef.current) {
-      handleNotificationStorage(notificationAlert!)
+  useEffect(() => {
+    if (calendarDataRef.current) {
+      if (calendarDataRef.current[0].days[0].data?.notification !== notificationAlert) {
+        console.log('notification', notificationAlert)
+        handleNotificationStorage(notificationAlert!)
+      }
     }
-  }, [notificationAlert]) */
+  }, [notificationAlert])
 
   const handleData = (data: WeekTrainingData[]) => {
     const dates = {} as MarkedDates
-    const completedTrainings: { [key: string]: boolean } = {}
 
     data.forEach((week) =>
       week.days.forEach((day) => {
         if (day.data?.date) {
-          const newKey: string | undefined = day.data.date
+          const newKey: string = day.data.date
+
           dates[newKey] = {
             selected: true,
             selected_color: '#AFABA4',
+            is_done: day.data.is_done ?? false,
           }
         }
       })
     )
 
-    const processedNotification = data.map((week) =>
-      week.days.find((day) => day.data?.notification)
-    )
+    const processedNotification: string =
+      data
+        .map((week) => week.days.find((day) => day.data?.notification))
+        .find((entry) => entry != null)?.data?.notification || ''
 
-    data.map((week) =>
-      week.days.map((day) => {
-        if (day.data?.date) {
-          const newKey: string = day.data.date
-          completedTrainings[newKey] = day.data.is_done ?? false
-        }
-      })
-    )
-
-    return { dates, completedTrainings, notificationAlert }
+    return { dates, processedNotification }
   }
 
   useEffect(() => {
     setScheduleButtonDisabled(true)
-    setAlertButtonDisabled(true)
+    setAlertButtonDisabled(false)
 
     if (calendarData && calendarData.length > 0) {
       const handledData = handleData(calendarData)
 
+      console.log('dates', handledData.dates)
+      console.log('notification', handledData.processedNotification)
+
       if (handledData) {
+        if (handledData.processedNotification) {
+          setNotificationAlert(handledData.processedNotification)
+        }
         if (handledData.dates) {
           setSelectedDates(handledData.dates)
         }
-        if (handledData.notificationAlert) {
-          setNotificationAlert(notificationAlert)
-        }
-        if (handledData.completedTrainings) {
-          setTrainingIsDone(handledData.completedTrainings)
-        }
       }
+      calendarDataRef.current = calendarData
     }
   }, [])
 
-  /* const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } = useBottomSheet(
+  const { bottomSheetComponentRenderFunction, presentBottomSheet, bottomSheetRef } = useBottomSheet(
     {
       titleNode: (
         <Box>
@@ -199,28 +208,60 @@ export const useFitnessRescheduleCalendar = () => {
       ),
       openOnInit: false,
     }
-  ) */
+  )
 
-  /* const bottomSheet = bottomSheetComponentRenderFunction(
+  const bottomSheet = bottomSheetComponentRenderFunction(
     <NotificationSheet
       onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationAlert)}
       bottomRef={bottomSheetRef}
       notificationAlert={notificationAlert}
     />
-  ) */
+  )
 
-  /* const handlePress = () => {
+  const handlePress = () => {
     presentBottomSheet()
-  } */
+  }
+
+  const handlePopUp = (action: boolean) => {
+    setCancelProgramPopUp(action)
+  }
+
+  const handleCancelation = async () => {
+    setIsSaving(true)
+    setAlertButtonDisabled(true)
+    setScheduleButtonDisabled(true)
+
+    await handleActiveProgramStateUpdate({
+      program_uuid,
+      appStore,
+    })
+      .then(() => {
+        // Save operation successful
+        setIsSaving(false)
+        setCancelProgramAtom(true)
+        // NAVIGATION
+        goToFitnessViews({ subView: 'fitness' })
+      })
+      .catch((error) => {
+        // Handle errors here
+        console.error('Save failed:', error)
+        setIsSaving(false)
+        setAlertButtonDisabled(false)
+        setScheduleButtonDisabled(false)
+      })
+  }
 
   return {
     selectedDates,
     alertButtonDisabled,
     scheduleButtonDisabled,
-    /* handleCallBack,
+    /* handleCallBack,*/
     handlePress,
     bottomSheet,
-    handleSaveAction, */
+    handleUpdateAction,
     isSaving,
+    cancelProgramPopUp,
+    handlePopUp,
+    handleCancelation,
   }
 }

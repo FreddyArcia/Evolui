@@ -82,6 +82,7 @@ export interface TrainingDayData {
     date?: string
     notification?: string
     is_done?: boolean
+    customTraining_uuid?: string
   } | null
 }
 

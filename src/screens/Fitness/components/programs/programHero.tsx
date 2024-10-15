@@ -109,7 +109,7 @@ export const ProgramHero = ({ data }: { data: ProgramPopulate; onCallBack: () =>
         {isCurrentActiveProgram && (
           <Pressable
             onPress={() =>
-              goToFitnessViews({ subView: 'programs', nestedView: 'reschedule-fitness-calendar' })
+              goToFitnessViews({ subView: 'programs', nestedView: 'reschedule-fitness-calendar', params: {program_uuid: data.attributes.uuid} })
             }
           >
             <Box

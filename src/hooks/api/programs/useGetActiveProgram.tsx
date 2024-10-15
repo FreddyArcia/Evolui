@@ -56,8 +56,13 @@ export const useGetActiveProgram = () => {
     }
   }
 
+const removeActiveProgram = () => {
+  setActiveProgram(null)
+}
+
   return {
     handleGetActiveProgram,
+    removeActiveProgram,
     activeProgram,
   }
 }

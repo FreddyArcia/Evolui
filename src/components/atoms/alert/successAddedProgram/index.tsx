@@ -1,14 +1,10 @@
-import React, { useState } from 'react'
-import { View, TouchableOpacity, Pressable, StyleSheet } from 'react-native'
+import React from 'react'
+import { View, StyleSheet } from 'react-native'
 import Modal from 'react-native-modal'
-import { CustomAlertProps, gStyles } from '..'
+import { CustomAlertProps } from '..'
 import { ButtonAtom } from '../../button'
 import { Box, Icon, Text, switchColor } from '@Evolui/design-system'
-import { dataList1 } from './lib'
-import { RenderItem } from './lib/RenderItem'
 import { useColorScheme } from '@Evolui/contexts'
-
-export type DataList = { id: string; value?: number; actionName: string }
 
 const SuccessAddedProgramAlert = ({ isVisible, onClose, onConfirm }: CustomAlertProps) => {
   const { colorScheme } = useColorScheme()

@@ -11,10 +11,15 @@ import { getProgramActive } from '@Evolui/api/firestore/fitness'
 import { act } from '@testing-library/react-native'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
+import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
+import { changesSaved } from '@Evolui/store/fitness/changesSaved'
 
 export const useFitnessScreen = () => {
-  const [activeProgramAtom, setActiveProgram] = useAtom(hasActiveProgram)
+  const [activeProgramAtom, setActiveProgramAtom] = useAtom(hasActiveProgram)
+  const [cancelProgramAtom, setCancelProgramAtom] = useAtom(canceledProgram)
+  const [changesSavedAtom, setChangeSavedAtom] = useAtom(changesSaved)
   const [currentActiveProgram, setCurrentActiveProgramAtom] = useAtom(currentActiveProgramAtom)
+
 
   const [step, setStep] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
@@ -23,7 +28,7 @@ export const useFitnessScreen = () => {
 
   const { handleGetTrainers, trainers } = useGetTrainers({ populate: true })
   const { handleGetPrograms, programs } = useGetPrograms({ populate: true })
-  const { handleGetActiveProgram, activeProgram } = useGetActiveProgram()
+  const { handleGetActiveProgram, activeProgram, removeActiveProgram } = useGetActiveProgram()
   const { handleGetTrainingIsolateds, trainingIsolateds } = useGetTrainingIsolateds({
     populate: true,
   })
@@ -62,18 +67,33 @@ export const useFitnessScreen = () => {
 
   const refreshData = async () => {
     if (programs) {
+      console.log('REFRESHING')
       await handleGetActiveProgram(programs)
+      console.log('PROGRAMS REFRESHED',programs)
     }
   }
 
   const handlePopUpClose = () => {
-    setActiveProgram(false)
-    refreshData()
+    
+    if(activeProgramAtom){
+      setActiveProgramAtom(false)
+      refreshData()
+    }
+    if(cancelProgramAtom){
+      setCancelProgramAtom(false)
+      setCurrentActiveProgramAtom(null)
+      removeActiveProgram()
+    }
+    if(changesSavedAtom){
+      setChangeSavedAtom(false)
+      refreshData()
+    }
   }
 
   useEffect(() => {
     setCurrentActiveProgramAtom(activeProgram)
   }, [activeProgram])
+
 
   return {
     step,
