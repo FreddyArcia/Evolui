@@ -5,7 +5,7 @@ import Modal from 'react-native-modal'
 export interface CustomAlertProps {
   isVisible: boolean
   onClose: () => void
-  onConfirm: (data: any) => void
+  onConfirm: (data?: any) => void
 }
 
 const CustomAlert = ({ isVisible, onClose, onConfirm }: CustomAlertProps) => {

@@ -18,9 +18,16 @@ import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useEffect } from 'react'
 import SuccessAddedProgramAlert from '@Evolui/components/atoms/alert/successAddedProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
+import CanceledProgramAlert from '@Evolui/components/atoms/alert/canceledProgram'
+import ChangesSavedAlert from '@Evolui/components/atoms/alert/changesSaved'
+import { changesSaved } from '@Evolui/store/fitness/changesSaved'
 
 export const FitnessScreen = () => {
-  const [activeProgramAtom, setActiveProgram] = useAtom(hasActiveProgram)
+  const [activeProgramAtom] = useAtom(hasActiveProgram)
+  const [cancelProgramAtom] = useAtom(canceledProgram)
+  const [changesSavedAtom] = useAtom(changesSaved)
+
   const { height } = Dimensions.get('window')
   const {
     step,
@@ -62,7 +69,10 @@ export const FitnessScreen = () => {
           <Text.Body>Nenhum programa encontrado!</Text.Body>
         </Box>
       ) : (
-        <ProgramsList data={programs as ProgramPopulate[]} activeProgram={activeProgram?.activeProgram} />
+        <ProgramsList
+          data={programs as ProgramPopulate[]}
+          activeProgram={activeProgram?.activeProgram}
+        />
       ),
     },
     {
@@ -107,11 +117,25 @@ export const FitnessScreen = () => {
         <TrainerSlider data={trainers as TrainerPopulate[]} />
       </Row>
       <Spacer y={0} />
-      <SuccessAddedProgramAlert
-        isVisible={!!activeProgramAtom}
+      {cancelProgramAtom && (
+        <CanceledProgramAlert
+          isVisible={cancelProgramAtom}
+          onClose={handlePopUpClose}
+          onConfirm={handlePopUpClose}
+        />
+      )}
+      {activeProgramAtom && (
+        <SuccessAddedProgramAlert
+          isVisible={activeProgramAtom}
+          onClose={handlePopUpClose}
+          onConfirm={handlePopUpClose}
+        />
+      )}
+      {changesSavedAtom &&<ChangesSavedAlert
+        isVisible={changesSavedAtom}
         onClose={handlePopUpClose}
         onConfirm={handlePopUpClose}
-      />
+      />}
     </StandardView>
   )
 }

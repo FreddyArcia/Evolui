@@ -57,7 +57,6 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
   }
 
   function handleSave(): void {
-    console.log(selectedTime)
     const timeToSave = selectedTime || `${date.getHours()}:${date.getMinutes()}`
     onSave(timeToSave)
 
@@ -68,7 +67,6 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
 
   function handleRemoval(): void {
     if (notificationAlert) {
-      console.log('vou apagar')
       onSave('')
     }
 

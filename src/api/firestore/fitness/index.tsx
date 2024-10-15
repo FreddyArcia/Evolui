@@ -1,9 +1,28 @@
 import { firestore } from '@Evolui/firebase/config'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
-import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore'
+import {
+  collection,
+  collectionGroup,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  QuerySnapshot,
+  setDoc,
+  updateDoc,
+  where,
+  writeBatch,
+} from 'firebase/firestore'
 import { notify } from 'react-native-notificated'
-import { GetProgramActiveReturn, ProgramData, ProgramHistory, TrainingDay, Week } from './type'
+import { GetProgramActiveReturn, ProgramData, ProgramHistory, WeekTrainingData } from './type'
 import { HandleFirebaseSaveProps } from '@Evolui/screens/Fitness/libs/handleSave'
+import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
+
+interface UpdateActiveProgramProps {
+  user_uuid: string
+  program_uuid: string
+  data?: WeekTrainingData[]
+}
 
 const fitnessCollection = 'fitness'
 const programsSubCollection = 'programs'
@@ -97,7 +116,6 @@ export const addProgramActive = async ({
 
         const trainingDayUuid = customTraining_uuid[trainingUuidIndex]
         trainingUuidIndex += 1
-
 
         // Construct the document path for the training day using the customTraining_uuid
         const trainingDayDocPath = `${weekDocPath}/${trainings}/${trainingDayUuid}`
@@ -207,7 +225,7 @@ export const getProgramActive = async ({
     if (!weeksSnapshot.empty) {
       // Iterate through each week document
       for (const weekDoc of weeksSnapshot.docs) {
-        const weekData = weekDoc.data() as Week
+        const weekData = weekDoc.data() as WeekTrainingData
         weekData.id = weekDoc.id
         weekData.days = []
 
@@ -221,8 +239,7 @@ export const getProgramActive = async ({
         if (!daysSnapshot.empty) {
           // Iterate through each training day document
           for (const dayDoc of daysSnapshot.docs) {
-            const dayData = dayDoc.data() as TrainingDay
-            dayData.id = dayDoc.id
+            const dayData = dayDoc.data() as TrainingDayData
             weekData.days.push(dayData)
           }
         } else {
@@ -257,5 +274,111 @@ export const getProgramActive = async ({
     })
 
     return []
+  }
+}
+
+//Update is_active
+export const updateActiveProgram = async ({
+  user_uuid,
+  program_uuid,
+  data,
+}: UpdateActiveProgramProps): Promise<boolean> => {
+  if (!data || data.length === 0) {
+    console.warn('No data provided for update.')
+    return false
+  }
+
+  try {
+    // Step 1: Fetch the active program
+    const programsCollectionPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}`
+    const programsCollectionRef = collection(firestore, programsCollectionPath)
+    const activeProgramQuerySnapshot = await getDocs(
+      query(
+        programsCollectionRef,
+        where('is_active', '==', true),
+        where('program_uuid', '==', program_uuid)
+      )
+    )
+
+    if (activeProgramQuerySnapshot.empty) {
+      throw new Error('Active program not found for the given user and program UUID.')
+    }
+
+    const activeProgramDoc = activeProgramQuerySnapshot.docs[0]
+    const activeProgramData = activeProgramDoc.data()
+
+    // Step 2: Retrieve the history_uuid
+    const historyCollectionPath = `${programsCollectionPath}/${activeProgramDoc.id}/${histories}`
+    const historiesCollectionRef = collection(firestore, historyCollectionPath)
+    const historiesSnapshot = await getDocs(historiesCollectionRef)
+
+    if (historiesSnapshot.empty) {
+      throw new Error('No history found for the active program.')
+    }
+
+    const historyDoc = historiesSnapshot.docs[0]
+    const historyData = historyDoc.data()
+
+    // Step 3: Prepare batch updates
+    const batch = writeBatch(firestore)
+
+    for (const weekTraining of data) {
+      const { id: week_uuid, days } = weekTraining
+
+      if (!week_uuid) {
+        console.warn('Week UUID is missing. Skipping this week.')
+        continue
+      }
+
+      for (const trainingDay of days) {
+        if (!trainingDay.data) {
+          continue
+        }
+
+        const { customTraining_uuid, date, notification, is_done } = trainingDay.data
+
+        if (!customTraining_uuid) {
+          console.warn('Custom Training UUID is missing. Skipping this training day.')
+          continue
+        }
+
+        // Construct the training document path using customTraining_uuid
+        const trainingDocPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}/${program_uuid}/${histories}/${historyDoc.id}/${weeks}/${week_uuid}/${trainings}/${customTraining_uuid}`
+        const trainingDocRef = doc(firestore, trainingDocPath)
+
+        // Prepare the fields to update using dot notation for nested fields
+        const updateFields: Partial<{
+          'data.date': string
+          'data.notification': string
+          'data.is_done': boolean
+        }> = {}
+
+        if (date !== undefined) updateFields['data.date'] = date
+        if (notification !== undefined) updateFields['data.notification'] = notification
+        if (is_done !== undefined) updateFields['data.is_done'] = is_done
+
+        if (Object.keys(updateFields).length > 0) {
+          batch.update(trainingDocRef, updateFields)
+          console.log(`[updateActiveProgram] Prepared update for: ${trainingDocPath}`, updateFields)
+        }
+      }
+    }
+
+    // Step 4: Commit the batch
+    await batch.commit()
+    console.log('Successfully updated the active program.')
+    return true
+  } catch (error) {
+    logErrorToFirestore('[api] [updateActiveProgram]', error)
+    console.error('[Error] [updateActiveProgram]', error)
+
+    notify('info', {
+      params: {
+        title: 'ERROR',
+        description: `Failed to update the active program: ${String(error)}`,
+      },
+    })
+
+    return false
   }
 }
