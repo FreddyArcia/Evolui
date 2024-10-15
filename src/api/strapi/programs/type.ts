@@ -13,11 +13,8 @@ export interface Program {
 
 export interface ProgramPopulate {
   id: number
-  attributes: ProgramAttributes & {
+  attributes: ProgramAttributes & ProgramLevelKey & {
     Picture: StrapiImageData
-    beginner_level: ProgramLevel[] | []
-    middle_level: ProgramLevel[] | []
-    advanced_level: ProgramLevel[] | []
   }
 }
 
@@ -43,11 +40,18 @@ export interface CreatedBy {
   email: string
 }
 
-export interface ProgramLevel {
-  id: number
-  training_x_weeks: string
-  Week: ProgramLevelWeek[] | []
+export type ProgramLevelKey = {
+  [key in 'beginner_level' | 'middle_level' | 'advanced_level']: Array<{
+    id: number
+    training_x_weeks: string
+    Week: ProgramLevelWeek[] | []
+  }>
 }
+export interface ProgramLevel {
+    id: number
+    training_x_weeks: string
+    Week: ProgramLevelWeek[] | []
+  }
 
 export type ProgramLevelWeek = {
   id: number
@@ -63,7 +67,7 @@ export type ProgramLevelDay = {
     | 'trainingDay4'
     | 'trainingDay5'
     | 'trainingDay6'
-    | 'trainingDay7']: {data: TrainingIsolatedPopulate | null}
+    | 'trainingDay7']: { data: TrainingIsolatedPopulate | null }
 }
 
 export interface TrainingDayData {

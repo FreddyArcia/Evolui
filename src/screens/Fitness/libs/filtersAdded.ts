@@ -1,12 +1,12 @@
 import { FilterData } from '../hooks/useFilteringResult'
 
 export const filtersAddedFc = (filterData: Partial<FilterData>) => {
-  const { objective, style, trainer, place, level } = filterData
+  const { Objective, Style, trainer, Location, Level } = filterData
   const filtersAdded =
-    (!!objective && objective !== 'all') ||
-    (!!style && style !== 'all') ||
+    (!!Objective && Objective !== 'all') ||
+    (!!Style && Style !== 'all') ||
     (!!trainer && trainer !== 'all') ||
-    (!!place && place !== 'all') ||
-    (!!level && level !== 'all')
+    (!!Location && Location !== 'all') ||
+    (!!Level && Level !== 'all')
   return filtersAdded
 }

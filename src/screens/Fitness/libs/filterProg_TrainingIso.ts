@@ -6,22 +6,22 @@ export const filterProgramAndTrainingIso = (
   data: ProgramPopulate[] | TrainingIsolatedPopulate[],
   filterData: Partial<FilterData>
 ): ProgramPopulate[] | TrainingIsolatedPopulate[] => {
-  const { view, objective, style, trainer, place, level } = filterData
+  const { view, Objective, Style, trainer, Location, Level } = filterData
   if (view === 'programs') {
     return (data as ProgramPopulate[]).filter((item) => {
       const matchesObjective =
-        objective && objective !== 'all'
-          ? item.attributes.Objective.toLowerCase() === objective.toLowerCase()
+        Objective && Objective !== 'all'
+          ? item.attributes.Objective.toLowerCase() === Objective.toLowerCase()
           : true
       const matchesStyle =
-        style && style !== 'all'
-          ? item.attributes.Style.toLowerCase() === style.toLowerCase()
+        Style && Style !== 'all'
+          ? item.attributes.Style.toLowerCase() === Style.toLowerCase()
           : true
       const matchesTrainer =
         trainer && trainer !== 'all' ? String(item.attributes.createdBy.id) === trainer : true
       const matchesPlace =
-        place && place !== 'all'
-          ? item.attributes.Location.toLowerCase() === place.toLowerCase()
+      Location && Location !== 'all'
+          ? item.attributes.Location.toLowerCase() === Location.toLowerCase()
           : true
 
       return matchesObjective && matchesStyle && matchesTrainer && matchesPlace
@@ -29,22 +29,22 @@ export const filterProgramAndTrainingIso = (
   } else {
     return (data as TrainingIsolatedPopulate[]).filter((item) => {
       const matchesObjective =
-        objective && objective !== 'all'
-          ? item.attributes.Objective.toLowerCase() === objective.toLowerCase()
+        Objective && Objective !== 'all'
+          ? item.attributes.Objective.toLowerCase() === Objective.toLowerCase()
           : true
       const matchesStyle =
-        style && style !== 'all'
-          ? item.attributes.Style.toLowerCase() === style.toLowerCase()
+        Style && Style !== 'all'
+          ? item.attributes.Style.toLowerCase() === Style.toLowerCase()
           : true
       const matchesTrainer =
         trainer && trainer !== 'all' ? String(item.attributes.createdBy.id) === trainer : true
       const matchesPlace =
-        place && place !== 'all'
-          ? item.attributes.Location.toLowerCase() === place.toLowerCase()
+      Location && Location !== 'all'
+          ? item.attributes.Location.toLowerCase() === Location.toLowerCase()
           : true
       const matchesLevel =
-        level && level !== 'all'
-          ? item.attributes.Level.toLowerCase() === level.toLowerCase()
+        Level && Level !== 'all'
+          ? item.attributes.Level.toLowerCase() === Level.toLowerCase()
           : true
 
       return matchesObjective && matchesStyle && matchesTrainer && matchesPlace && matchesLevel

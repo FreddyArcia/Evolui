@@ -1,9 +1,9 @@
-import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
-import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { FitnessPlace, ProgramPopulate } from '@Evolui/api/strapi/programs/type'
+import { TrainingIsolatedPopulate, TrainingLevel } from '@Evolui/api/strapi/training-isolateds/type'
 import { useGetPrograms } from '@Evolui/hooks/api/programs'
 import { useGetTrainingIsolateds } from '@Evolui/hooks/api/training-isolateds'
 import { useGetWishedProgram } from '@Evolui/hooks/api/wishedList/useGetWishedProgram'
-import { FitnessListBy, FitnessPlace, FitnessView } from '@Evolui/hooks/useNavigateTo'
+import { FitnessListBy, FitnessView } from '@Evolui/hooks/useNavigateTo'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useAtom } from 'jotai'
 import { useEffect, useMemo, useState } from 'react'
@@ -14,10 +14,10 @@ import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedT
 export interface FilterData {
   view: FitnessView
   listBy: FitnessListBy
-  place: FitnessPlace
-  level: string
-  style: string
-  objective: string
+  Location: FitnessPlace | 'all'
+  Level: TrainingLevel | 'all' 
+  Style: string
+  Objective: string
   trainer: string
   training_uuid: string
 }
