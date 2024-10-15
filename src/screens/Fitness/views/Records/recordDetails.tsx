@@ -2,9 +2,14 @@ import { LandingHeader } from '@Evolui/components'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { Box, Column, Icon, Row, Spacer, switchColor, Text } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
+import { useEffect } from 'react'
 
 export const RercordDetailsView = ({ exercise_uuid }: { exercise_uuid: string }) => {
   const { colorScheme } = useColorScheme()
+
+  useEffect(() => {
+    console.log('[exercise_uuid]', exercise_uuid)
+  }, [exercise_uuid])
 
   return (
     <StandardView

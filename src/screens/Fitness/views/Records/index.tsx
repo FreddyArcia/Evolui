@@ -81,7 +81,7 @@ export const RecordsView = () => {
           <ExercisesList data={filterByBodyBottom} title="Membros inferiores" />
         )}
       </Box>
-      <Spacer y={8} />
+      <Spacer y={16} />
     </StandardView>
   )
 }
