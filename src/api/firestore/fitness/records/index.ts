@@ -109,9 +109,7 @@ export const addHistory = async ({
   }
 }
 
-export const getRecords = async (
-  user_uuid: string
-): Promise<Array<{ exercise_uuid: string }> | null> => {
+export const getRecords = async (user_uuid: string): Promise<AddRecordResponse | null> => {
   const slug = `${main}/${user_uuid}/${records}`
   console.log('[Firestore Path]:', slug)
   try {
@@ -119,11 +117,14 @@ export const getRecords = async (
     const snapshot = await getDocs(collectionRef)
 
     if (!snapshot.empty) {
-      const records: Array<{ exercise_uuid: string }> = []
+      const records: Array<{
+        exercise_uuid: string
+        goals_records: Array<{ id: number; date: Date; hits: number; weight: number }>
+      }> = []
       snapshot.forEach((doc) => {
         const data = doc.data()
         if (data && data.exercise_uuid) {
-          records.push({ exercise_uuid: data.exercise_uuid })
+          records.push({ exercise_uuid: data.exercise_uuid, goals_records: data.goals_records })
         }
       })
       return records
