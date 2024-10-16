@@ -9,13 +9,16 @@ interface NotificationSheetProps {
   onSave: (selectedTime: string) => void
   bottomRef: React.RefObject<BottomSheetModalMethods>
   notificationAlert: string | null
+  handleCancelSchedulePopUp: (action: boolean) => void
 }
 
 export const NotificationSheet: React.FC<NotificationSheetProps> = ({
   onSave,
   bottomRef,
   notificationAlert,
+  handleCancelSchedulePopUp,
 }) => {
+
   const parseTime = (time: string | null) => {
     if (!time) {
       return new Date()
@@ -65,14 +68,11 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
     }
   }
 
-  function handleRemoval(): void {
-    if (notificationAlert) {
-      onSave('')
-    }
-
+  const handlePopUp = () => {
     if (bottomRef.current) {
       bottomRef.current.snapToPosition(-1)
     }
+    handleCancelSchedulePopUp(true)
   }
 
   return (
@@ -119,7 +119,7 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
           <ButtonAtom
             disabled={!notificationAlert}
             variant="ghost"
-            onPress={handleRemoval}
+            onPress={handlePopUp}
             style={{
               paddingHorizontal: 8,
               paddingVertical: 15,

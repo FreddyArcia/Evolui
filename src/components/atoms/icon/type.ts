@@ -14,3 +14,4 @@ export type IconAtomName =
   | 'dumbbells-evolui'
   | 'logout-box-line'
   | 'instagram'
+  | 'check-mark'

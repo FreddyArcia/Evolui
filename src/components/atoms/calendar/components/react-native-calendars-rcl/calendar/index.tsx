@@ -17,6 +17,10 @@ import styleConstructor from './style'
 import CalendarHeader, { CalendarHeaderProps } from './header'
 import Day, { DayProps } from './day/index'
 import BasicDay from './day/basic'
+import { Absolute, Box, Text, Icon, switchColor } from '@Evolui/design-system'
+import { useColorScheme } from '@Evolui/contexts'
+import { IconAtom } from '@Evolui/components/atoms/icon'
+import moment from 'moment'
 
 export interface CalendarProps extends CalendarHeaderProps, DayProps {
   /** Specify theme properties to override specific styles for calendar parts */
@@ -109,6 +113,43 @@ const Calendar = (props: CalendarProps & ContextProp) => {
   const header = useRef()
   const weekNumberMarking = useRef({ disabled: true, disableTouchEvent: true })
 
+  const { colorScheme } = useColorScheme()
+
+  const [firstSelectedDate, setFirstSelectedDate] = useState<DateData | null>(null)
+  const prevSelectedDateRef = useRef<DateData | null>(null)
+
+  // Memoized marked dates that update based on the firstSelectedDate state
+  const updatedMarkedDates = useMemo(() => {
+    // Clone the markedDates prop to avoid direct mutation
+    const newMarkedDates = { ...(markedDates || {}) }
+
+    // If there was a previously selected date, remove its firstSelected status
+    if (prevSelectedDateRef.current) {
+      const prevDate = prevSelectedDateRef.current.dateString
+      if (newMarkedDates[prevDate]?.firstSelected) {
+        const { firstSelected, ...rest } = newMarkedDates[prevDate]
+        newMarkedDates[prevDate] = rest
+      }
+    }
+
+    // If there is a currently selected date, mark it as firstSelected
+    if (firstSelectedDate) {
+      newMarkedDates[firstSelectedDate.dateString] = {
+        ...(newMarkedDates[firstSelectedDate.dateString] || {}),
+        firstSelected: true,
+      }
+    }
+
+    return newMarkedDates
+  }, [markedDates, firstSelectedDate])
+
+  // Update the prevSelectedDateRef whenever firstSelectedDate changes
+  useEffect(() => {
+    if (firstSelectedDate) {
+      prevSelectedDateRef.current = firstSelectedDate
+    }
+  }, [firstSelectedDate])
+
   useEffect(() => {
     if (initialDate) {
       setCurrentMonth(parseDate(initialDate))
@@ -142,7 +183,23 @@ const Calendar = (props: CalendarProps & ContextProp) => {
   const handleDayInteraction = useCallback(
     (date: DateData, interaction?: (date: DateData) => void) => {
       const day = new XDate(date.dateString)
-
+  
+      // Determine if the day is in the past
+      const currentDate = new XDate()
+      currentDate.clearTime()
+      const dayCopy = new XDate(day)
+      dayCopy.clearTime()
+      const isPastDate = dayCopy.getTime() < currentDate.getTime()
+  
+      // Determine if the day should be disabled
+      const isDisabledDay = props.disablePastDates && isPastDate
+  
+      // If the day is disabled, do nothing
+      if (isDisabledDay) {
+        return
+      }
+  
+      // Existing logic to handle date selection
       if (
         allowSelectionOutOfRange ||
         (!(minDate && !isGTE(day, new XDate(minDate))) &&
@@ -156,12 +213,17 @@ const Calendar = (props: CalendarProps & ContextProp) => {
         }
       }
     },
-    [minDate, maxDate, allowSelectionOutOfRange, disableMonthChange, updateMonth]
+    [minDate, maxDate, allowSelectionOutOfRange, disableMonthChange, updateMonth, props.disablePastDates]
   )
 
   const _onDayPress = useCallback(
     (date?: DateData) => {
-      if (date) handleDayInteraction(date, onDayPress)
+      if (date) {
+        handleDayInteraction(date, () => {
+          onDayPress?.(date)
+          setFirstSelectedDate(date) // Update the currently selected date
+        })
+      }
     },
     [handleDayInteraction, onDayPress]
   )
@@ -242,6 +304,33 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     )
   }
 
+  const formatNumber = (number: number): string => {
+    return number < 10 ? `0${number}` : `${number}`
+  }
+
+  const checkIsDone = (day: XDate) => {
+    const currentDay = formatNumber(day.getDate())
+    const currentMonth = formatNumber(day.getMonth() + 1)
+    const currentYear = day.getFullYear()
+
+    const date = `${currentYear}-${currentMonth}-${currentDay}`
+
+    if (markedDates && typeof markedDates === 'object') {
+      if (markedDates.hasOwnProperty(date)) {
+        return markedDates[date].is_done
+      }
+    }
+    return false
+  }
+
+  const isSameDay = (date1: XDate, date2: XDate) => {
+    return (
+      date1.getFullYear() === date2.getFullYear() &&
+      date1.getMonth() === date2.getMonth() &&
+      date1.getDate() === date2.getDate()
+    )
+  }
+
   const renderDay = (day: XDate, id: number) => {
     const dayProps = extractDayProps(props)
     const { disablePastDates } = props // Step 1: Extract disablePastDates
@@ -254,41 +343,163 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     const isControlled = isEmpty(props.context)
 
     // Step 2: Determine if the day is in the past
-    const currentDate = new XDate();
-    currentDate.clearTime(); // Clear the time part to compare only the date
-    const dayCopy = new XDate(day);
-    dayCopy.clearTime(); // Clear the time part of the day we are rendering
-  
-    const isPastDate = dayCopy.getTime() < currentDate.getTime();
-    const isDisabledDay = disablePastDates && isPastDate;
+    const currentDate = new XDate()
+    currentDate.clearTime() // Clear the time part to compare only the date
+    const dayCopy = new XDate(day)
+    dayCopy.clearTime() // Clear the time part of the day we are rendering
+
+    const isPastDate = dayCopy.getTime() < currentDate.getTime()
+    const isDisabledDay = disablePastDates && isPastDate
+    const isDone = checkIsDone(day)
+
+    const isToday = isSameDay(dayCopy, currentDate)
+    const isMarked = !!markedDates?.[dateString]
+    const isNextMonth = !sameMonth(day, currentMonth)
+    const isFirstSelected = updatedMarkedDates?.[dateString]?.firstSelected
 
     // Step 3: Apply conditional style to the View
     const dayStyle = [
+      isDisabledDay && !isDone && customStyles.disabledDay,
       customStyles.dayContainer,
-      isDisabledDay && customStyles.disabledDay, // Conditionally apply disabledDay style
+      isNextMonth && customStyles.nextMonth,
+      isToday && customStyles.currentDay,
+      isMarked && customStyles.markedDatesDefault,
+      isMarked && isNextMonth && customStyles.markedDatesOtherMonth,
+      isFirstSelected && customStyles.firstSelectedDay,
+    ]
+    const dayStyleText = [
+      !isMarked && customStyles.textDefault,
+      isToday && customStyles.currentDayText,
+
+      isMarked && customStyles.markedDatesDefaultText,
+      isMarked && isNextMonth && customStyles.markedDatesOtherMonthText,
     ]
 
+    const dayNumberStr = dateString.split('-')[2] // '01'
+    const displayDay = parseInt(dayNumberStr, 10) // 1
+
     return (
-      <View style={dayStyle} key={id}>
-        <Day
-          {...dayProps}
-          testID={`${testID}.day_${dateString}`}
-          date={dateString}
-          state={getState(day, currentMonth, props, isControlled)}
-          marking={markedDates?.[dateString]} // no changes needed here
-          onPress={_onDayPress}
-          onLongPress={onLongPressDay}
-        />
+      <View style={customStyles.dayContainer} key={id}>
+        <Box p={6} alignItems="center" justifyContent="center" style={[{width: 43, height: 43 }]}>
+          <Absolute
+            top={0}
+            right={0}
+            zIndex={9}
+            style={{
+              overflow: 'hidden',
+              borderWidth: 1,
+              width: 43, height: 43,
+              opacity: 0,
+            }}
+          >
+            <Day
+              {...dayProps}
+              testID={`${testID}.day_${dateString}`}
+              date={dateString}
+              state={getState(day, currentMonth, props, isControlled)}
+              marking={markedDates?.[dateString]} // no changes needed here
+              onPress={_onDayPress}
+              onLongPress={onLongPressDay}
+            />
+          </Absolute>
+          <Box
+            p={6}
+            style={[{ opacity: 1, width: 43, height: 43 }, dayStyle]}
+            alignItems="center"
+            justifyContent="center"
+          >
+            <Text style={dayStyleText}>{displayDay}</Text>
+          </Box>
+        </Box>
+
+        {isDone && (
+          <Absolute
+            top={0}
+            right={3}
+            style={{
+              padding: 1,
+              backgroundColor: switchColor(colorScheme, 'brand_primary_color'),
+              borderRadius: 10,
+            }}
+          >
+            <IconAtom name={'check-mark'} size={12} color="white" />
+          </Absolute>
+        )}
       </View>
     )
   }
 
   const customStyles = StyleSheet.create({
     dayContainer: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      height: 43,
+      width: 43,
+    },
+    textDefault: {
+      color: '#777775',
+      fontSize: 16,
+      fontWeight: 400,
+      fontFamily: 'Poppins',
+      textAlign: 'center',
+    },
+    currentDay: {
+      borderRadius: 16,
+      width: '100%',
+      height: '100%',
+      padding: 0,
+    },
+    currentDayText: {
+      color: '#777775',
+      fontSize: 16,
+      fontWeight: 700,
+      fontFamily: 'Poppins',
+      textAlign: 'center',
+    },
+    nextMonth: {
+      opacity: 0.4,
     },
     disabledDay: {
-      opacity: 0.5,
-      pointerEvents: 'none'
+      opacity: 0.4,
+      pointerEvents: 'none',
+    },
+    firstSelectedDay: {
+      backgroundColor: '#666460',
+      borderRadius: 16,
+      width: '100%',
+      height: '100%',
+      padding: 0,
+    },
+    markedDatesDefault: {
+      backgroundColor: '#AFABA4',
+      borderRadius: 16,
+      width: '100%',
+      height: '100%',
+      padding: 0,
+    },
+    markedDatesDefaultText: {
+      color: '#ffffff',
+      fontSize: 16,
+      fontWeight: 400,
+      fontFamily: 'Poppins',
+      textAlign: 'center',
+    },
+    markedDatesOtherMonth: {
+      backgroundColor: '#CBC6BE',
+      borderRadius: 16,
+      width: '100%',
+      height: '100%',
+      padding: 0,
+      opacity: 0.4,
+    },
+    markedDatesOtherMonthText: {
+      color: '#3B3C3A',
+      fontSize: 16,
+      fontWeight: 400,
+      fontFamily: 'Poppins',
+      textAlign: 'center',
     },
   })
 

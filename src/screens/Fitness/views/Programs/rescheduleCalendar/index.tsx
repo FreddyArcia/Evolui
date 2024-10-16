@@ -1,6 +1,7 @@
 import { LandingHeader } from '@Evolui/components'
 import { ButtonAtom, CalendarAtom, IconAtom } from '@Evolui/components/atoms'
 import CancelActiveProgram from '@Evolui/components/atoms/alert/cancelActiveProgram'
+import CancelNotification from '@Evolui/components/atoms/alert/cancelNotification'
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Center, switchColor, Text } from '@Evolui/design-system'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
@@ -17,11 +18,13 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
     /* handleCallBack,*/
     handlePress,
     bottomSheet,
-    /* handleSaveAction, */
     isSaving,
     cancelProgramPopUp,
-    handlePopUp,
+    cancelNotificationPopUp,
+    handleCancelProgramPopUp,
+    handleCancelSchedulePopUp,
     handleCancelation,
+    handleScheduleCancel,
     handleUpdateAction,
   } = useFitnessRescheduleCalendar(program_uuid)
 
@@ -46,7 +49,7 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
                 gap: 10,
                 justifyContent: 'center',
               }}
-              onPress={() => handlePopUp(true)}
+              onPress={() => handleCancelProgramPopUp(true)}
             >
               <Text fontSize={14} style={{ color: '#DE3730' }} textAlign="center">
                 Desativar programa
@@ -112,8 +115,15 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
           {cancelProgramPopUp && (
             <CancelActiveProgram
               isVisible={cancelProgramPopUp}
-              onClose={() => handlePopUp(false)}
+              onClose={() => handleCancelProgramPopUp(false)}
               onConfirm={handleCancelation}
+            />
+          )}
+          {cancelNotificationPopUp &&(
+            <CancelNotification
+            isVisible={cancelNotificationPopUp}
+            onClose={() => handleCancelSchedulePopUp(false)}
+            onConfirm={handleScheduleCancel}
             />
           )}
         </>

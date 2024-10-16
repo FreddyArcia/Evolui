@@ -56,6 +56,9 @@ export interface MarkingProps extends DotProps {
   endingDay?: boolean;
   accessibilityLabel?: string;
   customStyles?: CustomStyle;
+  is_done?: boolean
+  custom_color?: string
+  firstSelected?: boolean;
 }
 
 const Marking = (props: MarkingProps) => {

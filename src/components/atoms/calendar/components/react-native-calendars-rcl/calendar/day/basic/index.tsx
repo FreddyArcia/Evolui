@@ -1,5 +1,5 @@
 import React, {Fragment, useCallback, useRef} from 'react';
-import {TouchableOpacity, Text, View, ViewProps} from 'react-native';
+import {TouchableOpacity, Text, View, ViewProps, StyleSheet} from 'react-native';
 
 import {xdateToData} from '../../../interface';
 import {Theme, DayState, MarkingTypes, DateData} from '../../../types';
@@ -46,7 +46,7 @@ const BasicDay = (props: BasicDayProps) => {
     disableAllTouchEventsForInactiveDays,
     accessibilityLabel,
     children,
-    testID
+    testID,
   } = props;
   const style = useRef(styleConstructor(theme));
   const _marking = marking || {};
@@ -74,7 +74,7 @@ const BasicDay = (props: BasicDayProps) => {
   };
 
   const getContainerStyle = () => {
-    const {customStyles, selected_color} = _marking;
+    const {customStyles, selected_color, custom_color} = _marking;
     const styles = [style.current.base];
 
     if (isSelected) {
@@ -197,6 +197,13 @@ const BasicDay = (props: BasicDayProps) => {
 
   return isMultiPeriod ? renderPeriodsContainer() : renderContainer();
 };
+
+const customStyles = StyleSheet.create({
+  dayContainer: {},
+  nextMonthDay: {
+    backgroundColor: '#CBC6BE', 
+  },
+})
 
 export default BasicDay;
 BasicDay.displayName = 'BasicDay';
