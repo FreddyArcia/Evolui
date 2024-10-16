@@ -8,6 +8,13 @@ import { FlashList } from '@shopify/flash-list'
 import { ExerciseData } from '@Evolui/api/strapi/exercises/type'
 import { Pressable } from 'react-native'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { ButtonAtom } from '@Evolui/components/atoms'
+import { handleCreateRecord } from '@Evolui/api/firestore/fitness/records/libs/handleCreateRecord'
+import { useAtom } from 'jotai'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import moment from 'moment'
+import { updateGoalsRecords } from '@Evolui/api/firestore/fitness/records/libs/updateGoalsRecords'
+import { getRecordsByExerciseUuid } from '@Evolui/api/firestore/fitness/records'
 
 const ItemList = ({ item, index }: { item: ExerciseData; index: number }) => {
   const { goToFitnessViews } = useNavigateTo()
@@ -60,9 +67,40 @@ const ExercisesList = ({ data, title }: { data: ExerciseData[]; title: string })
 }
 
 export const RecordsView = () => {
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const { colorScheme } = useColorScheme()
   const { searchValue, setSearchValue, filterByBodyTop, filterByBodyBottom } = useRecordsView()
 
+  const currentMoment = moment().toString().split(/[ :]+/)
+  currentMoment.pop()
+
+  const testData = {
+    exercise_uuid: '3d1589a4-b00b-46ad-a266-762e7987a5ac',
+    training_uuid: '30d13b49-e521-4712-99ef-caae5e67b859',
+    history_uuid: `30d13b49-${currentMoment.join('-')}`,
+    program_uuid: null,
+    date: new Date(),
+    sets: [
+      { id: 1, hits: 12, weight: 20 },
+      { id: 2, hits: 15, weight: 1 },
+      { id: 3, hits: 2, weight: 2 },
+    ],
+  }
+
+  const addNewRecord = () => {
+    handleCreateRecord({ ...testData, user_uuid: appStore?.user?.user_uuid! })
+  }
+  const addNewGoals = () => {
+    updateGoalsRecords({ ...testData, user_uuid: appStore?.user?.user_uuid! })
+  }
+  const handleGetRecords = async () => {
+    const response = await getRecordsByExerciseUuid(
+      appStore?.user?.user_uuid!,
+      testData.exercise_uuid
+    )
+
+    console.log('[getRecords] [response]', response)
+  }
   return (
     <StandardView
       topColor="body_secondary_bg"
@@ -72,6 +110,11 @@ export const RecordsView = () => {
         bkIcon={false}
         title={<Text.H3Bold textAlign="center">Recordes de cargas</Text.H3Bold>}
       />
+      <Box style={{ gap: 8 }} p={16}>
+        <ButtonAtom onPress={addNewRecord}>Add Record</ButtonAtom>
+        <ButtonAtom onPress={addNewGoals}>Reload Goals</ButtonAtom>
+        <ButtonAtom onPress={handleGetRecords}>getRecords</ButtonAtom>
+      </Box>
       <FilterBox searchValue={searchValue} setSearchValue={setSearchValue} view={'records'} />
       <Box p={16} style={{ gap: 16 }}>
         {filterByBodyTop.length > 0 && (
