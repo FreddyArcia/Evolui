@@ -54,7 +54,7 @@ export const TrainingList = ({
         {warm_ups && (
           <Box width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
-              <Text.H4Bold>Aquecimento</Text.H4Bold>
+              <Text.H4Bold>Aquecimento..</Text.H4Bold>
             </Box>
             <Box>
             <SetsList sets={warm_ups.attributes.Sets} />
