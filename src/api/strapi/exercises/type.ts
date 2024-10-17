@@ -11,7 +11,7 @@ export interface ExercisesData {
   Type: string
   repeats_by_sets: number
   Main_exercise: {
-    data: ExerciseData[] | null
+    data: ExerciseData | null
   }
 }
 

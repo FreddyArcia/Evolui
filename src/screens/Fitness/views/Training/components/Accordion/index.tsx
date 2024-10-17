@@ -1,0 +1,39 @@
+import { Box } from '@Evolui/design-system'
+import { useMemo } from 'react'
+import { TrainingStages } from '@Evolui/api/training/type'
+import { ItemGroup } from './itemGroup'
+import { ItemOpenInt } from '../TrainingList'
+
+export const Accordion = ({
+  data,
+  onCallBack,
+  itemOpen,
+}: {
+  data: any[]
+  onCallBack: (exerciseId: number, roundId: number, category: string) => void
+  itemOpen: ItemOpenInt
+}) => {
+  const accordionData: TrainingStages[] | null = useMemo(() => data, [data])
+
+  if (!accordionData) {
+    return
+  }
+
+  return (
+    <Box style={{ gap: 24 }}>
+      {accordionData.map((item: any) => {
+        return item.rounds.map((round: any) => {
+          return (
+            <ItemGroup
+              key={round.id}
+              round={round}
+              category={item.category}
+              itemOpen={itemOpen}
+              onCallBack={onCallBack}
+            />
+          )
+        })
+      })}
+    </Box>
+  )
+}

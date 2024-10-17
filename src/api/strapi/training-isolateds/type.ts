@@ -2,7 +2,7 @@ import { ExercisesData } from '../exercises/type'
 import { CreatedBy } from '../programs/type'
 import { MetaData, StrapiImageData, StrapiVideoData } from '../type'
 
-export interface getProgramsResponse {
+export interface getTainingIsoResponse {
   data: Array<TrainingIsolated> | Array<TrainingIsolatedPopulate>
   meta: MetaData
 }
@@ -16,8 +16,8 @@ export interface TrainingIsolatedPopulate {
   id: number
   attributes: TraIsoAttributes &
     AditionalsStages & {
-      muscles: MusclesData
-      equipment: EquipmentData
+      muscles: MusclesCollection
+      equipment: EquipmentCollection
       Picture: StrapiImageData
       main_training: Array<Partial<SetData>>
     }
@@ -42,13 +42,13 @@ export interface TraIsoAttributes {
   createdBy: CreatedBy
 }
 
-interface MusclesData {
-  data: [
-    {
-      id: number
-      attributes: MuscleAttributes
-    },
-  ]
+export interface MusclesCollection {
+  data: Array<MusclesData> | null
+}
+
+export interface MusclesData {
+  id: number
+  attributes: MuscleAttributes
 }
 
 interface MuscleAttributes {
@@ -58,13 +58,13 @@ interface MuscleAttributes {
   name: string
 }
 
-interface EquipmentData {
-  data: [
-    {
-      id: number
-      attributes: EquipmentAttributes
-    },
-  ]
+export interface EquipmentCollection {
+  data: Array<EquipmentData> | null
+}
+
+export interface EquipmentData {
+  id: number
+  attributes: EquipmentAttributes
 }
 
 interface EquipmentAttributes {
@@ -75,7 +75,7 @@ interface EquipmentAttributes {
   image: StrapiImageData
 }
 
-interface SetData {
+export interface SetData {
   id: number
   sets: number
   rest_sets: number

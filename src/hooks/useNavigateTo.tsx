@@ -8,7 +8,15 @@ const FitnessRootName = 'fitness'
 const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
-type FitnessViews = typeof FitnessRootName | 'filters' | 'programs' | 'trainers' | 'records'
+
+type FitnessViews =
+  | typeof FitnessRootName
+  | 'filters'
+  | 'programs'
+  | 'trainers'
+  | 'records'
+  | 'training'
+
 type FitnessSubViews =
   | 'filtering-result'
   | 'fitness-calendar'
@@ -28,6 +36,7 @@ type GoToHomeViewsProps = {
   nestedView?: string
   params?: Record<string, any>
 }
+
 export type FitnessView = 'programs' | 'training-isolateds' | 'trainer'
 export type FitnessListBy = 'wished' | 'trainer' | 'popular' | 'all'
 

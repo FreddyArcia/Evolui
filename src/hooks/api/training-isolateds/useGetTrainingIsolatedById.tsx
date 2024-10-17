@@ -10,8 +10,8 @@ export const useGetTrainingIsolatedById = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await getTrainingIsolatedById(id);
-      setTrainingIsolated(data.data); // Asumiendo que los datos están en `data`
+      const data = await getTrainingIsolatedById({id, populate: true});
+      setTrainingIsolated(data);
     } catch (error) {
       setError((error as Error).message);
     } finally {

@@ -37,30 +37,42 @@ export function LandingHeader({
   return (
     <View
       style={[
-        { height, paddingTop: top + 10, alignItems: 'center', display: 'flex' },
+        {
+          height,
+          paddingTop: top + 10,
+          alignItems: 'center',
+          display: 'flex',
+          justifyContent: 'center',
+          flexDirection: 'column',
+        },
         jsStyles.appHeader,
         Platform.select({ default: {}, web: { display: 'flex' } }),
       ]}
     >
-      <Row alignItems="center" justifyContent="space-between">
-        {canGoBack() && !isHome && (
-          <Pressable onPress={() => (customCallBack ? customCallBack() : back())}>
-            <Box
-              p={8}
-              borderRadius={60}
-              backgroundColor={bkIcon ? switchColor(colorScheme, 'btn_secondary_bg') : undefined}
-            >
-              <Icon
-                name="arrow-left-s-line"
-                size={24}
-                color={switchColor(colorScheme, 'btn_secondary_text')}
-              />
-            </Box>
-          </Pressable>
-        )}
-        {leftTools && (
+      <Row alignItems="center" justifyContent="space-between" style={{width: '100%'}}>
+        {leftTools ? (
           <Column p={0} minW={40} minH={30}>
             {leftTools}
+          </Column>
+        ) : (
+          <Column>
+            {canGoBack() && !isHome && (
+              <Pressable onPress={() => (customCallBack ? customCallBack() : back())}>
+                <Box
+                  p={8}
+                  borderRadius={60}
+                  backgroundColor={
+                    bkIcon ? switchColor(colorScheme, 'btn_secondary_bg') : undefined
+                  }
+                >
+                  <Icon
+                    name="arrow-left-s-line"
+                    size={24}
+                    color={switchColor(colorScheme, 'btn_secondary_text')}
+                  />
+                </Box>
+              </Pressable>
+            )}
           </Column>
         )}
         {title && (

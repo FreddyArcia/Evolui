@@ -1,4 +1,4 @@
-import { TrainingIsolated, TrainingIsolatedPopulate } from './type'
+import { TrainingIsolated, TrainingIsolatedPopulate, getTainingIsoResponse } from './type'
 
 const API_URL = 'https://evolui.raceland-sa.com/api/training-isolateds'
 const populateVar = '?populate=deep,10'
@@ -80,5 +80,34 @@ export const updateTrainingIsolated = async (id: number, data: any): Promise<any
   } catch (error: any) {
     console.error(error)
     throw new Error(`Error updating training isolated: ${error.message}`)
+  }
+}
+// Function to obtain a program by its UUID
+export const getTrainingIsoByUuid = async ({
+  uuid,
+  populate,
+}: {
+  uuid: string
+  populate?: boolean
+}): Promise<TrainingIsolatedPopulate | TrainingIsolated> => {
+  const fullUrl = `${API_URL}${populate ? populateVar : '?'}&filters[uuid][$eq]=${uuid}`
+
+  try {
+    console.log('[PREV] [getTrainingIsoByUuid]', { uuid: uuid, populate: populate })
+    const response = await fetch(fullUrl, {
+      headers: {
+        Authorization: `Bearer ${YOUR_TOKEN}`,
+      },
+    })
+    if (!response.ok) {
+      throw new Error('Error fetching program by UUID')
+    }
+
+    const data = (await response.json()) as getTainingIsoResponse
+    console.log('[RESPONSE] [getTrainingIsoByUuid]', data)
+    return data.data[0]
+  } catch (error: any) {
+    console.error(error)
+    throw new Error(`Error fetching program by UUID: ${error.message}`)
   }
 }

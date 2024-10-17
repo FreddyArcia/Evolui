@@ -123,10 +123,10 @@ export const TrainingIsolatedsItem = ({
             style={{ flex: 1, zIndex: 1 }}
             onPress={() => {
               console.log('attributes?.uuid:', uuid)
-              // goToFitnessViews({
-              //   subView: 'programs',
-              //   params: { program_uuid: attributes?.uuid! || (data as any)?.uuid! },
-              // })
+              goToFitnessViews({
+                subView: 'training',
+                params: { training_uuid: attributes?.uuid! },
+              })
             }}
           >
             <ItemBoxInfo title={attributes.Name} time={String(Time)} />
