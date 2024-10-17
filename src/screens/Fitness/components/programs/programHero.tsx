@@ -11,16 +11,14 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import { addWishedProgram, deleteWishedProgram } from '@Evolui/api/firestore/wished'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
 
-export const ProgramHero = ({ data }: { data: ProgramPopulate; onCallBack: () => void }) => {
+export const ProgramHero = ({ data, isCurrentActiveProgram }: { data: ProgramPopulate, isCurrentActiveProgram: boolean; onCallBack: () => void }) => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
-  const [currentActiveProgram, setCurrentActiveProgramAtom] = useAtom(currentActiveProgramAtom)
 
   const { attributes } = data
   const { Picture, uuid } = attributes
   const imgHero = Picture.data?.attributes.url ?? testImg
   const { colorScheme } = useColorScheme()
 
-  const [isCurrentActiveProgram, setIsCurrentActiveProgram] = useState<boolean | null>(null)
 
   const { goToFitnessViews } = useNavigateTo()
 
@@ -54,17 +52,6 @@ export const ProgramHero = ({ data }: { data: ProgramPopulate; onCallBack: () =>
     isProgramWished({
       program_uuid: data.attributes.uuid,
     }).then((r) => setWished(r))
-  }, [])
-
-  useEffect(() => {
-    if (
-      currentActiveProgram &&
-      currentActiveProgram.activeProgram.attributes.uuid === data.attributes.uuid
-    ) {
-      setIsCurrentActiveProgram(true)
-    } else {
-      setIsCurrentActiveProgram(false)
-    }
   }, [])
 
   return (

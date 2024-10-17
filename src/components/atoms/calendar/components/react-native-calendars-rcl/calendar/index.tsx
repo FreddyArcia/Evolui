@@ -183,22 +183,22 @@ const Calendar = (props: CalendarProps & ContextProp) => {
   const handleDayInteraction = useCallback(
     (date: DateData, interaction?: (date: DateData) => void) => {
       const day = new XDate(date.dateString)
-  
+
       // Determine if the day is in the past
       const currentDate = new XDate()
       currentDate.clearTime()
       const dayCopy = new XDate(day)
       dayCopy.clearTime()
       const isPastDate = dayCopy.getTime() < currentDate.getTime()
-  
+
       // Determine if the day should be disabled
       const isDisabledDay = props.disablePastDates && isPastDate
-  
+
       // If the day is disabled, do nothing
       if (isDisabledDay) {
         return
       }
-  
+
       // Existing logic to handle date selection
       if (
         allowSelectionOutOfRange ||
@@ -213,7 +213,14 @@ const Calendar = (props: CalendarProps & ContextProp) => {
         }
       }
     },
-    [minDate, maxDate, allowSelectionOutOfRange, disableMonthChange, updateMonth, props.disablePastDates]
+    [
+      minDate,
+      maxDate,
+      allowSelectionOutOfRange,
+      disableMonthChange,
+      updateMonth,
+      props.disablePastDates,
+    ]
   )
 
   const _onDayPress = useCallback(
@@ -370,8 +377,9 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     const dayStyleText = [
       !isMarked && customStyles.textDefault,
       isToday && customStyles.currentDayText,
-
+      
       isMarked && customStyles.markedDatesDefaultText,
+      isToday && isMarked && customStyles.markedCurrentDayText,
       isMarked && isNextMonth && customStyles.markedDatesOtherMonthText,
     ]
 
@@ -380,7 +388,7 @@ const Calendar = (props: CalendarProps & ContextProp) => {
 
     return (
       <View style={customStyles.dayContainer} key={id}>
-        <Box p={6} alignItems="center" justifyContent="center" style={[{width: 43, height: 43 }]}>
+        <Box p={6} alignItems="center" justifyContent="center" style={[{ width: 43, height: 43 }]}>
           <Absolute
             top={0}
             right={0}
@@ -388,7 +396,8 @@ const Calendar = (props: CalendarProps & ContextProp) => {
             style={{
               overflow: 'hidden',
               borderWidth: 1,
-              width: 43, height: 43,
+              width: 43,
+              height: 43,
               opacity: 0,
             }}
           >
@@ -453,6 +462,13 @@ const Calendar = (props: CalendarProps & ContextProp) => {
     },
     currentDayText: {
       color: '#777775',
+      fontSize: 16,
+      fontWeight: 700,
+      fontFamily: 'Poppins',
+      textAlign: 'center',
+    },
+    markedCurrentDayText:{
+      color: '#ffffff',
       fontSize: 16,
       fontWeight: 700,
       fontFamily: 'Poppins',

@@ -10,22 +10,24 @@ import { handleGetSubtitle } from '../libs/handleGetSubtitle'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
-import { rescheduleActiveProgram } from '@Evolui/store/fitness/rescheduleActiveProgram'
 import { WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
 import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
 import { handleActiveProgramStateUpdate } from '../libs/handleActiveProgramStateUpdate'
 import { handleActiveProgramUpdate } from '../libs/handleActiveProgramUpdate'
 import { changesSaved } from '@Evolui/store/fitness/changesSaved'
-
-type TrainingStatus = { [key: string]: boolean }
+import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
+import { getTrainingPattern } from '../libs/getTraininPattern'
+import { delay } from 'lodash'
+import { useRouter } from 'expo-router'
+import { useGetActiveProgram } from '@Evolui/hooks/api/programs'
 
 export const useFitnessRescheduleCalendar = (program_uuid: string) => {
-  const [calendarData, setCalendarData] = useAtom(rescheduleActiveProgram)
-
+  const [currentActiveProgram] = useAtom(currentActiveProgramAtom)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
-  const [activeProgram, setActiveProgram] = useAtom(hasActiveProgram)
   const [cancelProgramAtom, setCancelProgramAtom] = useAtom(canceledProgram)
   const [changesSavedAtom, setChangeSavedAtom] = useAtom(changesSaved)
+
+  const [calendarData, setCalendarData] = useState<WeekTrainingData[] | null>(null)
 
   const [isSaving, setIsSaving] = useState(false)
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
@@ -37,9 +39,11 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
   const trainingDatesRef = useRef<MarkedDates | undefined>(undefined)
   const selectedDatesRef = useRef<MarkedDates | undefined>(undefined)
-  const calendarDataRef = useRef<WeekTrainingData[] | null>(null)
 
   const { goToFitnessViews } = useNavigateTo()
+
+  const { push, canGoBack, back } = useRouter()
+  const { handleForceJotaiData } = useGetActiveProgram()
 
   const getSubTitle = handleGetSubtitle
 
@@ -48,19 +52,16 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     setAlertButtonDisabled(true)
     setScheduleButtonDisabled(true)
     await handleActiveProgramUpdate({
-      calendarData: calendarDataRef,
+      calendarData,
       program_uuid,
       appStore,
     })
       .then(() => {
-        // Update operation successful
         setIsSaving(false)
         setChangeSavedAtom(true)
-        // NAVIGATION
         goToFitnessViews({ subView: 'fitness' })
       })
       .catch((error) => {
-        // Handle errors here
         console.error('Update failed:', error)
         setIsSaving(false)
         setAlertButtonDisabled(false)
@@ -78,14 +79,11 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
       appStore,
     })
       .then(() => {
-        // Save operation successful
         setIsSaving(false)
         setCancelProgramAtom(true)
-        // NAVIGATION
         goToFitnessViews({ subView: 'fitness' })
       })
       .catch((error) => {
-        // Handle errors here
         console.error('Save failed:', error)
         setIsSaving(false)
         setAlertButtonDisabled(false)
@@ -95,30 +93,26 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
   const handleNotificationStorage = useCallback(
     (notification: string) => {
-      console.log('entrei aqui!', notification)
-      if (!calendarDataRef.current) {
+      if (!calendarData) {
         console.log('no calendar data')
         return
       }
-      console.log('antes', calendarDataRef.current[0].days[0].data?.notification)
 
-      calendarDataRef.current.forEach((week) =>
+      calendarData.forEach((week) =>
         week.days.forEach((day) => {
           if (day.data) {
             day.data.notification = notification
           }
         })
       )
-      console.log('depois', calendarDataRef.current[0].days[0].data?.notification)
       setScheduleButtonDisabled(false)
     },
-    [calendarDataRef.current]
+    [calendarData]
   )
 
   useEffect(() => {
-    if (calendarDataRef.current) {
-      if (calendarDataRef.current[0].days[0].data?.notification !== notificationAlert) {
-        console.log('notification', notificationAlert)
+    if (calendarData) {
+      if (calendarData[0].days[0].data?.notification !== notificationAlert) {
         handleNotificationStorage(notificationAlert!)
       }
     }
@@ -150,35 +144,109 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     return { dates, processedNotification }
   }
 
-  /* const handleDaysSelection = useCallback(
+  const handleDaysSelection = useCallback(
     (date: DateObject) => {
       if (!calendarData) {
         console.log('no calendar data')
         return
       }
 
-      const trainingDates: MarkedDates = {}
-      const initialDate = date.dateString
-      let currentDate = moment(initialDate)
+      const allDatesWithStatus = calendarData
+        .flatMap((week) =>
+          week.days
+            .filter((day) => day.data && day.data.date)
+            .map((day) => ({
+              date: day.data!.date as string,
+              is_done: day.data!.is_done || false,
+            }))
+        )
+        .sort((a, b) => moment(a.date).diff(moment(b.date)))
 
-      calendarData.data.forEach((week) => {
-        week.trainingDays.forEach((day) => {
+      console.log('[All Dates with Status]', allDatesWithStatus)
+
+      if (allDatesWithStatus.length === 0) {
+        console.log('No existing dates found.')
+        return
+      }
+
+      // 2. Find the index of the first date where is_done is false
+      const firstNotDoneIndex = allDatesWithStatus.findIndex((d) => !d.is_done)
+      if (firstNotDoneIndex === -1) {
+        console.log('All dates are marked as done.')
+        return
+      }
+
+      // 3. Extract the not-done dates starting from the first not-done date
+      const notDoneDates = allDatesWithStatus.slice(firstNotDoneIndex)
+
+      // 4. Calculate intervals (in days) between consecutive not-done dates
+      const intervals: number[] = []
+      for (let i = 1; i < notDoneDates.length; i++) {
+        const current = moment(notDoneDates[i].date)
+        const previous = moment(notDoneDates[i - 1].date)
+        const gap = current.diff(previous, 'days')
+        intervals.push(gap)
+      }
+
+      // 5. Define a default interval if there's only one not-done date
+      const defaultInterval = 7 // You can adjust this default value as needed
+      const trainingIntervals = intervals.length > 0 ? intervals : [defaultInterval]
+
+      console.log('[Training Intervals]', trainingIntervals)
+
+      // 6. Initialize currentDate based on the user's selected date
+      let currentDate = moment(date.dateString)
+      let intervalIndex = 0
+
+      // 7. Clone calendarData to avoid mutating state directly
+      const updatedCalendarData = calendarData.map((week) => ({
+        ...week,
+        days: week.days.map((day) => ({ ...day })),
+      }))
+
+      const trainingDates: MarkedDates = {}
+
+      // 8. Iterate through the calendar and assign new training dates to not-done days
+      updatedCalendarData.forEach((week) => {
+        week.days.forEach((day) => {
           if (day.data) {
-            day.data.date = currentDate.format('YYYY-MM-DD')
-            trainingDates[day.data.date] = {
-              selected: true,
-              selected_color: '#67645E',
+            if (day.data.is_done) {
+              // Mark completed training days
+              trainingDates[day.data.date!] = {
+                selected: true,
+                selected_color: '#67645E',
+                is_done: true,
+              }
+            } else {
+              // Assign new training date based on the currentDate
+              day.data.date = currentDate.format('YYYY-MM-DD')
+              trainingDates[day.data.date!] = {
+                selected: true,
+                selected_color: '#67645E',
+              }
+
+              // Update currentDate based on the next interval
+              if (intervalIndex < trainingIntervals.length) {
+                currentDate = currentDate.add(trainingIntervals[intervalIndex], 'days')
+                intervalIndex++
+              } else {
+                // If all intervals are used, continue with the last interval or a default interval
+                currentDate = currentDate.add(defaultInterval, 'days')
+              }
             }
           }
-          currentDate = currentDate.add(1, 'days')
         })
       })
+
+      // 9. Update the calendarData state with the updated data
+      setCalendarData(updatedCalendarData)
+      console.log('[Training Dates]', trainingDates)
       return trainingDates
     },
-    [calendarData]
-  ) */
+    [calendarData, setCalendarData]
+  )
 
-  /* const handleCallBack = useCallback(
+  const handleCallBack = useCallback(
     (pressedDay: DateObject) => {
       if (pressedDay) {
         const trainingDates = handleDaysSelection(pressedDay)
@@ -193,17 +261,11 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
       }
     },
     [handleDaysSelection]
-  ) */
+  )
 
   useEffect(() => {
-    setScheduleButtonDisabled(true)
-    setAlertButtonDisabled(false)
-
-    if (calendarData && calendarData.length > 0) {
+    if (calendarData) {
       const handledData = handleData(calendarData)
-
-      console.log('dates', handledData.dates)
-      console.log('notification', handledData.processedNotification)
 
       if (handledData) {
         if (handledData.processedNotification) {
@@ -213,7 +275,16 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
           setSelectedDates(handledData.dates)
         }
       }
-      calendarDataRef.current = calendarData
+    }
+  }, [calendarData])
+
+  useEffect(() => {
+    setScheduleButtonDisabled(true)
+    setAlertButtonDisabled(false)
+
+    if (currentActiveProgram) {
+      setSelectedDates({})
+      setCalendarData(currentActiveProgram.history.weeks)
     }
   }, [])
 
@@ -262,11 +333,20 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     setNotificationAlert('')
   }
 
+  const refreshJotai = async () => {
+    setIsSaving(true)
+    await handleForceJotaiData(program_uuid).then(() => {
+      setCalendarData(null)
+      setIsSaving(false)
+      back() // Update operation successful
+    })
+  }
+
   return {
     selectedDates,
     alertButtonDisabled,
     scheduleButtonDisabled,
-    /* handleCallBack,*/
+    handleCallBack,
     handlePress,
     bottomSheet,
     handleUpdateAction,
@@ -277,5 +357,6 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     handleCancelation,
     handleScheduleCancel,
     cancelNotificationPopUp,
+    refreshJotai,
   }
 }

@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useGetActiveProgram, useGetPrograms } from '@Evolui/hooks/api/programs'
 import { useGetTrainingIsolateds } from '@Evolui/hooks/api/training-isolateds'
-import { useGetTrainerByUuid } from '@Evolui/hooks/api/trainers/useGettrainerByUuid'
-import { Trainer } from '@Evolui/api/strapi/trainers/type'
 import { useGetTrainers } from '@Evolui/hooks/api/trainers/useGetTrainers'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useAtom } from 'jotai'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
-import { getProgramActive } from '@Evolui/api/firestore/fitness'
-import { act } from '@testing-library/react-native'
 import { ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
 import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
@@ -18,8 +14,7 @@ export const useFitnessScreen = () => {
   const [activeProgramAtom, setActiveProgramAtom] = useAtom(hasActiveProgram)
   const [cancelProgramAtom, setCancelProgramAtom] = useAtom(canceledProgram)
   const [changesSavedAtom, setChangeSavedAtom] = useAtom(changesSaved)
-  const [currentActiveProgram, setCurrentActiveProgramAtom] = useAtom(currentActiveProgramAtom)
-
+  const [, setCurrentActiveProgram] = useAtom(currentActiveProgramAtom)
 
   const [step, setStep] = useState(0)
   const [refreshing, setRefreshing] = useState(false)
@@ -28,12 +23,15 @@ export const useFitnessScreen = () => {
 
   const { handleGetTrainers, trainers } = useGetTrainers({ populate: true })
   const { handleGetPrograms, programs } = useGetPrograms({ populate: true })
-  const { handleGetActiveProgram, activeProgram, removeActiveProgram } = useGetActiveProgram()
+  const { handleGetActiveProgram, activeProgram, removeActiveProgram, currentActiveProgram } =
+    useGetActiveProgram()
   const { handleGetTrainingIsolateds, trainingIsolateds } = useGetTrainingIsolateds({
     populate: true,
   })
 
   const { goToFitnessViews } = useNavigateTo()
+
+  const [resetScrollKey, setResetScrollKey] = useState(0);
 
   const fetchData = async () => {
     setLoading(true)
@@ -42,7 +40,10 @@ export const useFitnessScreen = () => {
       if (!programs) {
         await handleGetPrograms().then((programs) => {
           const programsData = programs as ProgramPopulate[]
-          handleGetActiveProgram(programsData)
+          handleGetActiveProgram(programsData).finally(() => {
+            setLoading(false)
+            setRefreshing(false)
+          })
         })
       }
       if (!trainers) {
@@ -55,9 +56,6 @@ export const useFitnessScreen = () => {
     } catch (error) {
       setError(true)
       console.error('\n[Error] [fetching data in useTrainerDetailsScreen]:', error)
-    } finally {
-      setLoading(false)
-      setRefreshing(false)
     }
   }
 
@@ -67,32 +65,30 @@ export const useFitnessScreen = () => {
 
   const refreshData = async () => {
     if (programs) {
-      console.log('REFRESHING')
       await handleGetActiveProgram(programs)
-      console.log('PROGRAMS REFRESHED',programs)
     }
   }
 
+  const triggerScrollReset = () => {
+    setResetScrollKey((prevKey) => prevKey + 1);
+  };
+
   const handlePopUpClose = () => {
-    
-    if(activeProgramAtom){
+    if (activeProgramAtom) {
       setActiveProgramAtom(false)
       refreshData()
+      triggerScrollReset();
     }
-    if(cancelProgramAtom){
+    if (cancelProgramAtom) {
       setCancelProgramAtom(false)
-      setCurrentActiveProgramAtom(null)
+      setCurrentActiveProgram(null)
       removeActiveProgram()
     }
-    if(changesSavedAtom){
+    if (changesSavedAtom) {
       setChangeSavedAtom(false)
       refreshData()
     }
   }
-
-  useEffect(() => {
-    setCurrentActiveProgramAtom(activeProgram)
-  }, [activeProgram])
 
 
   return {
@@ -107,5 +103,7 @@ export const useFitnessScreen = () => {
     error,
     handlePopUpClose,
     activeProgram,
+    currentActiveProgram,
+    resetScrollKey
   }
 }
