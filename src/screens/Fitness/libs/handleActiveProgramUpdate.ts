@@ -8,18 +8,17 @@ export const handleActiveProgramUpdate = async ({
   program_uuid,
   appStore,
 }: {
-  calendarData: MutableRefObject<WeekTrainingData[] | null>
+  calendarData: WeekTrainingData[] | null
   program_uuid: string
   appStore: AppStore | null
 }) => {
-  if (calendarData.current && program_uuid && appStore?.user?.user_uuid) {
+  if (calendarData && program_uuid && appStore?.user?.user_uuid) {
     try {
-      const data = calendarData.current
 
        const response = await updateActiveProgram({
         user_uuid: appStore?.user?.user_uuid,
         program_uuid: program_uuid,
-        data: data,
+        data: calendarData,
       })
       return response 
     } catch (error) {

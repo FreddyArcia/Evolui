@@ -15,7 +15,6 @@ import { TrainerPopulate } from '@Evolui/api/strapi/trainers/type'
 import { LandingHeader } from '@Evolui/components'
 import { useAtom } from 'jotai'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
-import { useEffect } from 'react'
 import SuccessAddedProgramAlert from '@Evolui/components/atoms/alert/successAddedProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
@@ -40,6 +39,7 @@ export const FitnessScreen = () => {
     loading,
     handlePopUpClose,
     activeProgram,
+    resetScrollKey,
   } = useFitnessScreen()
 
   const { colorScheme } = useColorScheme()
@@ -89,6 +89,7 @@ export const FitnessScreen = () => {
 
   return (
     <StandardView
+      key={resetScrollKey}
       withBottomBar
       refreshing={refreshing}
       onRefresh={refreshData}
@@ -131,11 +132,13 @@ export const FitnessScreen = () => {
           onConfirm={handlePopUpClose}
         />
       )}
-      {changesSavedAtom &&<ChangesSavedAlert
-        isVisible={changesSavedAtom}
-        onClose={handlePopUpClose}
-        onConfirm={handlePopUpClose}
-      />}
+      {changesSavedAtom && (
+        <ChangesSavedAlert
+          isVisible={changesSavedAtom}
+          onClose={handlePopUpClose}
+          onConfirm={handlePopUpClose}
+        />
+      )}
     </StandardView>
   )
 }

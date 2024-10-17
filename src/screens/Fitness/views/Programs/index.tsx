@@ -12,6 +12,8 @@ import { CtaView } from '../../components/programs/ctaView'
 import { AboutProgram } from '../../components/programs/aboutProgram'
 import { RenderWeekList } from '../../components/programs/renderWeekList'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import NewActiveProgram from '@Evolui/components/atoms/alert/newActiveProgram'
+import { useState } from 'react'
 interface ProgramDetailsProps {
   program_uuid: string
 }
@@ -27,10 +29,11 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
     bottomSheet,
     programSelected,
     selectedData,
-    isCurrentActiveProgram
+    isCurrentActiveProgram,
+    newActiveProgramPopUp,
+    handleNewActiveProgramPopUp,
+    handleNewActiveProgram,
   } = useProgramDetails(program_uuid)
-
-  const { goToFitnessViews } = useNavigateTo()
 
   if (!program || !program.attributes || loading) {
     return (
@@ -40,7 +43,10 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
       >
         <LandingHeader title={<Text textAlign="center"></Text>} />
         <Box style={{ height: height - 200 }} justifyContent="center" alignItems="center">
-          <ActivityIndicator color={switchColor(colorScheme, 'brand_primary_color')} size={'large'} />
+          <ActivityIndicator
+            color={switchColor(colorScheme, 'brand_primary_color')}
+            size={'large'}
+          />
         </Box>
       </StandardView>
     )
@@ -48,12 +54,25 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
 
   return (
     <StandardView
-      cta={!!!isCurrentActiveProgram && (<CtaView onCallBack={!!programSelected ? ()=> goToFitnessViews({ subView: 'programs', nestedView: 'fitness-calendar', params: {program_uuid: program_uuid} }) : presentBottomSheet} programSelected={!!programSelected} />)}
+      cta={
+        !!!isCurrentActiveProgram && (
+          <CtaView
+            onCallBack={
+              !!programSelected ? () => handleNewActiveProgramPopUp() : () => presentBottomSheet()
+            }
+            programSelected={!!programSelected}
+          />
+        )
+      }
       topColor="body_secondary_bg"
       style={{ backgroundColor: switchColor(colorScheme, 'body_secondary_bg') }}
     >
       <LandingHeader title={<Text textAlign="center"></Text>} />
-      <ProgramHero data={program as ProgramPopulate} onCallBack={() => {}} />
+      <ProgramHero
+        isCurrentActiveProgram={isCurrentActiveProgram!}
+        data={program as ProgramPopulate}
+        onCallBack={() => {}}
+      />
       <Headline {...(program as ProgramPopulate)} />
       <InfoBox
         data={program as ProgramPopulate}
@@ -71,6 +90,13 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
 
       <Spacer y={80} />
       {bottomSheet}
+      {newActiveProgramPopUp && (
+        <NewActiveProgram
+          isVisible={true}
+          onClose={() => handleNewActiveProgram(false)}
+          onConfirm={() => handleNewActiveProgram(true)}
+        />
+      )}
     </StandardView>
   )
 }

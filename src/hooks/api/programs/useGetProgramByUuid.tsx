@@ -15,8 +15,10 @@ export const useGetProgramByUuid = ({populate}:{populate: boolean}) => {
       const data = await response
 
       setProgram(data as ProgramPopulate);
+      return data
     } catch (error) {
       setError((error as Error).message);
+      return null
     } finally {
       setLoading(false);
     }

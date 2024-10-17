@@ -15,7 +15,7 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
     selectedDates,
     alertButtonDisabled,
     scheduleButtonDisabled,
-    /* handleCallBack,*/
+    handleCallBack,
     handlePress,
     bottomSheet,
     isSaving,
@@ -26,6 +26,7 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
     handleCancelation,
     handleScheduleCancel,
     handleUpdateAction,
+    refreshJotai,
   } = useFitnessRescheduleCalendar(program_uuid)
 
   return (
@@ -37,7 +38,7 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
             <ButtonAtom
               variant={'primary'}
               disabled={scheduleButtonDisabled}
-               onPress={() => (!scheduleButtonDisabled ? handleUpdateAction() : null)}
+              onPress={() => (!scheduleButtonDisabled ? handleUpdateAction() : null)}
               style={{ width: '100%' }}
             >
               Guardar
@@ -60,7 +61,6 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
       }
     >
       {isSaving ? (
-        // Display Loader when saving
         <Center height={'100%'}>
           <Box flexDirection="row" alignItems="center" style={{ gap: 16 }}>
             <ActivityIndicator
@@ -70,7 +70,6 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
           </Box>
         </Center>
       ) : (
-        // Display your usual content when not saving
         <>
           <Box
             style={{
@@ -88,6 +87,7 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
                   <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
                 </ButtonAtom>
               }
+              customCallBack={() => refreshJotai()}
             />
             <Box
               style={{
@@ -107,7 +107,7 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
                 defaultMarkedDates={selectedDates}
                 disablePastDates={true}
                 persistentData={true}
-                /*onDayPress={handleCallBack}*/
+                onDayPress={handleCallBack}
               />
             </Box>
           </Box>
@@ -119,11 +119,11 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
               onConfirm={handleCancelation}
             />
           )}
-          {cancelNotificationPopUp &&(
+          {cancelNotificationPopUp && (
             <CancelNotification
-            isVisible={cancelNotificationPopUp}
-            onClose={() => handleCancelSchedulePopUp(false)}
-            onConfirm={handleScheduleCancel}
+              isVisible={cancelNotificationPopUp}
+              onClose={() => handleCancelSchedulePopUp(false)}
+              onConfirm={handleScheduleCancel}
             />
           )}
         </>

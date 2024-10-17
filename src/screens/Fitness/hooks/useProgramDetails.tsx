@@ -11,13 +11,14 @@ import {
   ProgramLevel,
   ProgramLevelDay,
   ProgramLevelWeek,
-  ProgramPopulate,
   StoredDataCalendarFitness,
   TrainingDayData,
 } from '@Evolui/api/strapi/programs/type'
-import { useGetActiveProgram } from '@Evolui/hooks/api/programs/useGetActiveProgram'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
-import { rescheduleActiveProgram } from '@Evolui/store/fitness/rescheduleActiveProgram'
+import { useGetActiveProgram } from '@Evolui/hooks/api/programs/useGetActiveProgram'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { handleActiveProgramStateUpdate } from '../libs/handleActiveProgramStateUpdate'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 
 export interface ProgramSelected {
   selectedNivel: number
@@ -26,26 +27,55 @@ export interface ProgramSelected {
 }
 
 export const useProgramDetails = (program_uuid: string) => {
-  const [currentActiveProgram, setCurrentActiveProgramAtom] = useAtom(currentActiveProgramAtom)
-  const [activeProgramData, setActiveProgramData] = useAtom(rescheduleActiveProgram)
-
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const [currentActiveProgram] = useAtom(currentActiveProgramAtom)
   const [isCurrentActiveProgram, setIsCurrentActiveProgram] = useState<boolean | null>(null)
-
+  const [loading, setLoading] = useState<boolean>(false)
+  const [error, setError] = useState<boolean>(false)
   const { colorScheme } = useColorScheme()
-  const { handleGetProgramByUuid, program, loading } = useGetProgramByUuid({ populate: true })
+  const { handleGetProgramByUuid, program } = useGetProgramByUuid({ populate: true })
 
   const [nivels, setNivels] = useState<number[] | null>(null)
   const [programSelected, setProgramSelected] = useState<ProgramSelected | null>(null)
+  const [newActiveProgramPopUp, setNewActiveProgramPopUp] = useState<boolean>()
 
   const [, setCalendarData] = useAtom(calendarFitnessDataAtom)
 
-  useEffect(() => {
-    if (!program) {
-      handleGetProgramByUuid(program_uuid)
-    }
-  }, [])
+  const { goToFitnessViews } = useNavigateTo()
 
-  useEffect(() => console.log('[nivels]', nivels), [nivels])
+  const fetchData = async () => {
+    setLoading(true)
+    setError(false)
+    try {
+      if (!program) {
+        await handleGetProgramByUuid(program_uuid)
+      }
+      console.log('\n[currentActiveProgram in fetchData]', currentActiveProgram)
+      if (
+        currentActiveProgram &&
+        currentActiveProgram.activeProgram?.attributes.uuid === program_uuid
+      ) {
+        setIsCurrentActiveProgram(true)
+
+        const activeProgramData = {
+          selectedNivel: currentActiveProgram.level,
+          selectedWeek: currentActiveProgram.numberOfWeeks,
+        }
+        setProgramSelected(activeProgramData)
+      } else {
+        setIsCurrentActiveProgram(false)
+      }
+    } catch (error) {
+      setError(true)
+      console.error('\n[Error] [fetching data in useTrainerDetailsScreen]:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchData()
+  }, [])
 
   useEffect(() => {
     if (program) {
@@ -103,29 +133,6 @@ export const useProgramDetails = (program_uuid: string) => {
     }
   }, [selectedData])
 
-  useEffect(() => {
-    if (
-      currentActiveProgram &&
-      currentActiveProgram.activeProgram.attributes.uuid === program_uuid
-    ) {
-      setIsCurrentActiveProgram(true)
-
-      const activeProgramData = {
-        selectedNivel: currentActiveProgram.level,
-        selectedWeek: currentActiveProgram.numberOfWeeks,
-      }
-      setProgramSelected(activeProgramData)
-    } else {
-      setIsCurrentActiveProgram(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    if(currentActiveProgram){
-      setActiveProgramData(currentActiveProgram.history.weeks)
-    }
-  },[])
-
   const handleCalendarData = (
     selectedData: ProgramLevel
   ): StoredDataCalendarFitness | undefined => {
@@ -181,6 +188,52 @@ export const useProgramDetails = (program_uuid: string) => {
     }
   }
 
+  const handleNewActiveProgramPopUp = () => {
+    if (currentActiveProgram) {
+      setNewActiveProgramPopUp(true)
+    } else {
+      goToFitnessViews({
+        subView: 'programs',
+        nestedView: 'fitness-calendar',
+        params: { program_uuid },
+      })
+    }
+  }
+
+  const handleCancelation = async (activeProgram_uuid: string) => {
+    setLoading(true)
+    setError(false)
+    await handleActiveProgramStateUpdate({
+      program_uuid: activeProgram_uuid,
+      appStore,
+    })
+      .then(() => {
+        // Save operation successful
+        setLoading(false)
+        // NAVIGATION
+        goToFitnessViews({
+          subView: 'programs',
+          nestedView: 'fitness-calendar',
+          params: { program_uuid },
+        })
+      })
+      .catch((error) => {
+        // Handle errors here
+        console.error('Save failed:', error)
+        setLoading(false)
+      })
+  }
+
+  const handleNewActiveProgram = (action: boolean) => {
+    if (!action) {
+      setNewActiveProgramPopUp(false)
+    } else {
+      if (currentActiveProgram) {
+        handleCancelation(currentActiveProgram.activeProgram.attributes.uuid)
+      }
+    }
+  }
+
   return {
     nivels,
     program,
@@ -191,5 +244,8 @@ export const useProgramDetails = (program_uuid: string) => {
     programSelected,
     selectedData,
     isCurrentActiveProgram,
+    newActiveProgramPopUp,
+    handleNewActiveProgram,
+    handleNewActiveProgramPopUp,
   }
 }

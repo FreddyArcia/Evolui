@@ -277,7 +277,165 @@ export const getProgramActive = async ({
   }
 }
 
+//Get program by UUID
+export const getProgramByUUID = async ({
+  user_uuid,
+  program_uuid,
+}: {
+  user_uuid: string
+  program_uuid: string
+}): Promise<GetProgramActiveReturn | []> => {
+  // Construct the path to the programs collection for the user
+  const programsCollectionPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}`
+
+  try {
+    console.log('[getProgramByUUID] Fetching program data for', { user_uuid, program_uuid })
+
+    // Reference to the specific program document
+    const programDocRef = doc(firestore, programsCollectionPath, program_uuid)
+
+    // Fetch the program document
+    const programDoc = await getDoc(programDocRef)
+
+    if (!programDoc.exists()) {
+      console.log('Program not found.')
+      return []
+    }
+
+    const programData = programDoc.data() as ProgramData
+    console.log('[getProgramByUUID] Program found:', programData)
+
+    // Construct the path to the histories subcollection within the program
+    const historiesCollectionPath = `${programsCollectionPath}/${programDoc.id}/${histories}`
+
+    const historiesCollectionRef = collection(firestore, historiesCollectionPath)
+
+    // Query to get all histories related to the program
+    const historiesSnapshot = await getDocs(historiesCollectionRef)
+
+    // If no histories found, return program data with empty histories
+    if (historiesSnapshot.empty) {
+      console.log('No histories found for the program.')
+      return {
+        programData: programData,
+        histories: {} as ProgramHistory, // Casting to avoid TypeScript error
+      }
+    }
+
+    // Since there's only one history, fetch the first history
+    const historyDoc = historiesSnapshot.docs[0]
+    console.log('Processing History Document:', historyDoc.id)
+
+    const historyData = historyDoc.data() as ProgramHistory
+    historyData.id = historyDoc.id
+
+    // Initialize weeks array
+    historyData.weeks = []
+
+    // Construct the path to the weeks subcollection within the history
+    const weeksCollectionPath = `${historiesCollectionPath}/${historyDoc.id}/${weeks}`
+    const weeksCollectionRef = collection(firestore, weeksCollectionPath)
+
+    // Fetch weeks
+    const weeksSnapshot = await getDocs(weeksCollectionRef)
+
+    if (!weeksSnapshot.empty) {
+      // Iterate through each week document
+      for (const weekDoc of weeksSnapshot.docs) {
+        const weekData = weekDoc.data() as WeekTrainingData
+        weekData.id = weekDoc.id
+        weekData.days = []
+
+        // Construct the path to the days subcollection within the week
+        const daysCollectionPath = `${weeksCollectionPath}/${weekDoc.id}/${trainings}`
+        const daysCollectionRef = collection(firestore, daysCollectionPath)
+
+        // Fetch training days
+        const daysSnapshot = await getDocs(daysCollectionRef)
+
+        if (!daysSnapshot.empty) {
+          // Iterate through each training day document
+          for (const dayDoc of daysSnapshot.docs) {
+            const dayData = dayDoc.data() as TrainingDayData
+            weekData.days.push(dayData)
+          }
+        } else {
+          console.log(`No training days found for Week ${weekDoc.id}.`)
+        }
+
+        // Add the week to the history's weeks array
+        historyData.weeks.push(weekData)
+      }
+    } else {
+      console.log(`No weeks found for History ${historyDoc.id}.`)
+    }
+
+    console.log('[getProgramByUUID] Complete History Data:', historyData)
+
+    // Return both program data and the single history object
+    return {
+      programData: programData,
+      histories: historyData,
+    }
+  } catch (error) {
+    // Handle errors appropriately
+    logErrorToFirestore('[api] [getProgramByUUID]', error) // Ensure this function is defined
+    console.error('[Error] [getProgramByUUID]', error)
+
+    // Optionally notify the user
+    notify('info', {
+      params: {
+        title: 'ERROR',
+        description: String(error),
+      },
+    })
+
+    return []
+  }
+}
+
 //Update is_active
+export const updateIsActiveProgram = async ({
+  user_uuid,
+  program_uuid,
+}: {
+  user_uuid: string
+  program_uuid: string
+}): Promise<boolean> => {
+  // Construct the path to the specific program document
+  const programDocumentPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}/${program_uuid}`
+  const programDocRef = doc(firestore, programDocumentPath)
+
+  try {
+    console.log('[PREV] [deactivateProgram]', {
+      user_uuid,
+      program_uuid,
+      programDocumentPath,
+    })
+
+    // Update the is_active field to false
+    await updateDoc(programDocRef, {
+      is_active: false,
+    })
+
+    console.log(`Program with UUID ${program_uuid} has been deactivated.`)
+    return true
+  } catch (error) {
+    logErrorToFirestore('[api] [deactivateProgram]', error)
+    console.error('[Error] [deactivateProgram]', error)
+
+    notify('info', {
+      params: {
+        title: 'ERROR',
+        description: `Failed to deactivate program: ${String(error)}`,
+      },
+    })
+
+    return false
+  }
+}
+
+//Update data in active program
 export const updateActiveProgram = async ({
   user_uuid,
   program_uuid,
