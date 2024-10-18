@@ -1,8 +1,7 @@
 import { TrainingStages } from '@Evolui/api/training/type'
 import { Box, Text } from '@Evolui/design-system'
-import { Accordion } from './Accordion'
 import { useMemo, useState } from 'react'
-import { SetData, TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { SetsList } from './setsList'
 import { ItemOpen } from './setsList/setItem'
 
@@ -30,7 +29,6 @@ export const TrainingList = ({
   const trainings = useMemo(() => data.attributes.main_training, [data])
   const stretchings = useMemo(() => data.attributes.stretche.data, [data])
 
-
   if (trainingStages) {
     return (
       <Box px={16} style={{ gap: 24 }}>
@@ -46,7 +44,6 @@ export const TrainingList = ({
                 sets={warm_ups.attributes.Sets}
                 nList={1}
               />
-              {/* <Accordion data={warm_ups!} onCallBack={handleIsOpenId} itemOpen={itemOpen} /> */}
             </Box>
           </Box>
         )}
@@ -62,7 +59,6 @@ export const TrainingList = ({
                 sets={trainings}
                 nList={2}
               />
-              {/* <Accordion data={trainings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} /> */}
             </Box>
           </Box>
         )}
@@ -78,7 +74,6 @@ export const TrainingList = ({
                 sets={stretchings.attributes.Sets}
                 nList={3}
               />
-              {/* <Accordion data={stretchings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} /> */}
             </Box>
           </Box>
         )}
