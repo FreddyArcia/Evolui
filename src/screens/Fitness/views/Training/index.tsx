@@ -66,7 +66,7 @@ export const TrainingView = ({
           <EquipmentAndMuscles data={trainingIso} />
           <ExercisesSwitch data={trainingIso} onCallback={switchExercises} />
           <TrainingList data={trainingIso} trainingStages={dataTR.training_stages!} />
-          <Spacer y={20} />
+          <Spacer y={60} />
         </Box>
       </Box>
     </StandardView>

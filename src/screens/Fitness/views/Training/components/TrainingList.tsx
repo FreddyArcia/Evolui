@@ -4,6 +4,7 @@ import { Accordion } from './Accordion'
 import { useMemo, useState } from 'react'
 import { SetData, TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { SetsList } from './setsList'
+import { ItemOpen } from './setsList/setItem'
 
 export interface ItemOpenInt {
   roundId: number
@@ -11,7 +12,6 @@ export interface ItemOpenInt {
   exerciseId: number
   category: string
 }
-const itemOpenInt = { roundId: 0, alternativeId: 0, exerciseId: 0, category: '' }
 
 export const TrainingList = ({
   data,
@@ -21,43 +21,31 @@ export const TrainingList = ({
   data: TrainingIsolatedPopulate
   onCallBack?: () => void
 }) => {
-  const [itemOpen, setItemOpen] = useState(itemOpenInt)
-
+  const [itemOpenNew, setItemOpenNew] = useState<ItemOpen | null>(null)
   if (!data.attributes) {
     return
   }
 
-  const warm_ups = useMemo(() => data.attributes.stretche.data, [data])
+  const warm_ups = useMemo(() => data.attributes.warm_up.data, [data])
+  const trainings = useMemo(() => data.attributes.main_training, [data])
+  const stretchings = useMemo(() => data.attributes.stretche.data, [data])
 
-  const trainings = useMemo(
-    () => trainingStages.filter((item) => item.category === 'trainings'),
-    [trainingStages]
-  )
-  const stretchings = useMemo(() => data.attributes.warm_up.data, [data])
 
-  const handleIsOpenId = (exerciseId: number, roundId: number, category: string) => {
-    if (exerciseId) {
-      if (
-        exerciseId === itemOpen.exerciseId &&
-        roundId === itemOpen.roundId &&
-        category === itemOpen.category
-      ) {
-        setItemOpen(itemOpenInt)
-      } else {
-        setItemOpen({ ...itemOpen, roundId: roundId, exerciseId: exerciseId, category: category })
-      }
-    }
-  }
   if (trainingStages) {
     return (
       <Box px={16} style={{ gap: 24 }}>
         {warm_ups && (
           <Box width={'100%'} style={{ gap: 16 }}>
             <Box style={{ gap: 8 }}>
-              <Text.H4Bold>Aquecimento..</Text.H4Bold>
+              <Text.H4Bold>Aquecimento...</Text.H4Bold>
             </Box>
             <Box>
-            <SetsList sets={warm_ups.attributes.Sets} />
+              <SetsList
+                setItemOpen={setItemOpenNew}
+                itemOpen={itemOpenNew}
+                sets={warm_ups.attributes.Sets}
+                nList={1}
+              />
               {/* <Accordion data={warm_ups!} onCallBack={handleIsOpenId} itemOpen={itemOpen} /> */}
             </Box>
           </Box>
@@ -68,7 +56,13 @@ export const TrainingList = ({
               <Text.H4Bold>Treino</Text.H4Bold>
             </Box>
             <Box>
-              <Accordion data={trainings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} />
+              <SetsList
+                setItemOpen={setItemOpenNew}
+                itemOpen={itemOpenNew}
+                sets={trainings}
+                nList={2}
+              />
+              {/* <Accordion data={trainings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} /> */}
             </Box>
           </Box>
         )}
@@ -78,6 +72,12 @@ export const TrainingList = ({
               <Text.H4Bold>Alongamentos</Text.H4Bold>
             </Box>
             <Box>
+              <SetsList
+                setItemOpen={setItemOpenNew}
+                itemOpen={itemOpenNew}
+                sets={stretchings.attributes.Sets}
+                nList={3}
+              />
               {/* <Accordion data={stretchings!} onCallBack={handleIsOpenId} itemOpen={itemOpen} /> */}
             </Box>
           </Box>

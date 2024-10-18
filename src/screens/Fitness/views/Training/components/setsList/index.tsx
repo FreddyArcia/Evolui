@@ -1,29 +1,39 @@
 import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
-import { Box, Text } from '@Evolui/design-system'
-import { FlashList } from '@shopify/flash-list'
-import { View } from 'react-native'
+import { useColorScheme } from '@Evolui/contexts'
+import { Box } from '@Evolui/design-system'
 
-export const SetsList = ({ sets }: { sets: Array<Partial<SetData>> }) => {
+import { ItemOpen, SetItem } from './setItem'
+import { Dispatch, SetStateAction, useState } from 'react'
+
+export const SetsList = ({
+  sets,
+  nList,
+  itemOpen,
+  setItemOpen,
+}: {
+  sets: Array<Partial<SetData>>
+  nList: number
+  itemOpen: ItemOpen | null
+  setItemOpen: Dispatch<SetStateAction<ItemOpen | null>>
+}) => {
+  const { colorScheme } = useColorScheme()
+
   if (!sets) {
     return
   }
 
   return (
-    <Box style={{ width: '100%' }}>
+    <Box style={{ width: '100%', gap: 16 }}>
       {sets.map((set: Partial<SetData>, setIndex) => {
         return (
           <Box key={setIndex + 1}>
-            {set.Exercise?.map((exercise, exIndex) => {
-                console.log('(exercise)', exercise)
-              if (!exercise.Main_exercise.data) {
-                return
-              }
-              return (
-                <Box key={exIndex + 1}>
-                  <Text>{exercise.Main_exercise.data.attributes.Name}</Text>
-                </Box>
-              )
-            })}
+            <SetItem
+              set={set}
+              setIndex={setIndex}
+              nList={nList}
+              itemOpen={itemOpen}
+              setItemOpen={setItemOpen}
+            />
           </Box>
         )
       })}
