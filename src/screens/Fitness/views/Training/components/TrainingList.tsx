@@ -1,7 +1,7 @@
 import { TrainingStages } from '@Evolui/api/training/type'
 import { Box, Text } from '@Evolui/design-system'
 import { useMemo, useState } from 'react'
-import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { StagesData, StagesDataToPlayer, TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { SetsList } from './setsList'
 import { ItemOpen } from './setsList/setItem'
 
@@ -15,69 +15,66 @@ export interface ItemOpenInt {
 export const TrainingList = ({
   data,
   trainingStages,
+  stagesData,
 }: {
   trainingStages: TrainingStages[]
   data: TrainingIsolatedPopulate
+  stagesData: StagesDataToPlayer | null
   onCallBack?: () => void
 }) => {
   const [itemOpenNew, setItemOpenNew] = useState<ItemOpen | null>(null)
-  if (!data.attributes) {
+  if (!stagesData) {
     return
   }
+  const { warm_up, stretche, main_training } = stagesData
 
-  const warm_ups = useMemo(() => data.attributes.warm_up.data, [data])
-  const trainings = useMemo(() => data.attributes.main_training, [data])
-  const stretchings = useMemo(() => data.attributes.stretche.data, [data])
-
-  if (trainingStages) {
-    return (
-      <Box px={16} style={{ gap: 24 }}>
-        {warm_ups && (
-          <Box width={'100%'} style={{ gap: 16 }}>
-            <Box style={{ gap: 8 }}>
-              <Text.H4Bold>Aquecimento...</Text.H4Bold>
-            </Box>
-            <Box>
-              <SetsList
-                setItemOpen={setItemOpenNew}
-                itemOpen={itemOpenNew}
-                sets={warm_ups.attributes.Sets}
-                nList={1}
-              />
-            </Box>
+  return (
+    <Box px={16} style={{ gap: 24 }}>
+      {warm_up && (
+        <Box width={'100%'} style={{ gap: 16 }}>
+          <Box style={{ gap: 8 }}>
+            <Text.H4Bold>Aquecimento</Text.H4Bold>
           </Box>
-        )}
-        {trainings?.length > 0 && (
-          <Box width={'100%'} style={{ gap: 16 }}>
-            <Box style={{ gap: 8 }}>
-              <Text.H4Bold>Treino</Text.H4Bold>
-            </Box>
-            <Box>
-              <SetsList
-                setItemOpen={setItemOpenNew}
-                itemOpen={itemOpenNew}
-                sets={trainings}
-                nList={2}
-              />
-            </Box>
+          <Box>
+            <SetsList
+              setItemOpen={setItemOpenNew}
+              itemOpen={itemOpenNew}
+              sets={warm_up}
+              nList={1}
+            />
           </Box>
-        )}
-        {stretchings && (
-          <Box width={'100%'} style={{ gap: 16 }}>
-            <Box style={{ gap: 8 }}>
-              <Text.H4Bold>Alongamentos</Text.H4Bold>
-            </Box>
-            <Box>
-              <SetsList
-                setItemOpen={setItemOpenNew}
-                itemOpen={itemOpenNew}
-                sets={stretchings.attributes.Sets}
-                nList={3}
-              />
-            </Box>
+        </Box>
+      )}
+      {main_training && (
+        <Box width={'100%'} style={{ gap: 16 }}>
+          <Box style={{ gap: 8 }}>
+            <Text.H4Bold>Treino</Text.H4Bold>
           </Box>
-        )}
-      </Box>
-    )
-  }
+          <Box>
+            <SetsList
+              setItemOpen={setItemOpenNew}
+              itemOpen={itemOpenNew}
+              sets={main_training}
+              nList={2}
+            />
+          </Box>
+        </Box>
+      )}
+      {stretche && (
+        <Box width={'100%'} style={{ gap: 16 }}>
+          <Box style={{ gap: 8 }}>
+            <Text.H4Bold>Alongamentos</Text.H4Bold>
+          </Box>
+          <Box>
+            <SetsList
+              setItemOpen={setItemOpenNew}
+              itemOpen={itemOpenNew}
+              sets={stretche}
+              nList={3}
+            />
+          </Box>
+        </Box>
+      )}
+    </Box>
+  )
 }

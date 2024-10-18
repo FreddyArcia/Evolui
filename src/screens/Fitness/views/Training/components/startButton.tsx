@@ -1,3 +1,4 @@
+import { StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
 import { TrainingData } from '@Evolui/api/training/type'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useColorScheme } from '@Evolui/contexts'
@@ -6,11 +7,23 @@ import { Absolute, Box, GradientBox, addAlphaToColor, switchColor } from '@Evolu
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useContext } from 'react'
 
-export const StartButton = (dataTR: TrainingData | null) => {
+export const StartButton = ({
+  dataTR,
+  stagesData,
+}: {
+  dataTR: TrainingData | null
+  stagesData: StagesDataToPlayer | null
+}) => {
   const { colorScheme } = useColorScheme()
-  const { setTrainingData } = useContext(TrainingContext)
+  const { setTrainingData, setStagesData } = useContext(TrainingContext)
   const { goToTrainingViews } = useNavigateTo()
+
+  // TODO: Continual a grardar la data en el contecto del player
   const handleStartTraining = (dataTR: TrainingData) => {
+    const stagesDataTR = JSON.parse(JSON.stringify(stagesData))
+    if (stagesDataTR) {
+      setStagesData({ activeTraining: stagesDataTR, generalData: null })
+    }
     const newDataTR = JSON.parse(JSON.stringify(dataTR))
     if (newDataTR) {
       setTrainingData({
@@ -21,7 +34,7 @@ export const StartButton = (dataTR: TrainingData | null) => {
           ...newDataTR,
         },
       })
-      goToTrainingViews({subView:'training-player'})
+      goToTrainingViews({ subView: 'training-player' })
     }
   }
   return (

@@ -15,13 +15,15 @@ export interface TrainingIsolated {
 export interface TrainingIsolatedPopulate {
   id: number
   attributes: TraIsoAttributes &
-    AditionalsStages & {
+    StagesData & {
       muscles: MusclesCollection
       equipment: EquipmentCollection
       Picture: StrapiImageData
-      main_training: Array<Partial<SetData>>
     }
 }
+
+export type StagesData = AditionalsStages & { main_training: Array<Partial<SetData>> }
+export type StagesDataToPlayer = AditionalsStagesToPlayer & { main_training?: Array<Partial<SetData>> }
 
 export type TrainingLevel = 'Iniciante' | 'Intermédio' | 'Avançado'
 
@@ -84,8 +86,11 @@ export interface SetData {
   Exercise: Array<ExercisesData & { Alternative: ExercisesData | [] }>
 }
 
-type AditionalsStages = {
+export type AditionalsStages = {
   [key in 'stretche' | 'warm_up']: { data: AditionalsStagesData | null }
+}
+export type AditionalsStagesToPlayer = {
+  [key in 'stretche' | 'warm_up']?: Array<Partial<SetData>> 
 }
 
 interface AditionalsStagesData {

@@ -30,11 +30,18 @@ export const TrainingView = ({
   const isConnected = useInternetConnection()
   const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
 
-  const { dataTR, localTD, onLineTD, switchExercises, trainingIso, trainingWished } =
-    useTrainingData({
-      training_uuid,
-      program_uuid,
-    })
+  const {
+    dataTR,
+    localTD,
+    onLineTD,
+    switchExercises,
+    trainingIso,
+    trainingWished,
+    stagesDataStrapi,
+  } = useTrainingData({
+    training_uuid,
+    program_uuid,
+  })
   const { colorScheme } = useColorScheme()
 
   if (!dataTR || !trainingIso) {
@@ -46,7 +53,10 @@ export const TrainingView = ({
   }
 
   return (
-    <StandardView cta={<StartButton {...dataTR} />} topColor="body_secondary_bg">
+    <StandardView
+      cta={<StartButton dataTR={dataTR} stagesData={stagesDataStrapi} />}
+      topColor="body_secondary_bg"
+    >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
           tools={
@@ -65,7 +75,11 @@ export const TrainingView = ({
           <AboutTraining {...trainingIso} />
           <EquipmentAndMuscles data={trainingIso} />
           <ExercisesSwitch data={trainingIso} onCallback={switchExercises} />
-          <TrainingList data={trainingIso} trainingStages={dataTR.training_stages!} />
+          <TrainingList
+            data={trainingIso}
+            trainingStages={dataTR.training_stages!}
+            stagesData={stagesDataStrapi}
+          />
           <Spacer y={60} />
         </Box>
       </Box>
