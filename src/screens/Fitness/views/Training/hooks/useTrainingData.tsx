@@ -10,6 +10,7 @@ import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { calendarDataAtom } from '@Evolui/store/training'
 import { useGetTrainingIsoByUuid } from '@Evolui/hooks/api/training-isolateds/useGetTrainingIsoByUuid'
 import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedTraining'
+import { AditionalsStages, AditionalsStagesToPlayer, SetData, StagesData, StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
 
 export const useTrainingData = ({
   training_uuid,
@@ -25,9 +26,24 @@ export const useTrainingData = ({
   const { handleGetWishedTraining, trainingWished } = useGetWishedTraining()
 
   // Strapi DATA
-  const [dataStrapi, setDataStrapi] = useState<any>(null)
+  const [stagesDataStrapi, setStagesDataStrapi] = useState<StagesDataToPlayer | null>(null)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<boolean>(false)
+
+  const prepareStageData = () => {
+    if (trainingIso) {
+      const aditionalsStages: AditionalsStagesToPlayer = {
+        warm_up: trainingIso?.attributes.warm_up!.data?.attributes.Sets!,
+        stretche: trainingIso?.attributes.stretche!.data?.attributes.Sets!,
+      }
+      const stagesData: StagesDataToPlayer = {
+        ...aditionalsStages,
+        main_training: trainingIso?.attributes.main_training!,
+      }
+      return stagesData
+    }
+    return null
+  }
 
   const fetchData = async () => {
     setLoading(true)
@@ -45,11 +61,13 @@ export const useTrainingData = ({
       setLoading(false)
     }
   }
-  
+
   useEffect(() => {
     fetchData()
   }, [])
-
+  useEffect(() => {
+    setStagesDataStrapi(prepareStageData())
+  }, [trainingIso])
   // onLIneTrainingData
   const onLineTD = useMemo((): TrainingData => testData.data[0], [testData])
 
@@ -92,7 +110,22 @@ export const useTrainingData = ({
     }
   }, [])
 
-  const switchExercises = (title: 'warm_ups' | 'stretchings' | 'trainings', status: boolean) => {
+  const switchExercises = (title: 'warm_ups' | 'stretchings', status: boolean) => {
+    if (title === 'warm_ups') {
+      setStagesDataStrapi((pref) => {
+        const data = prepareStageData()
+        if (!pref || !data || !data.warm_up) return prepareStageData()
+        return { ...pref, warm_up: status ? data.warm_up : undefined }
+      })
+    }
+    if (title === 'stretchings') {
+      setStagesDataStrapi((pref) => {
+        const data = prepareStageData()
+        if (!pref || !data) return prepareStageData()
+        return { ...pref, stretche: status ? data.stretche : undefined }
+      })
+    }
+
     setDataTR((prev: TrainingData | null) => {
       if (!prev) return prev
       const index = prev.training_stages?.findIndex((stage) => stage.category === title)
@@ -131,6 +164,7 @@ export const useTrainingData = ({
   }
 
   return {
+    stagesDataStrapi,
     trainingIso,
     trainingWished,
     dataTR,

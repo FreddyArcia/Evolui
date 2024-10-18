@@ -36,7 +36,7 @@ export function TabBarItemWrapper({
     )
   }
   return (
-    <TabbedNavigator.Link name={id} asChild style={style}>
+    <TabbedNavigator.Link name={id} asChild style={[style, {padding: 14}]}>
       <Pressable>{(props) => children?.({ ...props, focused })}</Pressable>
     </TabbedNavigator.Link>
   )

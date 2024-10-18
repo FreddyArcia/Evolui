@@ -9,7 +9,7 @@ export const ExercisesSwitch = ({
   onCallback,
 }: {
   data: TrainingIsolatedPopulate
-  onCallback: (title: 'warm_ups' | 'stretchings' | 'trainings', status: boolean) => void
+  onCallback: (title: 'warm_ups' | 'stretchings', status: boolean) => void
 }) => {
   const isWeb = Platform.OS === 'web'
   const [warmUp, setWarmUp] = useState(true)
@@ -31,7 +31,7 @@ export const ExercisesSwitch = ({
     <Box>
       <Box px={16} width={'100%'} style={{ gap: 16 }}>
         <Text.H4Bold>Exercícios</Text.H4Bold>
-        <Box style={{ gap: 0 }}>
+        <Box style={{ gap: 8 }}>
           {hasWarmUps && (
             <Box flexDirection="row" alignItems="center" justifyContent="space-between">
               <Text.Body>Incluir aquecimento</Text.Body>
