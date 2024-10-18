@@ -26,7 +26,6 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
     handleCancelation,
     handleScheduleCancel,
     handleUpdateAction,
-    refreshJotai,
   } = useFitnessRescheduleCalendar(program_uuid)
 
   return (
@@ -87,7 +86,6 @@ export const FitnessRescheduleCalendar = ({ program_uuid }: { program_uuid: stri
                   <IconAtom name="bell-notification-evolui" size={24} color="#67645E" />
                 </ButtonAtom>
               }
-              customCallBack={() => refreshJotai()}
             />
             <Box
               style={{

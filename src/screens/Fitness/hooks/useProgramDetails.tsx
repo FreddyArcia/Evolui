@@ -15,7 +15,6 @@ import {
   TrainingDayData,
 } from '@Evolui/api/strapi/programs/type'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
-import { useGetActiveProgram } from '@Evolui/hooks/api/programs/useGetActiveProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { handleActiveProgramStateUpdate } from '../libs/handleActiveProgramStateUpdate'
 import { AppStore, appStoreAtom } from '@Evolui/store'
@@ -247,5 +246,6 @@ export const useProgramDetails = (program_uuid: string) => {
     newActiveProgramPopUp,
     handleNewActiveProgram,
     handleNewActiveProgramPopUp,
+    currentActiveProgram,
   }
 }

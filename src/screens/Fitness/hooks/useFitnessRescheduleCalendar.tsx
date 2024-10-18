@@ -1,14 +1,12 @@
 import { DateObject, MarkedDates } from '@Evolui/components/atoms/calendar/type'
 import { useAtom } from 'jotai'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Box, Row, useBottomSheet, Text, Center, Loader } from '@Evolui/design-system'
-import { calendarFitnessDataAtom } from '@Evolui/store/fitness/calendar'
+import { Box, Row, useBottomSheet, Text } from '@Evolui/design-system'
 import moment from 'moment'
 import { NotificationSheet } from '../components/programs/notificationSheet'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleGetSubtitle } from '../libs/handleGetSubtitle'
 import { AppStore, appStoreAtom } from '@Evolui/store'
-import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
 import { canceledProgram } from '@Evolui/store/fitness/canceledProgram'
@@ -16,16 +14,12 @@ import { handleActiveProgramStateUpdate } from '../libs/handleActiveProgramState
 import { handleActiveProgramUpdate } from '../libs/handleActiveProgramUpdate'
 import { changesSaved } from '@Evolui/store/fitness/changesSaved'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
-import { getTrainingPattern } from '../libs/getTraininPattern'
-import { delay } from 'lodash'
-import { useRouter } from 'expo-router'
-import { useGetActiveProgram } from '@Evolui/hooks/api/programs'
 
 export const useFitnessRescheduleCalendar = (program_uuid: string) => {
   const [currentActiveProgram] = useAtom(currentActiveProgramAtom)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
-  const [cancelProgramAtom, setCancelProgramAtom] = useAtom(canceledProgram)
-  const [changesSavedAtom, setChangeSavedAtom] = useAtom(changesSaved)
+  const [, setCancelProgramAtom] = useAtom(canceledProgram)
+  const [, setChangeSavedAtom] = useAtom(changesSaved)
 
   const [calendarData, setCalendarData] = useState<WeekTrainingData[] | null>(null)
 
@@ -42,11 +36,9 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
   const { goToFitnessViews } = useNavigateTo()
 
-  const { push, canGoBack, back } = useRouter()
-  const { handleForceJotaiData } = useGetActiveProgram()
-
   const getSubTitle = handleGetSubtitle
 
+  //TODO: Change to libs
   const handleUpdateAction = async () => {
     setIsSaving(true)
     setAlertButtonDisabled(true)
@@ -68,7 +60,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
         setScheduleButtonDisabled(false)
       })
   }
-
+  //TODO: Change to libs
   const handleCancelation = async () => {
     setIsSaving(true)
     setAlertButtonDisabled(true)
@@ -118,6 +110,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     }
   }, [notificationAlert])
 
+  //TODO: Change to libs
   const handleData = (data: WeekTrainingData[]) => {
     const dates = {} as MarkedDates
 
@@ -143,7 +136,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
     return { dates, processedNotification }
   }
-
+    //TODO: Change to libs (if there is no need to useCallback)
   const handleDaysSelection = useCallback(
     (date: DateObject) => {
       if (!calendarData) {
@@ -284,7 +277,8 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
     if (currentActiveProgram) {
       setSelectedDates({})
-      setCalendarData(currentActiveProgram.history.weeks)
+      const newHistoryWeeksReference = JSON.parse(JSON.stringify(currentActiveProgram.history.weeks));
+      setCalendarData(newHistoryWeeksReference)
     }
   }, [])
 
@@ -333,15 +327,6 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     setNotificationAlert('')
   }
 
-  const refreshJotai = async () => {
-    setIsSaving(true)
-    await handleForceJotaiData(program_uuid).then(() => {
-      setCalendarData(null)
-      setIsSaving(false)
-      back() // Update operation successful
-    })
-  }
-
   return {
     selectedDates,
     alertButtonDisabled,
@@ -357,6 +342,5 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     handleCancelation,
     handleScheduleCancel,
     cancelNotificationPopUp,
-    refreshJotai,
   }
 }

@@ -14,6 +14,7 @@ import { RenderWeekList } from '../../components/programs/renderWeekList'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import NewActiveProgram from '@Evolui/components/atoms/alert/newActiveProgram'
 import { useState } from 'react'
+import { CurrentActiveProgram } from '@Evolui/store/fitness/currentActiveProgram'
 interface ProgramDetailsProps {
   program_uuid: string
 }
@@ -33,6 +34,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
     newActiveProgramPopUp,
     handleNewActiveProgramPopUp,
     handleNewActiveProgram,
+    currentActiveProgram,
   } = useProgramDetails(program_uuid)
 
   if (!program || !program.attributes || loading) {
@@ -86,7 +88,11 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
         programSelected={!programSelected}
       />
 
-      <RenderWeekList {...(selectedData as ProgramLevel)} />
+      <RenderWeekList
+        selectedData={selectedData}
+        currentActiveProgram={currentActiveProgram}
+        isCurrentActiveProgram= {isCurrentActiveProgram}
+      />
 
       <Spacer y={80} />
       {bottomSheet}
