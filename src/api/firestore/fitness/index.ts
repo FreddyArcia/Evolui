@@ -3,12 +3,15 @@ import { logErrorToFirestore } from '@Evolui/utils/logError'
 import {
   collection,
   collectionGroup,
+  CollectionReference,
   doc,
+  DocumentReference,
   getDoc,
   getDocs,
   query,
   QuerySnapshot,
   setDoc,
+  Timestamp,
   updateDoc,
   where,
   writeBatch,
@@ -17,6 +20,7 @@ import { notify } from 'react-native-notificated'
 import { GetProgramActiveReturn, ProgramData, ProgramHistory, WeekTrainingData } from './type'
 import { HandleFirebaseSaveProps } from '@Evolui/screens/Fitness/libs/handleSave'
 import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
+import addTrainings from './libs/addTrainings'
 
 interface UpdateActiveProgramProps {
   user_uuid: string
@@ -24,140 +28,103 @@ interface UpdateActiveProgramProps {
   data?: WeekTrainingData[]
 }
 
-const fitnessCollection = 'fitness'
-const programsSubCollection = 'programs'
-const histories = 'histories'
-const weeks = 'weeks'
-const trainings = 'trainings'
+const FITNESS_COLLECTION = 'fitness'
+const PROGRAMS_SUBCOLLECTION = 'programs'
+const TRAININGS_SUBCOLLECTION = 'trainings'
+
+const getUserPath = (user_uuid: string): string => {
+  return `${FITNESS_COLLECTION}/${user_uuid}`
+}
+
+const getProgramPath = (user_uuid: string, program_uuid: string): string => {
+  return `${getUserPath(user_uuid)}/${PROGRAMS_SUBCOLLECTION}/${program_uuid}`
+}
+
+const getTrainingsPath = (user_uuid: string, program_uuid: string): string => {
+  return `${getProgramPath(user_uuid, program_uuid)}/${TRAININGS_SUBCOLLECTION}`
+}
+
+// Document Reference Functions
+const getProgramDocRef = (user_uuid: string, program_uuid: string): DocumentReference => {
+  const programDocumentPath = getProgramPath(user_uuid, program_uuid)
+  return doc(firestore, programDocumentPath)
+}
+
+const getTrainingsCollectionRef = (
+  user_uuid: string,
+  program_uuid: string
+): CollectionReference => {
+  const trainingsPath = getTrainingsPath(user_uuid, program_uuid)
+  return collection(firestore, trainingsPath)
+}
+
+const getProgramsCollectionRef = (user_uuid: string): CollectionReference => {
+  const programsPath = `${getUserPath(user_uuid)}/${PROGRAMS_SUBCOLLECTION}`
+  return collection(firestore, programsPath)
+}
 
 //Create
 export const addProgramActive = async ({
   user_uuid,
   program_uuid,
-  history_uuid,
-  weeks_uuid,
   number_of_weeks,
-  customTraining_uuid,
+  trainings_uuid,
   level,
   data,
 }: HandleFirebaseSaveProps): Promise<boolean> => {
-  const documentPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}/${program_uuid}/${histories}/${history_uuid}`
-
-  // Path to the program document
-  const programDocumentPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}/${program_uuid}`
-  const programDocRef = doc(firestore, programDocumentPath)
-
   try {
-    console.log('[PREV] [addProgramActive]', {
+    console.log('[addProgramActive] Starting process with:', {
       user_uuid,
       program_uuid,
-      history_uuid,
-      weeks_uuid,
-      customTraining_uuid,
-      documentPath,
-      programDocumentPath,
+      number_of_weeks,
+      trainings_uuid,
+      level,
+      data,
     })
 
-    if (weeks_uuid.length !== data.length) {
-      throw new Error('week_uuid and data arrays must have the same length')
-    }
+    // Start a batch to ensure atomicity
+    const batch = writeBatch(firestore)
 
-    // **Save the history document with the desired parameters**
-    await setDoc(
+    // 1. Set the new program as active
+    const programDocRef = getProgramDocRef(user_uuid, program_uuid)
+    batch.set(
       programDocRef,
       {
         is_active: true,
         program_uuid: program_uuid,
         number_of_weeks: number_of_weeks,
         level: level,
-        // Add any other parameters you need here
+        created_at: Timestamp.now(),
       },
       { merge: true }
     )
 
-    // **Create the history document explicitly**
-    await setDoc(
-      doc(firestore, documentPath), // histories/{history_uuid}
-      {
-        history_uuid: history_uuid, // Optional fields
-      },
-      { merge: true }
+    // 2. Add trainings
+    const trainingsCollectionRef = getTrainingsCollectionRef(user_uuid, program_uuid)
+
+    addTrainings(trainingsCollectionRef, trainings_uuid, data, batch)
+
+    // Commit the batch
+    await batch.commit()
+
+    console.log(
+      '[addProgramActive] Program and trainings added successfully with is_active flag set to true.'
     )
-
-    // Initialize an index to track the current position in customTraining_uuid
-    let trainingUuidIndex = 0
-
-    // Loop over each week in the data array
-    for (let i = 0; i < data.length; i++) {
-      const weekData = data[i]
-      const currentWeekUuid = weeks_uuid[i]
-
-      // Construct the document path for the week using the provided UUID
-      const weekDocPath = `${documentPath}/${weeks}/${currentWeekUuid}`
-      const weekDocRef = doc(firestore, weekDocPath)
-
-      // **Save the week document without the parameters**
-      await setDoc(weekDocRef, { week: weekData.week }, { merge: true })
-
-      // Now, iterate over each training day in the week
-      for (let j = 0; j < weekData.trainingDays.length; j++) {
-        const trainingDay = weekData.trainingDays[j]
-
-        if (!trainingDay.data) {
-          continue
-        }
-
-        // Ensure that there's a corresponding customTraining_uuid
-        if (trainingUuidIndex >= customTraining_uuid.length) {
-          throw new Error(
-            `Insufficient customTraining_uuid provided for training day ${j + 1} in week ${i + 1}`
-          )
-        }
-
-        const trainingDayUuid = customTraining_uuid[trainingUuidIndex]
-        trainingUuidIndex += 1
-
-        // Construct the document path for the training day using the customTraining_uuid
-        const trainingDayDocPath = `${weekDocPath}/${trainings}/${trainingDayUuid}`
-        const trainingDayDocRef = doc(firestore, trainingDayDocPath)
-
-        // **Save the training day document using customTraining_uuid**
-        await setDoc(
-          trainingDayDocRef,
-          {
-            ...trainingDay,
-            data: {
-              ...trainingDay.data,
-              customTraining_uuid: trainingDayUuid, // Assign the UUID here
-            },
-            // Add any other fields if necessary
-          },
-          { merge: true }
-        )
-      }
-    }
-
-    // Ensure that all customTraining_uuid have been used
-    if (trainingUuidIndex !== customTraining_uuid.length) {
-      throw new Error('Mismatch between customTraining_uuid provided and training days processed')
-    }
-
     return true
   } catch (error) {
-    logErrorToFirestore('[api] [addProgramActive]', error)
-    console.error('[Error] [addProgramActive]', error)
-
+    logErrorToFirestore('[addProgramActiveWithTransaction]', error)
+    console.error('[Error] [addProgramActiveWithTransaction]', error)
     notify('info', {
       params: {
         title: 'ERROR',
         description: String(error),
       },
     })
-
     return false
   }
 }
 
+/*
 export const getProgramActive = async ({
   user_uuid,
 }: {
@@ -539,4 +506,4 @@ export const updateActiveProgram = async ({
 
     return false
   }
-}
+}*/

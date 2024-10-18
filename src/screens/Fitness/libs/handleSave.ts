@@ -20,9 +20,7 @@ interface HandleSaveProps {
 export interface HandleFirebaseSaveProps {
   user_uuid: string
   program_uuid: string
-  history_uuid: string
-  weeks_uuid: string[]
-  customTraining_uuid: string[]
+  trainings_uuid: string[]
   number_of_weeks: number
   level: number
   data: FilteredTrainingDayData[]
@@ -37,30 +35,29 @@ export const handleSave = async ({ calendarData, program_uuid, appStore }: Handl
 
   const currentMoment = moment().toString().split(/[ :]+/)
   currentMoment.pop()
+  currentMoment.shift()
   const resultString = currentMoment.join('-')
-  const history_uuid = `${base_uuid}-${resultString}`
 
-  const weeks_uuid = []
-  const customTraining_uuid = []
+  const trainings_uuid = []
 
+  let trainingNumber = 0;
   for (let i = 0; i < calendarData?.data.length; i++) {
-    const formattedWeekIndex = String(i + 1).padStart(3, '0')
-    weeks_uuid.push(`${base_uuid}-week-${formattedWeekIndex}`)
     for (let j = 0; j < calendarData?.data[i].trainingDays.length; j++) {
       if (!calendarData.data[i].trainingDays[j].data) {
         continue
       }
-      const formattedIndex = String(j + 1).padStart(3, '0')
-      customTraining_uuid.push(`${base_uuid}-training-${formattedWeekIndex}-${formattedIndex}`)
+      trainingNumber++
+      const formattedIndex = String(trainingNumber).padStart(3, '0')
+      trainings_uuid.push(`${base_uuid}-${resultString}-${formattedIndex}`)
     }
   }
 
-  await handleFirebaseSave({
+console.log('trainings', trainings_uuid)
+
+   await handleFirebaseSave({
     user_uuid: appStore?.user?.user_uuid!,
     program_uuid,
-    history_uuid,
-    weeks_uuid,
-    customTraining_uuid,
+    trainings_uuid,
     data: calendarData.data,
     number_of_weeks: calendarData.numberOfWeeks,
     level: calendarData.level,
