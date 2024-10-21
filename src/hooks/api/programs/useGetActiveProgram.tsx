@@ -1,5 +1,5 @@
-import { getProgramActive, getProgramByUUID } from '@Evolui/api/firestore/fitness'
-import { GetProgramActiveReturn, ProgramHistory } from '@Evolui/api/firestore/fitness/type'
+import { getProgramActive } from '@Evolui/api/firestore/fitness'
+import { GetProgramActiveReturn  } from '@Evolui/api/firestore/fitness/type'
 import { Program, ProgramPopulate } from '@Evolui/api/strapi/programs/type'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import {
@@ -37,11 +37,13 @@ export const useGetActiveProgram = () => {
       if (program_uuid) {
         const filteredProgram = programs.find((program) => program.attributes.uuid === program_uuid)
 
+        console.log(response.activeTrainings)
+
         const responseData = {
           activeProgram: filteredProgram as ProgramPopulate,
           numberOfWeeks: response.programData.number_of_weeks,
           level: response.programData.level,
-          history: response.histories,
+          activeTraining: response.activeTrainings
         }
 
         setActiveProgram(responseData)
@@ -63,7 +65,7 @@ export const useGetActiveProgram = () => {
     setActiveProgram(null)
   }
 
-  const handleForceJotaiData = async (program_uuid: string) => {
+  /* const handleForceJotaiData = async (program_uuid: string) => {
     setLoading(true)
     setError(null)
     setCurrentActiveProgram(null)
@@ -97,13 +99,14 @@ export const useGetActiveProgram = () => {
     } finally {
       setLoading(false)
     }
-  }
+  }*/
 
   return {
     handleGetActiveProgram,
     removeActiveProgram,
     activeProgram,
     currentActiveProgram,
-    handleForceJotaiData,
+    /* handleForceJotaiData, */
   }
 }
+ 

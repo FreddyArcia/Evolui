@@ -1,16 +1,17 @@
-import { TrainingDayData } from "@Evolui/api/strapi/programs/type"
+import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
+import { TrainingData } from '@Evolui/api/training/type'
 
-export interface WeekTrainingData {
+ export interface WeekTrainingData {
     id: string
     week: number
     days: TrainingDayData[]
-  }
+  } 
 
-export interface ProgramHistory {
-    id: string
-    history_uuid: string
-    created_at: Date
-    weeks: WeekTrainingData[]
+export interface ProgramTrainingData {
+  data: {
+    uuid: string
+    training: TrainingDayData
+  }
 }
 
 export interface ProgramData {
@@ -22,5 +23,5 @@ export interface ProgramData {
 
 export interface GetProgramActiveReturn {
   programData: ProgramData
-  histories: ProgramHistory 
+  activeTrainings: ProgramTrainingData[]
 }

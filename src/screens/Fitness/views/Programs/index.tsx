@@ -91,7 +91,7 @@ export const ProgramDetailsView = ({ program_uuid }: ProgramDetailsProps) => {
       <RenderWeekList
         selectedData={selectedData}
         currentActiveProgram={currentActiveProgram}
-        isCurrentActiveProgram= {isCurrentActiveProgram}
+        isCurrentActiveProgram={isCurrentActiveProgram}
       />
 
       <Spacer y={80} />

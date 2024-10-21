@@ -90,7 +90,6 @@ export const useFitnessScreen = () => {
     }
   }
 
-
   return {
     step,
     setStep,

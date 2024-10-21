@@ -1,4 +1,4 @@
-import { WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
+import { ProgramTrainingData, WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
 import { ProgramLevel, ProgramLevelWeek, TrainingDayData } from '@Evolui/api/strapi/programs/type'
 import { TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
 import { useColorScheme } from '@Evolui/contexts'
@@ -16,12 +16,6 @@ import {
 import { CurrentActiveProgram } from '@Evolui/store/fitness/currentActiveProgram'
 import { Image } from 'react-native'
 
-/* export interface WeekTrainingData {
-  id: string
-  week: number
-  days: TrainingDayData[]
-} */
-
 export const RenderWeekList = ({
   selectedData,
   currentActiveProgram,
@@ -36,13 +30,12 @@ export const RenderWeekList = ({
   const renderTrainingDay = (
     dayData: TrainingIsolatedPopulate | null,
     dayIndex: number,
-    currentActiveProgram?: WeekTrainingData | null
+    currentActiveProgram?: ProgramTrainingData | undefined,
+    trainingIndex?: number
   ) => {
     if (!dayData) return null
 
-    const is_done =
-      currentActiveProgram?.days[dayIndex - 1] &&
-      currentActiveProgram.days[dayIndex - 1].data?.is_done
+    const is_done = currentActiveProgram?.data.training.data?.is_done
 
     return (
       <Box p={8} style={{ gap: 16 }}>
@@ -52,7 +45,7 @@ export const RenderWeekList = ({
             <Box
               style={{
                 position: 'relative',
-                width: 74, 
+                width: 74,
                 height: 74,
               }}
             >
@@ -98,8 +91,9 @@ export const RenderWeekList = ({
   if (!selectedData || !selectedData?.Week) {
     return
   }
-
+ 
   if (isCurrentActiveProgram) {
+    let dayIndex = 0
     return (
       <Box p={16} style={{ gap: 24 }}>
         {selectedData?.Week.map((weekData: ProgramLevelWeek, index: number) => {
@@ -109,50 +103,57 @@ export const RenderWeekList = ({
               <Box p={2} style={{ backgroundColor: '#ffffff', borderRadius: 12 }}>
                 {(() => {
                   let dayCounter = 1 // Inicializa el contador de días
-                  let dayIndex = 0
+
                   return (
                     <>
                       {weekData.trainingDay1.data &&
                         renderTrainingDay(
                           weekData.trainingDay1.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                       {weekData.trainingDay2.data &&
                         renderTrainingDay(
                           weekData.trainingDay2.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                       {weekData.trainingDay3.data &&
                         renderTrainingDay(
                           weekData.trainingDay3.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                       {weekData.trainingDay4.data &&
                         renderTrainingDay(
                           weekData.trainingDay4.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                       {weekData.trainingDay5.data &&
                         renderTrainingDay(
                           weekData.trainingDay5.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                       {weekData.trainingDay6.data &&
                         renderTrainingDay(
                           weekData.trainingDay6.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                       {weekData.trainingDay7.data &&
                         renderTrainingDay(
                           weekData.trainingDay7.data,
                           dayCounter++,
-                          currentActiveProgram?.history.weeks[index]
+                          currentActiveProgram?.activeTraining[dayIndex],
+                          dayIndex++
                         )}
                     </>
                   )

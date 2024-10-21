@@ -1,5 +1,5 @@
 import { updateActiveProgram } from '@Evolui/api/firestore/fitness'
-import { WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
+import { ProgramTrainingData, WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
 import { AppStore } from '@Evolui/store'
 import { MutableRefObject } from 'react'
 
@@ -8,7 +8,7 @@ export const handleActiveProgramUpdate = async ({
   program_uuid,
   appStore,
 }: {
-  calendarData: WeekTrainingData[] | null
+  calendarData: ProgramTrainingData[] | null
   program_uuid: string
   appStore: AppStore | null
 }) => {
