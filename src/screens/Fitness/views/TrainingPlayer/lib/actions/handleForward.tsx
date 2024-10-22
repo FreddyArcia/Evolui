@@ -11,6 +11,7 @@ export const handleForward = (
   ) => void,
   setTrainingState: SetTrainingState
 ): ResponseHandlePlayer => {
+  
   const {
     trainingStages,
     rounds,
@@ -23,16 +24,16 @@ export const handleForward = (
 
   const isLastExercise = curExeIndx === exercises.length - 1
   const isLastRound = curRndIndx === rounds.length - 1
-  const isLastStage = curStgIndx === trainingStages.length - 1
+  const isLastStage = curStgIndx === trainingStages?.length! - 1
 
   let initiateRest = false
   let initiateRestType: 'short' | 'long' = 'short'
 
-  const areAllSetsDone = (curRnd.sets_done || 0) + 1 >= curRnd.sets
+  const areAllSetsDone = (curRnd.sets_done || 0) + 1 >= curRnd.sets!
 
   if (isLastExercise) {
     initiateRest = true
-    if (curRnd.sets_done! + 1 < curRnd.sets) {
+    if (curRnd.sets_done! + 1 < curRnd.sets!) {
       curRnd.sets_done = (curRnd.sets_done || 0) + 1
       initiateRestType = 'long'
     }

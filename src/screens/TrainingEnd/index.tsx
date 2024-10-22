@@ -10,11 +10,11 @@ export const TrainingEndScreen = () => {
   const today = new Date()
   const options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' }
   const newToday = today.toLocaleDateString('en-GB', options)
-  const { trainingData } = useContext(TrainingContext)
+  const { stagesData } = useContext(TrainingContext)
 
   const {goToTrainingViews} = useNavigateTo()
 
-  if (!trainingData.generalData) {
+  if (!stagesData.generalData) {
     return
   }
   return (
@@ -24,11 +24,11 @@ export const TrainingEndScreen = () => {
           <Spacer y={56}></Spacer>
           <Text.H2Bold textAlign="center">Treino completo!</Text.H2Bold>
           <Spacer y={8}></Spacer>
-          <Text.H4Bold textAlign="center">{trainingData.generalData.title}</Text.H4Bold>
-          <Text.H4 textAlign="center">
-            Semana {trainingData.generalData.training_data!.weeks} - Dia{' '}
-            {trainingData.generalData.training_data!.days}
-          </Text.H4>
+          <Text.H4Bold textAlign="center">{stagesData.generalData.Name}</Text.H4Bold>
+          {/* <Text.H4 textAlign="center">
+            Semana {stagesData.generalData.training_data!.weeks} - Dia{' '}
+            {stagesData.generalData.training_data!.days}
+          </Text.H4> */}
           <Spacer y={56}></Spacer>
           <Box width={'100%'} height={230} alignItems="center" justifyContent="center">
             <Absolute>
@@ -51,7 +51,7 @@ export const TrainingEndScreen = () => {
           <Spacer y={56}></Spacer>
           <Row justifyContent="space-between">
             <Column>
-              <Text.H4Bold>{trainingData.formattedTime} min</Text.H4Bold>
+              <Text.H4Bold>{stagesData.formattedTime} min</Text.H4Bold>
               <Text.H5>tempo total</Text.H5>
             </Column>
             <Column>

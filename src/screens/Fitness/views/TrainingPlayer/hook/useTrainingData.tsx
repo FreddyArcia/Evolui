@@ -1,15 +1,12 @@
-import { useEffect, useMemo } from 'react'
-import { StagesDataStorePlayer, TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
-// import { ItemActivated } from '../type'
-// import { TrainingStages } from '@Evolui/api/training/type'
+import { useMemo } from 'react'
+import { StagesDataStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import { useAtom } from 'jotai'
 import { trainingStateAtom } from '@Evolui/store/training/trainingState'
-import { SetData, StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
+import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
 import { ExercisesData } from '@Evolui/api/strapi/exercises/type'
 import { TrainingStages } from '../lib/type'
 
 export const categoryList: Array<string> = ['warm_ups', 'trainings', 'stretchings']
-
 
 export interface ItemActivated {
   round?: Partial<SetData>
@@ -30,13 +27,17 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
     const stages = [
       training_stages.warm_up && {
         id: 1,
-        rounds: [...training_stages.warm_up],
+        rounds: training_stages.warm_up,
         category: 'warm_ups',
       },
-      { id: 2, rounds: [...training_stages.main_training], category: 'trainings' },
+      {
+        id: 2,
+        rounds: training_stages.main_training,
+        category: 'trainings',
+      },
       training_stages.stretche && {
         id: 3,
-        rounds: [...training_stages.stretche],
+        rounds: training_stages.stretche,
         category: 'stretchings',
       },
     ]
@@ -72,10 +73,10 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
 
     training_stages?.map((stage) => {
       stage?.rounds.map((round) => {
-        if (round.Exercise && round.sets_done !== undefined) {
+        if (round.Exercise) {
           round.Exercise.map((exercise) => {
             if (exercise.is_done) {
-              completed += (round.sets_done || 0) + 1
+              completed += (round.sets_done || 0) + 1 // sets_done inicializado a 0 si es undefined
             }
           })
         }
@@ -137,21 +138,27 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
     }
 
     // No more exercises (end of training)
-    return undefined
+    return null
   }
 
   const itemActivated = useMemo(() => {
-    console.log('CURRENT IDS', trainingIds)
-    return getItemActivated(training_stages, trainingIds)
-  }, [training_stages, trainingIds])
-
-  const nextItem = useMemo(() => {
-    const result = getNextItem(training_stages, trainingIds)
-    console.log('NEXT    IDS', trainingIds, !result)
+    if (!training_stages) return null
+    const result = getItemActivated(training_stages!, trainingIds)
+    console.log('CURRENT IDS', trainingIds, result)
     return result
   }, [training_stages, trainingIds])
 
-  const actualStage = training_stages![trainingIds[2]]
+  const nextItem = useMemo(() => {
+    if (!training_stages) return null
+    const result = getNextItem(training_stages!, trainingIds)
+    console.log('NEXT    IDS', trainingIds, result)
+    return result
+  }, [training_stages, trainingIds])
+
+  const actualStage = useMemo(() => {
+    if (!training_stages) return null
+    return training_stages![trainingIds[2]]
+  }, [training_stages])
 
   return {
     training_stages,

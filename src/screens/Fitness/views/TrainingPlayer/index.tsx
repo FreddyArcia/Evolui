@@ -1,16 +1,7 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { useAtom } from 'jotai'
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import {
-  Box,
-  Center,
-  Icon,
-  Loader,
-  Spacer,
-  Text,
-  switchColor,
-  useBottomSheet,
-} from '@Evolui/design-system'
+import { Box, Icon, Spacer, Text, switchColor, useBottomSheet } from '@Evolui/design-system'
 import { isTrainingStateAtom, useResetTrainingState } from '@Evolui/store/training'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
@@ -27,28 +18,26 @@ import { Pressable } from 'react-native'
 
 export const TrainingPlayerView = () => {
   const { back } = useRouter()
-  const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
+  const { goToTrainingViews } = useNavigateTo()
   const { colorScheme } = useColorScheme()
   const [isAlertVisible, setAlertVisible] = useState(false)
   const [openCountDown, setOpenCountDown] = useState(true)
   const [, setIsTraining] = useAtom(isTrainingStateAtom)
 
-  const { trainingData, setTrainingData, updateExerciseStatus, stagesData, setStagesData } =
-    useContext(TrainingContext)
+  const { updateExerciseStatus, stagesData, setStagesData } = useContext(TrainingContext)
 
   const [exCounterType, setExCounterType] = useState<ExCounterType>(exCounterDefaultData)
-
-  const { training_stages, totalExercises, completedExercises, itemActivated } =
-    useTrainingData(stagesData)
+  const { totalExercises, completedExercises, itemActivated } = useTrainingData(stagesData)
 
   const { formattedTime, handleReset } = useTimer()
   const resetTrainingState = useResetTrainingState()
 
   const alternaticeActive = useMemo(() => {
-    const altExercise = itemActivated.altExercise.find((i) => i.is_selected)
+    if (!itemActivated) return null
+    const altExercise = itemActivated.exercise?.Main_exercise.data
     if (altExercise) return altExercise
-    return itemActivated.exercise
-  }, [itemActivated.exercise])
+    return itemActivated.exercise?.Main_exercise.data
+  }, [itemActivated?.exercise])
 
   const { bottomSheetComponentRenderFunction, presentBottomSheet, height, bottomSheetRef } =
     useBottomSheet({
@@ -101,7 +90,7 @@ export const TrainingPlayerView = () => {
     }
   }, [completedExercises, totalExercises])
 
-  if (!trainingData) {
+  if (!stagesData) {
     return <UpdatingData />
   }
 
@@ -126,8 +115,8 @@ export const TrainingPlayerView = () => {
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
-          // customCallBack={() => setAlertVisible(true)}
-          title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
+          customCallBack={() => setAlertVisible(true)}
+          title={<Text.H3Bold textAlign="center">{stagesData.generalData?.Name}</Text.H3Bold>}
         />
         <Box p={16} flexDirection="row" justifyContent="center">
           <Text.Body style={{ flex: 1 }}>

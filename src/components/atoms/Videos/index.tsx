@@ -52,7 +52,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUri, thumbnailUri, isPla
       )}
 
       {/* Loading Spinner */}
-      {!isVideoLoaded && (
+      {/* {!isVideoLoaded && (
         <Absolute
           zIndex={1}
           style={{
@@ -65,7 +65,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUri, thumbnailUri, isPla
         >
           <ActivityIndicator size="large" color={switchColor(colorScheme, 'body_primary_text')} />
         </Absolute>
-      )}
+      )} */}
 
       {/* Thumbnail Layer */}
       {!isPlay && (

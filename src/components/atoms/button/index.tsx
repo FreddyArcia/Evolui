@@ -4,6 +4,7 @@ import { useColorScheme } from '@Evolui/contexts'
 import { Text } from '@Evolui/design-system'
 import { styles } from './styles'
 import { ButtonAtomProps, ButtonVariants } from './type'
+import { Pressable } from 'react-native'
 
 export const ButtonAtom = ({
   style,
@@ -39,7 +40,7 @@ export const ButtonAtom = ({
   const noTouchEffect = variant === 'ghost' || variant === 'link'
 
   return (
-    <RectButton
+    <Pressable
       style={[
         styles(colorScheme).btnGeneralStyle,
         styles(colorScheme)[variant ?? 'primary'],
@@ -47,12 +48,12 @@ export const ButtonAtom = ({
         disabled ? styles(colorScheme).disabled : {},
         style,
       ]}
-      enabled={!disabled}
+      // enabled={!disabled}
       onPress={!disabled ? onPress : undefined}
       onLongPress={!disabled ? onLongPressCallBack : undefined}
-      rippleColor={noTouchEffect ? 'transparent' : undefined} //
+      // rippleColor={noTouchEffect ? 'transparent' : undefined} //
     >
       {renderChildren(children, variant!)}
-    </RectButton>
+    </Pressable>
   )
 }

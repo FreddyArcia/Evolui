@@ -25,6 +25,7 @@ import { ActionsPlayerCommandsProps } from './type'
 import { appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
 import { ResponseHandlePlayer, useHandlePlayer } from '../hook/useHandlePlayer'
 import { ExerciseItem } from './exerciseitem'
+import { Pressable } from 'react-native'
 
 export const ActionsPlayerCommands = ({
   onCallBack,
@@ -42,13 +43,15 @@ export const ActionsPlayerCommands = ({
   const { itemActivated, nextItem } = useTrainingData(stagesData)
   // const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
 
+  if(!itemActivated) return;
+  
   const { exercise, category, round } = itemActivated
 
   const alternaticeActive = useMemo(() => {
     const altExercise = itemActivated.altExercise.find((i) => i.is_selected)
     if (altExercise) return altExercise
     return itemActivated.exercise
-  }, [itemActivated.exercise])
+  }, [itemActivated?.exercise])
 
   const [exTime, setExTime] = useState(alternaticeActive?.repeats_by_sets ?? 0)
 
@@ -73,7 +76,7 @@ export const ActionsPlayerCommands = ({
   const manageTrainingProcess = async (action: ActionsPlayer) => {
     await handleAction(action).then(({ initiateRest, type }: ResponseHandlePlayer) => {
       if (initiateRest && exCounterType && isTraining) {
-        const totalRestTime = type !== 'short' ? round?.rest_sets : round?.rest_final_round!
+        const totalRestTime = type !== 'short' ? round?.rest_sets! : round?.rest_final_round!
         handleRestTime(totalRestTime!)
       }
     })
@@ -124,9 +127,9 @@ export const ActionsPlayerCommands = ({
     }
   }, [itemActivated])
 
-  useEffect(() => {
-    console.log('[nextItem]', nextItem)
-  }, [nextItem])
+  // useEffect(() => {
+  //   console.log('[nextItem]', nextItem)
+  // }, [nextItem])
 
   if (!round || !exercise) {
     return
@@ -140,7 +143,9 @@ export const ActionsPlayerCommands = ({
           {...shadows[variant === 'listPlayer' ? '5' : '0']}
         >
           {variant === 'listPlayer' ? (
-            <ExerciseItem set={round} exercise={exercise} />
+            <Pressable onPress={() => onCallBack!('open')}>
+              <ExerciseItem set={round} exercise={exercise} />
+            </Pressable>
           ) : !exCounterType?.isResting ? (
             <Row style={{ gap: 8 }} alignItems="center" px={0} py={8}>
               <Column flex={1}>

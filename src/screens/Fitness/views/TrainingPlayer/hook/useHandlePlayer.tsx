@@ -46,7 +46,11 @@ export const useHandlePlayer = (
             ...prev,
             finished: prev.finished < prev.toDo ? prev.finished + 1 : prev.finished,
           }))
+          console.log("trainingState BEFORE FORWARD: ", trainingState);
           result = handleForward(trainingState, updateExerciseStatus, setTrainingState)
+          console.log("trainingState AFTER FORWARD: ", trainingState);
+          console.log("result AFTER FORWARD: ", result);
+
           break
         case 'forward-rest':
           setExCounterType((prev) => ({

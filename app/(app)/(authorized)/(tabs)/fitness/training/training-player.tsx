@@ -1,3 +1,3 @@
-import { TrainingPlayerScreen } from '@Evolui/screens/TrainingPlayer'
+import TrainingPlayerView from "./player";
 
-export default TrainingPlayerScreen
+export default TrainingPlayerView

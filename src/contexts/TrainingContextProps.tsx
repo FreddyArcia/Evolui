@@ -1,26 +1,15 @@
-import { StagesDataToPlayer, TraIsoAttributes } from '@Evolui/api/strapi/training-isolateds/type'
-import { TrainingData, TrainingStages, Exercise } from '@Evolui/api/training/type'
+import { SetData, StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
 import React, { createContext, useState, ReactNode, useMemo } from 'react'
-
-export interface TrainingStorePlayer {
-  activeTraining: { training_stages?: TrainingStages[] | null } | null
-  generalData?: TrainingData | null
-  formattedTime?: string
-}
 
 export interface StagesDataStorePlayer {
   activeTraining: { training_stages?: StagesDataToPlayer | null } | null
-  // generalData?: Partial<TraIsoAttributes> | null
-  generalData?: {Name: string, uuid: string} | null
+  generalData?: { Name: string; uuid: string } | null
   formattedTime?: string
 }
 
 export interface TrainingContextProps {
   stagesData: StagesDataStorePlayer
   setStagesData: (data: StagesDataStorePlayer) => void
-
-  trainingData: TrainingStorePlayer
-  setTrainingData: (data: TrainingStorePlayer) => void
   updateExerciseStatus: (
     exerciseIndex: number,
     roundIndex: number,
@@ -32,19 +21,12 @@ export interface TrainingContextProps {
 const defaultTrainingContext: TrainingContextProps = {
   stagesData: { activeTraining: null, generalData: null },
   setStagesData: () => {},
-
-  trainingData: { activeTraining: null, generalData: null },
-  setTrainingData: () => {},
   updateExerciseStatus: () => {},
 }
 
 export const TrainingContext = createContext<TrainingContextProps>(defaultTrainingContext)
 
 export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [trainingData, setTrainingData] = useState<TrainingStorePlayer>({
-    activeTraining: {},
-    generalData: null,
-  })
   const [stagesData, setStagesData] = useState<StagesDataStorePlayer>({
     activeTraining: {},
     generalData: null,
@@ -56,16 +38,40 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
     stageIndex: number,
     is_done: boolean
   ) => {
-    setTrainingData((prevState) => {
+    setStagesData((prevState) => {
       if (!prevState.activeTraining?.training_stages) return prevState
 
-      const updatedStages = prevState.activeTraining.training_stages.map((stage, sIdx) => {
+      const stages = [
+        prevState.activeTraining.training_stages.warm_up && {
+          id: 1,
+          rounds: [...prevState.activeTraining.training_stages.warm_up],
+          category: 'warm_ups',
+        },
+        {
+          id: 2,
+          rounds: [...prevState.activeTraining.training_stages.main_training],
+          category: 'trainings',
+        },
+        prevState.activeTraining.training_stages.stretche && {
+          id: 3,
+          rounds: [...prevState.activeTraining.training_stages.stretche],
+          category: 'stretchings',
+        },
+      ]
+
+      const validStages = stages.filter(Boolean) as {
+        id: number
+        rounds: Partial<SetData>[]
+        category: string
+      }[]
+
+      const updatedStages = validStages.map((stage, sIdx) => {
         if (sIdx !== stageIndex) return stage
 
-        const updatedRounds = stage.rounds.map((round, rIdx) => {
+        const updatedRounds = stage?.rounds.map((round, rIdx) => {
           if (rIdx !== roundIndex) return round
 
-          const updatedExercises = round.exercises?.map((exercise, eIdx) => {
+          const updatedExercises = round.Exercise?.map((exercise, eIdx) => {
             if (eIdx !== exerciseIndex) return exercise
             return { ...exercise, is_done }
           })
@@ -80,7 +86,13 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
         ...prevState,
         activeTraining: {
           ...prevState.activeTraining,
-          training_stages: updatedStages,
+          training_stages: {
+            ...prevState.activeTraining.training_stages,
+            main_training:
+              updatedStages[1]?.rounds || prevState.activeTraining.training_stages.main_training,
+            warm_up: updatedStages[0]?.rounds || prevState.activeTraining.training_stages.warm_up,
+            stretche: updatedStages[2]?.rounds || prevState.activeTraining.training_stages.stretche,
+          },
         },
       }
     })
@@ -90,11 +102,9 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
     () => ({
       stagesData,
       setStagesData,
-      trainingData,
-      setTrainingData,
       updateExerciseStatus,
     }),
-    [trainingData, stagesData]
+    [stagesData]
   )
 
   return <TrainingContext.Provider value={value}>{children}</TrainingContext.Provider>

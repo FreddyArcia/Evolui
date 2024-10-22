@@ -11,7 +11,7 @@ export type TrainingStage = {
 }
 
 export interface TrainingStateProps {
-  trainingStages: TrainingStages
+  trainingStages: TrainingStage[]
   rounds: Partial<SetData>[]
   exercises: Array<ExercisesData & { Alternative: Array<ExercisesData> | [] }>
   currentExercise: ExercisesData

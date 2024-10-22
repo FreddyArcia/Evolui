@@ -1,5 +1,4 @@
-import { StagesDataToPlayer, TraIsoAttributes } from '@Evolui/api/strapi/training-isolateds/type'
-import { TrainingData } from '@Evolui/api/training/type'
+import { StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useColorScheme } from '@Evolui/contexts'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
@@ -8,20 +7,16 @@ import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useContext } from 'react'
 
 export const StartButton = ({
-  dataTR,
-  stagesData,
-  trainingData,
+  stagesData
 }: {
-  dataTR: TrainingData | null
-  stagesData: StagesDataToPlayer | null
-  trainingData: Partial<TraIsoAttributes>
+  stagesData?: StagesDataToPlayer | null
 }) => {
   const { colorScheme } = useColorScheme()
-  const { setTrainingData, setStagesData } = useContext(TrainingContext)
-  const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
+  const { setStagesData } = useContext(TrainingContext)
+  const { goToFitnessViews } = useNavigateTo()
 
-  // TODO: Continual a grardar la data en el contecto del player
-  const handleStartTraining = (dataTR: TrainingData) => {
+  // TODO: Continual a grardar la data en el contexto del player
+  const handleStartTraining = (stagesData: StagesDataToPlayer) => {
     const stagesDataTR = JSON.parse(JSON.stringify(stagesData))
     if (stagesDataTR) {
       setStagesData({
@@ -30,25 +25,11 @@ export const StartButton = ({
       })
       goToFitnessViews({ subView: 'training', nestedView: 'player' })
     }
-
-    // TODO: OLD
-    const newDataTR = JSON.parse(JSON.stringify(dataTR))
-    if (newDataTR) {
-      setTrainingData({
-        activeTraining: {
-          training_stages: newDataTR.training_stages,
-        },
-        generalData: {
-          ...newDataTR,
-        },
-      })
-      // goToTrainingViews({ subView: 'training-player' })
-    }
   }
   return (
     <Box width={'100%'}>
       <Box width={'100%'} px={20} mb={8} zIndex={1}>
-        <ButtonAtom onPress={() => handleStartTraining(dataTR!)} style={{ width: '100%' }}>
+        <ButtonAtom onPress={() => handleStartTraining(stagesData!)} style={{ width: '100%' }}>
           Começar
         </ButtonAtom>
       </Box>
