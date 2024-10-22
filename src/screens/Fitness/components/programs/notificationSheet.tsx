@@ -8,17 +8,14 @@ import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/typ
 interface NotificationSheetProps {
   onSave: (selectedTime: string) => void
   bottomRef: React.RefObject<BottomSheetModalMethods>
-  notificationAlert: string | null
-  handleCancelSchedulePopUp: (action: boolean) => void
+  notificationHourAlert: string | null
 }
 
 export const NotificationSheet: React.FC<NotificationSheetProps> = ({
   onSave,
   bottomRef,
-  notificationAlert,
-  handleCancelSchedulePopUp,
+  notificationHourAlert,
 }) => {
-
   const parseTime = (time: string | null) => {
     if (!time) {
       return new Date()
@@ -32,21 +29,21 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
     return date
   }
 
-  const [date, setDate] = useState<Date>(parseTime(notificationAlert))
+  const [date, setDate] = useState<Date>(parseTime(notificationHourAlert))
   const [selectedTime, setSelectedTime] = useState(() => {
-    const dateObj = parseTime(notificationAlert)
+    const dateObj = parseTime(notificationHourAlert)
     const hours = dateObj.getHours()
     const minutes = dateObj.getMinutes()
     return `${hours}:${minutes < 10 ? `0${minutes}` : minutes}`
   })
 
   useEffect(() => {
-    if (notificationAlert) {
-      const newDate = parseTime(notificationAlert)
+    if (notificationHourAlert) {
+      const newDate = parseTime(notificationHourAlert)
       setDate(newDate)
-      setSelectedTime(notificationAlert || '')
+      setSelectedTime(notificationHourAlert || '')
     }
-  }, [notificationAlert])
+  }, [notificationHourAlert])
 
   const onChange = (event: DateTimePickerEvent, selectedDate: Date | undefined) => {
     if (selectedDate) {
@@ -66,13 +63,6 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
     if (bottomRef.current) {
       bottomRef.current.snapToPosition(-1)
     }
-  }
-
-  const handlePopUp = () => {
-    if (bottomRef.current) {
-      bottomRef.current.snapToPosition(-1)
-    }
-    handleCancelSchedulePopUp(true)
   }
 
   return (
@@ -115,19 +105,6 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
             styleText={{ fontSize: 18 }}
           >
             Guardar
-          </ButtonAtom>
-          <ButtonAtom
-            disabled={!notificationAlert}
-            variant="ghost"
-            onPress={handlePopUp}
-            style={{
-              paddingHorizontal: 8,
-              paddingVertical: 15,
-              alignSelf: 'stretch',
-              gap: 10,
-            }}
-          >
-            Desativar notificações
           </ButtonAtom>
         </Box>
       </SafeAreaView>

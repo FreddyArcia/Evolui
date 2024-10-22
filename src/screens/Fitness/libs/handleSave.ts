@@ -1,10 +1,12 @@
 import { addProgramActive } from '@Evolui/api/firestore/fitness'
+import { addFitnessNotifications } from '@Evolui/api/firestore/fitness/notifications'
 import {
   FilteredTrainingDayData,
   StoredDataCalendarFitness,
 } from '@Evolui/api/strapi/programs/type'
 import { AppStore } from '@Evolui/store'
 import moment from 'moment'
+import { NotificationData } from '../type'
 
 /* 
 Handles saving the selected dates, using handleDataToJotai() as a helper function, to transform and construct the data to be compatible with the JOTAI structure
@@ -13,6 +15,7 @@ Handles saving the selected dates, using handleDataToJotai() as a helper functio
 
 interface HandleSaveProps {
   calendarData: StoredDataCalendarFitness | null
+  notifications?: NotificationData[] | undefined
   program_uuid: string
   appStore: AppStore | null
 }
@@ -24,9 +27,15 @@ export interface HandleFirebaseSaveProps {
   number_of_weeks: number
   level: number
   data: FilteredTrainingDayData[]
+  notification_paths?: (string | null)[]
 }
 
-export const handleSave = async ({ calendarData, program_uuid, appStore }: HandleSaveProps) => {
+export const handleSave = async ({
+  calendarData,
+  notifications,
+  program_uuid,
+  appStore,
+}: HandleSaveProps) => {
   if (!calendarData) {
     console.log('no data')
     return
@@ -40,7 +49,7 @@ export const handleSave = async ({ calendarData, program_uuid, appStore }: Handl
 
   const trainings_uuid = []
 
-  let trainingNumber = 0;
+  let trainingNumber = 0
   for (let i = 0; i < calendarData?.data.length; i++) {
     for (let j = 0; j < calendarData?.data[i].trainingDays.length; j++) {
       if (!calendarData.data[i].trainingDays[j].data) {
@@ -52,16 +61,39 @@ export const handleSave = async ({ calendarData, program_uuid, appStore }: Handl
     }
   }
 
-console.log('trainings', trainings_uuid)
+  console.log('trainings', trainings_uuid)
 
-   await handleFirebaseSave({
-    user_uuid: appStore?.user?.user_uuid!,
-    program_uuid,
-    trainings_uuid,
-    data: calendarData.data,
-    number_of_weeks: calendarData.numberOfWeeks,
-    level: calendarData.level,
-  })
+  let paths
+
+  if (notifications) {
+    paths = await addFitnessNotifications({
+      user_uuid: appStore?.user?.user_uuid!,
+      notifications,
+      trainings_uuid,
+      program_uuid,
+    })
+  }
+
+  if (paths) {
+    await handleFirebaseSave({
+      user_uuid: appStore?.user?.user_uuid!,
+      program_uuid,
+      trainings_uuid,
+      data: calendarData.data,
+      number_of_weeks: calendarData.numberOfWeeks,
+      level: calendarData.level,
+      notification_paths: paths
+    })
+  } else {
+    await handleFirebaseSave({
+      user_uuid: appStore?.user?.user_uuid!,
+      program_uuid,
+      trainings_uuid,
+      data: calendarData.data,
+      number_of_weeks: calendarData.numberOfWeeks,
+      level: calendarData.level,
+    })
+  }
 }
 
 const handleFirebaseSave = async (props: HandleFirebaseSaveProps) => {

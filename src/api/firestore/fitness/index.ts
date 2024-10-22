@@ -38,6 +38,7 @@ import {
   getTrainingsCollectionRef,
 } from './libs/pathBuilder'
 import { mapTrainings } from './libs/mapTrainings'
+import { NotificationData } from '@Evolui/screens/Fitness/type'
 
 interface ActiveProgramProps {
   user_uuid: string
@@ -53,6 +54,7 @@ export const addProgramActive = async ({
   trainings_uuid,
   level,
   data,
+  notification_paths
 }: HandleFirebaseSaveProps): Promise<boolean> => {
   try {
     console.log('[addProgramActive] Starting process with:', {
@@ -62,6 +64,7 @@ export const addProgramActive = async ({
       trainings_uuid,
       level,
       data,
+      notification_paths
     })
 
     // Start a batch to ensure atomicity
@@ -81,10 +84,14 @@ export const addProgramActive = async ({
       { merge: true }
     )
 
-    // 2. Add trainings
-    const trainingsCollectionRef = getTrainingsCollectionRef(user_uuid, program_uuid)
+     // 2. Prepare notification_paths as (string | null)[]
+     const effectiveNotificationPaths: (string | null)[] = trainings_uuid.map((_, index) => {
+      return notification_paths && notification_paths[index] ? notification_paths[index] : null
+    })
 
-    addTrainings(trainingsCollectionRef, trainings_uuid, data, batch)
+    // 3. Add trainings with optional notification references
+    const trainingsCollectionRef = getTrainingsCollectionRef(user_uuid, program_uuid)
+    addTrainings(trainingsCollectionRef, trainings_uuid, data, effectiveNotificationPaths, batch)
 
     // Commit the batch
     await batch.commit()
@@ -158,7 +165,7 @@ export const getProgramActive = async ({
     }
 
     // 4. Map trainings to the desired format
-    const activeTrainings: ProgramTrainingData[] = mapTrainings(trainingsWithLatestSnapshot)
+    const activeTrainings: ProgramTrainingData[] = await mapTrainings(trainingsWithLatestSnapshot)
 
     // 5. Return all relevant data
     return {

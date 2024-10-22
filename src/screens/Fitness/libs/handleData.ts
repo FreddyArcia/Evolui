@@ -16,8 +16,13 @@ export const handleData = (data: ProgramTrainingData[]) => {
       }
     }
   })
-  
-  const processedNotification = data.find(day => day != null)?.data.training.data?.notification || ''
 
+  const processedNotification =
+    data.find((day) => {
+      console.log('Day:', day) // Check if day is null or valid
+      return day != null && day.notificationData?.hour
+    })?.notificationData?.hour || ''
+    
+  console.log('$$$$$', processedNotification)
   return { dates, processedNotification }
 }
