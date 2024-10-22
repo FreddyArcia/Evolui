@@ -11,6 +11,7 @@ import { handleSave } from '../libs/handleSave'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
+import { NotificationData, NotificationFitness } from '../type'
 
 export const useFitnessCalendar = (program_uuid: string) => {
   const [calendarData, setCalendarData] = useAtom(calendarFitnessDataAtom)
@@ -21,7 +22,8 @@ export const useFitnessCalendar = (program_uuid: string) => {
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
   const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
   const [selectedDates, setSelectedDates] = useState<MarkedDates | undefined>({})
-  const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
+  const [notificationHourAlert, setNotificationHourAlert] = useState<string | null>(null)
+  const [notifications, setNotifications] = useState<NotificationData[] | undefined>(undefined)
 
   const trainingDatesRef = useRef<MarkedDates | undefined>(undefined)
   const selectedDatesRef = useRef<MarkedDates | undefined>(undefined)
@@ -35,6 +37,7 @@ export const useFitnessCalendar = (program_uuid: string) => {
     setScheduleButtonDisabled(true)
     await handleSave({
       calendarData,
+      notifications,
       program_uuid,
       appStore,
     })
@@ -88,13 +91,26 @@ export const useFitnessCalendar = (program_uuid: string) => {
         console.log('no calendar data')
         return
       }
+
+      const programNotifications: NotificationData[] = []
+
       calendarData.data.forEach((week) => {
         week.trainingDays.forEach((day) => {
           if (day.data) {
-            day.data.notification = notification
+            programNotifications.push({
+              user_uuid: appStore?.user?.user_uuid!,
+              title: 'Hoje é dia de treino',
+              body: `Preparada para te desafiares?`,
+              date: day.data.date!,
+              hour: notification,
+              isRecurring: false,
+              training_uuid: day.data.training_uuid
+            })
           }
         })
       })
+
+      return programNotifications
     },
     [calendarData]
   )
@@ -103,10 +119,11 @@ export const useFitnessCalendar = (program_uuid: string) => {
     (pressedDay: DateObject) => {
       if (pressedDay) {
         const trainingDates = handleDaysSelection(pressedDay)
+        trainingDatesRef.current = trainingDates
 
         if (JSON.stringify(trainingDates) !== JSON.stringify(selectedDatesRef.current)) {
           setSelectedDates(trainingDates)
-          trainingDatesRef.current = trainingDates
+          selectedDatesRef.current = trainingDates
 
           setScheduleButtonDisabled(false)
           setAlertButtonDisabled(false)
@@ -118,9 +135,10 @@ export const useFitnessCalendar = (program_uuid: string) => {
 
   useEffect(() => {
     if (trainingDatesRef.current) {
-      handleNotificationStorage(notificationAlert!)
+      const scheduledNotifications = handleNotificationStorage(notificationHourAlert!)
+      setNotifications(scheduledNotifications)
     }
-  }, [notificationAlert])
+  }, [notificationHourAlert])
 
   useEffect(() => {
     setScheduleButtonDisabled(true)
@@ -149,9 +167,9 @@ export const useFitnessCalendar = (program_uuid: string) => {
 
   const bottomSheet = bottomSheetComponentRenderFunction(
     <NotificationSheet
-      onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationAlert)}
+      onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationHourAlert)}
       bottomRef={bottomSheetRef}
-      notificationAlert={notificationAlert}
+      notificationHourAlert={notificationHourAlert}
     />
   )
 

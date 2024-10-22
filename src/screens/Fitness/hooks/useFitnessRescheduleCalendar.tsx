@@ -3,7 +3,6 @@ import { useAtom } from 'jotai'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Box, Row, useBottomSheet, Text } from '@Evolui/design-system'
 import moment from 'moment'
-import { NotificationSheet } from '../components/programs/notificationSheet'
 import { handleNotificationSave } from '../libs/handleNotificationSave'
 import { handleGetSubtitle } from '../libs/handleGetSubtitle'
 import { AppStore, appStoreAtom } from '@Evolui/store'
@@ -16,6 +15,9 @@ import { changesSaved } from '@Evolui/store/fitness/changesSaved'
 import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActiveProgram'
 import { handleData } from '../libs/handleData'
 import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
+import { RescheduleNotificationSheet } from '../components/programs/rescheduleNotificationSheet'
+import { NotificationDataUpdate } from '../type'
+
 export const useFitnessRescheduleCalendar = (program_uuid: string) => {
   const [currentActiveProgram] = useAtom(currentActiveProgramAtom)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -28,12 +30,17 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
   const [scheduleButtonDisabled, setScheduleButtonDisabled] = useState<boolean>(true)
   const [alertButtonDisabled, setAlertButtonDisabled] = useState<boolean>(true)
   const [selectedDates, setSelectedDates] = useState<MarkedDates | undefined>({})
-  const [notificationAlert, setNotificationAlert] = useState<string | null>(null)
+  const [notificationHourAlert, setNotificationHourAlert] = useState<string | null>(null)
+  const [notifications, setNotifications] = useState<NotificationDataUpdate[] | undefined>(
+    undefined
+  )
   const [cancelProgramPopUp, setCancelProgramPopUp] = useState<boolean>(false)
   const [cancelNotificationPopUp, setCancelNotificationPopUp] = useState<boolean>(false)
+  const [firstTime, setFirstTime] = useState<boolean>(true)
 
   const trainingDatesRef = useRef<MarkedDates | undefined>(undefined)
   const selectedDatesRef = useRef<MarkedDates | undefined>(undefined)
+  const originalDatesRef = useRef<MarkedDates | undefined>(undefined)
 
   const { goToFitnessViews } = useNavigateTo()
 
@@ -45,6 +52,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     setScheduleButtonDisabled(true)
     await handleActiveProgramUpdate({
       calendarData,
+      notifications,
       program_uuid,
       appStore,
     })
@@ -89,24 +97,48 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
         return
       }
 
-      calendarData.forEach((day) => {
-        if (day.data.training.data) {
-          day.data.training.data.notification = notification
-        }
-      })
+      const programNotifications: NotificationDataUpdate[] = []
+      if (notification) {
+        calendarData.forEach((day) => {
+          programNotifications.push({
+            notification_uuid: day.notification_uuid!,
+            data: {
+              user_uuid: appStore?.user?.user_uuid!,
+              title: 'Hoje é dia de treino',
+              body: `Preparada para te desafiares?`,
+              date: day.data.training.data?.date!,
+              hour: notification,
+              isRecurring: false,
+              training_uuid: day.data.training.data?.training_uuid,
+            },
+          })
+        })
+      } else {
+        calendarData.forEach((day) => {
+          if (day.notificationData) {
+            programNotifications.push({
+              notification_uuid: day.notification_uuid!,
+            })
+          }
+        })
+      }
 
-      setScheduleButtonDisabled(false)
+      return programNotifications
     },
     [calendarData]
   )
 
   useEffect(() => {
     if (calendarData) {
-      if (calendarData[0].data.training.data?.notification !== notificationAlert) {
-        handleNotificationStorage(notificationAlert!)
+      if (calendarData[0].data.training.data?.notification !== notificationHourAlert) {
+        const scheduledNotifications = handleNotificationStorage(notificationHourAlert!)
+
+        
+          setNotifications(scheduledNotifications)
+          setScheduleButtonDisabled(false)
       }
     }
-  }, [notificationAlert])
+  }, [notificationHourAlert])
 
   const handleDaysSelection = (date: DateObject) => {
     if (!calendarData) {
@@ -218,10 +250,27 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
     (pressedDay: DateObject) => {
       if (pressedDay) {
         const trainingDates = handleDaysSelection(pressedDay)
+        trainingDatesRef.current = trainingDates
+        selectedDatesRef.current = selectedDates
+
+        if (firstTime) {
+          originalDatesRef.current = selectedDates
+          setFirstTime(false)
+        }
+
+        const equalToOriginal =
+          Object.keys(trainingDates!).length === Object.keys(originalDatesRef.current!).length &&
+          Object.keys(trainingDates!)
+            .sort()
+            .every((key, index) => key === Object.keys(originalDatesRef.current!).sort()[index])
+
+        if (equalToOriginal) {
+          setScheduleButtonDisabled(true)
+          return
+        }
 
         if (JSON.stringify(trainingDates) !== JSON.stringify(selectedDatesRef.current)) {
           setSelectedDates(trainingDates)
-          trainingDatesRef.current = trainingDates
 
           setScheduleButtonDisabled(false)
           setAlertButtonDisabled(false)
@@ -237,7 +286,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
       if (handledData) {
         if (handledData.processedNotification) {
-          setNotificationAlert(handledData.processedNotification)
+          setNotificationHourAlert(handledData.processedNotification)
         }
         if (handledData.dates) {
           setSelectedDates(handledData.dates)
@@ -288,20 +337,21 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
   )
 
   const bottomSheet = bottomSheetComponentRenderFunction(
-    <NotificationSheet
-      onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationAlert)}
+    <RescheduleNotificationSheet
+      onSave={(selectedTime) => handleNotificationSave(selectedTime, setNotificationHourAlert)}
       bottomRef={bottomSheetRef}
-      notificationAlert={notificationAlert}
+      notificationHourAlert={notificationHourAlert}
       handleCancelSchedulePopUp={handleCancelSchedulePopUp}
     />
   )
 
   const handlePress = () => {
     presentBottomSheet()
+    console.log('%%%%%',notificationHourAlert)
   }
 
   const handleScheduleCancel = () => {
-    setNotificationAlert('')
+    setNotificationHourAlert('')
   }
 
   return {

@@ -1,14 +1,15 @@
 import { CollectionReference, doc, Timestamp, WriteBatch } from 'firebase/firestore'
 import { FilteredTrainingDayData } from '@Evolui/api/strapi/programs/type'
+import { firestore } from '@Evolui/firebase/config'
 
 const addTrainings = (
   trainingsCollectionRef: CollectionReference,
   trainings_uuid: string[],
   data: FilteredTrainingDayData[],
+  notification_paths: (string | null)[],
   batch: WriteBatch
 ): void => {
   
-  // Iterate through the arrays using a for loop
   let trainingUuidIndex = 0
 
   // Loop over each week in the data array
@@ -31,30 +32,30 @@ const addTrainings = (
       }
 
       const trainingDayUuid = trainings_uuid[trainingUuidIndex]
+      const notificationPath = notification_paths[trainingUuidIndex]
       trainingUuidIndex += 1
 
       // Validate each training_uuid and its corresponding data
       if (!trainingDayUuid) {
-        console.error(`[addTrainingsToBatch] Missing training_uuid at index ${i}`)
-        throw new Error(`Missing training_uuid at index ${i}`)
-      }
-
-      if (!trainingDay) {
-        console.error(
-          `[addTrainingsToBatch] Missing data for training_uuid ${trainingDayUuid} at index ${i}`
-        )
-        throw new Error(`Missing data for training_uuid ${trainingDayUuid} at index ${i}`)
+        console.error(`[addTrainingsToBatch] Missing training_uuid at index ${trainingUuidIndex}`)
+        throw new Error(`Missing training_uuid at index ${trainingUuidIndex}`)
       }
 
       const trainingDocRef = doc(trainingsCollectionRef, trainingDayUuid)
-      const trainingData = {
+      const trainingData: any = {
         ...trainingDay,
         data: {
           ...trainingDay.data,
-          uuid: trainingDayUuid, // Assign the UUID here
-        }, // Assign the specific data for this training
+          uuid: trainingDayUuid,
+        },
         created_at: Timestamp.now(),
       }
+
+      // If notificationPath exists, add it as a reference
+      if (notificationPath) {
+        trainingData.notification_ref = doc(firestore, notificationPath)
+      }
+
       // Add the training data to the batch
       batch.set(trainingDocRef, trainingData)
     }

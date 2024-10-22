@@ -4,6 +4,7 @@ import { collection, CollectionReference, doc, DocumentReference } from "firebas
 const FITNESS_COLLECTION = 'fitness'
 const PROGRAMS_SUBCOLLECTION = 'programs'
 const TRAININGS_SUBCOLLECTION = 'trainings'
+const NOTIFICATION_SUBCOLLECTION = 'notifications'
 
 export const getUserPath = (user_uuid: string): string => {
   return `${FITNESS_COLLECTION}/${user_uuid}`
@@ -34,4 +35,9 @@ export const getTrainingsCollectionRef = (
 export const getProgramsCollectionRef = (user_uuid: string): CollectionReference => {
   const programsPath = `${getUserPath(user_uuid)}/${PROGRAMS_SUBCOLLECTION}`
   return collection(firestore, programsPath)
+}
+
+export const getNotificationsCollectionRef = (user_uuid: string): CollectionReference => {
+  const notificationsPath = `${getUserPath(user_uuid)}/${NOTIFICATION_SUBCOLLECTION}`
+  return collection(firestore, notificationsPath)
 }
