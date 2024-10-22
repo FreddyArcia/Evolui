@@ -3,7 +3,7 @@ import React, { createContext, useState, ReactNode, useMemo } from 'react'
 
 export interface StagesDataStorePlayer {
   activeTraining: { training_stages?: StagesDataToPlayer | null } | null
-  generalData?: { Name: string; uuid: string } | null
+  generalData?: { Name: string; uuid: string, weeks: string, days: string } | null
   formattedTime?: string
 }
 
@@ -38,6 +38,7 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
     stageIndex: number,
     is_done: boolean
   ) => {
+
     setStagesData((prevState) => {
       if (!prevState.activeTraining?.training_stages) return prevState
 
@@ -73,7 +74,7 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
 
           const updatedExercises = round.Exercise?.map((exercise, eIdx) => {
             if (eIdx !== exerciseIndex) return exercise
-            return { ...exercise, is_done }
+            return { ...exercise, is_done: is_done }
           })
 
           return { ...round, exercises: updatedExercises }

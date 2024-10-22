@@ -18,7 +18,7 @@ import { Pressable } from 'react-native'
 
 export const TrainingPlayerView = () => {
   const { back } = useRouter()
-  const { goToTrainingViews } = useNavigateTo()
+  const { goToFitnessViews } = useNavigateTo()
   const { colorScheme } = useColorScheme()
   const [isAlertVisible, setAlertVisible] = useState(false)
   const [openCountDown, setOpenCountDown] = useState(true)
@@ -27,7 +27,7 @@ export const TrainingPlayerView = () => {
   const { updateExerciseStatus, stagesData, setStagesData } = useContext(TrainingContext)
 
   const [exCounterType, setExCounterType] = useState<ExCounterType>(exCounterDefaultData)
-  const { totalExercises, completedExercises, itemActivated } = useTrainingData(stagesData)
+  const { totalExercises, itemActivated } = useTrainingData(stagesData)
 
   const { formattedTime, handleReset } = useTimer()
   const resetTrainingState = useResetTrainingState()
@@ -80,15 +80,20 @@ export const TrainingPlayerView = () => {
     resetTrainingState()
     setStagesData({ ...stagesData, formattedTime: formattedTime })
     handleCloseSheet()
-    goBack ? back() : goToTrainingViews({ subView: 'training-end' })
+    goBack ? back() : goToFitnessViews({ subView: 'training', nestedView: 'training-end' })
   }
 
   useEffect(() => {
     setExCounterType({ ...exCounterType, toDo: totalExercises })
-    if (totalExercises === completedExercises) {
+  }, [totalExercises])
+
+  useEffect(() => {
+    console.log('[7] [To handleEnd]', exCounterType.finished, exCounterType.toDo, totalExercises)
+    if (exCounterType.finished === (totalExercises + 1)) {
+      console.log('[8] [END]')
       handleEnd()
     }
-  }, [completedExercises, totalExercises])
+  }, [exCounterType.finished, totalExercises])
 
   if (!stagesData) {
     return <UpdatingData />
@@ -97,7 +102,6 @@ export const TrainingPlayerView = () => {
   return (
     <StandardView
       cta={
-        // <></>
         <ActionsPlayerCommands
           exCounterType={exCounterType}
           setExCounterType={setExCounterType}

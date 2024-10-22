@@ -11,10 +11,7 @@ import { calendarDataAtom } from '@Evolui/store/training'
 import { useGetTrainingIsoByUuid } from '@Evolui/hooks/api/training-isolateds/useGetTrainingIsoByUuid'
 import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedTraining'
 import {
-  AditionalsStages,
   AditionalsStagesToPlayer,
-  SetData,
-  StagesData,
   StagesDataToPlayer,
 } from '@Evolui/api/strapi/training-isolateds/type'
 
@@ -80,9 +77,11 @@ export const useTrainingData = ({
   useEffect(() => {
     fetchData()
   }, [])
+
   useEffect(() => {
     setStagesDataStrapi(prepareStageData())
   }, [trainingIso])
+  
   // onLIneTrainingData
   const onLineTD = useMemo((): TrainingData => testData.data[0], [testData])
 

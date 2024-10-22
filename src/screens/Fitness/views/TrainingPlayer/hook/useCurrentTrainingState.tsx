@@ -1,4 +1,4 @@
-import { StagesDataStorePlayer, TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
+import { StagesDataStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import {
   useGetExerciseIndex,
   useGetRoundIndex,

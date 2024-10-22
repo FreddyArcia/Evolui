@@ -2,12 +2,12 @@ import React, { useContext } from 'react'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
 import { Box, Spacer, Text, addAlphaToColor, shadows, switchColor } from '@Evolui/design-system'
-import { ItemAccordion2Actions } from '../Training/components/Accordion/ItemAccordion2Actions'
 import { useExerciseAlternatives } from './hooks/useExerciseAlternatives'
-import { TrainingContext, TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
+import { StagesDataStorePlayer, TrainingContext, useColorScheme } from '@Evolui/contexts'
 import { Cta } from './components/cta'
 import { Dimensions, View } from 'react-native'
 import { useRouter } from 'expo-router'
+import { ItemAccordion2Actions } from '../Fitness/views/Training/components/Accordion/ItemAccordion2Actions'
 
 export const ExerciseAlternativesScreen = ({
   variant,
@@ -16,19 +16,20 @@ export const ExerciseAlternativesScreen = ({
   onCallBack,
 }: {
   variant?: 'screen' | 'view'
-  forcedTrainingData?: TrainingStorePlayer
-  setForcedTrainingData?: (data: TrainingStorePlayer) => void
+  forcedTrainingData?: StagesDataStorePlayer
+  setForcedTrainingData?: (data: StagesDataStorePlayer) => void
   onCallBack?: () => void
 }) => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
-  const { trainingData, setTrainingData } = useContext(TrainingContext)
+  const { stagesData, setStagesData } = useContext(TrainingContext)
   const { back } = useRouter()
   const { title, itemActivated, activatedId, handleIsOpenId, handleSelected } =
     useExerciseAlternatives(
-      forcedTrainingData ?? trainingData,
-      setForcedTrainingData ?? setTrainingData
+      forcedTrainingData ?? stagesData,
+      setForcedTrainingData ?? setStagesData
     )
+
   if (variant === 'view') {
     return (
       <View
@@ -39,7 +40,7 @@ export const ExerciseAlternativesScreen = ({
           height: height,
         }}
       >
-        <Box style={{ marginTop: -35,height: height / 1.15, }}>
+        <Box style={{ marginTop: -35, height: height / 1.15 }}>
           <LandingHeader
             customCallBack={onCallBack}
             title={<Text.H3Bold textAlign="center">{title}</Text.H3Bold>}
@@ -57,7 +58,7 @@ export const ExerciseAlternativesScreen = ({
               }}
               {...shadows['1']}
             >
-              {itemActivated.exercise?.alternative.map((item) => {
+              {itemActivated?.altExercise?.map((item) => {
                 const round = itemActivated.round
                 return (
                   <ItemAccordion2Actions
@@ -97,7 +98,7 @@ export const ExerciseAlternativesScreen = ({
     >
       <Box>
         <LandingHeader
-          title={<Text.H3Bold textAlign="center">{trainingData.generalData?.title}</Text.H3Bold>}
+          title={<Text.H3Bold textAlign="center">{stagesData.generalData?.Name}</Text.H3Bold>}
         />
         <Box p={20}>
           <Text>Seleciona um exercício para substituir o -nome do exercício- </Text>
@@ -112,7 +113,7 @@ export const ExerciseAlternativesScreen = ({
             }}
             {...shadows['1']}
           >
-            {itemActivated.exercise?.alternative.map((item) => {
+            {itemActivated?.altExercise.map((item) => {
               const round = itemActivated.round
               return (
                 <ItemAccordion2Actions

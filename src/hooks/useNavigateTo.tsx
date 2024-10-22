@@ -5,6 +5,8 @@ import { useCallback } from 'react'
 
 const HomeRootName = 'home'
 const FitnessRootName = 'fitness'
+const NutritionRootName = 'nutrition'
+const ProgressRootName = 'progress'
 const TrainingRootName = 'training'
 
 type HomeViews = typeof HomeRootName | 'tasks' | 'weeklyPlan' | 'weeklyPlanCalendar'
@@ -16,6 +18,8 @@ type FitnessViews =
   | 'trainers'
   | 'records'
   | 'training'
+type NutritionViews = typeof NutritionRootName
+type ProgressViews = typeof ProgressRootName
 
 type FitnessSubViews =
   | 'filtering-result'
@@ -23,12 +27,12 @@ type FitnessSubViews =
   | 'detail'
   | 'reschedule-fitness-calendar'
   | 'player'
+  | 'training-end'
 
 type TrainingViews =
   | typeof TrainingRootName
   | 'exercise-alternatives'
   | 'exercise-aditional_info'
-  | 'training-player'
   | 'training-calendar'
   | 'training-end'
 
@@ -59,6 +63,17 @@ type GoToFitnessViewsProps = {
   subView: FitnessViews
   nestedView?: FitnessSubViews
   params?: Partial<FitnessParams>
+}
+
+type GoToNutritionViewsProps = {
+  subView: NutritionViews
+  nestedView?: string
+  params?: Partial<any>
+}
+type GoToProgressViewsProps = {
+  subView: ProgressViews
+  nestedView?: string
+  params?: Partial<any>
 }
 
 type GoToTrainingViewsProps = {
@@ -96,6 +111,41 @@ export const useNavigateTo = () => {
     })
   }, [])
 
+  // Nutrition
+  const goToNutritionViews = useCallback(
+    ({ subView, nestedView, params }: GoToNutritionViewsProps) => {
+      let path =
+        subView !== NutritionRootName ? `${NutritionRootName}/${subView}` : NutritionRootName
+
+      if (nestedView) {
+        path = `${path}/${nestedView}`
+      }
+
+      router.navigate({
+        pathname: path,
+        params,
+      })
+    },
+    []
+  )
+
+  // Progress
+  const goToProgressViews = useCallback(
+    ({ subView, nestedView, params }: GoToProgressViewsProps) => {
+      let path = subView !== ProgressRootName ? `${ProgressRootName}/${subView}` : ProgressRootName
+
+      if (nestedView) {
+        path = `${path}/${nestedView}`
+      }
+
+      router.navigate({
+        pathname: path,
+        params,
+      })
+    },
+    []
+  )
+
   // Training
   const goToTrainingViews = useCallback(
     ({ subView, nestedView, params }: GoToTrainingViewsProps) => {
@@ -110,6 +160,8 @@ export const useNavigateTo = () => {
   return {
     goToHomeViews,
     goToTrainingViews,
+    goToNutritionViews,
+    goToProgressViews,
     goToFitnessViews,
   }
 }

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useAtom } from 'jotai'
 import { handleOffLineMode } from './utils'
 import { Box, Spacer, switchColor } from '@Evolui/design-system'

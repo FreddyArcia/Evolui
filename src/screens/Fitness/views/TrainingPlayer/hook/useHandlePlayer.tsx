@@ -1,7 +1,7 @@
 import { useAtom } from 'jotai'
 import { ActionsPlayer } from '../type'
 import { handlePause, handlePlay, handleForward, handleBackwards } from '../lib/actions'
-import {  TrainingStateProps } from '../lib/type'
+import { TrainingStateProps } from '../lib/type'
 import { ExCounterType } from '@Evolui/store/training/egerciciosCounter'
 import { trainingStateAtom } from '@Evolui/store/training'
 import { Dispatch, SetStateAction } from 'react'
@@ -42,15 +42,14 @@ export const useHandlePlayer = (
           result = handlePause(setIsTraining)
           break
         case 'forward':
-          setExCounterType((prev) => ({
-            ...prev,
-            finished: prev.finished < prev.toDo ? prev.finished + 1 : prev.finished,
-          }))
-          console.log("trainingState BEFORE FORWARD: ", trainingState);
+          setExCounterType((prev) => {
+            console.log('[[[setExCounterType]]]', prev)
+            return {
+              ...prev,
+              finished: prev.finished < (prev.toDo + 1) ? prev.finished + 1 : prev.finished,
+            }
+          })
           result = handleForward(trainingState, updateExerciseStatus, setTrainingState)
-          console.log("trainingState AFTER FORWARD: ", trainingState);
-          console.log("result AFTER FORWARD: ", result);
-
           break
         case 'forward-rest':
           setExCounterType((prev) => ({

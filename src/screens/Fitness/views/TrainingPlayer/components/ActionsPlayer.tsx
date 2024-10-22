@@ -11,14 +11,12 @@ import {
 } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
 import { useEffect, useMemo, useState } from 'react'
-import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { CommandsPlayer } from './CommandsPlayer'
 import { ActionsPlayer } from '../type'
 import { isTrainingStateAtom } from '@Evolui/store/training'
 import { useTrainingData, useCurrentTrainingState } from '../hook'
 import { useAtom } from 'jotai'
 import { styles } from './styles'
-import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { AbsoluteGradientBox } from './AbsoluteGradientBox'
 import { ActionsPlayerCommandsProps } from './type'
@@ -37,14 +35,15 @@ export const ActionsPlayerCommands = ({
   exCounterType,
 }: ActionsPlayerCommandsProps) => {
   const { colorScheme } = useColorScheme()
-  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
   const { itemActivated, nextItem } = useTrainingData(stagesData)
+  const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
+
   // const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
 
-  if(!itemActivated) return;
-  
+  if (!itemActivated) return
+
   const { exercise, category, round } = itemActivated
 
   const alternaticeActive = useMemo(() => {
@@ -57,7 +56,6 @@ export const ActionsPlayerCommands = ({
 
   const trainingState = useCurrentTrainingState(stagesData)
 
-  const { goToTrainingViews } = useNavigateTo()
   const handleRestTime = (totalRestTime: number) => {
     setTotalRestTime(totalRestTime)
     setExCounterType!((prev) => ({
