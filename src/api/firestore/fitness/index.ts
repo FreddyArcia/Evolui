@@ -27,49 +27,25 @@ import addTrainings from './libs/addTrainings'
 import { getTrainingsDetails } from './libs/getTrainingsDetails'
 import { filterTrainings } from './libs/filterTrainings'
 import { TrainingData } from '@Evolui/api/training/type'
+import { validateUpdateData } from './libs/validateUpdateData'
+import { fetchActiveProgram } from './libs/fetchActiveProgram'
+import { fetchLatestCreatedAt } from './libs/fetchLatestCreatedAt'
+import { fetchTrainingsWithinRange } from './libs/fetchTrainingsWithinRange'
+import { updateTrainingsBatch } from './libs/updateTrainingsBatch'
+import {
+  getProgramDocRef,
+  getProgramsCollectionRef,
+  getTrainingsCollectionRef,
+} from './libs/pathBuilder'
+import { mapTrainings } from './libs/mapTrainings'
 
-interface UpdateActiveProgramProps {
+interface ActiveProgramProps {
   user_uuid: string
   program_uuid: string
   data?: ProgramTrainingData[]
 }
 
-const FITNESS_COLLECTION = 'fitness'
-const PROGRAMS_SUBCOLLECTION = 'programs'
-const TRAININGS_SUBCOLLECTION = 'trainings'
-
-const getUserPath = (user_uuid: string): string => {
-  return `${FITNESS_COLLECTION}/${user_uuid}`
-}
-
-const getProgramPath = (user_uuid: string, program_uuid: string): string => {
-  return `${getUserPath(user_uuid)}/${PROGRAMS_SUBCOLLECTION}/${program_uuid}`
-}
-
-const getTrainingsPath = (user_uuid: string, program_uuid: string): string => {
-  return `${getProgramPath(user_uuid, program_uuid)}/${TRAININGS_SUBCOLLECTION}`
-}
-
-// Document Reference Functions
-const getProgramDocRef = (user_uuid: string, program_uuid: string): DocumentReference => {
-  const programDocumentPath = getProgramPath(user_uuid, program_uuid)
-  return doc(firestore, programDocumentPath)
-}
-
-const getTrainingsCollectionRef = (
-  user_uuid: string,
-  program_uuid: string
-): CollectionReference => {
-  const trainingsPath = getTrainingsPath(user_uuid, program_uuid)
-  return collection(firestore, trainingsPath)
-}
-
-const getProgramsCollectionRef = (user_uuid: string): CollectionReference => {
-  const programsPath = `${getUserPath(user_uuid)}/${PROGRAMS_SUBCOLLECTION}`
-  return collection(firestore, programsPath)
-}
-
-//Create
+//CREATE ACTIVE PROGRAM
 export const addProgramActive = async ({
   user_uuid,
   program_uuid,
@@ -130,82 +106,61 @@ export const addProgramActive = async ({
   }
 }
 
+//GET ACTIVE PROGRAM
 export const getProgramActive = async ({
   user_uuid,
 }: {
   user_uuid: string
 }): Promise<GetProgramActiveReturn | []> => {
   try {
-    // 1. Get the 'programs' collection reference for the user
+    // 1. Fetch the active program by querying 'is_active' == true
     const programsCollectionRef = getProgramsCollectionRef(user_uuid)
 
-    // 2. Create a query to find the active program
     const activeProgramQuery = query(programsCollectionRef, where('is_active', '==', true))
 
-    // 3. Execute the query to get active programs
-    const activeProgramsSnapshot = await getDocs(activeProgramQuery)
+    const activeProgramsSnapshot: QuerySnapshot<DocumentData> = await getDocs(activeProgramQuery)
 
     if (activeProgramsSnapshot.empty) {
       console.log('[getProgramActive] No active program found for user:', user_uuid)
       return []
     }
 
-    // 4. Assuming only one active program exists
+    // Assuming only one active program exists
     const activeProgramDoc = activeProgramsSnapshot.docs[0]
     const activeProgramData = activeProgramDoc.data() as ProgramData
 
-    // 5. Get the 'trainings' subcollection reference for the active program
-    const activeTrainingsCollectionRef = getTrainingsCollectionRef(user_uuid, activeProgramDoc.id)
+    console.log('[getProgramActive] Active program found:', activeProgramData)
 
-    // 6. Query to find the latest 'created_at' timestamp
-    const latestCreatedAtQuery = query(
-      activeTrainingsCollectionRef,
-      orderBy('created_at', 'desc'),
-      limit(1)
-    )
+    // 2. Fetch the latest 'created_at' timestamp using helper function
+    const latestCreatedAt = await fetchLatestCreatedAt(user_uuid, activeProgramDoc.id)
 
-    const latestCreatedAtSnapshot = await getDocs(latestCreatedAtQuery)
-
-    if (latestCreatedAtSnapshot.empty) {
-      console.log('[getProgramActive] No trainings found for the active program.')
+    if (!latestCreatedAt) {
+      console.error('[getProgramActive] No trainings found for the active program.')
       return {
         programData: activeProgramData,
         activeTrainings: [],
       }
     }
 
-    // 7. Get the latest 'created_at' timestamp
-    const latestCreatedAt = latestCreatedAtSnapshot.docs[0].data().created_at as Timestamp
-
-    // 8. Define the range: start of the second to start of the next second
-    const startOfSecond = new Timestamp(latestCreatedAt.seconds, 0)
-    const endOfSecond = new Timestamp(latestCreatedAt.seconds + 1, 0)
-
-    // 9. Query all trainings within the defined second
-    const trainingsWithLatestCreatedAtQuery = query(
-      activeTrainingsCollectionRef,
-      where('created_at', '>=', startOfSecond),
-      where('created_at', '<', endOfSecond)
+    // 3. Fetch trainings within the latest 'created_at' range using helper function
+    const trainingsWithLatestSnapshot = await fetchTrainingsWithinRange(
+      user_uuid,
+      activeProgramDoc.id,
+      latestCreatedAt
     )
 
-    const trainingsWithLatestSnapshot = await getDocs(trainingsWithLatestCreatedAtQuery)
+    if (trainingsWithLatestSnapshot.empty) {
+      console.error('[getProgramActive] No trainings found within the latest created_at range.')
+      return {
+        programData: activeProgramData,
+        activeTrainings: [],
+      }
+    }
 
-    // 10. Map training details to include the document data as per the interface
-    const activeTrainings: ProgramTrainingData[] = trainingsWithLatestSnapshot.docs
-      .map((doc) => {
-        const data = doc.data()
+    // 4. Map trainings to the desired format
+    const activeTrainings: ProgramTrainingData[] = mapTrainings(trainingsWithLatestSnapshot)
 
-        return {
-          data: {
-            uuid: data?.data.uuid,
-            training: {data:{...data.data}}
-          },
-        }
-      })
-      .filter((training) => training.data.uuid && training.data.training)
-
-
-    // 11. Return all relevant data
+    // 5. Return all relevant data
     return {
       programData: activeProgramData,
       activeTrainings: activeTrainings,
@@ -224,126 +179,7 @@ export const getProgramActive = async ({
   }
 }
 
-/*
-//Get program by UUID
-export const getProgramByUUID = async ({
-  user_uuid,
-  program_uuid,
-}: {
-  user_uuid: string
-  program_uuid: string
-}): Promise<GetProgramActiveReturn | []> => {
-  // Construct the path to the programs collection for the user
-  const programsCollectionPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}`
-
-  try {
-    console.log('[getProgramByUUID] Fetching program data for', { user_uuid, program_uuid })
-
-    // Reference to the specific program document
-    const programDocRef = doc(firestore, programsCollectionPath, program_uuid)
-
-    // Fetch the program document
-    const programDoc = await getDoc(programDocRef)
-
-    if (!programDoc.exists()) {
-      console.log('Program not found.')
-      return []
-    }
-
-    const programData = programDoc.data() as ProgramData
-    console.log('[getProgramByUUID] Program found:', programData)
-
-    // Construct the path to the histories subcollection within the program
-    const historiesCollectionPath = `${programsCollectionPath}/${programDoc.id}/${histories}`
-
-    const historiesCollectionRef = collection(firestore, historiesCollectionPath)
-
-    // Query to get all histories related to the program
-    const historiesSnapshot = await getDocs(historiesCollectionRef)
-
-    // If no histories found, return program data with empty histories
-    if (historiesSnapshot.empty) {
-      console.log('No histories found for the program.')
-      return {
-        programData: programData,
-        histories: {} as ProgramHistory, // Casting to avoid TypeScript error
-      }
-    }
-
-    // Since there's only one history, fetch the first history
-    const historyDoc = historiesSnapshot.docs[0]
-    console.log('Processing History Document:', historyDoc.id)
-
-    const historyData = historyDoc.data() as ProgramHistory
-    historyData.id = historyDoc.id
-
-    // Initialize weeks array
-    historyData.weeks = []
-
-    // Construct the path to the weeks subcollection within the history
-    const weeksCollectionPath = `${historiesCollectionPath}/${historyDoc.id}/${weeks}`
-    const weeksCollectionRef = collection(firestore, weeksCollectionPath)
-
-    // Fetch weeks
-    const weeksSnapshot = await getDocs(weeksCollectionRef)
-
-    if (!weeksSnapshot.empty) {
-      // Iterate through each week document
-      for (const weekDoc of weeksSnapshot.docs) {
-        const weekData = weekDoc.data() as WeekTrainingData
-        weekData.id = weekDoc.id
-        weekData.days = []
-
-        // Construct the path to the days subcollection within the week
-        const daysCollectionPath = `${weeksCollectionPath}/${weekDoc.id}/${trainings}`
-        const daysCollectionRef = collection(firestore, daysCollectionPath)
-
-        // Fetch training days
-        const daysSnapshot = await getDocs(daysCollectionRef)
-
-        if (!daysSnapshot.empty) {
-          // Iterate through each training day document
-          for (const dayDoc of daysSnapshot.docs) {
-            const dayData = dayDoc.data() as TrainingDayData
-            weekData.days.push(dayData)
-          }
-        } else {
-          console.log(`No training days found for Week ${weekDoc.id}.`)
-        }
-
-        // Add the week to the history's weeks array
-        historyData.weeks.push(weekData)
-      }
-    } else {
-      console.log(`No weeks found for History ${historyDoc.id}.`)
-    }
-
-    console.log('[getProgramByUUID] Complete History Data:', historyData)
-
-    // Return both program data and the single history object
-    return {
-      programData: programData,
-      histories: historyData,
-    }
-  } catch (error) {
-    // Handle errors appropriately
-    logErrorToFirestore('[api] [getProgramByUUID]', error) // Ensure this function is defined
-    console.error('[Error] [getProgramByUUID]', error)
-
-    // Optionally notify the user
-    notify('info', {
-      params: {
-        title: 'ERROR',
-        description: String(error),
-      },
-    })
-
-    return []
-  }
-}
-
-/*
-//Update is_active
+//UPDATE IS_ACTIVE
 export const updateIsActiveProgram = async ({
   user_uuid,
   program_uuid,
@@ -352,14 +188,13 @@ export const updateIsActiveProgram = async ({
   program_uuid: string
 }): Promise<boolean> => {
   // Construct the path to the specific program document
-  const programDocumentPath = `${fitnessCollection}/${user_uuid}/${programsSubCollection}/${program_uuid}`
-  const programDocRef = doc(firestore, programDocumentPath)
+  const programDocRef = getProgramDocRef(user_uuid, program_uuid)
 
   try {
     console.log('[PREV] [deactivateProgram]', {
       user_uuid,
       program_uuid,
-      programDocumentPath,
+      programDocumentPath: programDocRef.path,
     })
 
     // Update the is_active field to false
@@ -370,7 +205,7 @@ export const updateIsActiveProgram = async ({
     console.log(`Program with UUID ${program_uuid} has been deactivated.`)
     return true
   } catch (error) {
-    logErrorToFirestore('[api] [deactivateProgram]', error)
+    await logErrorToFirestore('[api] [deactivateProgram]', error)
     console.error('[Error] [deactivateProgram]', error)
 
     notify('info', {
@@ -382,98 +217,182 @@ export const updateIsActiveProgram = async ({
 
     return false
   }
-}*/
+}
 
-//Update data in active program
-/* export const updateActiveProgram = async ({
+//UPDATE DATA IN ACTIVE PROGRAM
+export const updateActiveProgram = async ({
   user_uuid,
   program_uuid,
   data,
-}: UpdateActiveProgramProps): Promise<boolean> => {
+}: ActiveProgramProps): Promise<boolean> => {
   if (!data || data.length === 0) {
     console.warn('No data provided for update.')
     return false
   }
+  // 1. Validate the update data
+  if (!validateUpdateData(data)) {
+    return false
+  }
 
   try {
-    // Step 1: Fetch the active program
-    const programsCollectionRef = getProgramsCollectionRef(user_uuid)
-    const activeProgramQuery = query(
-      programsCollectionRef,
-      where('is_active', '==', true),
-      where('program_uuid', '==', program_uuid)
+    // 2. Fetch the active program (this function should fetch both the document and data)
+    const activeProgramResult = await fetchActiveProgram(user_uuid, program_uuid)
+
+    if (!activeProgramResult) {
+      console.error(
+        '[updateActiveProgram] No active program found for user:',
+        user_uuid,
+        'with program_uuid:',
+        program_uuid
+      )
+      return false
+    }
+
+    const { doc: activeProgramDoc, data: activeProgramData } = activeProgramResult
+
+    // 3. Ensure the activeProgramDoc exists
+    if (!activeProgramDoc) {
+      console.error('[updateActiveProgram] Active program document is undefined.')
+      return false
+    }
+
+    // 4. Fetch the latest created_at timestamp
+    const latestCreatedAt = await fetchLatestCreatedAt(user_uuid, activeProgramDoc.id)
+
+    if (!latestCreatedAt) {
+      return false
+    }
+
+    // 5. Fetch trainings within the latest created_at range
+    const trainingsWithLatestSnapshot = await fetchTrainingsWithinRange(
+      user_uuid,
+      activeProgramDoc.id,
+      latestCreatedAt
     )
-    const activeProgramSnapshot = await getDocs(activeProgramQuery)
 
-    if (activeProgramSnapshot.empty) {
-      throw new Error('Active program not found for the given user and program UUID.')
+    if (trainingsWithLatestSnapshot.empty) {
+      console.error('[updateActiveProgram] No trainings found within the latest created_at range.')
+      return false
     }
 
-    const activeProgramDoc = activeProgramSnapshot.docs[0]
-    const activeProgramData = activeProgramDoc.data() as ProgramData
-
-    // Step 2: Get the 'trainings' subcollection reference for the active program
-    const trainingsCollectionRef = getTrainingsCollectionRef(user_uuid, activeProgramDoc.id)
-
-    // Step 3: Prepare batch updates
+    // 6. Prepare and apply batch updates
     const batch = writeBatch(firestore)
+    updateTrainingsBatch(trainingsWithLatestSnapshot, data, batch)
 
-    // Iterate over each ProgramTrainingData entry
-    for (const trainingEntry of data) {
-      const { id: customTraining_uuid, data: trainingData } = trainingEntry
-
-      if (!customTraining_uuid) {
-        console.warn('Custom Training UUID is missing. Skipping this training entry.')
-        continue
-      }
-
-      if (!trainingData) {
-        console.warn(`Training data is missing for UUID: ${customTraining_uuid}. Skipping.`)
-        continue
-      }
-
-      const { uuid, training } = trainingData
-      const { date, notification, is_done } = training
-
-      // Construct the training document reference
-      const trainingDocRef = doc(trainingsCollectionRef, customTraining_uuid)
-
-      // Prepare the fields to update using dot notation for nested fields
-      const updateFields: Partial<{
-        'data.date': string
-        'data.notification': string
-        'data.is_done': boolean
-      }> = {}
-
-      if (date !== undefined) updateFields['data.date'] = date
-      if (notification !== undefined) updateFields['data.notification'] = notification
-      if (is_done !== undefined) updateFields['data.is_done'] = is_done
-
-      if (Object.keys(updateFields).length > 0) {
-        batch.update(trainingDocRef, updateFields)
-        console.log(
-          `[updateActiveProgram] Prepared update for: ${trainingDocRef.path}`,
-          updateFields
-        )
-      }
-    }
-
-    // Step 4: Commit the batch
+    // 7. Commit the batch
     await batch.commit()
-    console.log('Successfully updated the active program.')
+
+    console.log('[updateActiveProgram] Successfully updated trainings.')
     return true
   } catch (error) {
     // Handle errors appropriately
-    await logErrorToFirestore('[api] [updateActiveProgram]', error)
+    await logErrorToFirestore('[updateActiveProgram]', error)
     console.error('[Error] [updateActiveProgram]', error)
-
     notify('info', {
       params: {
         title: 'ERROR',
-        description: `Failed to update the active program: ${String(error)}`,
+        description: String(error),
       },
     })
-
     return false
   }
-} */
+}
+
+//DELETE TRAINING WHERE`is_done` IS UNDEFINED OR FALSE
+export const deleteTrainingsNotPerformed = async ({
+  user_uuid,
+  program_uuid,
+}: ActiveProgramProps): Promise<boolean> => {
+  try {
+    // 1. Fetch the active program
+    const activeProgramResult = await fetchActiveProgram(user_uuid, program_uuid)
+
+    if (!activeProgramResult) {
+      console.log(
+        '[deleteTrainingsNotPerformed] No active program found for user:',
+        user_uuid,
+        'with program_uuid:',
+        program_uuid
+      )
+      return false
+    }
+
+    const { doc: activeProgramDoc, data: activeProgramData } = activeProgramResult
+
+    // 2. Ensure the activeProgramDoc exists
+    if (!activeProgramDoc) {
+      console.error('[deleteTrainingsNotPerformed] Active program document is undefined.')
+      return false
+    }
+
+    // 3. Fetch the latest created_at timestamp
+    const latestCreatedAt = await fetchLatestCreatedAt(user_uuid, activeProgramDoc.id)
+
+    if (!latestCreatedAt) {
+      return false
+    }
+
+    // 4. Fetch trainings within the latest created_at range
+    const trainingsWithLatestSnapshot = await fetchTrainingsWithinRange(
+      user_uuid,
+      activeProgramDoc.id,
+      latestCreatedAt
+    )
+
+    if (trainingsWithLatestSnapshot.empty) {
+      console.error('[updateActiveProgram] No trainings found within the latest created_at range.')
+      return false
+    }
+
+    // 5. Initialize a Firestore batch for atomic deletion
+    const batch = writeBatch(firestore)
+
+    let deletionsCount = 0
+
+    // 6. Iterate through each training document
+    trainingsWithLatestSnapshot.docs.forEach((doc) => {
+      const trainingData = doc.data() as DocumentData
+
+      // Assuming 'is_done' is a field within the training document
+      const isDone = trainingData.data.is_done
+
+      // Check if 'is_done' is undefined or false
+      if (isDone !== true) {
+        // Reference to the document to be deleted
+        const trainingDocRef: DocumentReference = doc.ref
+
+        // Queue the deletion in the batch
+        batch.delete(trainingDocRef)
+
+        deletionsCount += 1
+      }
+    })
+
+    if (deletionsCount === 0) {
+      console.log(
+        '[deleteTrainingsNotPerformed] No trainings to delete. All trainings are marked as done.'
+      )
+      return true
+    }
+
+    // 7. Commit the batch deletion
+    await batch.commit()
+
+    console.log(
+      `[deleteTrainingsNotPerformed] Successfully deleted ${deletionsCount} training(s) where is_done is undefined or false.`
+    )
+
+    return true
+  } catch (error) {
+    // Handle errors appropriately
+    await logErrorToFirestore('[deleteTrainingsNotPerformed]', error)
+    console.error('[Error] [deleteTrainingsNotPerformed]', error)
+    notify('info', {
+      params: {
+        title: 'ERROR',
+        description: String(error),
+      },
+    })
+    return false
+  }
+}

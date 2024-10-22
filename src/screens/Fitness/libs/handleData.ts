@@ -4,9 +4,6 @@ import { MarkedDates } from '@Evolui/components/atoms/calendar/type'
 export const handleData = (data: ProgramTrainingData[]) => {
   const dates = {} as MarkedDates
 
-  console.log('$$$$$$', data[0].data.training)
-
-
   data.forEach((day) => {
     if (day.data.training.data?.date) {
       const newKey: string = day.data.training.data?.date
@@ -19,9 +16,6 @@ export const handleData = (data: ProgramTrainingData[]) => {
       }
     }
   })
-
-  console.log('#######', dates)
-
   
   const processedNotification = data.find(day => day != null)?.data.training.data?.notification || ''
 

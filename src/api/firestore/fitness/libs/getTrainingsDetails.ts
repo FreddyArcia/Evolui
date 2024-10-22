@@ -6,7 +6,7 @@ export const getTrainingsDetails = async (
   trainingUuids: string[]
 ): Promise<TrainingDayData[]> => {
   if (trainingUuids.length === 0) {
-    console.log('[getTrainingsDetails] No training UUIDs provided.')
+    console.error('[getTrainingsDetails] No training UUIDs provided.')
     return []
   }
 

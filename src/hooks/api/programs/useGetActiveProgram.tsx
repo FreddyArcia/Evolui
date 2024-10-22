@@ -37,8 +37,6 @@ export const useGetActiveProgram = () => {
       if (program_uuid) {
         const filteredProgram = programs.find((program) => program.attributes.uuid === program_uuid)
 
-        console.log(response.activeTrainings)
-
         const responseData = {
           activeProgram: filteredProgram as ProgramPopulate,
           numberOfWeeks: response.programData.number_of_weeks,

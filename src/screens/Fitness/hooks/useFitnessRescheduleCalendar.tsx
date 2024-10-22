@@ -39,9 +39,8 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
   const getSubTitle = handleGetSubtitle
 
-  //TODO: Change to libs
   const handleUpdateAction = async () => {
-    /* setIsSaving(true)
+    setIsSaving(true)
     setAlertButtonDisabled(true)
     setScheduleButtonDisabled(true)
     await handleActiveProgramUpdate({
@@ -59,11 +58,10 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
         setIsSaving(false)
         setAlertButtonDisabled(false)
         setScheduleButtonDisabled(false)
-      }) */
+      })
   }
-  //TODO: Change to libs
   const handleCancelation = async () => {
-    /* setIsSaving(true)
+    setIsSaving(true)
     setAlertButtonDisabled(true)
     setScheduleButtonDisabled(true)
 
@@ -81,7 +79,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
         setIsSaving(false)
         setAlertButtonDisabled(false)
         setScheduleButtonDisabled(false)
-      }) */
+      })
   }
 
   const handleNotificationStorage = useCallback(
@@ -235,7 +233,6 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
   useEffect(() => {
     if (calendarData) {
-
       const handledData = handleData(calendarData)
 
       if (handledData) {
