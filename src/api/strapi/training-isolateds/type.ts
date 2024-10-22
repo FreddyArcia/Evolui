@@ -23,7 +23,9 @@ export interface TrainingIsolatedPopulate {
 }
 
 export type StagesData = AditionalsStages & { main_training: Array<Partial<SetData>> }
-export type StagesDataToPlayer = AditionalsStagesToPlayer & { main_training?: Array<Partial<SetData>> }
+export type StagesDataToPlayer = AditionalsStagesToPlayer & {
+  main_training: Array<Partial<SetData>>
+}
 
 export type TrainingLevel = 'Iniciante' | 'Intermédio' | 'Avançado'
 
@@ -80,17 +82,19 @@ interface EquipmentAttributes {
 export interface SetData {
   id: number
   sets: number
+  sets_done?: number
   rest_sets: number
   rest_final_round: number
   Type: string
-  Exercise: Array<ExercisesData & { Alternative: ExercisesData | [] }>
+  Exercise: Array<ExercisesData & { Alternative: Array<ExercisesData> | [] }>
 }
+export type ExerciseItem = ExercisesData & { Alternative: Array<ExercisesData> | [] }
 
 export type AditionalsStages = {
   [key in 'stretche' | 'warm_up']: { data: AditionalsStagesData | null }
 }
 export type AditionalsStagesToPlayer = {
-  [key in 'stretche' | 'warm_up']?: Array<Partial<SetData>> 
+  [key in 'stretche' | 'warm_up']?: Array<Partial<SetData>>
 }
 
 interface AditionalsStagesData {

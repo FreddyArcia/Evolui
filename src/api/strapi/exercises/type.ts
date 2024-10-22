@@ -8,8 +8,9 @@ export interface getExercisesResponse {
 
 export interface ExercisesData {
   id: number
-  Type: string
+  Type: 'Time' | 'Repeat'
   repeats_by_sets: number
+  is_done?: boolean
   Main_exercise: {
     data: ExerciseData | null
   }

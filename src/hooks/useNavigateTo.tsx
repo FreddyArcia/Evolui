@@ -22,6 +22,7 @@ type FitnessSubViews =
   | 'fitness-calendar'
   | 'detail'
   | 'reschedule-fitness-calendar'
+  | 'player'
 
 type TrainingViews =
   | typeof TrainingRootName

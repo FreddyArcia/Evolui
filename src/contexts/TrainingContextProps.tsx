@@ -10,7 +10,8 @@ export interface TrainingStorePlayer {
 
 export interface StagesDataStorePlayer {
   activeTraining: { training_stages?: StagesDataToPlayer | null } | null
-  generalData?: Partial<TraIsoAttributes> | null
+  // generalData?: Partial<TraIsoAttributes> | null
+  generalData?: {Name: string, uuid: string} | null
   formattedTime?: string
 }
 

@@ -54,7 +54,13 @@ export const TrainingView = ({
 
   return (
     <StandardView
-      cta={<StartButton dataTR={dataTR} stagesData={stagesDataStrapi} />}
+      cta={
+        <StartButton
+          dataTR={dataTR}
+          stagesData={stagesDataStrapi}
+          trainingData={trainingIso.attributes}
+        />
+      }
       topColor="body_secondary_bg"
     >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>

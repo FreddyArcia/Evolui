@@ -1,7 +1,10 @@
 import { TrainingStages } from '@Evolui/api/training/type'
 import { Box, Text } from '@Evolui/design-system'
-import { useMemo, useState } from 'react'
-import { StagesData, StagesDataToPlayer, TrainingIsolatedPopulate } from '@Evolui/api/strapi/training-isolateds/type'
+import { useEffect, useState } from 'react'
+import {
+  StagesDataToPlayer,
+  TrainingIsolatedPopulate,
+} from '@Evolui/api/strapi/training-isolateds/type'
 import { SetsList } from './setsList'
 import { ItemOpen } from './setsList/setItem'
 
@@ -13,12 +16,10 @@ export interface ItemOpenInt {
 }
 
 export const TrainingList = ({
-  data,
-  trainingStages,
   stagesData,
 }: {
-  trainingStages: TrainingStages[]
-  data: TrainingIsolatedPopulate
+  trainingStages?: TrainingStages[]
+  data?: TrainingIsolatedPopulate
   stagesData: StagesDataToPlayer | null
   onCallBack?: () => void
 }) => {

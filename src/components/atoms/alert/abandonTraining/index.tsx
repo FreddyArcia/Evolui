@@ -79,7 +79,6 @@ const CustomAlert = ({ isVisible, onClose, onConfirm }: CustomAlertProps) => {
           {selectedItem && (
             <Box style={gStyles.buttonContainer}>
               <ButtonAtom
-                variant={!selectedItem ? 'disabled' : 'primary'}
                 style={{ marginBottom: 16, marginTop: 20 }}
                 onPress={handleConfirm}
               >

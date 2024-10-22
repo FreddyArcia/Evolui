@@ -4,6 +4,7 @@ import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
 import { useColorScheme } from '@Evolui/contexts'
 import { ExerciseItem } from './exerciseitem'
 import { Dispatch, SetStateAction, useState } from 'react'
+import { ExercisesData } from '@Evolui/api/strapi/exercises/type'
 
 export interface ItemOpen {
   setIndex: number
@@ -50,6 +51,9 @@ export const SetItem = ({
       {...shadows['1']}
     >
       {set.Exercise?.map((exercise, exIndex) => {
+        const exData = exercise as ExercisesData & {
+          Alternative: [] | ExercisesData
+        }
         return (
           <Pressable
             key={exIndex + 1}
@@ -61,7 +65,7 @@ export const SetItem = ({
               set={set}
               setIndex={setIndex}
               itemOpen={itemOpen}
-              exercise={exercise}
+              exercise={exData}
               exIndex={exIndex}
               nList={nList}
             />
