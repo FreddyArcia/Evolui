@@ -1,10 +1,11 @@
 import { useColorScheme } from '@Evolui/contexts'
 import { Box, Column, Icon, Row, Text, switchColor } from '@Evolui/design-system'
-import { Image, Pressable } from 'react-native'
+import { Image } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { useState } from 'react'
-import { AlternativeTraining, RoundTraining } from '@Evolui/api/training/type'
 import { ButtonAtom } from '../button'
+import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
+import { ExercisesData } from '@Evolui/api/strapi/exercises/type'
 
 export const ItemList2Actions = ({
   onCallBack,
@@ -14,19 +15,24 @@ export const ItemList2Actions = ({
   round,
   alternative,
 }: {
-  round?: RoundTraining
+  round?: Partial<SetData>
   onCallBack?: () => void
   onOpenAction?: () => void
   isActiveItem?: boolean
   isActiveIcon?: boolean
-  alternative: AlternativeTraining
+  alternative: ExercisesData & {
+    is_selected: boolean
+  }
 }) => {
   const { colorScheme } = useColorScheme()
   const [activeCountdown] = useState(false)
 
+  
   if (!alternative) {
     return
   }
+  
+  const thumbnail = alternative.Main_exercise.data?.attributes.Thumbnail.data?.attributes.url
 
   return (
     <Row
@@ -40,15 +46,15 @@ export const ItemList2Actions = ({
       }
       p={8}
     >
-      <Column style={{ flex: 1 }} alignItems='stretch'>
+      <Column style={{ flex: 1 }} alignItems="stretch">
         <ButtonAtom
           onPress={onCallBack}
-          variant='link'
+          variant="link"
           style={{
             borderRadius: 12,
             overflow: 'hidden',
             flex: 1,
-            display: 'flex'
+            display: 'flex',
           }}
         >
           <Row alignItems="center" style={{ gap: 8, width: '100%', flex: 1 }}>
@@ -56,25 +62,20 @@ export const ItemList2Actions = ({
               <Image
                 resizeMethod="resize"
                 resizeMode="cover"
-                source={
-                  alternative.resource?.thumbnail
-                    ? { uri: alternative.resource?.thumbnail }
-                    : testImg
-                }
+                source={thumbnail ? { uri: thumbnail } : testImg}
                 style={{ width: 75, height: 75, objectFit: 'cover', borderRadius: 12 }}
               />
             </Column>
             <Column style={{ gap: 8, width: '100%', flex: 1 }}>
-              <Text.Body>{alternative.title}</Text.Body>
+              <Text.Body>{alternative.Main_exercise.data?.attributes.Name}</Text.Body>
 
               <Box flexDirection="row" style={{ gap: 4 }}>
                 <Text.Caption>{round?.sets} sets</Text.Caption>
                 <Text.Caption>•</Text.Caption>
-                {alternative?.type === 'repeat' ? (
-                  <Text.Caption>{alternative.repeats_by_sets} reps</Text.Caption>
-                ) : (
-                  <Text.Caption>{alternative.time_by_sets} segundos</Text.Caption>
-                )}
+                <Text.Caption>
+                  {alternative.repeats_by_sets}{' '}
+                  {alternative?.Type === 'Repeat' ? 'reps' : 'segundos'}
+                </Text.Caption>
               </Box>
             </Column>
           </Row>
@@ -83,7 +84,7 @@ export const ItemList2Actions = ({
       <Column width={40} opacity={1} style={{ justifyContent: 'center' }}>
         <ButtonAtom
           onPress={onOpenAction}
-          variant='link'
+          variant="link"
           style={{
             flexDirection: 'row',
             justifyContent: 'center',

@@ -7,19 +7,18 @@ export const styles = (colorScheme: ColorSchemeName, variant?: ActionsPlayerVari
   StyleSheet.create({
     playerContainar: {
       width: '100%',
-      marginBottom: 8,
+      paddingHorizontal: 16,
     },
     playerBox: {
       width: '100%',
       zIndex: 1,
-      paddingHorizontal: variant === 'listPlayer' ? 20 : 0,
     },
     playerCard: {
-      padding: 12,
-      paddingTop: 4,
-      paddingBottom: 4,
+      padding: 0,
+      paddingHorizontal: variant === 'listPlayer' ? 8 : 0,
+      paddingTop: variant === 'listPlayer' ? 2 : 0,
       width: '100%',
-      height: variant === 'listPlayer' ? 180 : 'auto',
+      height: variant === 'listPlayer' ? 155 : 'auto',
       gap: 4,
       overflow: 'hidden',
       borderRadius: variant === 'listPlayer' ? 12 : 0,

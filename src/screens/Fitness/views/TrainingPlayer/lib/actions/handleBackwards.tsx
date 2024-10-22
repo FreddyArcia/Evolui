@@ -50,7 +50,7 @@ export const handleBackwards = (
     if (isAnySetDone) {
       setTrainingState([exercises.length - 1, curRndIndx, curStgIndx])
     } else {
-      setTrainingState([previousRound.exercises?.length! - 1, curRndIndx - 1, curStgIndx])
+      setTrainingState([previousRound.Exercise?.length! - 1, curRndIndx - 1, curStgIndx])
       for (let eIdx = 0; eIdx < exercises.length; eIdx++) {
         updateExerciseStatus(eIdx, curRndIndx - 1, curStgIndx, false)
       }
@@ -60,8 +60,8 @@ export const handleBackwards = (
     if (isAnySetDone) {
       setTrainingState([exercises.length - 1, curRndIndx, curStgIndx])
     } else {
-      setTrainingState([previousRound.exercises?.length! - 1, curRndIndx - 1, curStgIndx])
-      for (let eIdx = 0; eIdx < previousRound.exercises?.length!; eIdx++) {
+      setTrainingState([previousRound.Exercise?.length! - 1, curRndIndx - 1, curStgIndx])
+      for (let eIdx = 0; eIdx < previousRound.Exercise?.length!; eIdx++) {
         updateExerciseStatus(eIdx, curRndIndx - 1, curStgIndx, false)
       }
     }
@@ -75,15 +75,15 @@ export const handleBackwards = (
       const lastRound = previousStage.rounds[previousStage.rounds.length - 1]
 
       // Update training state
-      if (lastRound.exercises) {
+      if (lastRound.Exercise) {
         setTrainingState([
-          lastRound.exercises.length - 1,
+          lastRound.Exercise.length - 1,
           previousStage.rounds.length - 1,
           curStgIndx - 1,
         ])
 
         // Update status for each exercise in the last round
-        for (let eIdx = 0; eIdx < lastRound.exercises.length; eIdx++) {
+        for (let eIdx = 0; eIdx < lastRound.Exercise.length; eIdx++) {
           updateExerciseStatus(eIdx, previousStage.rounds.length - 1, curStgIndx - 1, false)
         }
       }

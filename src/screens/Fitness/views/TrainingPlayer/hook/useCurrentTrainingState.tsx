@@ -1,29 +1,66 @@
-import { TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
+import { StagesDataStorePlayer } from '@Evolui/contexts/TrainingContextProps'
 import {
   useGetExerciseIndex,
   useGetRoundIndex,
   useGetStageIndex,
 } from '@Evolui/store/training/trainingState'
 import { TrainingStateProps } from '../lib/type'
+import { useMemo } from 'react'
+import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
+import { categoryList } from './useTrainingData'
 
 export const useCurrentTrainingState = (
-  trainingData: TrainingStorePlayer
+  stagesData: StagesDataStorePlayer
 ): TrainingStateProps | null => {
   const currentExerciseIndex = useGetExerciseIndex()
   const currentRoundIndex = useGetRoundIndex()
   const currentStageIndex = useGetStageIndex()
 
-  const trainingStages = trainingData.activeTraining?.training_stages
+  const trainingStages = useMemo(() => {
+    const training_stages = stagesData?.activeTraining?.training_stages
+
+    if (!training_stages || !training_stages.main_training) {
+      return null
+    }
+
+    const stages = [
+      training_stages.warm_up && {
+        id: 1,
+        rounds: [...training_stages.warm_up],
+        category: 'warm_ups',
+      },
+      { id: 2, rounds: [...training_stages.main_training], category: 'trainings' },
+      training_stages.stretche && {
+        id: 3,
+        rounds: [...training_stages.stretche],
+        category: 'stretchings',
+      },
+    ]
+
+    // Filtramos los valores undefined o null
+    const validStages = stages.filter(Boolean) as {
+      id: number
+      rounds: Partial<SetData>[]
+      category: string
+    }[]
+
+    const orderedStages = validStages.sort((a, b) => {
+      return categoryList.indexOf(a.category) - categoryList.indexOf(b.category)
+    })
+
+    return orderedStages
+  }, [stagesData.activeTraining?.training_stages])
+
   if (!trainingStages) return null
 
-  const currentStage = trainingStages[currentStageIndex]
+  const currentStage = trainingStages![currentStageIndex]
   if (!currentStage) return null
 
   const rounds = currentStage.rounds
   const currentRound = rounds[currentRoundIndex]
   if (!currentRound) return null
 
-  const exercises = currentRound.exercises
+  const exercises = currentRound.Exercise
   if (!exercises) return null
 
   const currentExercise = exercises[currentExerciseIndex]

@@ -1,3 +1,4 @@
-import { TrainingEndScreen } from "@Evolui/screens/TrainingEnd";
+import { TrainingEndScreen } from "@Evolui/screens/Fitness/views/TrainingEnd";
+
 
 export default TrainingEndScreen

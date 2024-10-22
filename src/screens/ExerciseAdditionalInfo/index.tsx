@@ -1,4 +1,4 @@
-import { TrainingContext, TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
+import { StagesDataStorePlayer, TrainingContext, useColorScheme } from '@Evolui/contexts'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import React, { useContext, useEffect, useState } from 'react'
 import { LandingHeader } from '@Evolui/components'
@@ -14,24 +14,24 @@ export const ExerciseAdditionalInfoScreen = ({
   onCallBack,
 }: {
   variant?: 'screen' | 'view'
-  forcedTrainingData?: TrainingStorePlayer
+  forcedTrainingData?: StagesDataStorePlayer
   onCallBack?: () => void
 }) => {
   const { height } = Dimensions.get('window')
-  const { trainingData } = useContext(TrainingContext)
+  const { stagesData } = useContext(TrainingContext)
   const { colorScheme } = useColorScheme()
   const [step, setStep] = useState(0) // 0 is the first item
 
-  const { itemActivated } = useExerciseHistory(forcedTrainingData ?? trainingData)
+  const { itemActivated } = useExerciseHistory(forcedTrainingData ?? stagesData)
 
   const tabViewData = [
     {
       title: 'Registo',
-      content: <RegisterModule trainingData={forcedTrainingData ?? trainingData} />,
+      content: <RegisterModule trainingData={forcedTrainingData ?? stagesData} />,
     },
     {
       title: 'Histórico',
-      content: <HistoryModule trainingData={forcedTrainingData ?? trainingData} />,
+      content: <HistoryModule trainingData={forcedTrainingData ?? stagesData} />,
     },
   ]
 
@@ -50,7 +50,7 @@ export const ExerciseAdditionalInfoScreen = ({
             customCallBack={onCallBack}
             title={
               <Text.H3Bold textAlign="center">
-                {itemActivated.exercise?.alternative[0].title}
+                {itemActivated?.exercise?.Main_exercise.data?.attributes.Name}
               </Text.H3Bold>
             }
           />
@@ -65,7 +65,7 @@ export const ExerciseAdditionalInfoScreen = ({
         <LandingHeader
           title={
             <Text.H3Bold textAlign="center">
-              {itemActivated.exercise?.alternative[0].title}
+              {itemActivated?.exercise?.Main_exercise.data?.attributes.Name}
             </Text.H3Bold>
           }
         />

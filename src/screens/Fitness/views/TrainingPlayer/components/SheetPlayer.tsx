@@ -1,26 +1,31 @@
-import { Absolute, Box, Text, switchColor } from '@Evolui/design-system'
+import { Absolute, Box, Spacer, Text, switchColor } from '@Evolui/design-system'
 import { ActionsPlayerCommands } from './ActionsPlayer'
 import { Dimensions, Image, Pressable } from 'react-native'
-import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
+import { StagesDataStorePlayer, useColorScheme } from '@Evolui/contexts'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
 import { testImg } from '@Evolui/constants'
-import { AlternativeTraining } from '@Evolui/api/training/type'
+// import { AlternativeTraining } from '@Evolui/api/training/type'
 import { Dispatch, SetStateAction, useState } from 'react'
 import { useAtom } from 'jotai'
 import { ExCounterType, appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { ActionsPlayerOnCallBackType } from './type'
-import { ExerciseAdditionalInfoScreen } from '@Evolui/screens/ExerciseAdditionalInfo'
-import { ExerciseAlternativesScreen } from '@Evolui/screens/ExerciseAlternatives'
+import { ExerciseData, ExercisesData } from '@Evolui/api/strapi/exercises/type'
+
+export type AlternativeTraining =
+  | (ExercisesData & {
+      is_selected?: boolean
+    })
+  | undefined
 
 interface SheetPLayerProps {
   exCounterType: ExCounterType
   setExCounterType: Dispatch<SetStateAction<ExCounterType>>
   setAlertVisible: Dispatch<SetStateAction<boolean>>
   handleReset: () => void
-  alternaticeActive: AlternativeTraining
-  trainingData: TrainingStorePlayer
-  setTrainingData: (data: TrainingStorePlayer) => void
+  alternaticeActive: ExerciseData
+  stagesData: StagesDataStorePlayer
+  setStagesData: (data: StagesDataStorePlayer) => void
   updateExerciseStatus: (
     exerciseIndex: number,
     roundIndex: number,
@@ -33,8 +38,8 @@ export const SheetPLayer = ({
   setAlertVisible,
   handleReset,
   alternaticeActive,
-  trainingData,
-  setTrainingData,
+  stagesData,
+  setStagesData,
   updateExerciseStatus,
   setExCounterType,
   exCounterType,
@@ -43,6 +48,8 @@ export const SheetPLayer = ({
   const [view, setView] = useState<'player' | 'exercise-aditional_info' | 'exercise-alternatives'>(
     'player'
   )
+  const thumbnail = alternaticeActive?.attributes.Thumbnail.data?.attributes.url
+  const video = alternaticeActive?.attributes.video_thumbnail.data.attributes.url
 
   const [totalRestTime] = useAtom(appTotalRestTime)
 
@@ -60,36 +67,36 @@ export const SheetPLayer = ({
       setView('player')
     }
   }
-  if (view === 'exercise-alternatives')
-    return (
-      <ExerciseAlternativesScreen
-        variant="view"
-        forcedTrainingData={trainingData}
-        setForcedTrainingData={setTrainingData}
-        onCallBack={() => setView('player')}
-      />
-    )
+  if (view === 'exercise-alternatives') return
+  // (
+  //     <ExerciseAlternativesScreen
+  //       variant="view"
+  //       forcedTrainingData={stagesData}
+  //       setForcedTrainingData={setStagesData}
+  //       onCallBack={() => setView('player')}
+  //     />
+  //   )
 
-  if (view === 'exercise-aditional_info')
-    return (
-      <ExerciseAdditionalInfoScreen
-        variant="view"
-        forcedTrainingData={trainingData}
-        onCallBack={() => setView('player')}
-      />
-    )
+  if (view === 'exercise-aditional_info') return
+  // (
+  //     <ExerciseAdditionalInfoScreen
+  //       variant="view"
+  //       forcedTrainingData={stagesData}
+  //       onCallBack={() => setView('player')}
+  //     />
+  //   )
 
   if (view === 'player')
     return (
       <Box height={height}>
         {alternaticeActive && (
-          <Box overflow="hidden" flex={1} maxHeight={height / 1.95} position="relative">
+          <Box overflow="hidden" flex={1} maxHeight={height / 2.00} position="relative">
             <Box>
-              {exCounterType?.isResting && (
+              {exCounterType?.isResting ? (
                 <Absolute
                   zIndex={2}
                   width={'100%'}
-                  height={height / 1.9}
+                  height={height / 2.0}
                   style={{
                     backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
                     borderRadius: 12,
@@ -97,7 +104,7 @@ export const SheetPLayer = ({
                 >
                   <Box
                     style={{
-                      gap: 46,
+                      gap: 32,
                       height: '100%',
                       justifyContent: 'center',
                       alignItems: 'center',
@@ -113,7 +120,7 @@ export const SheetPLayer = ({
                       style={{
                         justifyContent: 'center',
                         alignItems: 'center',
-                        height: 230,
+                        height: 210,
                       }}
                     >
                       {/* <CircleProgressLottie
@@ -126,7 +133,7 @@ export const SheetPLayer = ({
                         currentValue={totalRestTime - exCounterType?.restTime}
                         maxValue={totalRestTime}
                         duration={1000}
-                        size={230}
+                        size={210}
                         strokeWidth={12}
                         progressColor="#3479F6"
                         backgroundColor="#ffffff"
@@ -134,7 +141,7 @@ export const SheetPLayer = ({
                       <Absolute zIndex={2}>
                         <Text.H1Bold
                           color={switchColor(colorScheme, 'brand_primary_color')}
-                          fontSize={57}
+                          fontSize={50}
                         >
                           {exCounterType?.restTime}
                         </Text.H1Bold>
@@ -142,49 +149,47 @@ export const SheetPLayer = ({
                     </Box>
                   </Box>
                 </Absolute>
-              )}
-              <Absolute zIndex={20} top={16} left={16}>
-                <Text.Caption>
-                  Ex. {exCounterType?.finished} / {exCounterType?.toDo}
-                </Text.Caption>
-              </Absolute>
-              {!!alternaticeActive.resource?.thumbnail &&
-                !alternaticeActive.resource?.video &&  (
-                  <Image
-                    resizeMethod="resize"
-                    resizeMode="cover"
-                    source={
-                      alternaticeActive.resource?.thumbnail
-                        ? { uri: alternaticeActive.resource?.thumbnail }
-                        : testImg
-                    }
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                )}
-              {!!alternaticeActive.resource?.video && (
-                <VideoPlayer
-                  isPlay={exCounterType?.trainingIsPlay}
-                  videoUri={alternaticeActive.resource?.video}
-                  thumbnailUri={alternaticeActive.resource?.thumbnail!}
-                />
+              ) : (
+                <>
+                  <Absolute zIndex={20} top={16} left={16}>
+                    <Text.Caption>
+                      Ex. {exCounterType?.finished} / {exCounterType?.toDo}
+                    </Text.Caption>
+                  </Absolute>
+                  {!video ? (
+                    <Image
+                      resizeMethod="resize"
+                      resizeMode="cover"
+                      source={thumbnail ? { uri: thumbnail } : testImg}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <VideoPlayer
+                      isPlay={exCounterType?.trainingIsPlay}
+                      videoUri={video}
+                      thumbnailUri={thumbnail ?? testImg}
+                    />
+                  )}
+                </>
               )}
             </Box>
           </Box>
         )}
-        {trainingData && (
-          <Box overflow="hidden" pb={1}>
+        {stagesData && (
+          <Box overflow="hidden" pb={2}>
             <ActionsPlayerCommands
               exCounterType={exCounterType}
               setExCounterType={setExCounterType}
               onCallBack={handleChangeView}
               handleReset={handleReset}
-              trainingData={trainingData}
+              stagesData={stagesData}
               updateExerciseStatus={updateExerciseStatus}
               variant="itemPlayer"
             />
           </Box>
         )}
         <Box width={'full'} alignItems="center">
+          <Spacer y={6} />
           <Pressable onPress={handleBack}>
             <Text.Body style={{ color: '#AFABA4' }}>Sair</Text.Body>
           </Pressable>

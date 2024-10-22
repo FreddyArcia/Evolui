@@ -1,20 +1,19 @@
 import { useContext, useState } from 'react'
 import { useRouter } from 'expo-router'
-import { TrainingContext, TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
-import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
+
+import { StagesDataStorePlayer } from '@Evolui/contexts'
+import { useTrainingData } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
 
 export const useExerciseAlternatives = (
-  trainingData: TrainingStorePlayer,
-  setTrainingData: (data: TrainingStorePlayer) => void
+  trainingData: StagesDataStorePlayer,
+  setTrainingData: (data: StagesDataStorePlayer) => void
 ) => {
-
   const { itemActivated, trainingIds } = useTrainingData(trainingData)
   const [activatedId, setActivatedId] = useState<number | null>(null)
   const [exerciseIndex, roundIndex, stageIndex] = trainingIds
   const { activeTraining } = trainingData
 
-
-  const title = trainingData.generalData?.title
+  const title = trainingData.generalData?.Name
 
   const handleIsOpenId = (altId: number) => {
     setActivatedId(altId)
@@ -24,15 +23,33 @@ export const useExerciseAlternatives = (
   const handleSelected = () => {
     const trainingStages = activeTraining?.training_stages!
 
-    const exercises = trainingStages.map((stage, sIdx) => {
+    const stages = [
+      trainingStages.warm_up && {
+        id: 1,
+        rounds: [...trainingStages.warm_up],
+        category: 'warm_ups',
+      },
+      {
+        id: 2,
+        rounds: [...trainingStages.main_training],
+        category: 'trainings',
+      },
+      trainingStages.stretche && {
+        id: 3,
+        rounds: [...trainingStages.stretche],
+        category: 'stretchings',
+      },
+    ].filter(Boolean)
+
+    const exercises = stages.map((stage, sIdx) => {
       if (sIdx !== stageIndex) return stage
 
-      const updatedRounds = stage.rounds.map((round, rIdx) => {
+      const updatedRounds = stage?.rounds.map((round, rIdx) => {
         if (rIdx !== roundIndex) return round
 
-        const updatedExercises = round.exercises?.map((exercise, eIdx) => {
+        const updatedExercises = round.Exercise?.map((exercise, eIdx) => {
           if (eIdx !== exerciseIndex) return exercise
-          const updatedAlternative = exercise.alternative.map((alternative) => {
+          const updatedAlternative = exercise.Alternative.map((alternative) => {
             if (alternative.id !== activatedId) {
               return { ...alternative, is_selected: false }
             }
@@ -57,7 +74,12 @@ export const useExerciseAlternatives = (
       ...trainingData,
       activeTraining: {
         ...activeTraining,
-        training_stages: exercises,
+        training_stages: {
+          ...exercises,
+          main_training: exercises[1]?.rounds || trainingStages.main_training,
+          warm_up: exercises[0]?.rounds || trainingStages.warm_up,
+          stretche: exercises[2]?.rounds || trainingStages.stretche,
+        },
       },
     })
   }

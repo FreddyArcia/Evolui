@@ -31,7 +31,7 @@ export const CalendarItemList = ({
 }: CalendarItemListProps) => {
   const { colorScheme } = useColorScheme()
   const { width } = Dimensions.get('window')
-  const { goToTrainingViews } = useNavigateTo()
+  const { goToFitnessViews } = useNavigateTo()
 
   const baseSize = width - 200
   const gapSize = 8
@@ -61,7 +61,7 @@ export const CalendarItemList = ({
       (buttonIndex) => {
         switch (buttonIndex) {
           case 0:
-            goToTrainingViews({ subView: 'training', params: { uuid: trainingUuid } })
+            goToFitnessViews({ subView: 'fitness', params: { training_uuid: trainingUuid } })
             break
           case 1:
             // Handle Delete Training
@@ -86,7 +86,9 @@ export const CalendarItemList = ({
         <Box style={{ gap: gapSize }} width={'100%'} flexDirection="row" px={8}>
           {data.map((training: Training, index: number) => (
             <Box key={index + 1} style={{ width: baseSize }}>
-              <Pressable onPress={!training.is_done? () => showActionSheet(training.uuid) : undefined}>
+              <Pressable
+                onPress={!training.is_done ? () => showActionSheet(training.uuid) : undefined}
+              >
                 <Row
                   style={[
                     internalStyles(colorScheme).cardSmall,

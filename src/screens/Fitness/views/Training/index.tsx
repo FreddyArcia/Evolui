@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useAtom } from 'jotai'
 import { handleOffLineMode } from './utils'
 import { Box, Spacer, switchColor } from '@Evolui/design-system'
@@ -53,10 +53,7 @@ export const TrainingView = ({
   }
 
   return (
-    <StandardView
-      cta={<StartButton dataTR={dataTR} stagesData={stagesDataStrapi} />}
-      topColor="body_secondary_bg"
-    >
+    <StandardView cta={<StartButton stagesData={stagesDataStrapi} />} topColor="body_secondary_bg">
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
           tools={

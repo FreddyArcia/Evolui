@@ -11,47 +11,51 @@ import {
 } from '@Evolui/design-system'
 import { useColorScheme } from '@Evolui/contexts'
 import { useEffect, useMemo, useState } from 'react'
-import { ItemList } from '@Evolui/components/atoms/ItemList'
 import { CommandsPlayer } from './CommandsPlayer'
 import { ActionsPlayer } from '../type'
 import { isTrainingStateAtom } from '@Evolui/store/training'
 import { useTrainingData, useCurrentTrainingState } from '../hook'
 import { useAtom } from 'jotai'
 import { styles } from './styles'
-import { AppStore, appStoreAtom } from '@Evolui/store'
-import { useExerciseHistory } from '@Evolui/screens/ExerciseAdditionalInfo/hooks/useExerciseHistory'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { AbsoluteGradientBox } from './AbsoluteGradientBox'
 import { ActionsPlayerCommandsProps } from './type'
-import { handleAddRecord } from '../lib/handleAddRecord'
 import { appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
 import { ResponseHandlePlayer, useHandlePlayer } from '../hook/useHandlePlayer'
+import { ExerciseItem } from './exerciseitem'
+import { Pressable } from 'react-native'
 
 export const ActionsPlayerCommands = ({
   onCallBack,
   variant,
-  trainingData,
+  stagesData,
   updateExerciseStatus,
   handleReset,
   setExCounterType,
   exCounterType,
 }: ActionsPlayerCommandsProps) => {
   const { colorScheme } = useColorScheme()
-  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
-  const { itemActivated, nextItem } = useTrainingData(trainingData)
-  const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
+  const { itemActivated, nextItem } = useTrainingData(stagesData)
+  const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
+
+  // const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
+
+  if (!itemActivated) return
+
   const { exercise, category, round } = itemActivated
-  const alternaticeActive = useMemo(
-    () => exercise?.alternative.find((i) => i.is_selected),
-    [exercise]
-  )
 
-  const [exTime, setExTime] = useState(itemActivated.exercise?.alternative?.find((i) => i.is_selected)?.time_by_sets ?? 0)
+  const alternaticeActive = useMemo(() => {
+    const altExercise = itemActivated.altExercise.find((i) => i.is_selected)
+    if (altExercise) return altExercise
+    return itemActivated.exercise
+  }, [itemActivated?.exercise])
 
-  const trainingState = useCurrentTrainingState(trainingData)
-  const { goToTrainingViews } = useNavigateTo()
+  const [exTime, setExTime] = useState(alternaticeActive?.repeats_by_sets ?? 0)
+
+  const trainingState = useCurrentTrainingState(stagesData)
+
   const handleRestTime = (totalRestTime: number) => {
     setTotalRestTime(totalRestTime)
     setExCounterType!((prev) => ({
@@ -68,14 +72,13 @@ export const ActionsPlayerCommands = ({
   )
 
   const manageTrainingProcess = async (action: ActionsPlayer) => {
-    await handleAction(action)
-      .then(({ initiateRest, type }: ResponseHandlePlayer) => {
-        if (initiateRest && exCounterType && isTraining) {
-          const totalRestTime = type !== 'short' ? round?.rest_round! : round?.rest_final_round!
-          handleRestTime(totalRestTime)
-        }
-      })
-      .finally(() => handleAddRecord({ appStore, IDs_collections, category, setsDataLS }))
+    await handleAction(action).then(({ initiateRest, type }: ResponseHandlePlayer) => {
+      if (initiateRest && exCounterType && isTraining) {
+        const totalRestTime = type !== 'short' ? round?.rest_sets! : round?.rest_final_round!
+        handleRestTime(totalRestTime!)
+      }
+    })
+    // .finally(() => handleAddRecord({ appStore, IDs_collections, category, setsDataLS }))
   }
 
   useEffect(() => {
@@ -87,40 +90,44 @@ export const ActionsPlayerCommands = ({
           isResting: prev.restTime === 1 ? false : prev.isResting,
         }))
       }, 1000)
-      setExTime(alternaticeActive?.time_by_sets! + 1 ?? 0)
+      setExTime(alternaticeActive?.repeats_by_sets! + 1 ?? 0)
       return () => clearTimeout(timeoutId)
     }
   }, [exCounterType?.restTime, exCounterType?.isResting])
 
   useEffect(() => {
-    if (alternaticeActive?.type === 'time' && isTraining && exTime > 0) {
+    if (alternaticeActive?.Type === 'Time' && isTraining && exTime > 0) {
       const intervalId = setInterval(() => {
         setExTime((prev) => {
           if (prev && prev > 0) {
             return prev - 1
           } else {
             clearInterval(intervalId)
-            
+
             return 0
           }
         })
       }, 1000)
 
       return () => clearInterval(intervalId)
-    } else if (alternaticeActive?.type === 'time' && isTraining && exTime === 0) {
+    } else if (alternaticeActive?.Type === 'Time' && isTraining && exTime === 0) {
       manageTrainingProcess('forward')
     }
-  }, [alternaticeActive?.type, isTraining, exTime])
+  }, [alternaticeActive?.Type, isTraining, exTime])
 
   useEffect(() => {
     const handleForwardAction = async () => {
-      await handleAddRecord({ appStore, IDs_collections, category, setsDataLS })
+      //await handleAddRecord({ appStore, IDs_collections, category, setsDataLS })
     }
     if (itemActivated) {
-      setExTime(itemActivated.exercise?.alternative?.find((i) => i.is_selected)?.time_by_sets ?? 0)
+      setExTime(alternaticeActive?.repeats_by_sets ?? 0)
       handleForwardAction()
     }
   }, [itemActivated])
+
+  // useEffect(() => {
+  //   console.log('[nextItem]', nextItem)
+  // }, [nextItem])
 
   if (!round || !exercise) {
     return
@@ -134,30 +141,28 @@ export const ActionsPlayerCommands = ({
           {...shadows[variant === 'listPlayer' ? '5' : '0']}
         >
           {variant === 'listPlayer' ? (
-            <ItemList
-              onCallBack={() => onCallBack!('open')}
-              round={round!}
-              exercise={exercise}
-              exCounterType={exCounterType}
-              isCommandsPlayer
-            />
+            <Pressable onPress={() => onCallBack!('open')}>
+              <ExerciseItem set={round} exercise={exercise} />
+            </Pressable>
           ) : !exCounterType?.isResting ? (
-            <Row style={{ gap: 8 }} alignItems="center" px={20} pt={16} py={8}>
+            <Row style={{ gap: 8 }} alignItems="center" px={0} py={8}>
               <Column flex={1}>
-                <Text.BodyBold>{alternaticeActive?.title}</Text.BodyBold>
+                <Text.BodyBold>
+                  {alternaticeActive?.Main_exercise.data?.attributes.Name}
+                </Text.BodyBold>
                 <Text.Body>
-                  sets {round?.sets_done! + 1}/{round?.sets}
+                  sets {(round?.sets_done ?? 0) + 1}/{round?.sets}
                 </Text.Body>
               </Column>
               <Column style={{ alignItems: 'center' }}>
                 <Box style={styles(colorScheme, variant).treiningStep}>
                   <Text.BodyBold style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
-                    {alternaticeActive?.type === 'repeat'
+                    {alternaticeActive?.Type === 'Repeat'
                       ? alternaticeActive?.repeats_by_sets
                       : exTime}
                   </Text.BodyBold>
                   <Text style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
-                    {alternaticeActive?.type === 'repeat' ? 'reps' : 'seg'}
+                    {alternaticeActive?.Type === 'Repeat' ? 'reps' : 'seg'}
                   </Text>
                 </Box>
               </Column>
@@ -173,18 +178,18 @@ export const ActionsPlayerCommands = ({
             toAlternatives={() => {
               variant === 'itemPlayer'
                 ? onCallBack!('exercise-alternatives')
-                : goToTrainingViews({subView:'exercise-alternatives'})
+                : goToTrainingViews({ subView: 'exercise-alternatives' })
             }}
             toAdditionalInfo={() => {
               variant === 'itemPlayer'
                 ? onCallBack!('exercise-aditional_info')
-                : goToTrainingViews({subView:'exercise-aditional_info'})
+                : goToTrainingViews({ subView: 'exercise-aditional_info' })
             }}
           />
           {variant === 'itemPlayer' && (
-            <Box px={10}>
+            <Box px={0}>
               {!!nextItem ? (
-                <ItemList round={nextItem.round!} exercise={nextItem.exercise!} variant={variant} />
+                <ExerciseItem set={nextItem.round!} exercise={nextItem.exercise!} nextItem={true} />
               ) : (
                 <Row
                   style={{ gap: 4, borderRadius: 11 }}

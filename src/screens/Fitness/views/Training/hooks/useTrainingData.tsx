@@ -10,7 +10,10 @@ import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { calendarDataAtom } from '@Evolui/store/training'
 import { useGetTrainingIsoByUuid } from '@Evolui/hooks/api/training-isolateds/useGetTrainingIsoByUuid'
 import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedTraining'
-import { AditionalsStages, AditionalsStagesToPlayer, SetData, StagesData, StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
+import {
+  AditionalsStagesToPlayer,
+  StagesDataToPlayer,
+} from '@Evolui/api/strapi/training-isolateds/type'
 
 export const useTrainingData = ({
   training_uuid,
@@ -33,12 +36,21 @@ export const useTrainingData = ({
   const prepareStageData = () => {
     if (trainingIso) {
       const aditionalsStages: AditionalsStagesToPlayer = {
-        warm_up: trainingIso?.attributes.warm_up!.data?.attributes.Sets!,
-        stretche: trainingIso?.attributes.stretche!.data?.attributes.Sets!,
+        warm_up: trainingIso?.attributes.warm_up!.data?.attributes.Sets?.map((round) => ({
+          ...round,
+          sets_done: round.sets_done || 0, // Inicializamos sets_done a 0 si no está definido
+        })),
+        stretche: trainingIso?.attributes.stretche!.data?.attributes.Sets?.map((round) => ({
+          ...round,
+          sets_done: round.sets_done || 0, // Inicializamos sets_done a 0 si no está definido
+        })),
       }
       const stagesData: StagesDataToPlayer = {
         ...aditionalsStages,
-        main_training: trainingIso?.attributes.main_training!,
+        main_training: trainingIso?.attributes.main_training?.map((round) => ({
+          ...round,
+          sets_done: round.sets_done || 0, // Inicializamos sets_done a 0 si no está definido
+        })),
       }
       return stagesData
     }
@@ -65,9 +77,11 @@ export const useTrainingData = ({
   useEffect(() => {
     fetchData()
   }, [])
+
   useEffect(() => {
     setStagesDataStrapi(prepareStageData())
   }, [trainingIso])
+  
   // onLIneTrainingData
   const onLineTD = useMemo((): TrainingData => testData.data[0], [testData])
 

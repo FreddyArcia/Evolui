@@ -41,7 +41,7 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
   currentView,
 }) => {
   const { colorScheme } = useColorScheme()
-  const { goToTrainingViews } = useNavigateTo()
+  const { goToFitnessViews } = useNavigateTo()
 
   const parseTime = (time: string | null) => {
     if (!time) {
@@ -100,7 +100,7 @@ export const DayPlanSheet: React.FC<DayPlanSheetProps> = ({
     if (bottomRef.current) {
       bottomRef.current.snapToPosition(-1)
     }
-    goToTrainingViews({ subView: 'training', params: { uuid: uuid } })
+    goToFitnessViews({ subView: 'fitness', params: { training_uuid: uuid } })
   }
 
   if (currentView === 'training-selection') {

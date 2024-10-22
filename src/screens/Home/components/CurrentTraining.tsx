@@ -9,14 +9,14 @@ import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export const CurrentTraining = () => {
   const { colorScheme } = useColorScheme()
-  const { goToTrainingViews } = useNavigateTo()
+  const { goToFitnessViews } = useNavigateTo()
 
   return (
     <Box p={20} style={{ gap: 32 }}>
       <Text.H4Bold>Treino de hoje</Text.H4Bold>
       <Box flex={1} style={{ gap: 10 }}>
         {testData?.data?.map((training) => (
-          <ButtonAtom key={training.id} variant="link" onPress={() => goToTrainingViews({subView:'training'})}>
+          <ButtonAtom key={training.id} variant="link" onPress={() => goToFitnessViews({subView: 'fitness'})}>
             <Box style={[styles(colorScheme).card, { height: 95 }]}>
               <Row alignItems="center">
                 <Column flex={1} maxW={92}>
@@ -65,7 +65,7 @@ export const CurrentTraining = () => {
           </ButtonAtom>
         ))}
 
-        <ButtonAtom variant="link" onPress={() => goToTrainingViews({subView: 'training'})}>
+        <ButtonAtom variant="link" onPress={() => goToFitnessViews({subView: 'fitness'})}>
           <Box style={[styles(colorScheme).card, { height: 95 }]}>
             <Row alignItems="center">
               <Column flex={1} maxW={92} style={{}}>

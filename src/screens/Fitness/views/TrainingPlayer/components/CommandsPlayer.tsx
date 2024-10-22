@@ -34,9 +34,8 @@ export const CommandsPlayer = ({
     <Row
       justifyContent="space-between"
       alignItems="center"
-      px={20}
-      py={variant === 'listPlayer' ? 4 : 8}
-      pb={!isResting ? 0 : 30}
+      px={0}
+      pb={!isResting ? 8 : 30}
     >
       <Column>
         {!isResting && (

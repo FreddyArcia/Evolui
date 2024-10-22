@@ -1,4 +1,4 @@
-import { TrainingStorePlayer } from '@Evolui/contexts'
+import { StagesDataStorePlayer, TrainingStorePlayer } from '@Evolui/contexts'
 import { ActionsPlayer } from '../type'
 import { Dispatch, SetStateAction } from 'react'
 import { ExCounterType } from '@Evolui/store/training/egerciciosCounter'
@@ -19,7 +19,7 @@ export interface ActionsPlayerCommandsProps {
   onCallBack: (type: ActionsPlayerOnCallBackType) => void
   variant: ActionsPlayerVariants
   handleReset: () => void
-  trainingData: TrainingStorePlayer
+  stagesData: StagesDataStorePlayer
   updateExerciseStatus: (
     exerciseIndex: number,
     roundIndex: number,

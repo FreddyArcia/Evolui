@@ -2,13 +2,13 @@ import { useColorScheme } from '@Evolui/contexts'
 import { Column, Icon, Row, switchColor } from '@Evolui/design-system'
 import { useContext, useMemo } from 'react'
 import { AlternativeTraining } from '@Evolui/api/training/type'
-import { useCurrentTrainingState } from '@Evolui/screens/TrainingPlayer/hook/useCurrentTrainingState'
 import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useAtom } from 'jotai'
 import { isTrainingStateAtom } from '@Evolui/store/training'
 import { ButtonAtom } from '../button'
 import { RenderItemRow } from './components/renderItemRow'
 import { ItemListProps } from './type'
+import { useCurrentTrainingState } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
 
 export const ItemList = ({
   variant,
@@ -29,13 +29,13 @@ export const ItemList = ({
 
   if (!alternativeSelected) return
 
-  const { trainingData } = useContext(TrainingContext)
+  const { stagesData } = useContext(TrainingContext)
 
-  if (!trainingData) return
+  if (!stagesData) return
 
-  const trainingState = useCurrentTrainingState(trainingData)
+  const trainingState = useCurrentTrainingState(stagesData)
   const currentExercise = trainingState ? trainingState.currentExercise : null
-  const isActiveItem = useMemo(() => exercise === currentExercise, [exercise, currentExercise])
+  const isActiveItem = useMemo(() => true,  [exercise, currentExercise])
   const [isTraining] = useAtom(isTrainingStateAtom)
 
   return (

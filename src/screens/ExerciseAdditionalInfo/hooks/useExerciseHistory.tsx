@@ -1,6 +1,6 @@
-import { useContext, useState, useCallback, useMemo } from 'react'
-import { TrainingContext, TrainingStorePlayer } from '@Evolui/contexts/TrainingContextProps'
-import { useTrainingData } from '@Evolui/screens/TrainingPlayer/hook'
+import { useState, useCallback, useMemo } from 'react'
+import { StagesDataStorePlayer } from '@Evolui/contexts/TrainingContextProps'
+
 import {
   getRecordById,
   getRecordsByAlternativeId,
@@ -10,8 +10,9 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useAtom } from 'jotai'
 import { RecordData, SetsData } from '@Evolui/api/firestore/records/type'
 import uuid from 'react-native-uuid'
+import { useTrainingData } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
 
-export const useExerciseHistory = (trainingData: TrainingStorePlayer) => {
+export const useExerciseHistory = (trainingData: StagesDataStorePlayer) => {
 
   const { itemActivated, actualStage } = useTrainingData(trainingData)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
@@ -19,18 +20,18 @@ export const useExerciseHistory = (trainingData: TrainingStorePlayer) => {
   const [isLoading, setIsLoading] = useState(true)
 
   const IDs_collections = {
-    training_id: String(generalData?.id!),
+    training_id: String(generalData?.uuid!),
     stage_id: String(actualStage?.id!),
     round_id: String(itemActivated?.round?.id!),
     exercise_id: String(itemActivated?.exercise?.id!),
-    alternative_id: String(itemActivated?.exercise?.alternative.find((i) => i.is_selected)?.id!),
+    alternative_id: String(itemActivated?.altExercise.find((i) => i.is_selected)?.id!),
   }
   const setsDataLS = useMemo(
     () =>
-      Array.from({ length: itemActivated.round?.sets ?? 1 }, (_, index) => ({
+      Array.from({ length: itemActivated?.round?.sets ?? 1 }, (_, index) => ({
         id: String(uuid.v4()),
         size: 0,
-        repit: itemActivated.exercise?.alternative.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
+        repit: itemActivated?.altExercise.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
       })),
     [itemActivated]
   )
