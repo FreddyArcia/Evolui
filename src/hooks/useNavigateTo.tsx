@@ -18,6 +18,7 @@ type FitnessViews =
   | 'trainers'
   | 'records'
   | 'training'
+
 type NutritionViews = typeof NutritionRootName
 type ProgressViews = typeof ProgressRootName
 
@@ -70,6 +71,7 @@ type GoToNutritionViewsProps = {
   nestedView?: string
   params?: Partial<any>
 }
+
 type GoToProgressViewsProps = {
   subView: ProgressViews
   nestedView?: string

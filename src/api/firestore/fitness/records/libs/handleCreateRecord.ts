@@ -44,7 +44,7 @@ export const handleCreateRecord = async ({
       date,
     })
     if (!historyCreated) throw new Error('Failed to create history')
-    
+
     // delay(async () => await updateGoalsRecords({ user_uuid, exercise_uuid }), 1000)
 
     return true

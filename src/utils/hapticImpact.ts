@@ -1,11 +1,10 @@
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics'
-import { Platform } from 'react-native'
 import { logErrorToFirestore } from './logError'
-
+import { isWeb } from '@Evolui/design-system/utils/PlatformUtil'
 
 export const hapticImpact = async (hapticStyle?: ImpactFeedbackStyle): Promise<void> => {
   try {
-    if (Platform.OS === 'web') return
+    if (isWeb) return
 
     await impactAsync(hapticStyle ?? ImpactFeedbackStyle.Medium)
   } catch {

@@ -13,13 +13,13 @@ import { FlashList } from '@shopify/flash-list'
 import { Swipeable } from 'react-native-gesture-handler'
 import { RenderRightActions } from '@Evolui/components/atoms/swipeableCard/components/renderRightActions'
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated'
-import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
+import { StagesDataStorePlayer, useColorScheme } from '@Evolui/contexts'
 
-export const RegisterModule = ({trainingData}:{trainingData: TrainingStorePlayer}) => {
+export const RegisterModule = ({ stagesData }: { stagesData: StagesDataStorePlayer }) => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
   const [openCard, setOpenCard] = useState<string | null>(null)
-  const { fetchCurrentSets, handleUpdateRecord, itemActivated } = useExerciseHistory(trainingData)
+  const { fetchCurrentSets, handleUpdateRecord, itemActivated } = useExerciseHistory(stagesData)
   const [setsData, setSetsData] = useState<RecordData | null>(null)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
 
@@ -58,7 +58,7 @@ export const RegisterModule = ({trainingData}:{trainingData: TrainingStorePlayer
     const newSet: SetsData = {
       id: String(uuid.v4()),
       size: 0,
-      repit: itemActivated.exercise?.alternative.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
+      repit: itemActivated?.altExercise.find((i) => i.is_selected)?.repeats_by_sets ?? 0,
     }
     const updatedSets = [...setsData.sets, newSet]
     setSetsData({ ...setsData, sets: updatedSets })

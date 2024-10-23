@@ -1,7 +1,7 @@
 import { createRecord, getRecords } from '@Evolui/api/firestore/records'
 import { RecordData } from '@Evolui/api/firestore/records/type'
 import { createFitnessTraining, getFitnessTraining } from '@Evolui/api/firestore/trainings'
-import { IDsCollections } from '@Evolui/screens/ExerciseAdditionalInfo/type'
+import { IDsCollections } from '@Evolui/screens/Fitness/views/ExerciseAdditionalInfo/type'
 import { AppStore } from '@Evolui/store'
 
 export const handleAddRecord = async ({

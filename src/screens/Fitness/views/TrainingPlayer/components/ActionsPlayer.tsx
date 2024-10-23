@@ -24,6 +24,7 @@ import { appTotalRestTime } from '@Evolui/store/training/egerciciosCounter'
 import { ResponseHandlePlayer, useHandlePlayer } from '../hook/useHandlePlayer'
 import { ExerciseItem } from './exerciseitem'
 import { Pressable } from 'react-native'
+import { isIOS } from '@Evolui/design-system/utils/PlatformUtil'
 
 export const ActionsPlayerCommands = ({
   onCallBack,
@@ -38,6 +39,7 @@ export const ActionsPlayerCommands = ({
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
   const { itemActivated, nextItem } = useTrainingData(stagesData)
+
   const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
 
   // const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
@@ -145,7 +147,7 @@ export const ActionsPlayerCommands = ({
               <ExerciseItem set={round} exercise={exercise} />
             </Pressable>
           ) : !exCounterType?.isResting ? (
-            <Row style={{ gap: 8 }} alignItems="center" px={0} py={8}>
+            <Row style={{ gap: 8 }} alignItems="center" px={0} py={isIOS ? 14 : 10}>
               <Column flex={1}>
                 <Text.BodyBold>
                   {alternaticeActive?.Main_exercise.data?.attributes.Name}
@@ -161,9 +163,9 @@ export const ActionsPlayerCommands = ({
                       ? alternaticeActive?.repeats_by_sets
                       : exTime}
                   </Text.BodyBold>
-                  <Text style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
+                  <Text.Small style={{ color: switchColor(colorScheme, 'brand_primary_color') }}>
                     {alternaticeActive?.Type === 'Repeat' ? 'reps' : 'seg'}
-                  </Text>
+                  </Text.Small>
                 </Box>
               </Column>
             </Row>

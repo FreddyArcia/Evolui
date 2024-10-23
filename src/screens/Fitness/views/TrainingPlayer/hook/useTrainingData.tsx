@@ -42,7 +42,6 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
       },
     ]
 
-    // Filtramos los valores undefined o null
     const validStages = stages.filter(Boolean) as {
       id: number
       rounds: Partial<SetData>[]
@@ -52,12 +51,11 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
     const orderedStages = validStages.sort((a, b) => {
       return categoryList.indexOf(a.category) - categoryList.indexOf(b.category)
     })
-    console.log('[1] [training_stages]', orderedStages)
+    //console.log('[1] [training_stages]', orderedStages)
     return orderedStages
   }, [stagesData.activeTraining])
 
   const totalExercises = useMemo(() => {
-    
     let total = 0
     training_stages?.map((stage) => {
       stage?.rounds.map((round) => {
@@ -66,8 +64,7 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
         total += totalExercisesInRound
       })
     })
-
-    console.log('[2] [totalExercises]', total)
+    //console.log('[2] [totalExercises]', total)
     return total
   }, [training_stages])
 
@@ -86,7 +83,7 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
       })
     })
 
-    console.log('[3] [completedExercises]', completed)
+    //console.log('[3] [completedExercises]', completed)
     return completed
   }, [training_stages])
 
@@ -149,15 +146,14 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
     if (!training_stages) return null
     const result = getItemActivated(training_stages!, trainingIds)
     // console.log('CURRENT IDS', trainingIds, result)
-
-    console.log('[4] [getItemActivated]', result)
+    // console.log('[4] [getItemActivated]', result)
     return result
   }, [training_stages, trainingIds])
 
   const nextItem = useMemo(() => {
     if (!training_stages) return null
     const result = getNextItem(training_stages!, trainingIds)
-    console.log('[5] [nextItem]', result)
+    // console.log('[5] [nextItem]', result)
     // console.log('NEXT    IDS', trainingIds, result)
     return result
   }, [training_stages, trainingIds])
@@ -165,9 +161,7 @@ export const useTrainingData = (stagesData: StagesDataStorePlayer) => {
   const actualStage = useMemo(() => {
     if (!training_stages) return null
     const result = training_stages![trainingIds[2]]
-
-    console.log('[6] [actualStage]', result)
-
+    //console.log('[6] [actualStage]', result)
     return result
   }, [training_stages])
 

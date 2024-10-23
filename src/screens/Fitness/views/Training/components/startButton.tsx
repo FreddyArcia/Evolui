@@ -7,21 +7,39 @@ import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useContext } from 'react'
 
 export const StartButton = ({
-  stagesData
+  stagesData,
+  training_uuid,
+  program_uuid,
 }: {
-  stagesData?: StagesDataToPlayer | null
+  stagesData?: StagesDataToPlayer
+  training_uuid: string
+  program_uuid?: string | null
 }) => {
   const { colorScheme } = useColorScheme()
   const { setStagesData } = useContext(TrainingContext)
   const { goToFitnessViews } = useNavigateTo()
 
   // TODO: Continual a grardar la data en el contexto del player
-  const handleStartTraining = (stagesData: StagesDataToPlayer) => {
+  const handleStartTraining = ({
+    stagesData,
+    training_uuid,
+    program_uuid,
+  }: {
+    stagesData: StagesDataToPlayer
+    training_uuid: string
+    program_uuid?: string | null
+  }) => {
     const stagesDataTR = JSON.parse(JSON.stringify(stagesData))
     if (stagesDataTR) {
       setStagesData({
         activeTraining: { training_stages: stagesDataTR },
-        generalData: { Name: stagesDataTR?.Name!, uuid: stagesDataTR.uuid },
+        generalData: {
+          Name: stagesDataTR?.Name!,
+          uuid: training_uuid,
+          weeks: '',
+          days: '',
+          program_uuid: program_uuid!,
+        },
       })
       goToFitnessViews({ subView: 'training', nestedView: 'player' })
     }
@@ -29,7 +47,12 @@ export const StartButton = ({
   return (
     <Box width={'100%'}>
       <Box width={'100%'} px={20} mb={8} zIndex={1}>
-        <ButtonAtom onPress={() => handleStartTraining(stagesData!)} style={{ width: '100%' }}>
+        <ButtonAtom
+          onPress={() =>
+            handleStartTraining({ stagesData: stagesData!, training_uuid, program_uuid })
+          }
+          style={{ width: '100%' }}
+        >
           Começar
         </ButtonAtom>
       </Box>

@@ -53,7 +53,16 @@ export const TrainingView = ({
   }
 
   return (
-    <StandardView cta={<StartButton stagesData={stagesDataStrapi} />} topColor="body_secondary_bg">
+    <StandardView
+      cta={
+        <StartButton
+          stagesData={stagesDataStrapi!}
+          training_uuid={training_uuid}
+          program_uuid={program_uuid}
+        />
+      }
+      topColor="body_secondary_bg"
+    >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
           tools={

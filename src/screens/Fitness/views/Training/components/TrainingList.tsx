@@ -17,9 +17,10 @@ export interface ItemOpenInt {
 
 export const TrainingList = ({
   stagesData,
+  training_uuid,
 }: {
   trainingStages?: TrainingStages[]
-  data?: TrainingIsolatedPopulate
+  training_uuid: string
   stagesData: StagesDataToPlayer | null
   onCallBack?: () => void
 }) => {
@@ -38,6 +39,7 @@ export const TrainingList = ({
           </Box>
           <Box>
             <SetsList
+              training_uuid={training_uuid}
               setItemOpen={setItemOpenNew}
               itemOpen={itemOpenNew}
               sets={warm_up}
@@ -53,6 +55,7 @@ export const TrainingList = ({
           </Box>
           <Box>
             <SetsList
+              training_uuid={training_uuid}
               setItemOpen={setItemOpenNew}
               itemOpen={itemOpenNew}
               sets={main_training}
@@ -68,6 +71,7 @@ export const TrainingList = ({
           </Box>
           <Box>
             <SetsList
+              training_uuid={training_uuid}
               setItemOpen={setItemOpenNew}
               itemOpen={itemOpenNew}
               sets={stretche}

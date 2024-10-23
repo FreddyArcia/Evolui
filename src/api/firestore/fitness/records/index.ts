@@ -7,6 +7,7 @@ import {
   setDoc,
   query,
   where,
+  getDoc,
 } from 'firebase/firestore'
 
 import { firestore } from '@Evolui/firebase/config'
@@ -127,6 +128,7 @@ export const getRecords = async (user_uuid: string): Promise<AddRecordResponse |
           records.push({ exercise_uuid: data.exercise_uuid, goals_records: data.goals_records })
         }
       })
+      console.log('[Response] [getRecords]', records)
       return records
     } else {
       return null
@@ -134,6 +136,44 @@ export const getRecords = async (user_uuid: string): Promise<AddRecordResponse |
   } catch (error) {
     logErrorToFirestore('[getRecords]', error)
     console.error('[Error] [getRecords]', error)
+    return null
+  }
+}
+
+export const getRecordByExerciseUuid = async ({
+  user_uuid,
+  exercise_uuid,
+}: {
+  user_uuid: string
+  exercise_uuid: string
+}): Promise<any> => {
+  const docPath = `${main}/${user_uuid}/${records}/${exercise_uuid}`
+  console.log('[Firestore Path]:', docPath)
+
+  try {
+    const docRef = doc(firestore, docPath)
+    const docSnap = await getDoc(docRef)
+
+    if (docSnap.exists()) {
+      const data = docSnap.data()
+      if (data && data.exercise_uuid) {
+        const record = {
+          exercise_uuid: data.exercise_uuid,
+          goals_records: data.goals_records,
+        }
+        console.log('[Response] [getRecordByExerciseId]', record)
+
+        return record
+      } else {
+        return null
+      }
+    } else {
+      console.log('No such document!')
+      return null
+    }
+  } catch (error) {
+    logErrorToFirestore('[getRecordByExerciseId]', error)
+    console.error('[Error] [getRecordByExerciseId]', error)
     return null
   }
 }

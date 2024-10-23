@@ -1,9 +1,19 @@
 import { SetData, StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
+import {
+  stagesTraductorToPlayer,
+  stagesTraductorToStore,
+} from '@Evolui/lib/stagesTraductorToPlayer'
 import React, { createContext, useState, ReactNode, useMemo } from 'react'
 
 export interface StagesDataStorePlayer {
   activeTraining: { training_stages?: StagesDataToPlayer | null } | null
-  generalData?: { Name: string; uuid: string, weeks: string, days: string } | null
+  generalData?: {
+    Name: string
+    uuid: string
+    weeks: string
+    days: string
+    program_uuid: string | null
+  } | null
   formattedTime?: string
 }
 
@@ -38,33 +48,9 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
     stageIndex: number,
     is_done: boolean
   ) => {
-
     setStagesData((prevState) => {
       if (!prevState.activeTraining?.training_stages) return prevState
-
-      const stages = [
-        prevState.activeTraining.training_stages.warm_up && {
-          id: 1,
-          rounds: [...prevState.activeTraining.training_stages.warm_up],
-          category: 'warm_ups',
-        },
-        {
-          id: 2,
-          rounds: [...prevState.activeTraining.training_stages.main_training],
-          category: 'trainings',
-        },
-        prevState.activeTraining.training_stages.stretche && {
-          id: 3,
-          rounds: [...prevState.activeTraining.training_stages.stretche],
-          category: 'stretchings',
-        },
-      ]
-
-      const validStages = stages.filter(Boolean) as {
-        id: number
-        rounds: Partial<SetData>[]
-        category: string
-      }[]
+      const { validStages } = stagesTraductorToPlayer(prevState)
 
       const updatedStages = validStages.map((stage, sIdx) => {
         if (sIdx !== stageIndex) return stage
@@ -82,17 +68,14 @@ export const TrainingProvider: React.FC<{ children: ReactNode }> = ({ children }
 
         return { ...stage, rounds: updatedRounds }
       })
-
+      const { objStages } = stagesTraductorToStore(updatedStages)
       return {
         ...prevState,
         activeTraining: {
           ...prevState.activeTraining,
           training_stages: {
             ...prevState.activeTraining.training_stages,
-            main_training:
-              updatedStages[1]?.rounds || prevState.activeTraining.training_stages.main_training,
-            warm_up: updatedStages[0]?.rounds || prevState.activeTraining.training_stages.warm_up,
-            stretche: updatedStages[2]?.rounds || prevState.activeTraining.training_stages.stretche,
+            ...objStages,
           },
         },
       }
