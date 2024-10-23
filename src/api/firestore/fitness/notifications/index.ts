@@ -1,6 +1,6 @@
 import { NotificationData, NotificationDataUpdate } from '@Evolui/screens/Fitness/type'
 import { getNotificationsCollectionRef } from '../libs/pathBuilder'
-import { doc, Timestamp, WriteBatch, writeBatch } from 'firebase/firestore'
+import { collection, doc, DocumentReference, Timestamp, WriteBatch, writeBatch } from 'firebase/firestore'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { notify } from 'react-native-notificated'
 import { firestore } from '@Evolui/firebase/config'
@@ -94,7 +94,7 @@ export const addFitnessNotifications = async ({
   }
 }
 
-//UPDATE NOTIFICATIONS FITNESS DATA (HOUR)
+//UPDATE NOTIFICATIONS FITNESS DATA (HOUR AND DATE)
 export const updateFitnessNotifications = async (
   user_uuid: string,
   updates: NotificationDataUpdate[]
@@ -107,13 +107,11 @@ export const updateFitnessNotifications = async (
   try {
     // 1. Initialize a Firestore batch
     const batch: WriteBatch = writeBatch(firestore)
-    const updatedNotificationsUuids: string[] = []
+    const updatedNotificationsPaths: string[] = []
 
     // 2. Iterate through each update request
     updates.forEach((update) => {
       const { notification_uuid, data } = update
-
-      updatedNotificationsUuids.push(notification_uuid)
 
       // Reference to the notification document
       const notificationDocRef = doc(
@@ -121,13 +119,17 @@ export const updateFitnessNotifications = async (
         `fitness/${user_uuid}/notifications/${notification_uuid}`
       )
 
-      // Prepare the update data - only updating the 'hour' field
+      // Prepare the update data
       const updateData = {
+        date: data?.date,
         hour: data?.hour,
       }
 
       // Add the update operation to the batch
       batch.update(notificationDocRef, updateData)
+
+      // Store the path to the document
+      updatedNotificationsPaths.push(notificationDocRef.path)
     })
 
     // 4. Commit the batch
@@ -136,7 +138,7 @@ export const updateFitnessNotifications = async (
     console.log(
       `[updateFitnessNotifications] Successfully updated ${updates.length} notification(s).`
     )
-    return updatedNotificationsUuids
+    return updatedNotificationsPaths
   } catch (error) {
     // Handle errors appropriately
     await logErrorToFirestore('[updateFitnessNotifications]', error)
@@ -151,5 +153,47 @@ export const updateFitnessNotifications = async (
     })
 
     return []
+  }
+}
+
+//DELETE NOTIFICATION
+export const deleteFitnessNotifications = async (
+  user_uuid: string,
+  notifications_uuids: string[]
+): Promise<boolean> => {
+  if (!notifications_uuids || notifications_uuids.length === 0) {
+    console.warn('[deleteFitnessNotifications] No notification UUIDs provided for deletion.');
+    return false;
+  }
+
+  try {
+    // 1. Initialize a Firestore batch
+    const batch: WriteBatch = writeBatch(firestore);
+
+    // 2. Reference to the notifications collection
+    const notificationsCollectionRef = collection(firestore, `fitness/${user_uuid}/notifications`);
+
+    // 3. Add delete operations for each notification
+    notifications_uuids.forEach((notification_uuid) => {
+      const notificationDocRef = doc(notificationsCollectionRef, notification_uuid);
+      batch.delete(notificationDocRef);
+    });
+
+    // 4. Commit the batch
+    await batch.commit();
+
+    console.log(`[deleteFitnessNotifications] Successfully deleted ${notifications_uuids.length} notification(s).`);
+    return true;
+  } catch (error) {
+    // Handle errors appropriately
+    await logErrorToFirestore('[deleteFitnessNotifications]', error);
+    console.error('[Error] [deleteFitnessNotifications]', error);
+    notify('error', {
+      params: {
+        title: 'Deletion Error',
+        description: `Failed to delete notifications: ${String(error)}`,
+      },
+    });
+    return false;
   }
 }

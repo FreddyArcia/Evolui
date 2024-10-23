@@ -17,6 +17,7 @@ import {
   Timestamp,
   updateDoc,
   where,
+  WriteBatch,
   writeBatch,
 } from 'firebase/firestore'
 import { notify } from 'react-native-notificated'
@@ -44,6 +45,7 @@ interface ActiveProgramProps {
   user_uuid: string
   program_uuid: string
   data?: ProgramTrainingData[]
+  notifications_paths?: string[]
 }
 
 //CREATE ACTIVE PROGRAM
@@ -231,6 +233,7 @@ export const updateActiveProgram = async ({
   user_uuid,
   program_uuid,
   data,
+  notifications_paths,
 }: ActiveProgramProps): Promise<boolean> => {
   if (!data || data.length === 0) {
     console.warn('No data provided for update.')
@@ -283,8 +286,8 @@ export const updateActiveProgram = async ({
     }
 
     // 6. Prepare and apply batch updates
-    const batch = writeBatch(firestore)
-    updateTrainingsBatch(trainingsWithLatestSnapshot, data, batch)
+    const batch: WriteBatch = writeBatch(firestore)
+    updateTrainingsBatch(trainingsWithLatestSnapshot, data, batch, notifications_paths)
 
     // 7. Commit the batch
     await batch.commit()

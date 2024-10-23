@@ -75,6 +75,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
     await handleActiveProgramStateUpdate({
       program_uuid,
+      notifications,
       appStore,
     })
       .then(() => {
@@ -138,7 +139,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
           setScheduleButtonDisabled(false)
       }
     }
-  }, [notificationHourAlert])
+  }, [notificationHourAlert,calendarData])
 
   const handleDaysSelection = (date: DateObject) => {
     if (!calendarData) {
@@ -347,7 +348,6 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
 
   const handlePress = () => {
     presentBottomSheet()
-    console.log('%%%%%',notificationHourAlert)
   }
 
   const handleScheduleCancel = () => {
