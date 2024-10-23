@@ -1,5 +1,5 @@
 import { updateActiveProgram } from '@Evolui/api/firestore/fitness'
-import { ProgramTrainingData, WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
+import { ProgramTrainingData } from '@Evolui/api/firestore/fitness/type'
 import { AppStore } from '@Evolui/store'
 import { NotificationData, NotificationDataUpdate } from '../type'
 import {
@@ -36,7 +36,6 @@ export const handleActiveProgramUpdate = async ({
 
           const handledNotifications: NotificationData[] = notifications.map((entry) => entry.data!)
 
-          console.log(handledNotifications)
           paths = await addFitnessNotifications({
             user_uuid: appStore?.user?.user_uuid!,
             notifications: handledNotifications,
@@ -65,7 +64,6 @@ export const handleActiveProgramUpdate = async ({
         return response
       } else {
         //There are not reference paths to be added
-        console.log('VIM POR AQUI!')
         const response = await updateActiveProgram({
           user_uuid: appStore?.user?.user_uuid,
           program_uuid: program_uuid,

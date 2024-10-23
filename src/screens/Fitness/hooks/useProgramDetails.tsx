@@ -18,6 +18,7 @@ import { currentActiveProgramAtom } from '@Evolui/store/fitness/currentActivePro
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { handleActiveProgramStateUpdate } from '../libs/handleActiveProgramStateUpdate'
 import { AppStore, appStoreAtom } from '@Evolui/store'
+import { NotificationDataUpdate } from '../type'
 
 export interface ProgramSelected {
   selectedNivel: number
@@ -202,8 +203,20 @@ export const useProgramDetails = (program_uuid: string) => {
   const handleCancelation = async (activeProgram_uuid: string) => {
     setLoading(true)
     setError(false)
+
+    const notifications: NotificationDataUpdate[] = []
+    if (currentActiveProgram) {
+      currentActiveProgram.activeTraining.forEach((entry) => {
+        notifications.push({
+          notification_uuid: entry.notification_uuid!,
+          data: entry.notificationData!,
+        })
+      })
+    }
+
     await handleActiveProgramStateUpdate({
       program_uuid: activeProgram_uuid,
+      notifications,
       appStore,
     })
       .then(() => {

@@ -17,6 +17,7 @@ import { handleData } from '../libs/handleData'
 import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
 import { RescheduleNotificationSheet } from '../components/programs/rescheduleNotificationSheet'
 import { NotificationDataUpdate } from '../type'
+import { scheduleFitnessNotifications } from '@Evolui/lib/scheduleFitnessNotifications'
 
 export const useFitnessRescheduleCalendar = (program_uuid: string) => {
   const [currentActiveProgram] = useAtom(currentActiveProgramAtom)
@@ -57,9 +58,11 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
       appStore,
     })
       .then(() => {
-        setIsSaving(false)
-        setChangeSavedAtom(true)
-        goToFitnessViews({ subView: 'fitness' })
+        scheduleFitnessNotifications(appStore?.user?.user_uuid!).then(() => {
+          setIsSaving(false)
+          setChangeSavedAtom(true)
+          goToFitnessViews({ subView: 'fitness' })
+        })
       })
       .catch((error) => {
         console.error('Update failed:', error)
@@ -79,9 +82,11 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
       appStore,
     })
       .then(() => {
-        setIsSaving(false)
-        setCancelProgramAtom(true)
-        goToFitnessViews({ subView: 'fitness' })
+        scheduleFitnessNotifications(appStore?.user?.user_uuid!).then(() => () => {
+          setIsSaving(false)
+          setCancelProgramAtom(true)
+          goToFitnessViews({ subView: 'fitness' })
+        })
       })
       .catch((error) => {
         console.error('Save failed:', error)
@@ -111,6 +116,7 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
               hour: notification,
               isRecurring: false,
               training_uuid: day.data.training.data?.training_uuid,
+              uuid: day.data.training.data?.uuid!
             },
           })
         })
@@ -134,12 +140,11 @@ export const useFitnessRescheduleCalendar = (program_uuid: string) => {
       if (calendarData[0].data.training.data?.notification !== notificationHourAlert) {
         const scheduledNotifications = handleNotificationStorage(notificationHourAlert!)
 
-        
-          setNotifications(scheduledNotifications)
-          setScheduleButtonDisabled(false)
+        setNotifications(scheduledNotifications)
+        setScheduleButtonDisabled(false)
       }
     }
-  }, [notificationHourAlert,calendarData])
+  }, [notificationHourAlert, calendarData])
 
   const handleDaysSelection = (date: DateObject) => {
     if (!calendarData) {

@@ -61,8 +61,6 @@ export const handleSave = async ({
     }
   }
 
-  console.log('trainings', trainings_uuid)
-
   let paths
 
   if (notifications) {

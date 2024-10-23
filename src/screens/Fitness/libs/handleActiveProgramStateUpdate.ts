@@ -1,5 +1,4 @@
 import { deleteTrainingsNotPerformed, updateIsActiveProgram } from '@Evolui/api/firestore/fitness'
-import { WeekTrainingData } from '@Evolui/api/firestore/fitness/type'
 import { AppStore } from '@Evolui/store'
 import { NotificationDataUpdate } from '../type'
 import { deleteFitnessNotifications } from '@Evolui/api/firestore/fitness/notifications'
@@ -24,13 +23,9 @@ export const handleActiveProgramStateUpdate = async ({
       ? notifications.map((entry) => entry.notification_uuid)
       : []
 
-    console.log('notifications_uuid',notifications_uuid)
     const isNotificationDeleted = notifications_uuid.length > 0 ? await deleteFitnessNotifications(user_uuid, notifications_uuid) : true
 
     const isTrainingDeleted = await handleDataDelete(user_uuid, program_uuid)
-
-    console.log('isNotificationDeleted', isNotificationDeleted)
-    console.log('isTrainingDeleted', isTrainingDeleted)
 
     if (isNotificationDeleted && isTrainingDeleted) {
       const response = await updateIsActiveProgram({

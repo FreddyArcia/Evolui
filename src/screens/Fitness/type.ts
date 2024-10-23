@@ -7,6 +7,7 @@ export interface NotificationData {
     date: string
     hour: string
     isRecurring: boolean
+    uuid: string
     recurringInterval?: any // METER TIPO APROPRIADO
     status?: string
     created_at?: Timestamp

@@ -12,6 +12,7 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import { hasActiveProgram } from '@Evolui/store/fitness/hasActiveProgram'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { NotificationData, NotificationFitness } from '../type'
+import { scheduleFitnessNotifications } from '@Evolui/lib/scheduleFitnessNotifications'
 
 export const useFitnessCalendar = (program_uuid: string) => {
   const [calendarData, setCalendarData] = useAtom(calendarFitnessDataAtom)
@@ -42,11 +43,13 @@ export const useFitnessCalendar = (program_uuid: string) => {
       appStore,
     })
       .then(() => {
-        // Save operation successful
-        setIsSaving(false)
-        setActiveProgram(true)
-        // NAVIGATION
-        goToFitnessViews({ subView: 'fitness' })
+        scheduleFitnessNotifications(appStore?.user?.user_uuid!).then(() => {
+          // Save operation successful
+          setIsSaving(false)
+          setActiveProgram(true)
+          // NAVIGATION
+          goToFitnessViews({ subView: 'fitness' })
+        })
       })
       .catch((error) => {
         // Handle errors here
@@ -104,7 +107,8 @@ export const useFitnessCalendar = (program_uuid: string) => {
               date: day.data.date!,
               hour: notification,
               isRecurring: false,
-              training_uuid: day.data.training_uuid
+              training_uuid: day.data.training_uuid,
+              uuid: day.data.uuid!
             })
           }
         })
