@@ -25,7 +25,7 @@ export const useExercise = ({
   const currentMoment = moment().toString().split(/[ :]+/)
   currentMoment.pop()
   const setsCount = itemActivated?.round?.sets || 0
-  const repeatsBySets = itemActivated?.round?.Exercise![0].repeats_by_sets ?? 1
+  const repeatsBySets = itemActivated?.exercise?.repeats_by_sets ?? 1
 
   const arrayOfSets = Array.from({ length: setsCount }, (_, index) => ({
     id: index + 1,
@@ -63,9 +63,9 @@ export const useExercise = ({
         exercise_uuid: exercise_uuid,
         training_uuid: training_uuid,
       })
-      console.log('[handleValidateRecord] [response]', response)
+
       if (!response) {
-        addNewRecord()
+        await addNewRecord()
       }
       return response
     } catch (error) {
@@ -73,11 +73,15 @@ export const useExercise = ({
       return null
     }
   }
+  useEffect(() => {
+    if (getExerciseActiveData()?.uuid! === exercise_uuid) {
+      handleValidateRecord()
+    }
+  }, [itemActivated])
 
   useEffect(() => {
     if (getExerciseActiveData()?.uuid! === exercise_uuid) {
       setExerciseActive(true)
-      handleValidateRecord()
     } else {
       setExerciseActive(false)
     }

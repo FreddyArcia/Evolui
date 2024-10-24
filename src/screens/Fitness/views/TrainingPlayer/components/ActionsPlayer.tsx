@@ -185,7 +185,7 @@ export const ActionsPlayerCommands = ({
             toAdditionalInfo={() => {
               variant === 'itemPlayer'
                 ? onCallBack!('exercise-aditional_info')
-                : goToTrainingViews({ subView: 'exercise-aditional_info' })
+                : goToFitnessViews({ subView: 'training', nestedView: 'exercise-aditional_info' })
             }}
           />
           {variant === 'itemPlayer' && (

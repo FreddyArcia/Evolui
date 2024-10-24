@@ -17,8 +17,14 @@ export const validateRecordWithinLastHour = async ({
   exercise_uuid: string
   training_uuid: string
 }): Promise<any | null> => {
+
   const recordPath = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}`
-  console.log('[Firestore Path]:', recordPath)
+  console.log('[PREV] [validateRecordWithinLastHour]', {
+    recordPath,
+    user_uuid,
+    exercise_uuid,
+    training_uuid,
+  })
 
   try {
     // Check if the record path exists
@@ -44,24 +50,24 @@ export const validateRecordWithinLastHour = async ({
           const historyTime = moment(timestampString, 'ddd-MMM-DD-YYYY-HH-mm-ss')
 
           // Check if this history was created within the last hour
-          if (now.diff(historyTime, 'hours') < 1) {
+          if (now.diff(historyTime, 'hours') < 5) {
             existingHistory = data
           }
         })
 
         if (existingHistory) {
-          console.log('[Existing History Found]', existingHistory)
+          // console.log('[Existing History Found]', existingHistory)
           return existingHistory
         } else {
-          console.log('No history found within the last hour')
+          // console.log('[No history found within the last hour]')
           return null
         }
       } else {
-        console.log('No histories found')
+        // console.log('No histories found')
         return null
       }
     } else {
-      console.log('Record does not exist')
+      // console.log('Record does not exist')
       return null
     }
   } catch (error) {

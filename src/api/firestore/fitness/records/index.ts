@@ -13,7 +13,7 @@ import {
 import { firestore } from '@Evolui/firebase/config'
 import { notify } from 'react-native-notificated'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
-import { AddRecordResponse } from './type'
+import { AddRecordResponse, GetHistoriesData, GetHistoriesResponse, HistoriesSets } from './type'
 
 const main = 'fitness'
 const records = 'records'
@@ -79,7 +79,7 @@ export const addHistory = async ({
   training_uuid: string
   history_uuid: string
   user_uuid: string
-  sets: Array<{ id: number; hits: number; weight: number }>
+  sets: Array<HistoriesSets>
   date: Date
 }): Promise<boolean> => {
   const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}/${histories}/${history_uuid}`
@@ -115,7 +115,7 @@ export const getRecords = async (user_uuid: string): Promise<AddRecordResponse |
     if (!snapshot.empty) {
       const records: Array<{
         exercise_uuid: string
-        goals_records: Array<{ id: number; date: Date; hits: number; weight: number }>
+        goals_records: Array<HistoriesSets & { date: Date }>
       }> = []
       snapshot.forEach((doc) => {
         const data = doc.data()
@@ -158,7 +158,7 @@ export const getRecordByExerciseUuid = async ({
           exercise_uuid: data.exercise_uuid,
           goals_records: data.goals_records,
         }
-        console.log('[Response] [getRecordByExerciseId]', record)
+        console.log('[Response] [getRecordByExerciseUuid]', record)
 
         return record
       } else {
@@ -169,8 +169,8 @@ export const getRecordByExerciseUuid = async ({
       return null
     }
   } catch (error) {
-    logErrorToFirestore('[getRecordByExerciseId]', error)
-    console.error('[Error] [getRecordByExerciseId]', error)
+    logErrorToFirestore('[getRecordByExerciseUuid]', error)
+    console.error('[Error] [getRecordByExerciseUuid]', error)
     return null
   }
 }
@@ -251,12 +251,10 @@ export const getHistories = async ({
 }: {
   exercise_uuid: string
   training_uuid: string
-  
-  history_uuid: string
   user_uuid: string
-}): Promise<Array<{ history_uuid: string }> | null> => {
+}): Promise<GetHistoriesResponse | null> => {
   const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}/${histories}`
-  console.log('[Firestore Path]:', slug)
+  console.log('[PREV] [getHistories]', { slug, exercise_uuid, training_uuid, user_uuid })
   try {
     if (!user_uuid || !exercise_uuid) return null
 
@@ -264,13 +262,16 @@ export const getHistories = async ({
     const snapshot = await getDocs(collectionRef)
 
     if (!snapshot.empty) {
-      const histories: Array<{ history_uuid: string }> = []
+      const histories: GetHistoriesResponse = []
+
       snapshot.forEach((doc) => {
         const data = doc.data()
         if (data && data.history_uuid) {
-          histories.push({ history_uuid: data.history_uuid })
+          histories.push(data as GetHistoriesData)
         }
       })
+
+      console.log('[response] [getHistories]', histories)
       return histories
     } else {
       return null

@@ -3,19 +3,20 @@ import { Box, InputOld, Text, switchColor } from '@Evolui/design-system'
 import { SetsData } from '@Evolui/api/firestore/records/type'
 import { useState } from 'react'
 import { useColorScheme } from '@Evolui/contexts'
+import { HistoriesSets } from '@Evolui/api/firestore/fitness/records/type'
 
 export const FlatListItem = ({
   item,
   index,
   onCallBack,
 }: {
-  item: SetsData
+  item: HistoriesSets
   index: number
-  onCallBack: (itemData: SetsData) => void
+  onCallBack: (itemData: HistoriesSets) => void
 }) => {
   const { colorScheme } = useColorScheme()
 
-  const defaultValue = { id: item.id, size: item.size, repit: item.repit }
+  const defaultValue = { id: item.id, weight: item.weight, hits: item.hits }
   const [itemData, setItemData] = useState(defaultValue)
 
   const column2 = (
@@ -34,12 +35,12 @@ export const FlatListItem = ({
         fontSize="sm"
         textAlign="center"
         placeholder="00"
-        defaultValue={itemData.size ? String(itemData.size) : undefined}
+        defaultValue={itemData.weight ? String(itemData.weight) : undefined}
         style={{ maxWidth: 40, height: 30, flex: 1 }}
         onChange={(event) => {
           const value = event.nativeEvent.text
           setItemData((prev) => {
-            onCallBack({ ...prev, size: Number(value) })
+            onCallBack({ ...prev, weight: Number(value) })
             return { ...prev, size: Number(value) }
           })
         }}
@@ -63,13 +64,13 @@ export const FlatListItem = ({
         fontSize="sm"
         textAlign="center"
         placeholder="00"
-        defaultValue={itemData.repit ? String(itemData.repit) : undefined}
+        defaultValue={itemData.hits ? String(itemData.hits) : undefined}
         style={{ maxWidth: 40, height: 30, flex: 1 }}
         onChange={(event) => {
           const value = event.nativeEvent.text
           setItemData((prev) => {
             console.log(value)
-            onCallBack({ ...prev, repit: Number(value) })
+            onCallBack({ ...prev, hits: Number(value) })
             return { ...prev, repit: Number(value) }
           })
         }}

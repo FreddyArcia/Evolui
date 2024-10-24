@@ -7,6 +7,7 @@ import { TabViewMolecule } from '@Evolui/components/molecules/tabView'
 import { useExerciseHistory } from './hooks/useExerciseHistory'
 import { HistoryModule, RegisterModule } from './components'
 import { Dimensions, View } from 'react-native'
+import { GetHistoriesData } from '@Evolui/api/firestore/fitness/records/type'
 
 export const ExerciseAdditionalInfoScreen = ({
   variant,
@@ -21,17 +22,33 @@ export const ExerciseAdditionalInfoScreen = ({
   const { stagesData } = useContext(TrainingContext)
   const { colorScheme } = useColorScheme()
   const [step, setStep] = useState(0) // 0 is the first item
+  const [currentRecord, setCurrentRecord] = useState<GetHistoriesData | null>(null)
+  const [history, setHistory] = useState<GetHistoriesData[] | null>(null)
 
   const { itemActivated } = useExerciseHistory(forcedTrainingData ?? stagesData)
+  const { fetchExerciseHistory } = useExerciseHistory(forcedTrainingData ?? stagesData)
+  
+  useEffect(() => {
+    const loadHistory = async () => {
+      const response = await fetchExerciseHistory()
+      setHistory(response?.historiesRecord ?? null)
+      setCurrentRecord(response?.currentRecord ?? null)
+    }
+
+    if (!history || !currentRecord) {
+      loadHistory()
+    }
+  }, [stagesData])
+
 
   const tabViewData = [
     {
       title: 'Registo',
-      content: <RegisterModule stagesData={forcedTrainingData ?? stagesData} />,
+      content: <RegisterModule currentRecord={currentRecord!} stagesData={forcedTrainingData ?? stagesData} />,
     },
     {
       title: 'Histórico',
-      content: <HistoryModule stagesData={forcedTrainingData ?? stagesData} />,
+      content: <HistoryModule history={history} />,
     },
   ]
 

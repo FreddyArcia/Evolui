@@ -1,5 +1,7 @@
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { addHistory, addRecord, addTraining } from '..'
+import { HistoriesSets } from '../type'
+import { validateRecordWithinLastHour } from './validateRecordWithinLastHour'
 
 export interface CreateRecordProps {
   user_uuid: string
@@ -8,7 +10,7 @@ export interface CreateRecordProps {
   history_uuid: string
   program_uuid?: string | null
   date: Date
-  sets: Array<{ id: number; hits: number; weight: number }>
+  sets: Array<HistoriesSets>
 }
 
 export const handleCreateRecord = async ({
@@ -22,6 +24,20 @@ export const handleCreateRecord = async ({
 }: CreateRecordProps): Promise<boolean> => {
   try {
     if(!training_uuid) return false
+
+    // Verificar si el registro ya existe
+    const existingRecord = await validateRecordWithinLastHour({
+      user_uuid,
+      exercise_uuid,
+      training_uuid,
+    })
+
+    // Si ya existe un registro reciente, no creamos uno nuevo
+    if (existingRecord) {
+      // console.log('[Registro ya existe dentro de la última hora]', existingRecord)
+      return false
+    }
+
     // Crear el record
     const recordCreated = await addRecord({ exercise_uuid, user_uuid })
     if (!recordCreated) throw new Error('Failed to create record')
@@ -52,7 +68,6 @@ export const handleCreateRecord = async ({
   } catch (error) {
     logErrorToFirestore('[handleCreateRecord]', error)
     console.error('[Error] [handleCreateRecord]', error)
-
     return false
   }
 }

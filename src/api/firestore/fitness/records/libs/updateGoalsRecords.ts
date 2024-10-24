@@ -2,6 +2,7 @@ import { doc, getDocs, query, where, collection, updateDoc } from 'firebase/fire
 import { firestore } from '@Evolui/firebase/config'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { findBestRecords } from './findBestRecords'
+import { HistoriesSets } from '../type'
 
 const main = 'fitness'
 const records = 'records'
@@ -24,14 +25,12 @@ export const updateGoalsRecords = async ({
     )
 
     const trainingsSnapshot = await getDocs(trainingRef)
-    console.log('[trainingsSnapshot]', trainingsSnapshot.docs)
-
     if (trainingsSnapshot.empty) {
       console.log('[INFO] No se encontraron trainings para este ejercicio.')
       return false
     }
 
-    let allSets: Array<{ id: number; hits: number; weight: number; date: Date }> = []
+    let allSets: Array<HistoriesSets & { date: Date }> = []
 
     // Recorrer cada training y obtener los sets del history asociado
     for (const trainingDoc of trainingsSnapshot.docs) {

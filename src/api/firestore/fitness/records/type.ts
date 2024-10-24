@@ -9,3 +9,17 @@ export interface RecordsData {
     weight: number
   }>
 }
+
+export type GetHistoriesResponse = Array<GetHistoriesData>
+
+export interface GetHistoriesData {
+  date: Date
+  history_uuid: string
+  sets: Array<HistoriesSets>
+}
+
+export interface HistoriesSets {
+  id: number
+  hits: number
+  weight: number
+}

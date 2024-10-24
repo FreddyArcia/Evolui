@@ -29,6 +29,9 @@ type FitnessSubViews =
   | 'reschedule-fitness-calendar'
   | 'player'
   | 'training-end'
+  | 'exercise-aditional_info'
+  | 'training-calendar'
+  | 'exercise-alternatives'
 
 type TrainingViews =
   | typeof TrainingRootName
