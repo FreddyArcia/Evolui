@@ -40,7 +40,7 @@ export const ActionsPlayerCommands = ({
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
   const { itemActivated, nextItem } = useTrainingPlayerData(stagesData)
 
-  const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
+  const { goToFitnessViews } = useNavigateTo()
 
   // const { setsDataLS, IDs_collections } = useExerciseHistory(trainingData)
 
@@ -180,7 +180,7 @@ export const ActionsPlayerCommands = ({
             toAlternatives={() => {
               variant === 'itemPlayer'
                 ? onCallBack!('exercise-alternatives')
-                : goToTrainingViews({ subView: 'exercise-alternatives' })
+                : goToFitnessViews({ subView: 'training', nestedView: 'exercise-alternatives' })
             }}
             toAdditionalInfo={() => {
               variant === 'itemPlayer'

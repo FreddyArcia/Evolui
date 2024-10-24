@@ -1,4 +1,4 @@
-import { Box } from '@Evolui/design-system'
+import { Box, switchColor } from '@Evolui/design-system'
 import { testImg } from '@Evolui/constants'
 import { Image } from 'react-native'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
@@ -7,21 +7,23 @@ import { AlternativeTraining, RoundTraining } from '@Evolui/api/training/type'
 import { ItemList2Actions } from '@Evolui/components/atoms/ItemList2Actions'
 import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
 import { ExercisesData } from '@Evolui/api/strapi/exercises/type'
+import { useColorScheme } from '@Evolui/contexts'
 
 export const ItemAccordion2Actions = ({
   alternative,
   onCallBack,
   round,
-  activatedId,
+  activatedUuid,
 }: {
   alternative: ExercisesData & {
     is_selected: boolean
   }
-  activatedId: number
+  activatedUuid: string
   round: Partial<SetData>
   onCallBack: (id: number) => void
 }) => {
   const [itemOpen, setItemOpen] = useState(false)
+  const { colorScheme } = useColorScheme()
 
   if (!alternative) {
     return
@@ -38,6 +40,9 @@ export const ItemAccordion2Actions = ({
         style={{ gap: 8 }}
         justifyContent="space-between"
         width={'100%'}
+        backgroundColor={
+          alternative.is_selected ? switchColor(colorScheme, 'tab_secondary_bg') : undefined
+        }
       >
         <ItemList2Actions
           round={round}
@@ -48,7 +53,7 @@ export const ItemAccordion2Actions = ({
             onCallBack(alternative.id)
           }}
           alternative={alternative}
-          isActiveItem={activatedId === alternative.id}
+          isActiveItem={activatedUuid === alternative.Main_exercise.data?.attributes.uuid}
           isActiveIcon={itemOpen}
         />
       </Box>

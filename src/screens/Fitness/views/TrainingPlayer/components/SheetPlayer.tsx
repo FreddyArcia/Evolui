@@ -13,6 +13,7 @@ import { ActionsPlayerOnCallBackType } from './type'
 import { ExerciseData, ExercisesData } from '@Evolui/api/strapi/exercises/type'
 import { isIOS } from '@Evolui/design-system/utils/PlatformUtil'
 import { ExerciseAdditionalInfoScreen } from '../../ExerciseAdditionalInfo'
+import { ExerciseAlternativesScreen } from '../../ExerciseAlternatives'
 
 export type AlternativeTraining =
   | (ExercisesData & {
@@ -69,15 +70,16 @@ export const SheetPLayer = ({
       setView('player')
     }
   }
-  if (view === 'exercise-alternatives') return
-  // (
-  //     <ExerciseAlternativesScreen
-  //       variant="view"
-  //       forcedTrainingData={stagesData}
-  //       setForcedTrainingData={setStagesData}
-  //       onCallBack={() => setView('player')}
-  //     />
-  //   )
+  if (view === 'exercise-alternatives') {
+    return (
+      <ExerciseAlternativesScreen
+        variant="view"
+        forcedTrainingData={stagesData}
+        setForcedTrainingData={setStagesData}
+        onCallBack={() => setView('player')}
+      />
+    )
+  }
 
   if (view === 'exercise-aditional_info') {
     return (

@@ -1,4 +1,4 @@
-import { StagesDataStorePlayer, TrainingStorePlayer } from '@Evolui/contexts'
+import { StagesDataStorePlayer } from '@Evolui/contexts'
 import { ActionsPlayer } from '../type'
 import { Dispatch, SetStateAction } from 'react'
 import { ExCounterType } from '@Evolui/store/training/egerciciosCounter'

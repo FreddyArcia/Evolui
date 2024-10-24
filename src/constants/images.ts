@@ -21,5 +21,6 @@ export const imgJournalMaster = require('@Evolui/assets/test/home/Img-Journal-ma
 export const imgChefe = require('@Evolui/assets/test/home/Img-Chefe.png')
 
 export const finalTrainingCup = require('@Evolui/assets/test/finalTrainingCup.png')
+export const imgBackEbd = require('@Evolui/assets/test/imgBackEnd.webp')
 export const finalTrainingStarts = require('@Evolui/assets/test/finalTrainingStarts.png')
 export const finalTrainingIcons = require('@Evolui/assets/test/finalTrainingIcons.png')

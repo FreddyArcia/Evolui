@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect, useMemo } from 'react'
 import { StandardView } from '@Evolui/design-system/components/StandardView'
 import { LandingHeader } from '@Evolui/components'
 import { Box, Spacer, Text, addAlphaToColor, shadows, switchColor } from '@Evolui/design-system'
@@ -7,7 +7,7 @@ import { StagesDataStorePlayer, TrainingContext, useColorScheme } from '@Evolui/
 import { Cta } from './components/cta'
 import { Dimensions, View } from 'react-native'
 import { useRouter } from 'expo-router'
-import { ItemAccordion2Actions } from '../Fitness/views/Training/components/Accordion/ItemAccordion2Actions'
+import { ItemAccordion2Actions } from '../Training/components/Accordion/ItemAccordion2Actions'
 
 export const ExerciseAlternativesScreen = ({
   variant,
@@ -29,6 +29,12 @@ export const ExerciseAlternativesScreen = ({
       forcedTrainingData ?? stagesData,
       setForcedTrainingData ?? setStagesData
     )
+  const altSelectedData = useMemo(
+    () => itemActivated?.altExercise.find((i) => i.is_selected),
+    [itemActivated]
+  )
+
+
 
   if (variant === 'view') {
     return (
@@ -46,7 +52,10 @@ export const ExerciseAlternativesScreen = ({
             title={<Text.H3Bold textAlign="center">{title}</Text.H3Bold>}
           />
           <Box p={20}>
-            <Text>Seleciona um exercício para substituir o -nome do exercício- </Text>
+            <Text>
+              Seleciona um exercício para substituir o{' '}
+              {itemActivated?.exercise?.Main_exercise.data?.attributes.Name}
+            </Text>
             <Spacer y={16} />
             <Box
               style={{
@@ -58,17 +67,28 @@ export const ExerciseAlternativesScreen = ({
               }}
               {...shadows['1']}
             >
+              <ItemAccordion2Actions
+                key={'main'}
+                alternative={{ ...itemActivated?.exercise!, is_selected: true }}
+                onCallBack={handleIsOpenId}
+                round={itemActivated?.round!}
+                activatedUuid={altSelectedData?.Main_exercise.data?.attributes.uuid ?? itemActivated?.exercise?.Main_exercise.data?.attributes.uuid as string}
+              />
               {itemActivated?.altExercise?.map((item) => {
                 const round = itemActivated.round
-                return (
-                  <ItemAccordion2Actions
-                    key={item.id}
-                    alternative={item}
-                    onCallBack={handleIsOpenId}
-                    round={round!}
-                    activatedId={activatedId!}
-                  />
+                if (
+                  item.Main_exercise.data?.attributes.uuid ===
+                  altSelectedData?.Main_exercise.data?.attributes.uuid
                 )
+                  return (
+                    <ItemAccordion2Actions
+                      key={item.id}
+                      alternative={item}
+                      onCallBack={handleIsOpenId}
+                      round={round!}
+                      activatedUuid={altSelectedData?.Main_exercise.data?.attributes.uuid ?? itemActivated?.exercise?.Main_exercise.data?.attributes.uuid as string}
+                    />
+                  )
               })}
             </Box>
           </Box>
@@ -101,7 +121,10 @@ export const ExerciseAlternativesScreen = ({
           title={<Text.H3Bold textAlign="center">{stagesData.generalData?.Name}</Text.H3Bold>}
         />
         <Box p={20}>
-          <Text>Seleciona um exercício para substituir o -nome do exercício- </Text>
+          <Text>
+            Seleciona um exercício para substituir o{' '}
+            {itemActivated?.exercise?.Main_exercise.data?.attributes.Name}
+          </Text>
           <Spacer y={16} />
           <Box
             style={{
@@ -113,17 +136,28 @@ export const ExerciseAlternativesScreen = ({
             }}
             {...shadows['1']}
           >
-            {itemActivated?.altExercise.map((item) => {
+            <ItemAccordion2Actions
+              key={'main'}
+              alternative={{ ...itemActivated?.exercise!, is_selected: !altSelectedData }}
+              onCallBack={handleIsOpenId}
+              round={itemActivated?.round!}
+              activatedUuid={altSelectedData?.Main_exercise.data?.attributes.uuid ?? itemActivated?.exercise?.Main_exercise.data?.attributes.uuid as string}
+            />
+            {itemActivated?.altExercise?.map((item) => {
               const round = itemActivated.round
-              return (
-                <ItemAccordion2Actions
-                  key={item.id}
-                  alternative={item}
-                  onCallBack={handleIsOpenId}
-                  round={round!}
-                  activatedId={activatedId!}
-                />
+              if (
+                item.Main_exercise.data?.attributes.uuid ===
+                altSelectedData?.Main_exercise.data?.attributes.uuid
               )
+                return (
+                  <ItemAccordion2Actions
+                    key={item.id}
+                    alternative={item}
+                    onCallBack={handleIsOpenId}
+                    round={round!}
+                    activatedUuid={altSelectedData?.Main_exercise.data?.attributes.uuid ?? itemActivated?.exercise?.Main_exercise.data?.attributes.uuid as string}
+                  />
+                )
             })}
           </Box>
         </Box>
