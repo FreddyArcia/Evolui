@@ -10,13 +10,13 @@ Uses two helper functions, one to compare dates and another to compare notificat
 interface HandleScheduleButtonProps {
   calendarData: ScheduleEntry[] | null
   markedDates?: MarkedDates
-  notificationAlert: string | null
+  notificationHourAlert: string | null
 }
 
 export const handleScheduleButton = ({
   calendarData,
   markedDates,
-  notificationAlert,
+  notificationHourAlert,
 }: HandleScheduleButtonProps): boolean => {
   if (!calendarData || calendarData.length === 0) {
     if (!markedDates || Object.keys(markedDates).length === 0) {
@@ -39,7 +39,7 @@ export const handleScheduleButton = ({
     }
 
     if (handledData && compareDates(handledData.dates, markedDates)) {
-      if (compareNotifications(notificationAlert ?? '', handledData.notification)) {
+      if (compareNotifications(notificationHourAlert ?? '', handledData.notification)) {
         console.log('Calendar data and selected dates/notifications are the same')
         return true
       }

@@ -92,7 +92,7 @@ export const Hero = ({
         </Pressable>
 
         {!program_uuid && (
-          <Pressable onPress={() => goToTrainingViews({ subView: 'training-calendar' })}>
+          <Pressable onPress={() => goToTrainingViews({ subView: 'training-calendar'})}>
             <Box
               p={8}
               borderRadius={60}

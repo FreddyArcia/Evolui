@@ -21,7 +21,7 @@ import { firestore } from '@Evolui/firebase/config'
 interface NotificationProps {
   user_uuid: string
   notifications: NotificationData[] | NotificationDataUpdate[]
-  program_uuid: string
+  program_uuid?: string
   trainings_uuid: string[]
 }
 

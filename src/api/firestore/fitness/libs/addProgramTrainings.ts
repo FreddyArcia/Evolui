@@ -2,7 +2,7 @@ import { CollectionReference, doc, Timestamp, WriteBatch } from 'firebase/firest
 import { FilteredTrainingDayData } from '@Evolui/api/strapi/programs/type'
 import { firestore } from '@Evolui/firebase/config'
 
-const addTrainings = (
+const addProgramTrainings = (
   trainingsCollectionRef: CollectionReference,
   trainings_uuid: string[],
   data: FilteredTrainingDayData[],
@@ -62,4 +62,4 @@ const addTrainings = (
   }
 }
 
-export default addTrainings
+export default addProgramTrainings

@@ -7,13 +7,16 @@ import { TrainingData } from '@Evolui/api/training/type'
 import { checkTraining } from '../utils'
 import { downloadAndSaveTraining, removeTrainingById } from '@Evolui/utils/localStore'
 import { logErrorToFirestore } from '@Evolui/utils/logError'
-import { calendarDataAtom } from '@Evolui/store/training'
+import { calendarIsolatedTrainingDataAtom } from '@Evolui/store/training'
 import { useGetTrainingIsoByUuid } from '@Evolui/hooks/api/training-isolateds/useGetTrainingIsoByUuid'
 import { useGetWishedTraining } from '@Evolui/hooks/api/wishedList/useGetWishedTraining'
 import {
   AditionalsStagesToPlayer,
   StagesDataToPlayer,
+  TrainingIsolatedPopulate,
 } from '@Evolui/api/strapi/training-isolateds/type'
+import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
+import { isolatedTrainingAtom } from '@Evolui/store/training/isolatedTrainingData'
 
 export const useTrainingData = ({
   training_uuid,
@@ -27,6 +30,8 @@ export const useTrainingData = ({
   const isConnected = useInternetConnection()
   const { handleGetTrainingIsoByUuid, trainingIso } = useGetTrainingIsoByUuid({ populate: true })
   const { handleGetWishedTraining, trainingWished } = useGetWishedTraining()
+  const [,setTrainingData] = useAtom(isolatedTrainingAtom)
+
 
   // Strapi DATA
   const [stagesDataStrapi, setStagesDataStrapi] = useState<StagesDataToPlayer | null>(null)
@@ -90,7 +95,6 @@ export const useTrainingData = ({
     return appStore?.local_training ? appStore?.local_training[0] : null
   }, [appStore])
 
-  const [, setCalendarData] = useAtom(calendarDataAtom)
 
   useMemo(() => {
     if (!localTD) {
@@ -116,13 +120,6 @@ export const useTrainingData = ({
       }
     }
   }, [localTD, onLineTD, isConnected, appStore])
-
-  useEffect(() => {
-    if (dataTR) {
-      const calendarData = dataTR.training_data?.schedule
-      calendarData ? setCalendarData(calendarData) : setCalendarData(null)
-    }
-  }, [])
 
   const switchExercises = (title: 'warm_ups' | 'stretchings', status: boolean) => {
     if (title === 'warm_ups') {
@@ -176,6 +173,27 @@ export const useTrainingData = ({
       }
     })
   }
+
+  useEffect(() => {
+    if(trainingIso) {
+      const trainingData = handleCalendarData(trainingIso)
+      trainingData ? setTrainingData(trainingData) : setTrainingData(null)
+    }
+  },[trainingIso])
+
+  const handleCalendarData = (trainingIso: TrainingIsolatedPopulate): TrainingDayData => {
+    
+    const filteredData: TrainingDayData = {
+      data: {
+        name: trainingIso.attributes.Name,
+        training_uuid: trainingIso.attributes.uuid,
+        image_url: trainingIso.attributes.Picture.data?.attributes.formats.thumbnail.url!,
+      }
+    }
+    
+    return filteredData
+  }
+
 
   return {
     stagesDataStrapi,

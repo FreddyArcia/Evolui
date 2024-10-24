@@ -1,3 +1,4 @@
+import { NotificationData } from '@Evolui/screens/Fitness/type'
 import { TrainingIsolatedPopulate } from '../training-isolateds/type'
 import { MetaData, StrapiImageData } from '../type'
 
@@ -13,9 +14,10 @@ export interface Program {
 
 export interface ProgramPopulate {
   id: number
-  attributes: ProgramAttributes & ProgramLevelKey & {
-    Picture: StrapiImageData
-  }
+  attributes: ProgramAttributes &
+    ProgramLevelKey & {
+      Picture: StrapiImageData
+    }
 }
 
 interface ProgramAttributes {
@@ -48,10 +50,10 @@ export type ProgramLevelKey = {
   }>
 }
 export interface ProgramLevel {
-    id: number
-    training_x_weeks: string
-    Week: ProgramLevelWeek[] | []
-  }
+  id: number
+  training_x_weeks: string
+  Week: ProgramLevelWeek[] | []
+}
 
 export type ProgramLevelWeek = {
   id: number
@@ -80,6 +82,8 @@ export interface TrainingDayData {
     is_done?: boolean
     uuid?: string
   } | null
+  notificationData?: NotificationData | null
+  notification_uuid?: string | null
 }
 
 export interface FilteredTrainingDayData {

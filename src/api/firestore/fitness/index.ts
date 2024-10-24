@@ -24,7 +24,7 @@ import { notify } from 'react-native-notificated'
 import { GetProgramActiveReturn, ProgramData, ProgramTrainingData, WeekTrainingData } from './type'
 import { HandleFirebaseSaveProps } from '@Evolui/screens/Fitness/libs/handleSave'
 import { TrainingDayData } from '@Evolui/api/strapi/programs/type'
-import addTrainings from './libs/addTrainings'
+import addProgramTrainings from './libs/addProgramTrainings'
 import { getTrainingsDetails } from './libs/getTrainingsDetails'
 import { filterTrainings } from './libs/filterTrainings'
 import { TrainingData } from '@Evolui/api/training/type'
@@ -34,6 +34,7 @@ import { fetchLatestCreatedAt } from './libs/fetchLatestCreatedAt'
 import { fetchTrainingsWithinRange } from './libs/fetchTrainingsWithinRange'
 import { updateTrainingsBatch } from './libs/updateTrainingsBatch'
 import {
+  getIsolatedTrainingsCollectionRef,
   getProgramDocRef,
   getProgramsCollectionRef,
   getTrainingsCollectionRef,
@@ -56,7 +57,7 @@ export const addProgramActive = async ({
   trainings_uuid,
   level,
   data,
-  notification_paths
+  notification_paths,
 }: HandleFirebaseSaveProps): Promise<boolean> => {
   try {
     console.log('[addProgramActive] Starting process with:', {
@@ -66,7 +67,7 @@ export const addProgramActive = async ({
       trainings_uuid,
       level,
       data,
-      notification_paths
+      notification_paths,
     })
 
     // Start a batch to ensure atomicity
@@ -86,14 +87,20 @@ export const addProgramActive = async ({
       { merge: true }
     )
 
-     // 2. Prepare notification_paths as (string | null)[]
-     const effectiveNotificationPaths: (string | null)[] = trainings_uuid.map((_, index) => {
+    // 2. Prepare notification_paths as (string | null)[]
+    const effectiveNotificationPaths: (string | null)[] = trainings_uuid.map((_, index) => {
       return notification_paths && notification_paths[index] ? notification_paths[index] : null
     })
 
     // 3. Add trainings with optional notification references
     const trainingsCollectionRef = getTrainingsCollectionRef(user_uuid, program_uuid)
-    addTrainings(trainingsCollectionRef, trainings_uuid, data, effectiveNotificationPaths, batch)
+    addProgramTrainings(
+      trainingsCollectionRef,
+      trainings_uuid,
+      data,
+      effectiveNotificationPaths,
+      batch
+    )
 
     // Commit the batch
     await batch.commit()
@@ -114,8 +121,6 @@ export const addProgramActive = async ({
     return false
   }
 }
-
-
 
 //GET ACTIVE PROGRAM
 export const getProgramActive = async ({
@@ -405,6 +410,177 @@ export const deleteTrainingsNotPerformed = async ({
         description: String(error),
       },
     })
+    return false
+  }
+}
+
+//CREATE ISOLATED TRAINING SCHEDULE
+export const addIsolatedTrainingsSchedule = async (
+  user_uuid: string,
+  trainings_uuid: string[],
+  data: TrainingDayData[],
+  notification_paths?: (string | null)[]
+) => {
+  try {
+    console.log('[addIsolatedTrainingsSchedule] Starting process with:', {
+      user_uuid,
+      trainings_uuid,
+      data,
+      notification_paths,
+    })
+
+    const isolatedTrainingsCollection = collection(
+      firestore,
+      'fitness',
+      user_uuid,
+      'isolated_trainings'
+    )
+
+    // Initialize batch with Firestore instance
+    const batch = writeBatch(firestore)
+
+    trainings_uuid.forEach((training_uuid, index) => {
+      // Reference to the specific training document
+      const trainingDocRef = doc(isolatedTrainingsCollection, training_uuid)
+
+      // Prepare training data with timestamps
+      const trainingData = {
+        ...data[index],
+        created_at: Timestamp.now(),
+      }
+
+      // Add set operation to the batch
+      batch.set(trainingDocRef, trainingData)
+
+      // Handle notification paths if provided
+      if (notification_paths && notification_paths[index]) {
+        const notificationPath = notification_paths[index]
+        if (notificationPath) {
+          const notificationRef = doc(firestore, notificationPath)
+          batch.update(notificationRef, {
+            last_training: training_uuid,
+            updated_at: Timestamp.now(),
+          })
+        }
+      }
+    })
+
+    // Commit the batch
+    await batch.commit()
+
+    console.log('[addIsolatedTrainingsSchedule] Successfully added isolated trainings.')
+
+    // Optional: Notify the user of success
+    notify('success', {
+      params: {
+        title: 'Success',
+        description: 'Isolated trainings schedule added successfully.',
+      },
+    })
+
+    return true
+  } catch (error) {
+    // Handle errors appropriately
+    await logErrorToFirestore('[addIsolatedTrainingsSchedule]', error)
+    console.error('[Error] [addIsolatedTrainingsSchedule]', error)
+    notify('error', {
+      params: {
+        title: 'Error',
+        description: `Failed to add isolated trainings: ${String(error)}`,
+      },
+    })
+    return false
+  }
+}
+
+//DELETE ISOLATED TRAININGS WHERE IS_DONE != TRUE
+export const deleteIsolatedTraining = async (
+  user_uuid: string,
+  training_uuid: string
+): Promise<boolean> => {
+  try {
+    console.log('[deleteIsolatedTraining] Starting process with:', {
+      user_uuid,
+      training_uuid,
+    })
+
+    // Reference to the 'isolated_trainings' subcollection for the user
+    const isolatedTrainingsCollection = collection(
+      firestore,
+      'fitness',
+      user_uuid,
+      'isolated_trainings'
+    )
+
+    // Create a query where 'training_uuid' equals the provided training_uuid
+    // and 'is_done' is not equal to true
+    const trainingsQuery = query(
+      isolatedTrainingsCollection,
+      where('training_uuid', '==', training_uuid),
+      where('is_done', '!=', true)
+    )
+
+    // Execute the query
+    const querySnapshot = await getDocs(trainingsQuery)
+
+    if (querySnapshot.empty) {
+      console.log('[deleteIsolatedTraining] No matching documents found or is_done is true.')
+      // Optionally notify that no deletion was needed
+      notify('info', {
+        params: {
+          title: 'No Action Needed',
+          description: 'No pending training found to delete.',
+        },
+      })
+      return true // Considered successful as there's nothing to delete
+    }
+
+    // Initialize a batch for atomic operations using writeBatch
+    const batch: WriteBatch = writeBatch(firestore)
+
+    // Iterate through the matching documents and add delete operations to the batch
+    querySnapshot.forEach((docSnapshot) => {
+      batch.delete(docSnapshot.ref)
+      console.log(`[deleteIsolatedTraining] Queued deletion for document ID: ${docSnapshot.id}`)
+    })
+
+    // Commit the batch
+    await batch.commit()
+
+    console.log(`[deleteIsolatedTraining] Successfully deleted ${querySnapshot.size} training(s).`)
+
+    // Notify the user of successful deletion
+    notify('success', {
+      params: {
+        title: 'Deletion Successful',
+        description: `Successfully deleted ${querySnapshot.size} training(s).`,
+      },
+    })
+
+    return true
+  } catch (error: any) {
+    // Explicitly typing error as any
+    // Handle specific Firestore errors
+    if (error.code === 'failed-precondition' && error.message.includes('index')) {
+      console.error('[Error] [deleteIsolatedTraining] Missing index:', error)
+      notify('error', {
+        params: {
+          title: 'Deletion Failed',
+          description: `A necessary index is missing. Please create the required Firestore index using the provided link.`,
+        },
+      })
+    } else {
+      // Handle other errors
+      await logErrorToFirestore('[deleteIsolatedTrainingsSchedule]', error)
+      console.error('[Error] [deleteIsolatedTrainingsSchedule]', error)
+      notify('error', {
+        params: {
+          title: 'Deletion Failed',
+          description: `Failed to delete training: ${String(error)}`,
+        },
+      })
+    }
+
     return false
   }
 }

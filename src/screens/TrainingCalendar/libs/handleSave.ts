@@ -10,10 +10,10 @@ Handles saving the selected dates, using handleDataToJotai() as a helper functio
 interface HandleSaveProps {
   setCalendarData: (args_0: SetStateAction<ScheduleEntry[] | null>) => void
   setScheduleButtonDisabled: (value: SetStateAction<boolean>) => void
-  selectedDates: MarkedDates | null
-  previousSelectedDatesRef: MutableRefObject<MarkedDates | null>
-  setSelectedDates: Dispatch<SetStateAction<MarkedDates | null>>
-  notificationAlert: string | null
+  selectedDates: MarkedDates | undefined
+  previousSelectedDatesRef: MutableRefObject<MarkedDates | undefined>
+  setSelectedDates: Dispatch<SetStateAction<MarkedDates | undefined>>
+  notificationHourAlert: string | null
 }
 
 const handleDataToJotai = (data: MarkedDates, notificationAlert: string): ScheduleEntry[] => {
@@ -42,18 +42,18 @@ export const handleSave = ({
   selectedDates,
   previousSelectedDatesRef,
   setSelectedDates,
-  notificationAlert,
+  notificationHourAlert,
 }: HandleSaveProps) => {
  
   if (!previousSelectedDatesRef.current || Object.keys(previousSelectedDatesRef.current).length === 0) {
     setCalendarData([])
     return
   } else {
-    const dates = handleDataToJotai(selectedDates!, notificationAlert!)
+    const dates = handleDataToJotai(selectedDates!, notificationHourAlert!)
     console.log('Saving dates: ' + JSON.stringify(dates, null, 2))
     setCalendarData(dates)
   }
 
   setScheduleButtonDisabled(false) 
-  setSelectedDates(null)
+  setSelectedDates(undefined)
 }

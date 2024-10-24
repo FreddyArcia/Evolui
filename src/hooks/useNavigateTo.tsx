@@ -81,7 +81,12 @@ type GoToProgressViewsProps = {
 type GoToTrainingViewsProps = {
   subView: TrainingViews
   nestedView?: string
-  params?: { uuid: string }
+  params?: Partial<Trainingparams>
+}
+
+export type Trainingparams= {
+  uuid: string
+  training_uuid: string
 }
 
 export const useNavigateTo = () => {
@@ -151,9 +156,15 @@ export const useNavigateTo = () => {
   // Training
   const goToTrainingViews = useCallback(
     ({ subView, nestedView, params }: GoToTrainingViewsProps) => {
+      let path = subView !== TrainingRootName ? `${TrainingRootName}/${subView}` : TrainingRootName
+
+      if (nestedView) {
+        path = `${path}/${nestedView}`
+      }
+
       router.navigate({
-        pathname:
-          subView !== TrainingRootName ? `${TrainingRootName}/${subView}` : TrainingRootName,
+        pathname: path,
+        params,
       })
     },
     []

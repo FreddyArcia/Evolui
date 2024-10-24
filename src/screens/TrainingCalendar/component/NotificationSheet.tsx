@@ -8,13 +8,13 @@ import { BottomSheetModalMethods } from '@gorhom/bottom-sheet/lib/typescript/typ
 interface NotificationSheetProps {
   onSave: (selectedTime: string) => void
   bottomRef: React.RefObject<BottomSheetModalMethods>
-  notificationAlert: string | null
+  notificationHourAlert: string | null
 }
 
 export const NotificationSheet: React.FC<NotificationSheetProps> = ({
   onSave,
   bottomRef,
-  notificationAlert,
+  notificationHourAlert,
 }) => {
   const parseTime = (time: string | null) => {
     if (!time) {
@@ -29,33 +29,36 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
     return date
   }
 
-  const [date, setDate] = useState<Date>(parseTime(notificationAlert))
-  const [selectedTime, setSelectedTime] = useState(notificationAlert || '')
+  const [date, setDate] = useState<Date>(parseTime(notificationHourAlert))
+  const [selectedTime, setSelectedTime] = useState(() => {
+    const dateObj = parseTime(notificationHourAlert)
+    const hours = dateObj.getHours()
+    const minutes = dateObj.getMinutes()
+    return `${hours}:${minutes < 10 ? `0${minutes}` : minutes}`
+  })
 
   useEffect(() => {
-    if (notificationAlert) {
-      const newDate = parseTime(notificationAlert)
+    if (notificationHourAlert) {
+      const newDate = parseTime(notificationHourAlert)
       setDate(newDate)
-      setSelectedTime(notificationAlert || '')
+      setSelectedTime(notificationHourAlert || '')
     }
-  }, [notificationAlert])
+  }, [notificationHourAlert])
 
   const onChange = (event: DateTimePickerEvent, selectedDate: Date | undefined) => {
     if (selectedDate) {
       const selectedHours = selectedDate.getHours()
       const selectedMinutes = selectedDate.getMinutes()
 
-      setSelectedTime(
-        `${selectedHours}:${selectedMinutes < 10 ? `0${selectedMinutes}` : selectedMinutes}`
-      )
+      const formattedTime = `${selectedHours}:${selectedMinutes < 10 ? `0${selectedMinutes}` : selectedMinutes}`
+      setSelectedTime(formattedTime)
       setDate(selectedDate)
     }
   }
 
   function handleSave(): void {
-    if (selectedTime) {
-      onSave(selectedTime)
-    }
+    const timeToSave = selectedTime || `${date.getHours()}:${date.getMinutes()}`
+    onSave(timeToSave)
 
     if (bottomRef.current) {
       bottomRef.current.snapToPosition(-1)
@@ -63,8 +66,15 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
   }
 
   return (
-    <Box>
-      <SafeAreaView>
+    <Box
+      style={{
+        paddingHorizontal: 16,
+        paddingBottom: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <SafeAreaView style={{ gap: 24 }}>
         <DateTimePicker
           testID="dateTimePicker"
           value={date}
@@ -74,8 +84,28 @@ export const NotificationSheet: React.FC<NotificationSheetProps> = ({
           display="spinner"
           textColor="#3C3C4399"
         />
+        <Box
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <ButtonAtom
+            onPress={handleSave}
+            style={{
+              display: 'flex',
+              alignSelf: 'stretch',
+              paddingVertical: 8,
+              paddingHorizontal: 32,
+              gap: 10,
+            }}
+            styleText={{ fontSize: 18 }}
+          >Guardar</ButtonAtom>
+        </Box>
       </SafeAreaView>
-      <ButtonAtom onPress={handleSave}>Guardar</ButtonAtom>
     </Box>
   )
 }

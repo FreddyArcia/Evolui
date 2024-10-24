@@ -36,7 +36,7 @@ export const WeeklyPlan = () => {
   useEffect(() => {
     moment.locale('pt') // Set moment to use Portuguese locale
   }, [])
-  
+
   const date = { firstDay: visibleWeekStart.format('YYYY-MM-DD') }
 
   const capitalizeFirstLetter = (string: string) => {
@@ -74,7 +74,7 @@ export const WeeklyPlan = () => {
             </ButtonAtom>
           </Column>
         </Row>
-        <CalendarStrip
+        {/* <CalendarStrip
           scrollable={true}
           //scrollerPaging={true}
           startingDate={getStartingMonday(moment())}
@@ -87,29 +87,8 @@ export const WeeklyPlan = () => {
           iconLeft={null}
           iconRight={null}
           upperCaseDays={false}
-        />
-      </Box>
-    </Box>
-  )
-}
-
-
-
-/* 
-            iconContainer={null}
-            highlightDateContainerStyle={{
-              backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
-              borderRadius: 56,
-              height: 98, // Adjusted height
-              alignItems: 'center', // Center the content
-            }}
-            dayContainerStyle={{
-              height: 98, // Ensure all date containers have the same height
-              alignItems: 'center', // Center content in both highlighted and unhighlighted dates
-              justifyContent: 'center',
-            }} */
-{
-  /*<Row justifyContent="space-between" alignItems="center">
+        /> */}
+        {/* <Row justifyContent="space-between" alignItems="center">
           <Column>
             <Text.H4Bold>Plano Semanal</Text.H4Bold>
             <Text.Small
@@ -128,8 +107,8 @@ export const WeeklyPlan = () => {
               <Icon name="calendar-line" size={24} />
             </ButtonAtom>
           </Column>
-        </Row>
-         <Row justifyContent="space-between">
+        </Row> */}
+        <Row justifyContent="space-between">
           <Column
             alignItems="center"
             justifyContent="space-between"
@@ -254,5 +233,22 @@ export const WeeklyPlan = () => {
             <Text.SmallBold>Dom</Text.SmallBold>
             <Text.SmallBold>13</Text.SmallBold>
           </Column>
-        </Row> */
+        </Row>
+      </Box>
+    </Box>
+  )
 }
+
+/* 
+            iconContainer={null}
+            highlightDateContainerStyle={{
+              backgroundColor: switchColor(colorScheme, 'btn_primary_bg'),
+              borderRadius: 56,
+              height: 98, // Adjusted height
+              alignItems: 'center', // Center the content
+            }}
+            dayContainerStyle={{
+              height: 98, // Ensure all date containers have the same height
+              alignItems: 'center', // Center content in both highlighted and unhighlighted dates
+              justifyContent: 'center',
+            }} */
