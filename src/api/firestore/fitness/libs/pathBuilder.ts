@@ -5,6 +5,7 @@ const FITNESS_COLLECTION = 'fitness'
 const PROGRAMS_SUBCOLLECTION = 'programs'
 const TRAININGS_SUBCOLLECTION = 'trainings'
 const NOTIFICATION_SUBCOLLECTION = 'notifications'
+const ISOLATED_TRAININGS_SUBCOLLENCTION = 'isolated_trainings'
 
 export const getUserPath = (user_uuid: string): string => {
   return `${FITNESS_COLLECTION}/${user_uuid}`
@@ -40,4 +41,9 @@ export const getProgramsCollectionRef = (user_uuid: string): CollectionReference
 export const getNotificationsCollectionRef = (user_uuid: string): CollectionReference => {
   const notificationsPath = `${getUserPath(user_uuid)}/${NOTIFICATION_SUBCOLLECTION}`
   return collection(firestore, notificationsPath)
+}
+
+export const getIsolatedTrainingsCollectionRef = (user_uuid: string): CollectionReference => {
+  const isolatedTrainingsPath = `${getUserPath(user_uuid)}/${ISOLATED_TRAININGS_SUBCOLLENCTION}`
+  return collection(firestore, isolatedTrainingsPath)
 }

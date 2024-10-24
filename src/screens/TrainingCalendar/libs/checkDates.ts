@@ -10,8 +10,8 @@ Outputs a boolean value resulting from the evaluation
 */
 
 interface CheckDatesProps {
-  dates1: MarkedDates | null
-  dates2: MarkedDates | null
+  dates1: MarkedDates | undefined
+  dates2: MarkedDates | undefined
 }
 
 export const checkDates = ({ dates1, dates2 }: CheckDatesProps): boolean => {

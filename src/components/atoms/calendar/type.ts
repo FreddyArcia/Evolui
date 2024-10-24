@@ -28,4 +28,5 @@ export interface CalendarAtomProps extends Partial<CalendarProps> {
   defaultMarkedDates?: MarkedDates
   onCallBack?: (markedDates: MarkedDates, selectedDaysArray: DateObject[]) => void
   persistentData?: boolean
+  isolatedTrainings?: boolean
 }

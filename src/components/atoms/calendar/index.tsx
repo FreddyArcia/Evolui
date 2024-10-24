@@ -19,6 +19,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
   onCallBack,
   persistentData,
   disablePastDates,
+  isolatedTrainings,
   ...calendarProps
 }) => {
   const { colorScheme } = useColorScheme()
@@ -33,6 +34,7 @@ export const CalendarAtom: React.FC<CalendarAtomProps> = ({
     <Fragment>
       <Box width={'100%'} style={styles(colorScheme).calendarBox} {...shadows['8']}>
         <Calendar
+          isolatedTrainings={isolatedTrainings}
           disablePastDates={disablePastDates}
           renderArrow={(direction) => {
             const iconName = direction === 'right' ? 'arrow-right-s-line' : 'arrow-left-s-line'

@@ -6,7 +6,7 @@ Outputs a boolean value resulting from the evaluation
 */
 
 interface HandleAlertButtonProps {
-    previousSelectedDatesRef: React.MutableRefObject<MarkedDates | null>
+    previousSelectedDatesRef: React.MutableRefObject<MarkedDates | undefined>
 }
 
 export const handleAlertButton = ({previousSelectedDatesRef}: HandleAlertButtonProps): boolean => {

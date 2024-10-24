@@ -69,6 +69,8 @@ export interface CalendarProps extends CalendarHeaderProps, DayProps {
   allowSelectionOutOfRange?: boolean
   /** Disables selection the dates previous to the current day*/
   disablePastDates?: boolean
+  /** Checks if is data from isolated trainings - for style*/
+  isolatedTrainings?: boolean
 }
 
 /**
@@ -340,7 +342,7 @@ const Calendar = (props: CalendarProps & ContextProp) => {
 
   const renderDay = (day: XDate, id: number) => {
     const dayProps = extractDayProps(props)
-    const { disablePastDates } = props // Step 1: Extract disablePastDates
+    const { disablePastDates, isolatedTrainings } = props // Step 1: Extract disablePastDates
 
     if (!sameMonth(day, currentMonth) && hideExtraDays) {
       return <View key={id} style={style.current.emptyDayContainer} />
@@ -373,11 +375,16 @@ const Calendar = (props: CalendarProps & ContextProp) => {
       isMarked && customStyles.markedDatesDefault,
       isMarked && isNextMonth && customStyles.markedDatesOtherMonth,
       isFirstSelected && customStyles.firstSelectedDay,
+
+      isolatedTrainings && !isMarked && customStyles.defaultIsolatedTrainings,
+      isolatedTrainings && isDisabledDay && !isDone && customStyles.disabledDay,
+      isolatedTrainings && isToday && customStyles.currentDay,
+      isolatedTrainings && isMarked && customStyles.markedIsolatedTrainings
     ]
     const dayStyleText = [
       !isMarked && customStyles.textDefault,
       isToday && customStyles.currentDayText,
-      
+
       isMarked && customStyles.markedDatesDefaultText,
       isToday && isMarked && customStyles.markedCurrentDayText,
       isMarked && isNextMonth && customStyles.markedDatesOtherMonthText,
@@ -467,7 +474,7 @@ const Calendar = (props: CalendarProps & ContextProp) => {
       fontFamily: 'Poppins',
       textAlign: 'center',
     },
-    markedCurrentDayText:{
+    markedCurrentDayText: {
       color: '#ffffff',
       fontSize: 16,
       fontWeight: 700,
@@ -517,6 +524,17 @@ const Calendar = (props: CalendarProps & ContextProp) => {
       fontFamily: 'Poppins',
       textAlign: 'center',
     },
+    markedIsolatedTrainings: {
+      backgroundColor: '#666460',
+      borderRadius: 16,
+      width: '100%',
+      height: '100%',
+      padding: 0,
+    },
+    defaultIsolatedTrainings: {
+      backgroundColor: '#ffffff'
+    }
+    
   })
 
   const renderWeek = (days: XDate[], id: number) => {

@@ -5,6 +5,6 @@ export const handleNotificationSave = (
   setNotificationAlert: Dispatch<SetStateAction<string | null>>
 ): void => {
 
-  console.log(selectedTime)
+  //console.log(selectedTime)
   setNotificationAlert(selectedTime)
 }

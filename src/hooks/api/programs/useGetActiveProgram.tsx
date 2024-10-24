@@ -63,48 +63,11 @@ export const useGetActiveProgram = () => {
     setActiveProgram(null)
   }
 
-  /* const handleForceJotaiData = async (program_uuid: string) => {
-    setLoading(true)
-    setError(null)
-    setCurrentActiveProgram(null)
-
-    if (!program_uuid) {
-      return null
-    }
-
-    try {
-      const response = (await getProgramByUUID({
-        user_uuid: appStore?.user?.user_uuid!,
-        program_uuid: program_uuid,
-      })) as GetProgramActiveReturn
-
-      const programFetched = await handleGetProgramByUuid(program_uuid) as ProgramPopulate
-      console.log('[programFetched',programFetched)
-      if (response && programFetched) {
-        const responseData = {
-          activeProgram: programFetched, 
-          numberOfWeeks: response.programData.number_of_weeks,
-          level: response.programData.level,
-          history: response.histories,
-        }
-
-        setCurrentActiveProgram(responseData)
-        return responseData
-      }
-    } catch (error) {
-      setError((error as Error).message)
-      return null
-    } finally {
-      setLoading(false)
-    }
-  }*/
-
   return {
     handleGetActiveProgram,
     removeActiveProgram,
     activeProgram,
     currentActiveProgram,
-    /* handleForceJotaiData, */
   }
 }
  

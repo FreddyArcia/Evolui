@@ -1,5 +1,5 @@
-import { ScheduleEntry } from '@Evolui/api/training/type';
+import { TrainingDayData } from '@Evolui/api/strapi/programs/type';
 import { atom } from 'jotai';
 
-export const calendarDataAtom = atom<ScheduleEntry[] | null>(null);
+export const calendarIsolatedTrainingDataAtom = atom<TrainingDayData[] | null>(null);
 

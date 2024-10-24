@@ -1,3 +1,4 @@
+import { TrainingDayData } from '@Evolui/api/strapi/programs/type';
 import { MarkedDates } from '@Evolui/components/atoms/calendar/type'
 
 /* 
@@ -35,25 +36,26 @@ The output of this function is an object { dates, notification }, with the follo
 
 
 export const handleDataToMarkedDate = (
-  data: { date: string; notification: string }[]
-): { dates: MarkedDates; notification: string } => {
-  const dates = data.reduce((acc, entry) => {
-    if (entry.date) {
-      const newDate: string | undefined = entry.date
+  data: TrainingDayData[]
+): { dates: MarkedDates; processedNotification: string } => {
+  const dates = {} as MarkedDates
 
-      acc[newDate] = {
+  data.forEach((training) => {
+    if (training.data?.date) {
+      const newKey: string = training.data?.date
+
+      dates[newKey] = {
         selected: true,
         selected_color: '#67645E',
+        is_done: training.data?.is_done ?? false,
       }
     }
-    return acc
-  }, {} as MarkedDates)
+  })
 
-  const notificationEntry = data.find(
-    (entry) => entry.notification && entry.notification.length > 0
-  )
-
-  const notification = notificationEntry ? notificationEntry.notification : ''
-
-  return { dates, notification }
+  const processedNotification =
+    data.find((training) => {
+      return training != null && training.notificationData?.hour
+    })?.notificationData?.hour || ''
+    
+  return { dates, processedNotification }
 }
