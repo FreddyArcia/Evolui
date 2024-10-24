@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon'
 import { Row } from '../components/Row'
 import { Text } from '../components/Text'
 import { Touchable } from '../components/Touchables/Touchable'
+import { isIOS } from '../utils/PlatformUtil'
 
 interface BottomSheetHeaderProps {
   title: string
@@ -22,6 +23,7 @@ export const BottomSheetHeader = ({
   onClose,
   titleNode,
 }: Partial<BottomSheetHeaderProps>) => {
+  
   if (!showCloseButton && !title) {
     return null
   }
@@ -31,7 +33,8 @@ export const BottomSheetHeader = ({
   }
 
   return (
-    <Row alignItems="center" px={8} py={8} pt={12}>
+    <Row alignItems="center" px={8} py={8} pt={isIOS ? 25 : 0} style={{ flexWrap: 'wrap' }}>
+
       {showCloseButton && (
         <Touchable onPress={onClose} hitSlop={10} p={6} pl={8}>
           <Icon name="arrow-down-s-line" size={24} />

@@ -1,5 +1,5 @@
 import { useTheme } from '@Evolui/hooks'
-import React, { forwardRef, ComponentType } from 'react'
+import React, { forwardRef, ComponentType, FunctionComponent } from 'react'
 
 import { generateStyledSystem } from './generateStyledSystem'
 import { StyledProps } from '../components/types'

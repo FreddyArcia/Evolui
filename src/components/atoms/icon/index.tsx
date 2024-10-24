@@ -18,6 +18,7 @@ import {
 } from 'assets/icons/general'
 import { LogoEvolui } from 'assets/icons/general/logoEvolui'
 import { CheckMarkIcon } from 'assets/icons/general/checkMark'
+import { StartIcon } from 'assets/icons/general/start'
 
 export const IconAtom = (props: {
   name: IconAtomName
@@ -70,9 +71,11 @@ export const IconAtom = (props: {
     case 'instagram': {
       return <InstagramIcon {...props} />
     }
-    case 'check-mark':{
-      return <CheckMarkIcon {...props}/>
-
+    case 'check-mark': {
+      return <CheckMarkIcon {...props} />
+    }
+    case 'start': {
+      return <StartIcon {...props} />
     }
     default: {
       return (

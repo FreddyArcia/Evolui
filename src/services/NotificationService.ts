@@ -1,14 +1,14 @@
+import { isAndroid } from '@Evolui/design-system/utils/PlatformUtil'
 import * as Device from 'expo-device'
 import { Subscription } from 'expo-modules-core'
 import * as Notifications from 'expo-notifications'
-import { Platform } from 'react-native'
 
 export const schedulePushNotification = async (request: Notifications.NotificationRequestInput) => {
   await Notifications.scheduleNotificationAsync(request)
 }
 
 export const registerForPushNotificationsAsync = async () => {
-  if (Platform.OS === 'android') {
+  if (isAndroid) {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
       importance: Notifications.AndroidImportance.MAX,
@@ -38,7 +38,7 @@ let notificationListener: Subscription | null = null
 const notificationStack: Notifications.Notification[] = []
 
 export const enableAndroidBackgroundNotificationListener = () => {
-  if (Platform.OS !== 'android') return
+  if (isAndroid) return
   notificationListener = Notifications.addNotificationResponseReceivedListener(
     ({ notification }) => {
       notificationStack.push(notification)

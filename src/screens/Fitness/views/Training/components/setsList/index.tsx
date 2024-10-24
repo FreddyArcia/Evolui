@@ -10,11 +10,13 @@ export const SetsList = ({
   nList,
   itemOpen,
   setItemOpen,
+  training_uuid,
 }: {
   sets: Array<Partial<SetData>>
   nList: number
   itemOpen: ItemOpen | null
   setItemOpen: Dispatch<SetStateAction<ItemOpen | null>>
+  training_uuid: string
 }) => {
   const { colorScheme } = useColorScheme()
 
@@ -33,6 +35,7 @@ export const SetsList = ({
               nList={nList}
               itemOpen={itemOpen}
               setItemOpen={setItemOpen}
+              training_uuid={training_uuid}
             />
           </Box>
         )

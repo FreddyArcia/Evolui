@@ -11,6 +11,8 @@ import { ExCounterType, appTotalRestTime } from '@Evolui/store/training/egercici
 import CircleProgress from '@Evolui/components/animations/CircleProgress'
 import { ActionsPlayerOnCallBackType } from './type'
 import { ExerciseData, ExercisesData } from '@Evolui/api/strapi/exercises/type'
+import { isIOS } from '@Evolui/design-system/utils/PlatformUtil'
+import { ExerciseAdditionalInfoScreen } from '../../ExerciseAdditionalInfo'
 
 export type AlternativeTraining =
   | (ExercisesData & {
@@ -49,7 +51,7 @@ export const SheetPLayer = ({
     'player'
   )
   const thumbnail = alternaticeActive?.attributes.Thumbnail.data?.attributes.url
-  const video = alternaticeActive?.attributes.video_thumbnail.data.attributes.url
+  const video = alternaticeActive?.attributes.Video.data.attributes.url
 
   const [totalRestTime] = useAtom(appTotalRestTime)
 
@@ -77,26 +79,32 @@ export const SheetPLayer = ({
   //     />
   //   )
 
-  if (view === 'exercise-aditional_info') return
-  // (
-  //     <ExerciseAdditionalInfoScreen
-  //       variant="view"
-  //       forcedTrainingData={stagesData}
-  //       onCallBack={() => setView('player')}
-  //     />
-  //   )
+  if (view === 'exercise-aditional_info') {
+    return (
+      <ExerciseAdditionalInfoScreen
+        variant="view"
+        forcedTrainingData={stagesData}
+        onCallBack={() => setView('player')}
+      />
+    )
+  }
 
   if (view === 'player')
     return (
       <Box height={height}>
         {alternaticeActive && (
-          <Box overflow="hidden" flex={1} maxHeight={height / 2.00} position="relative">
+          <Box
+            overflow="hidden"
+            flex={1}
+            maxHeight={height / (isIOS ? 1.98 : 2.1)}
+            position="relative"
+          >
             <Box>
               {exCounterType?.isResting ? (
                 <Absolute
                   zIndex={2}
                   width={'100%'}
-                  height={height / 2.0}
+                  height={height / (isIOS ? 1.98 : 2.1)}
                   style={{
                     backgroundColor: switchColor(colorScheme, 'body_secondary_bg'),
                     borderRadius: 12,
@@ -176,7 +184,7 @@ export const SheetPLayer = ({
           </Box>
         )}
         {stagesData && (
-          <Box overflow="hidden" pb={2}>
+          <Box overflow="hidden" pt={isIOS ? 8 : 0}>
             <ActionsPlayerCommands
               exCounterType={exCounterType}
               setExCounterType={setExCounterType}
@@ -189,10 +197,11 @@ export const SheetPLayer = ({
           </Box>
         )}
         <Box width={'full'} alignItems="center">
-          <Spacer y={6} />
+          <Spacer y={16} />
           <Pressable onPress={handleBack}>
             <Text.Body style={{ color: '#AFABA4' }}>Sair</Text.Body>
           </Pressable>
+          <Spacer y={6} />
         </Box>
       </Box>
     )

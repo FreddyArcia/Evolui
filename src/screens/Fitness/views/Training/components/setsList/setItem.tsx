@@ -18,12 +18,14 @@ export const SetItem = ({
   nList,
   setItemOpen,
   itemOpen,
+  training_uuid,
 }: {
   set: Partial<SetData>
   setIndex: number
   nList: number
   setItemOpen: Dispatch<SetStateAction<ItemOpen | null>>
   itemOpen: ItemOpen | null
+  training_uuid: string
 }) => {
   const { colorScheme } = useColorScheme()
 
@@ -68,6 +70,7 @@ export const SetItem = ({
               exercise={exData}
               exIndex={exIndex}
               nList={nList}
+              training_uuid={training_uuid}
             />
           </Pressable>
         )

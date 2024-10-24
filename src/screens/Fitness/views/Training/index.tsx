@@ -53,7 +53,21 @@ export const TrainingView = ({
   }
 
   return (
-    <StandardView cta={<StartButton stagesData={stagesDataStrapi} />} topColor="body_secondary_bg">
+    <StandardView
+      cta={
+        <StartButton
+          stagesData={stagesDataStrapi!}
+          generalData={{
+            Name: trainingIso.attributes.Name,
+            training_uuid: training_uuid,
+            program_uuid: program_uuid ?? null,
+            weeks: '',
+            days: ''
+          }}
+        />
+      }
+      topColor="body_secondary_bg"
+    >
       <Box backgroundColor={switchColor(colorScheme, 'body_secondary_bg')}>
         <LandingHeader
           tools={
@@ -73,9 +87,9 @@ export const TrainingView = ({
           <EquipmentAndMuscles data={trainingIso} />
           <ExercisesSwitch data={trainingIso} onCallback={switchExercises} />
           <TrainingList
-            data={trainingIso}
             trainingStages={dataTR.training_stages!}
             stagesData={stagesDataStrapi}
+            training_uuid={training_uuid}
           />
           <Spacer y={60} />
         </Box>

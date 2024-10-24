@@ -27,11 +27,11 @@ export const ExerciseAdditionalInfoScreen = ({
   const tabViewData = [
     {
       title: 'Registo',
-      content: <RegisterModule trainingData={forcedTrainingData ?? stagesData} />,
+      content: <RegisterModule stagesData={forcedTrainingData ?? stagesData} />,
     },
     {
       title: 'Histórico',
-      content: <HistoryModule trainingData={forcedTrainingData ?? stagesData} />,
+      content: <HistoryModule stagesData={forcedTrainingData ?? stagesData} />,
     },
   ]
 

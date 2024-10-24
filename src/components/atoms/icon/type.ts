@@ -15,3 +15,4 @@ export type IconAtomName =
   | 'logout-box-line'
   | 'instagram'
   | 'check-mark'
+  | 'start'

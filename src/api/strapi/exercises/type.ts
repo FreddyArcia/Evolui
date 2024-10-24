@@ -21,7 +21,7 @@ export interface ExerciseData {
   attributes: ExerciseAttributes
 }
 
-interface ExerciseAttributes {
+export interface ExerciseAttributes {
   Name: string
   createdAt: string
   updatedAt: string

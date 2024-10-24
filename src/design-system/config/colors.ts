@@ -44,7 +44,7 @@ export const themeColors = {
       '30': '#323334',
       '200': '#C1C7CA',
       '800': '#f1f3f5',
-      '900': '#F8FBFF',
+      '900': '#EFF5FF',
     },
   },
   error: '#ff0000',

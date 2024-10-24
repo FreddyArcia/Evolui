@@ -7,6 +7,7 @@ import {
   setDoc,
   query,
   where,
+  getDoc,
 } from 'firebase/firestore'
 
 import { firestore } from '@Evolui/firebase/config'
@@ -28,6 +29,7 @@ export const addRecord = async ({
 }): Promise<boolean> => {
   const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}`
   try {
+    if (!exercise_uuid) return false
     const docRef = doc(firestore, slug)
     console.log('[PREV] [addRecord]', { exercise_uuid, user_uuid, slug })
     await setDoc(docRef, { exercise_uuid })
@@ -35,12 +37,6 @@ export const addRecord = async ({
   } catch (error) {
     logErrorToFirestore('[api] [addRecord]', error)
     console.error('[Error] [addRecord]', error)
-    notify('info', {
-      params: {
-        title: 'ERROR',
-        description: String(error),
-      },
-    })
     return false
   }
 }
@@ -58,6 +54,8 @@ export const addTraining = async ({
 }): Promise<boolean> => {
   const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}`
   try {
+    const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}`
+    if (!training_uuid || !exercise_uuid || !user_uuid) return false
     const docRef = doc(firestore, slug)
     console.log('[PREV] [addTraining]', { program_uuid, training_uuid, user_uuid, slug })
     await setDoc(docRef, { program_uuid, training_uuid })
@@ -65,12 +63,6 @@ export const addTraining = async ({
   } catch (error) {
     logErrorToFirestore('[api] [addTraining]', error)
     console.error('[Error] [addTraining]', error)
-    notify('info', {
-      params: {
-        title: 'ERROR',
-        description: String(error),
-      },
-    })
     return false
   }
 }
@@ -92,6 +84,8 @@ export const addHistory = async ({
 }): Promise<boolean> => {
   const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}/${histories}/${history_uuid}`
   try {
+    if (!training_uuid || !exercise_uuid || !user_uuid || !history_uuid) return false
+
     const docRef = doc(firestore, slug)
     console.log('[PREV] [addHistory]', { history_uuid, user_uuid, sets, slug })
     await setDoc(docRef, { history_uuid, sets, date })
@@ -113,6 +107,8 @@ export const getRecords = async (user_uuid: string): Promise<AddRecordResponse |
   const slug = `${main}/${user_uuid}/${records}`
   console.log('[Firestore Path]:', slug)
   try {
+    if (!user_uuid) return null
+
     const collectionRef = collection(firestore, slug)
     const snapshot = await getDocs(collectionRef)
 
@@ -127,6 +123,7 @@ export const getRecords = async (user_uuid: string): Promise<AddRecordResponse |
           records.push({ exercise_uuid: data.exercise_uuid, goals_records: data.goals_records })
         }
       })
+      console.log('[Response] [getRecords]', records)
       return records
     } else {
       return null
@@ -134,6 +131,46 @@ export const getRecords = async (user_uuid: string): Promise<AddRecordResponse |
   } catch (error) {
     logErrorToFirestore('[getRecords]', error)
     console.error('[Error] [getRecords]', error)
+    return null
+  }
+}
+
+export const getRecordByExerciseUuid = async ({
+  user_uuid,
+  exercise_uuid,
+}: {
+  user_uuid: string
+  exercise_uuid: string
+}): Promise<any> => {
+  const docPath = `${main}/${user_uuid}/${records}/${exercise_uuid}`
+  console.log('[Firestore Path]:', docPath)
+
+  try {
+    if (!user_uuid || !exercise_uuid) return null
+
+    const docRef = doc(firestore, docPath)
+    const docSnap = await getDoc(docRef)
+
+    if (docSnap.exists()) {
+      const data = docSnap.data()
+      if (data && data.exercise_uuid) {
+        const record = {
+          exercise_uuid: data.exercise_uuid,
+          goals_records: data.goals_records,
+        }
+        console.log('[Response] [getRecordByExerciseId]', record)
+
+        return record
+      } else {
+        return null
+      }
+    } else {
+      console.log('No such document!')
+      return null
+    }
+  } catch (error) {
+    logErrorToFirestore('[getRecordByExerciseId]', error)
+    console.error('[Error] [getRecordByExerciseId]', error)
     return null
   }
 }
@@ -146,6 +183,8 @@ export const getRecordsByExerciseUuid = async (
   console.log('[Firestore Path]:', slug)
 
   try {
+    if (!user_uuid || !exercise_uuid) return null
+
     const collectionRef = collection(firestore, slug)
 
     // Crear la consulta para filtrar por exercise_uuid
@@ -182,6 +221,7 @@ export const getTrainings = async (
   const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}`
   console.log('[Firestore Path]:', slug)
   try {
+    if (!user_uuid || !exercise_uuid) return null
     const collectionRef = collection(firestore, slug)
     const snapshot = await getDocs(collectionRef)
 
@@ -204,12 +244,22 @@ export const getTrainings = async (
   }
 }
 
-export const getHistories = async (
+export const getHistories = async ({
+  exercise_uuid,
+  training_uuid,
+  user_uuid,
+}: {
+  exercise_uuid: string
+  training_uuid: string
+  
+  history_uuid: string
   user_uuid: string
-): Promise<Array<{ history_uuid: string }> | null> => {
-  const slug = `${main}/${user_uuid}/${records}/${trainings}/${histories}`
+}): Promise<Array<{ history_uuid: string }> | null> => {
+  const slug = `${main}/${user_uuid}/${records}/${exercise_uuid}/${trainings}/${training_uuid}/${histories}`
   console.log('[Firestore Path]:', slug)
   try {
+    if (!user_uuid || !exercise_uuid) return null
+
     const collectionRef = collection(firestore, slug)
     const snapshot = await getDocs(collectionRef)
 

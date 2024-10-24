@@ -1,35 +1,47 @@
 import { StagesDataToPlayer } from '@Evolui/api/strapi/training-isolateds/type'
 import { ButtonAtom } from '@Evolui/components/atoms/button'
 import { useColorScheme } from '@Evolui/contexts'
-import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
+import { GeneralDataPlayer, TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { Absolute, Box, GradientBox, addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { useContext } from 'react'
 
 export const StartButton = ({
-  stagesData
+  stagesData,
+  generalData,
 }: {
-  stagesData?: StagesDataToPlayer | null
+  stagesData?: StagesDataToPlayer
+  generalData: GeneralDataPlayer
 }) => {
   const { colorScheme } = useColorScheme()
   const { setStagesData } = useContext(TrainingContext)
   const { goToFitnessViews } = useNavigateTo()
 
   // TODO: Continual a grardar la data en el contexto del player
-  const handleStartTraining = (stagesData: StagesDataToPlayer) => {
+  const handleStartTraining = ({
+    stagesData,
+    generalData,
+  }: {
+    stagesData: StagesDataToPlayer
+    generalData: GeneralDataPlayer
+  }) => {
     const stagesDataTR = JSON.parse(JSON.stringify(stagesData))
     if (stagesDataTR) {
       setStagesData({
         activeTraining: { training_stages: stagesDataTR },
-        generalData: { Name: stagesDataTR?.Name!, uuid: stagesDataTR.uuid },
+        generalData: generalData,
       })
       goToFitnessViews({ subView: 'training', nestedView: 'player' })
     }
   }
+
   return (
     <Box width={'100%'}>
       <Box width={'100%'} px={20} mb={8} zIndex={1}>
-        <ButtonAtom onPress={() => handleStartTraining(stagesData!)} style={{ width: '100%' }}>
+        <ButtonAtom
+          onPress={() => handleStartTraining({ stagesData: stagesData!, generalData: generalData })}
+          style={{ width: '100%' }}
+        >
           Começar
         </ButtonAtom>
       </Box>

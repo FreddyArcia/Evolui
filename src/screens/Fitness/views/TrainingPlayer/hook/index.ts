@@ -1,2 +1,2 @@
 export * from './useCurrentTrainingState';
-export * from './useTrainingData';
+export * from './useTrainingPlayerData';

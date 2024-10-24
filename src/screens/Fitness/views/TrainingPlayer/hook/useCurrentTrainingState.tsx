@@ -5,9 +5,9 @@ import {
   useGetStageIndex,
 } from '@Evolui/store/training/trainingState'
 import { TrainingStateProps } from '../lib/type'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
-import { categoryList } from './useTrainingData'
+import { categoryList } from './useTrainingPlayerData'
 
 export const useCurrentTrainingState = (
   stagesData: StagesDataStorePlayer

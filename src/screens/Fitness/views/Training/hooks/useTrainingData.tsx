@@ -38,18 +38,18 @@ export const useTrainingData = ({
       const aditionalsStages: AditionalsStagesToPlayer = {
         warm_up: trainingIso?.attributes.warm_up!.data?.attributes.Sets?.map((round) => ({
           ...round,
-          sets_done: round.sets_done || 0, // Inicializamos sets_done a 0 si no está definido
+          sets_done: round.sets_done || 0,
         })),
         stretche: trainingIso?.attributes.stretche!.data?.attributes.Sets?.map((round) => ({
           ...round,
-          sets_done: round.sets_done || 0, // Inicializamos sets_done a 0 si no está definido
+          sets_done: round.sets_done || 0,
         })),
       }
       const stagesData: StagesDataToPlayer = {
         ...aditionalsStages,
         main_training: trainingIso?.attributes.main_training?.map((round) => ({
           ...round,
-          sets_done: round.sets_done || 0, // Inicializamos sets_done a 0 si no está definido
+          sets_done: round.sets_done || 0,
         })),
       }
       return stagesData

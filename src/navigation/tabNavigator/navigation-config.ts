@@ -1,6 +1,5 @@
 import { IconAtomName } from '@Evolui/components/atoms/icon/type'
 import { switchColor, themeColors } from '@Evolui/design-system'
-import { IconNames } from '@Evolui/types/icon'
 import { hex2rgba } from '@Evolui/utils'
 
 
@@ -14,7 +13,7 @@ type Tab = {
 }
 type Tabs = Tab[]
 
-// name with '/' at the begging will not be resolved as 'bottom tab', will be as usual screen
+// NAVIGATOR name with '/' at the begging will not be resolved as 'bottom tab', will be as usual screen
 export const upperSideTabs: Tabs = [
   {
     displayedName: 'Início',
@@ -44,34 +43,6 @@ export const upperSideTabs: Tabs = [
     id: 'progress',
     name: 'progress',
   },
-  // {
-  //   displayedName: 'Categories',
-  //   icon: 'stack-line',
-  //   iconFocused: 'stack-fill',
-  //   id: 'categories',
-  //   name: 'categories',
-  // },
-  // {
-  //   displayedName: 'Example',
-  //   icon: 'aliens-line',
-  //   iconFocused: 'aliens-fill',
-  //   id: 'example',
-  //   name: 'example',
-  // },
-  // {
-  //   displayedName: 'Settings',
-  //   icon: 'settings-2-line',
-  //   iconFocused: 'settings-2-fill',
-  //   id: 'settings',
-  //   name: 'settings',
-  // },
-  // {
-  //   displayedName: 'Profile',
-  //   icon: 'user-3-line',
-  //   iconFocused: 'user-3-fill',
-  //   id: 'profile',
-  //   name: 'profile',
-  // },
 
   // In case you want to navigate to screen with params you can do this like this
   // {

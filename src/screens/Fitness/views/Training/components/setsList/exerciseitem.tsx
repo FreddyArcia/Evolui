@@ -2,11 +2,12 @@ import { Image } from 'react-native'
 import { testImg } from '@Evolui/constants'
 import { ExercisesData } from '@Evolui/api/strapi/exercises/type'
 import { Box, Column, Icon, Row, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
-import { useColorScheme } from '@Evolui/contexts'
+import { TrainingContext, useColorScheme } from '@Evolui/contexts'
 import VideoPlayer from '@Evolui/components/atoms/Videos'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { SetData } from '@Evolui/api/strapi/training-isolateds/type'
 import { ItemOpen } from './setItem'
+import { useExercise } from '../../hooks/useExercise'
 
 export const ExerciseItem = ({
   set,
@@ -15,6 +16,7 @@ export const ExerciseItem = ({
   exercise,
   exIndex,
   nList,
+  training_uuid,
 }: {
   set: Partial<SetData>
   exercise: ExercisesData & {
@@ -24,11 +26,21 @@ export const ExerciseItem = ({
   setIndex: number
   itemOpen: ItemOpen | null
   nList: number
+  training_uuid: string
 }) => {
   const { colorScheme } = useColorScheme()
   const [isOpen, setIsOpen] = useState(false)
+  const { stagesData } = useContext(TrainingContext)
+  const mainExercise = exercise.Main_exercise.data?.attributes
+
+  const { addNewRecord, itemActivated, exerciseActive } = useExercise({
+    stagesData,
+    exercise_uuid: mainExercise?.uuid!,
+    training_uuid: training_uuid,
+  })
 
   useEffect(() => {
+    console.log('[itemActivated]', itemActivated)
     if (
       itemOpen &&
       itemOpen.nList === nList &&
@@ -41,7 +53,6 @@ export const ExerciseItem = ({
     }
   }, [itemOpen])
 
-  const mainExercise = exercise.Main_exercise.data?.attributes
   const videoThumbnailUrl = mainExercise?.video_thumbnail.data.attributes.url
   const thumbnail = mainExercise?.Thumbnail.data?.attributes.formats.thumbnail.url
   const thumbnailFull = mainExercise?.Thumbnail.data?.attributes.url
@@ -72,7 +83,9 @@ export const ExerciseItem = ({
           style={{ gap: 4, borderRadius: 11 }}
           alignItems="stretch"
           justifyContent="space-between"
-          //   backgroundColor={switchColor(colorScheme, 'tab_secondary_bg')}
+          backgroundColor={
+            exerciseActive ? switchColor(colorScheme, 'tab_secondary_bg') : undefined
+          }
           p={8}
         >
           <Column flex={1}>
@@ -99,9 +112,9 @@ export const ExerciseItem = ({
           </Column>
           <Column width={40} opacity={1} alignItems="center" justifyContent="center">
             {isOpen ? (
-              <Icon name="arrow-up-s-line" size={20} />
+              <Icon name="arrow-up-s-line" size={24} />
             ) : (
-              <Icon name="arrow-down-s-line" size={20} />
+              <Icon name="arrow-down-s-line" size={24} />
             )}
           </Column>
         </Row>

@@ -8,7 +8,7 @@ import { TrainingContext } from '@Evolui/contexts/TrainingContextProps'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 import { LandingHeader } from '@Evolui/components'
 import useTimer from '@Evolui/hooks/useTimer'
-import { useTrainingData } from './hook'
+import { useTrainingPlayerData } from './hook'
 import { TrainingList, UpdatingData } from '../Training/components'
 import { ActionsPlayerCommands, SheetPLayer, StartCountDown } from './components'
 import { ExCounterType, exCounterDefaultData } from '@Evolui/store/training/egerciciosCounter'
@@ -27,7 +27,7 @@ export const TrainingPlayerView = () => {
   const { updateExerciseStatus, stagesData, setStagesData } = useContext(TrainingContext)
 
   const [exCounterType, setExCounterType] = useState<ExCounterType>(exCounterDefaultData)
-  const { totalExercises, itemActivated } = useTrainingData(stagesData)
+  const { totalExercises, itemActivated, trainingIds } = useTrainingPlayerData(stagesData)
 
   const { formattedTime, handleReset } = useTimer()
   const resetTrainingState = useResetTrainingState()
@@ -89,7 +89,7 @@ export const TrainingPlayerView = () => {
 
   useEffect(() => {
     console.log('[7] [To handleEnd]', exCounterType.finished, exCounterType.toDo, totalExercises)
-    if (exCounterType.finished === (totalExercises + 1)) {
+    if (exCounterType.finished === totalExercises + 1) {
       console.log('[8] [END]')
       handleEnd()
     }
@@ -131,7 +131,10 @@ export const TrainingPlayerView = () => {
           </Text.Body>
         </Box>
         <Box>
-          <TrainingList stagesData={stagesData.activeTraining?.training_stages!} />
+          <TrainingList
+            stagesData={stagesData.activeTraining?.training_stages!}
+            training_uuid={stagesData.generalData?.training_uuid!}
+          />
         </Box>
         <Spacer y={220} />
         {bottomSheet}
