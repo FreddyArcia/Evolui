@@ -133,6 +133,12 @@ export const SheetPLayer = ({
                         height: 210,
                       }}
                     >
+                      {/* <CircleProgressLottie
+                      currentValue={100}
+                      maxValue={100}
+                      duration={totalRestTime}
+                      size={460}
+                    /> */}
                       <CircleProgress
                         currentValue={totalRestTime - exCounterType?.restTime}
                         maxValue={totalRestTime}
