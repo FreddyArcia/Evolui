@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { StagesDataStorePlayer } from '@Evolui/contexts'
-import { useTrainingData } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
+import { useTrainingPlayerData } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
 import {
   stagesTraductorToPlayer,
   stagesTraductorToStore,
@@ -10,7 +10,7 @@ export const useExerciseAlternatives = (
   trainingData: StagesDataStorePlayer,
   setTrainingData: (data: StagesDataStorePlayer) => void
 ) => {
-  const { itemActivated, trainingIds } = useTrainingData(trainingData)
+  const { itemActivated, trainingIds } = useTrainingPlayerData(trainingData)
   const [activatedId, setActivatedId] = useState<number | null>(null)
   const [exerciseIndex, roundIndex, stageIndex] = trainingIds
   const { activeTraining } = trainingData

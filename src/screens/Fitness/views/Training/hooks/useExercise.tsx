@@ -2,7 +2,7 @@ import { StagesDataStorePlayer } from '@Evolui/contexts'
 import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useAtom } from 'jotai'
 import moment from 'moment'
-import { useTrainingData } from '../../TrainingPlayer/hook'
+import { useTrainingPlayerData } from '../../TrainingPlayer/hook'
 import { useAddRecordExercise } from '@Evolui/hooks/api/history/useAddRecord'
 import { ExerciseAttributes } from '@Evolui/api/strapi/exercises/type'
 import { useEffect, useState } from 'react'
@@ -18,7 +18,7 @@ export const useExercise = ({
   training_uuid: string
 }) => {
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
-  const { itemActivated } = useTrainingData(stagesData)
+  const { itemActivated } = useTrainingPlayerData(stagesData)
   const { fetchAddRecord } = useAddRecordExercise()
   const [exerciseActive, setExerciseActive] = useState(false)
 

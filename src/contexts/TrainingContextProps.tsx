@@ -5,15 +5,17 @@ import {
 } from '@Evolui/lib/stagesTraductorToPlayer'
 import React, { createContext, useState, ReactNode, useMemo } from 'react'
 
+export interface GeneralDataPlayer {
+  Name: string
+  weeks: string
+  days: string
+  program_uuid: string | null
+  training_uuid: string
+}
+
 export interface StagesDataStorePlayer {
   activeTraining: { training_stages?: StagesDataToPlayer | null } | null
-  generalData?: {
-    Name: string
-    uuid: string
-    weeks: string
-    days: string
-    program_uuid: string | null
-  } | null
+  generalData?: GeneralDataPlayer | null
   formattedTime?: string
 }
 

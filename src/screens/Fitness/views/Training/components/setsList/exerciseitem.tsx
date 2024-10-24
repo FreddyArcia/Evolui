@@ -112,9 +112,9 @@ export const ExerciseItem = ({
           </Column>
           <Column width={40} opacity={1} alignItems="center" justifyContent="center">
             {isOpen ? (
-              <Icon name="arrow-up-s-line" size={20} />
+              <Icon name="arrow-up-s-line" size={24} />
             ) : (
-              <Icon name="arrow-down-s-line" size={20} />
+              <Icon name="arrow-down-s-line" size={24} />
             )}
           </Column>
         </Row>

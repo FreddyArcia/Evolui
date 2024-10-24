@@ -21,6 +21,7 @@ export const handleCreateRecord = async ({
   sets,
 }: CreateRecordProps): Promise<boolean> => {
   try {
+    if(!training_uuid) return false
     // Crear el record
     const recordCreated = await addRecord({ exercise_uuid, user_uuid })
     if (!recordCreated) throw new Error('Failed to create record')

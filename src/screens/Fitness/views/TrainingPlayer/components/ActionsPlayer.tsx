@@ -14,7 +14,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CommandsPlayer } from './CommandsPlayer'
 import { ActionsPlayer } from '../type'
 import { isTrainingStateAtom } from '@Evolui/store/training'
-import { useTrainingData, useCurrentTrainingState } from '../hook'
+import { useTrainingPlayerData, useCurrentTrainingState } from '../hook'
 import { useAtom } from 'jotai'
 import { styles } from './styles'
 import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
@@ -38,7 +38,7 @@ export const ActionsPlayerCommands = ({
   const { colorScheme } = useColorScheme()
   const [isTraining, setIsTraining] = useAtom(isTrainingStateAtom)
   const [, setTotalRestTime] = useAtom(appTotalRestTime)
-  const { itemActivated, nextItem } = useTrainingData(stagesData)
+  const { itemActivated, nextItem } = useTrainingPlayerData(stagesData)
 
   const { goToTrainingViews, goToFitnessViews } = useNavigateTo()
 

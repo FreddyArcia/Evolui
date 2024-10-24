@@ -57,8 +57,13 @@ export const TrainingView = ({
       cta={
         <StartButton
           stagesData={stagesDataStrapi!}
-          training_uuid={training_uuid}
-          program_uuid={program_uuid}
+          generalData={{
+            Name: trainingIso.attributes.Name,
+            training_uuid: training_uuid,
+            program_uuid: program_uuid ?? null,
+            weeks: '',
+            days: ''
+          }}
         />
       }
       topColor="body_secondary_bg"
@@ -82,9 +87,9 @@ export const TrainingView = ({
           <EquipmentAndMuscles data={trainingIso} />
           <ExercisesSwitch data={trainingIso} onCallback={switchExercises} />
           <TrainingList
-            data={trainingIso}
             trainingStages={dataTR.training_stages!}
             stagesData={stagesDataStrapi}
+            training_uuid={training_uuid}
           />
           <Spacer y={60} />
         </Box>

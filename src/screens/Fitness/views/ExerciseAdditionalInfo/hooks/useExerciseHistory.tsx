@@ -10,13 +10,13 @@ import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useAtom } from 'jotai'
 import { RecordData, SetsData } from '@Evolui/api/firestore/records/type'
 import uuid from 'react-native-uuid'
-import { useTrainingData } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
+import { useTrainingPlayerData } from '@Evolui/screens/Fitness/views/TrainingPlayer/hook'
 import { getRecordByExerciseUuid } from '@Evolui/api/firestore/fitness/records'
 import { handleCreateRecord } from '@Evolui/api/firestore/fitness/records/libs/handleCreateRecord'
 import moment from 'moment'
 
 export const useExerciseHistory = (stagesData: StagesDataStorePlayer) => {
-  const { itemActivated, actualStage } = useTrainingData(stagesData)
+  const { itemActivated, actualStage } = useTrainingPlayerData(stagesData)
   const [appStore] = useAtom<AppStore | null>(appStoreAtom)
   const { generalData, activeTraining } = stagesData
   const [isLoading, setIsLoading] = useState(true)
@@ -24,7 +24,7 @@ export const useExerciseHistory = (stagesData: StagesDataStorePlayer) => {
   currentMoment.pop()
 
   const IDs_collections = {
-    training_id: String(generalData?.uuid!),
+    training_id: String(generalData?.training_uuid!),
     stage_id: String(actualStage?.id!),
     round_id: String(itemActivated?.round?.id!),
     exercise_id: String(itemActivated?.exercise?.Main_exercise.data?.attributes.uuid!),

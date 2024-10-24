@@ -1,4 +1,4 @@
-import { TrainingStorePlayer, useColorScheme } from '@Evolui/contexts'
+import { StagesDataStorePlayer, useColorScheme } from '@Evolui/contexts'
 import { Box, Text, addAlphaToColor, switchColor } from '@Evolui/design-system'
 import { Dimensions, View } from 'react-native'
 import { useEffect, useState } from 'react'
@@ -7,11 +7,11 @@ import { TableRowStructure } from './tableRowStructure'
 import { RecordData } from '@Evolui/api/firestore/records/type'
 import { FlashList } from '@shopify/flash-list'
 
-export const HistoryModule = ({ trainingData }: { trainingData: TrainingStorePlayer }) => {
+export const HistoryModule = ({ stagesData }: { stagesData: StagesDataStorePlayer }) => {
   const { colorScheme } = useColorScheme()
   const { height } = Dimensions.get('window')
 
-  const { fetchExerciseHistory } = useExerciseHistory(trainingData)
+  const { fetchExerciseHistory } = useExerciseHistory(stagesData)
   const [history, setHistory] = useState<RecordData[] | null>(null)
 
   useEffect(() => {
