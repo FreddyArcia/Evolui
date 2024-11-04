@@ -1,18 +1,21 @@
 import { checkForUpdates } from '@Evolui/utils'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
+
 import { useEffect, useState } from 'react'
 
 export const useCachedResources = (): boolean => {
-  const [isLoadingComplete, setLoadingComplete] = useState(false)
+  const [isLoadingComplete, setIsLoadingComplete] = useState(false)
 
   useEffect(() => {
     async function loadResourcesAndDataAsync() {
       try {
         await checkForUpdates(true)
-      } catch (e) {
+      } catch (error) {
+        logErrorToFirestore('[useCachedResources]', error)
         // We might want to provide this error information to an error reporting service
-        console.warn(e)
+        console.warn(error)
       } finally {
-        setLoadingComplete(true)
+        setIsLoadingComplete(true)
       }
     }
 

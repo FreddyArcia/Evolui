@@ -1,25 +1,28 @@
-// import { useAuthControllerLogin } from '@Evolui/api/query/auth/auth'
-// import { setToken } from '@Evolui/services'
-import { isSignedInAtom } from '@Evolui/store/auth'
 import { SignInFormValues } from '@Evolui/types/authForms'
-// import { hapticImpact } from '@Evolui/utils'
 import { useAtom } from 'jotai'
 import { useForm } from 'react-hook-form'
-// import { notify } from 'react-native-notificated'
+import { notify } from 'react-native-notificated'
+import { UserCredential, signInWithEmailAndPassword } from 'firebase/auth'
+import { auth, firestore } from '@Evolui/firebase/config'
+import { doc, getDoc } from 'firebase/firestore'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { t } from 'i18next'
+import { useCallback } from 'react'
+import { useRouter } from 'expo-router'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 const defaultValues: SignInFormValues = {
   // TODO: Reset this values when building production app
-  email: 'l.jeziorski+user@binarapps.com',
-  password: 'Qwerty1!',
+  email: 'admin@evolui.com',
+  password: 'Arepa.3000!',
   confirm: false,
 }
 
 export const useSignInForm = () => {
-  const [isSignedIn, setIsSignedIn] = useAtom(isSignedInAtom)
+  const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { push } = useRouter()
 
-  // const { mutate: loginMutate, isLoading: isSubmitting } = useAuthControllerLogin<{
-  //   message: string
-  // }>()
+  const navigateToHome = useCallback(() => push('home'), [push])
 
   const {
     control,
@@ -32,40 +35,38 @@ export const useSignInForm = () => {
   })
 
   const onSubmit = async (data: SignInFormValues) => {
-    console.log('[onSubmit data]', data)
-    setIsSignedIn(true)
+    try {
+      const userCredential: UserCredential = await signInWithEmailAndPassword(
+        auth,
+        data.email,
+        data.password
+      )
+      const user = userCredential.user
+      const usersRef = doc(firestore, 'persons', user.uid)
+      const personSnap = await getDoc(usersRef)
+      const personData: any = personSnap.data()
 
-    // Errors are handled on UI side
-    // if you want to stop this function with error just throw new Error.
-    // Remember to pass readable error message for user, because this error will be displayed for him
-    // loginMutate(
-    //   { data },
-    //   {
-    //     onError: (e) => {
-    //       console.log('[onSubmit onError e]', e)
-
-    //       notify('error', { params: { title: 'ERROR', description: e?.message } })
-    //       hapticImpact()
-    //     },
-    //     onSuccess: (response) => {
-    //       console.log('[onSubmit onSuccess response]', response)
-    //       const result = response.accessToken
-    //       setToken(result)
-    //         .then(() => {
-    //           console.log('[onSubmit onSuccess setToken result]', result)
-    //           setIsSignedIn(true)
-    //         })
-    //         .catch((error) => {
-    //           console.error('Error setting token:', error)
-    //         })
-    //     },
-    //   }
-    // )
+      setAppStore({
+        ...appStore,
+        user: {
+          is_signed_in: true,
+          user_uuid: user.uid,
+          email: data.email,
+          person: { ...personData, uid: user.uid },
+        },
+      })
+      navigateToHome()
+    } catch (error: any) {
+      logErrorToFirestore('[useSignInForm onSubmit]', error)
+      notify('info', {
+        params: { title: 'ERROR', description: t('form.invalid_mail_or_password') },
+      })
+      console.error('[', t('form.invalid_mail_or_password'), ']', error)
+    }
   }
 
   return {
     submit: handleSubmit(onSubmit),
-    isSignedIn,
     control,
     errors,
     setFocus,

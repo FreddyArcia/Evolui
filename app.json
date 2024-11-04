@@ -2,18 +2,16 @@
   "expo": {
     "android": {
       "jsEngine": "hermes",
-      "versionCode": 10,
-      "softwareKeyboardLayoutMode": "pan",
-      "googleServicesFile": "./google-services.json"
+      "versionCode": 60,
+      "softwareKeyboardLayoutMode": "pan"
     },
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "jsEngine": "hermes",
-      "buildNumber": "10",
-      "supportsTablet": true,
-      "googleServicesFile": "./GoogleService-Info.plist"
+      "buildNumber": "41",
+      "supportsTablet": true
     },
     "name": "Evolui Fitness",
     "orientation": "portrait",
@@ -35,7 +33,12 @@
       "expo-localization",
       "expo-secure-store",
       "expo-router",
-      "./plugin/withDebugKeystore.js"
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
+        }
+      ]
     ],
     "web": {
       "bundler": "metro"

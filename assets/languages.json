@@ -1,4 +1,11 @@
 {
+  "PT": {
+    "language": "Português",
+    "code": "PT",
+    "emoji": "🇵🇹",
+    "unicode": "U+1F1F5 U+1F1F9",
+    "image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PT.svg"
+  },
   "EN": {
     "language": "English",
     "code": "EN",

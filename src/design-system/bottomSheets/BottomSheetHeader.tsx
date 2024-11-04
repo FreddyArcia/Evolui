@@ -1,35 +1,58 @@
+import React from 'react'
 import { Box } from '../components/Box'
 import { Icon } from '../components/Icon'
 import { Row } from '../components/Row'
 import { Text } from '../components/Text'
 import { Touchable } from '../components/Touchables/Touchable'
+import { isIOS } from '../utils/PlatformUtil'
+
+interface BottomSheetHeaderProps {
+  title: string
+  numberOfLines: number
+  showCloseButton: boolean
+  rigthIcon: React.ReactNode
+  titleNode: React.ReactNode
+  onClose: () => void
+}
 
 export const BottomSheetHeader = ({
   title,
   numberOfLines = undefined,
   showCloseButton,
+  rigthIcon,
   onClose,
-}: {
-  title?: string
-  numberOfLines?: number
-  showCloseButton?: boolean
-  onClose?: () => void
-}) => {
+  titleNode,
+}: Partial<BottomSheetHeaderProps>) => {
+  
   if (!showCloseButton && !title) {
     return null
   }
 
+  if (titleNode) {
+    return titleNode
+  }
+
   return (
-    <Row alignItems="center">
+    <Row alignItems="center" px={8} py={8} pt={isIOS ? 25 : 0} style={{ flexWrap: 'wrap' }}>
+
+      {showCloseButton && (
+        <Touchable onPress={onClose} hitSlop={10} p={6} pl={8}>
+          <Icon name="arrow-down-s-line" size={24} />
+        </Touchable>
+      )}
       <Box flex={1} px={4}>
-        <Text.H4Bold numberOfLines={numberOfLines} allowFontScaling={false}>
+        <Text.H4Bold
+          style={{ textAlign: 'center' }}
+          numberOfLines={numberOfLines}
+          allowFontScaling={false}
+        >
           {title}
         </Text.H4Bold>
       </Box>
       {showCloseButton && (
-        <Touchable onPress={onClose} hitSlop={10} p={4} pl={8}>
-          <Icon name="close-line" size={24} color="text.brand.primary" />
-        </Touchable>
+        <Box hitSlop={10} p={rigthIcon ? 0 : 6} pl={rigthIcon ? 0 : 8}>
+          {rigthIcon ?? <Icon name="close-line" size={24} style={{ opacity: 0 }} />}
+        </Box>
       )}
     </Row>
   )

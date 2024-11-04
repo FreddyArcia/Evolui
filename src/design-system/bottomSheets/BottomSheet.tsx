@@ -9,8 +9,9 @@ import {
 } from '@gorhom/bottom-sheet'
 import { RefObject, useCallback } from 'react'
 import { Dimensions } from 'react-native'
-
 import { BottomSheetHeader } from './BottomSheetHeader'
+import { BottomSheetContext } from './BottomSheetContext'
+import { CurrenViewType } from '@Evolui/screens/TrainingCalendar/component/type'
 
 const screenHeight = Dimensions.get('screen').height
 
@@ -20,15 +21,20 @@ type Props = {
   title?: string
   showCloseButton?: boolean
   numberOfTitleLines?: number
+  rigthIcon?: React.ReactNode
+  titleNode?: React.ReactNode
 }
 
 export { BottomSheetScrollView }
+
 export const BottomSheet = ({
   children,
   title,
   showCloseButton = true,
   numberOfTitleLines,
   bottomSheetRef,
+  rigthIcon,
+  titleNode,
 }: Props) => {
   const { top } = useSafeAreaInsets()
 
@@ -46,19 +52,19 @@ export const BottomSheet = ({
   return (
     <BottomSheetModal
       ref={bottomSheetRef}
-      snapPoints={[screenHeight - top - 24]}
+      snapPoints={[screenHeight]}
       backdropComponent={renderBackdrop}
       enableDynamicSizing
     >
       <BottomSheetView>
         <BottomSheetHeader
           title={title}
+          titleNode={titleNode}
+          rigthIcon={rigthIcon}
           numberOfLines={numberOfTitleLines}
           showCloseButton={showCloseButton}
           onClose={handleClose}
         />
-        <Box pb="1px" bg="bg.brand.primary" />
-
         {children}
       </BottomSheetView>
     </BottomSheetModal>

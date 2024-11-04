@@ -10,16 +10,10 @@ import 'react-native-url-polyfill/auto'
 
 // Rest imports
 import '@Evolui/i18n'
-import { enableAndroidBackgroundNotificationListener, startMockedServer } from '@Evolui/services'
+import { enableAndroidBackgroundNotificationListener } from '@Evolui/services'
 import * as Device from 'expo-device'
 import 'expo-router/entry'
-
-// FIXME: moking not working on mobile app - follow this discussion https://github.com/mswjs/msw/issues/2026
-const ENABLE_MOCKED_SERVER = false
-
-if (ENABLE_MOCKED_SERVER) {
-  startMockedServer()
-}
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 // TODO: Uncomment reactotron setup when using
 // const isUsingReactotron = true
@@ -30,5 +24,9 @@ if (ENABLE_MOCKED_SERVER) {
 // Workaround for the notifications received in background on android
 // src: https://github.com/expo/expo/issues/14078#issuecomment-1041294084
 if (Device.isDevice) {
-  enableAndroidBackgroundNotificationListener()
+  try {
+    enableAndroidBackgroundNotificationListener();
+  } catch (error) {
+    logErrorToFirestore('Failed to initialize background notification listener', error);
+  }
 }

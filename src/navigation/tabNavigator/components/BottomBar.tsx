@@ -1,20 +1,44 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Icon } from '@Evolui/design-system'
+import { Icon, switchColor, Text } from '@Evolui/design-system'
 import cssStyles from '@Evolui/styles'
 import { Platform, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { TabBarItemWrapper } from './TabBarItemWrapper'
-import { bottomTabs, TabColors, TabColorsStrings } from '../navigation-config'
+import { bottomTabs, TabColorsStrings } from '../navigation-config'
 import { cns } from '../utils'
+import { IconAtom } from '@Evolui/components/atoms'
 
-export function BottomBar({ visible }: { visible: boolean }) {
+export function BottomBar({ visible }: Readonly<{ visible: boolean }>) {
   const { colorScheme } = useColorScheme()
+  const jsStyles = StyleSheet.create({
+    nav: {
+      backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
+      alignItems: 'center',
+      borderTopColor: switchColor(colorScheme, 'btn_secondary_border'),
+      borderTopWidth: 1,
+      flexDirection: 'row',
+      height: 50,
+      justifyContent: 'space-around',
+      paddingHorizontal: 16,
+      elevation: TabColorsStrings.elevation,
+    },
+
+    tabIcon: {
+      paddingHorizontal: 8,
+    },
+    tabIconPressed: {
+      opacity: 0.8,
+      transform: [{ scale: 0.9 }],
+    },
+  })
+
   return (
     <View
       style={[
         {
           paddingBottom: useSafeAreaInsets().bottom,
+          width: '100%',
         },
         Platform.select({
           default: {
@@ -26,23 +50,39 @@ export function BottomBar({ visible }: { visible: boolean }) {
     >
       <View style={jsStyles.nav}>
         {bottomTabs.map((tab, i) => (
-          <TabBarItemWrapper key={i} name={tab.name} id={tab.id} params={tab.params}>
+          <TabBarItemWrapper key={i + 1} name={tab.name} id={tab.id} params={tab.params}>
             {({ focused, pressed, hovered }) => (
-              <Icon
-                name={focused ? tab.iconFocused : tab.icon}
-                size={40}
-                color={colorScheme === 'light' ? TabColors.tabIconDark : TabColors.tabIconLight}
-                style={[
-                  jsStyles.tabIcon,
-                  pressed && jsStyles.tabIconPressed,
-                  Platform.select({
-                    web: {
-                      transitionDuration: '200ms',
-                      transform: hovered ? [{ scale: 1.2 }] : [{ scale: 1 }],
-                    },
-                  }),
-                ]}
-              />
+              <>
+                <IconAtom
+                  name={focused ? tab.iconFocused : tab.icon}
+                  size={24}
+                  color={
+                    focused
+                      ? switchColor(colorScheme, 'body_primary_icon')
+                      : switchColor(colorScheme, 'body_secondary_icon')
+                  }
+                />
+                {/* <Icon
+                  name={focused ? tab.iconFocused : tab.icon}
+                  size={24}
+                  color={
+                    focused
+                      ? switchColor(colorScheme, 'body_primary_icon')
+                      : switchColor(colorScheme, 'body_secondary_icon')
+                  }
+                  style={[
+                    jsStyles.tabIcon,
+                    pressed && jsStyles.tabIconPressed,
+                    Platform.select({
+                      web: {
+                        transitionDuration: '200ms',
+                        transform: hovered ? [{ scale: 1.2 }] : [{ scale: 1 }],
+                      },
+                    }),
+                  ]}
+                /> */}
+                {/* {!!tab.displayedName && <Text textAlign='center'>{tab.displayedName}</Text>} */}
+              </>
             )}
           </TabBarItemWrapper>
         ))}
@@ -50,23 +90,3 @@ export function BottomBar({ visible }: { visible: boolean }) {
     </View>
   )
 }
-
-const jsStyles = StyleSheet.create({
-  nav: {
-    alignItems: 'center',
-    borderTopColor: TabColorsStrings.lightGray,
-    borderTopWidth: 1,
-    flexDirection: 'row',
-    height: 49,
-    justifyContent: 'space-around',
-    paddingHorizontal: 16,
-  },
-
-  tabIcon: {
-    paddingHorizontal: 8,
-  },
-  tabIconPressed: {
-    opacity: 0.8,
-    transform: [{ scale: 0.9 }],
-  },
-})

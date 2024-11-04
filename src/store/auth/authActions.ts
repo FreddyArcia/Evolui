@@ -1,9 +1,12 @@
 import { deleteToken } from '@Evolui/services'
-import { store } from '@Evolui/store/store'
+import { appStoreAtom } from '@Evolui/store/store'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
-import { isSignedInAtom } from './authState'
+import { useAtom } from 'jotai'
 
 export async function signOut() {
+  const [, setAppStore] = useAtom(appStoreAtom)
   await deleteToken()
-  store.set(isSignedInAtom, false)
+  AsyncStorage.removeItem('appStore');
+  setAppStore(null)
 }

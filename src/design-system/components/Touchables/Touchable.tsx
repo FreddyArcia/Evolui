@@ -14,6 +14,7 @@ import { useHover } from './useHover'
 import { useIsPressed } from './useIsPressed'
 import { generateStyledSystem } from '../../utils'
 import { StyledProps } from '../types'
+import { themeColors } from '@Evolui/design-system/config'
 
 export type TouchableRef = {
   isHovered: boolean
@@ -31,8 +32,7 @@ export const Touchable = forwardRef<TouchableRef, TouchableProps>(({ children, .
   const { isPressed, pressableProps } = useIsPressed()
   const { isFocused, focusProps } = useFocus()
 
-  const { colors } = useTheme()
-  const style = generateStyledSystem(props, colors)
+  const style = generateStyledSystem(props, themeColors)
 
   useImperativeHandle(
     ref,

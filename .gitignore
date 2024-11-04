@@ -8,7 +8,9 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
-
+*.apk
+.env copy
+bugreport-laurel_sprout_*
 # webstorm
 .idea/
 
@@ -34,9 +36,12 @@ dist/
 /android
 /ios
 
-google-services.json
-GoogleService-Info.plist
+commit_logs
+
+# google-services.json
+# GoogleService-Info.plist
 
 scripts/doppler_variables.sh
-.env
 env.json
+
+._old

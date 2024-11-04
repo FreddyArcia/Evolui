@@ -22,6 +22,8 @@ import { Icon } from './Icon'
 import { Touchable } from './Touchables/Touchable'
 import type { InputProps } from './types'
 import { generateStyleSheet, generateStyledSystem } from '../utils'
+import { addAlphaToColor, switchColor } from '../config'
+import { useColorScheme } from '@Evolui/contexts'
 
 const layoutPropsKeys = [
   'm',
@@ -53,9 +55,9 @@ const layoutPropsKeys = [
 const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
   const { colors, fontSizes, fontWeights, fonts, lineHeights } = useTheme()
 
-  const fontSize = fontSizes[props.fontSize || 'xs']
-  const fontWeight = fontWeights[props.fontWeight || 'normal']
-  const fontFamily = fonts[props.fontFamily || 'regular']
+  const fontSize = fontSizes[props.fontSize ?? 'sm']
+  const fontWeight = fontWeights[props.fontWeight ?? 'normal']
+  const fontFamily = fonts[props.fontFamily ?? 'regular']
 
   const lineHeightStyle = useMemo<TextStyle>(
     () => ({
@@ -64,13 +66,6 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         : undefined,
     }),
     [lineHeights, props.lineHeight, fontSize]
-  )
-
-  const textColorStyle = useMemo<TextStyle>(
-    () => ({
-      color: props.color ? getColorValue({ color: props.color, colors }) : colors.text.primary,
-    }),
-    [colors, props.color]
   )
 
   const textAlignmentStyle = useMemo<TextStyle>(
@@ -86,10 +81,10 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         props.capitalize || props.textTransform === 'capitalize'
           ? 'capitalize'
           : props.lowercase || props.textTransform === 'lowercase'
-          ? 'lowercase'
-          : props.uppercase || props.textTransform === 'uppercase'
-          ? 'uppercase'
-          : 'none',
+            ? 'lowercase'
+            : props.uppercase || props.textTransform === 'uppercase'
+              ? 'uppercase'
+              : 'none',
     }),
     [props.capitalize, props.lowercase, props.uppercase, props.textTransform]
   )
@@ -100,8 +95,8 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         props.underline || props.textDecoration === 'underline'
           ? 'underline'
           : props.strikeThrough || props.textDecoration === 'line-through'
-          ? 'line-through'
-          : undefined,
+            ? 'line-through'
+            : undefined,
     }),
     [props.underline, props.strikeThrough, props.textDecoration]
   )
@@ -138,7 +133,6 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
         textDecorationStyle,
         textTransformStyle,
         textAlignmentStyle,
-        textColorStyle,
         lineHeightStyle,
       ]),
     [
@@ -149,7 +143,6 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
       props.bold,
       props.italic,
       textAlignmentStyle,
-      textColorStyle,
       textDecorationStyle,
       textTransformStyle,
     ]
@@ -159,7 +152,7 @@ const StyledInput = forwardRef<TextInput, InputProps>((props, ref) => {
   return <TextInput {...props} style={[inputTextStyle, style, props.style]} ref={ref} />
 })
 
-export const Input = forwardRef<TextInput, InputProps>(
+export const InputOld = forwardRef<TextInput, InputProps>(
   (
     {
       isDisabled,
@@ -174,10 +167,7 @@ export const Input = forwardRef<TextInput, InputProps>(
     },
     ref
   ) => {
-    const {
-      colors,
-      shadows: { inputShadow },
-    } = useTheme()
+    const { colorScheme } = useColorScheme()
 
     const [isFocused, setIsFocused] = useState(false)
     const _inputRef = useRef<TextInput>(null)
@@ -220,44 +210,39 @@ export const Input = forwardRef<TextInput, InputProps>(
           focus: () => handleFocus(),
           blur: () => handleBlur(),
           ..._inputRef.current,
-        } as unknown as TextInput),
+        }) as unknown as TextInput,
       [handleBlur, handleFocus]
     )
 
     return (
       <Box
+        p={8}
         flexDirection="row"
         alignItems="center"
         overflow="hidden"
-        borderColor={isInvalid ? 'border.error' : isFocused ? 'border.primary' : 'border.brand'}
-        borderRadius={4}
+        borderRadius={8}
         borderWidth={1}
-        backgroundColor={
-          isInvalid ? 'bg.error.primary' : isFocused ? 'bg.brand.primary' : 'bg.active'
-        }
-        bgOpacity={isFocused ? 0.1 : 1}
-        {...inputShadow}
+        borderColor={switchColor(colorScheme, 'field_primary_border')}
+        backgroundColor={switchColor(colorScheme, 'field_primary_bg')}
         {...layoutProps}
       >
         <StyledInput
           ref={_inputRef}
           autoCapitalize="none"
-          color={isInvalid ? 'text.error.primary' : 'text.primary'}
-          cursorColor={colors.text.placeholder}
           {...Platform.select({
             default: { editable: !isDisabled },
             web: { disabled: isDisabled },
           })}
           flex={1}
           fontFamily="regular"
-          fontSize="xs"
+          fontSize="md"
           fontWeight="bold"
           height="100%"
-          placeholder="Enter your email"
-          px={3}
-          py={2}
+          placeholderTextColor={switchColor(colorScheme, 'field_primary_text')}
+          color={switchColor(colorScheme, 'body_primary_text')}
+          px={8}
+          py={5}
           secureTextEntry={securePassword}
-          selectionColor={colors.text.secondary}
           width="100%"
           {...inputProps}
           onFocus={handleFocus}

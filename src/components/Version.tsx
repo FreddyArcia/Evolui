@@ -2,7 +2,7 @@ import { Spacer, Text } from '@Evolui/design-system/components'
 import * as Application from 'expo-application'
 import * as Clipboard from 'expo-clipboard'
 import Constants from 'expo-constants'
-import * as Updates from 'expo-updates'
+// import * as Updates from 'expo-updates'
 import { useCallback } from 'react'
 import { Pressable } from 'react-native'
 
@@ -11,7 +11,7 @@ const appVersion = Application?.nativeApplicationVersion ?? Constants?.expoConfi
 
 export const Version = ({ onPress }: { onPress: () => void }) => {
   const version = `${appName}: ${appVersion} (${Application?.nativeBuildVersion ?? '-'}) ${
-    Updates.updateId ? 'update: ' + Updates.updateId : ''
+    ''
   }`
 
   const handleShortPress = useCallback(async () => {

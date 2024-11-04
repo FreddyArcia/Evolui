@@ -4,9 +4,9 @@ import { StyleSheet, View } from 'react-native'
 
 import { Text } from './Text'
 import { FormLabelProps } from './types'
+import { themeColors } from '../config'
 
 export const FormLabel = ({ label, isRequired, labelStyle }: FormLabelProps) => {
-  const { colors } = useTheme()
 
   const stylesForRequired =
     labelStyle &&
@@ -19,10 +19,10 @@ export const FormLabel = ({ label, isRequired, labelStyle }: FormLabelProps) => 
   return (
     <View style={[styles.wrapper, { ...(label && styles.wrapperWithLabel) }]}>
       {label && (
-        <Text style={[labelStyle, { color: labelStyle?.color || colors.text.brand.primary }]}>
+        <Text style={[labelStyle, { color: labelStyle?.color || themeColors.gray[100] }]}>
           {label}
           {isRequired && (
-            <Text style={[stylesForRequired, { color: colors.text.error.primary }]}>*</Text>
+            <Text style={[stylesForRequired, { color: themeColors.gray[100] }]}>*</Text>
           )}
         </Text>
       )}

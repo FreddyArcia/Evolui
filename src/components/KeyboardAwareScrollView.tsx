@@ -19,7 +19,7 @@ export const KeyboardAwareScrollView = forwardRef<KeyboardAwareScroll, Props>(
     const scrollViewContentContainerStyle = useMemo(
       () => [
         {
-          backgroundColor: navigationTheme.colors.background,
+          backgroundColor: 'transparent',
           flexGrow: 1,
         },
         contentContainerStyle,

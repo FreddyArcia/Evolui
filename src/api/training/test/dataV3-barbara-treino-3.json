@@ -1,0 +1,410 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "Título do treino 1",
+      "description": "Lorem ipsum dolorsit amet, consecteturadipiscing elit, sed do eiusmod temporincididunt ut laboreet doloremagnaaliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex eacommodo consequat. Duis auteiruredolorin",
+      "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3.appspot.com/o/test%2FtestImgFitness.webp?alt=media&token=b3946eee-91de-494a-9602-fcedb8adb3dd",
+      "program_name": "Nome do programa",
+      "trainer_name": "Nome da treinadora",
+      "training_data": {
+        "days": "2",
+        "difficulty_level": 2,
+        "time": 45,
+        "weeks": "3",
+        "schedule": [
+          {
+            "id": 1,
+            "date": "2024-09-11",
+            "notification": "22:00"
+          },
+          {
+            "id": 2,
+            "date": "2024-09-13",
+            "notification": "22:00"
+          }
+        ]
+      },
+      "training_stages": [
+        {
+          "id": 1,
+          "category": "trainings",
+          "rounds": [
+            {
+              "id": 1,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 90,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Walking Lunges",
+                      "type": "time",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 20,
+                      "repeats_by_sets": 20,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBb_Walking_Lunges_77bdcee711%2FBb_Walking_Lunges_77bdcee711.mp4?alt=media&token=4419b6d5-0d03-4029-a2b5-70b70d614245",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBb_Walking_Lunges_77bdcee711%2FBb_Walking_Lunges_77bdcee711.mp4?alt=media&token=4419b6d5-0d03-4029-a2b5-70b70d614245",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBb_Walking_Lunges_d6ef96d326%2FBb_Walking_Lunges_d6ef96d326.png?alt=media&token=cabd9459-b287-4c99-80f3-28e6480ddb84"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 90,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Glute kick back",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_6d174abfc5%2FBox_Db_Lateral_Step_Up_6d174abfc5.mp4?alt=media&token=f56a7279-f88b-4f6c-b03e-9eb735a2999e",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_2_1cfc592b64%2FBox_Db_Lateral_Step_Up_2_1cfc592b64.mp4?alt=media&token=6326bc6b-98b4-4059-b734-9337b5c4c90b",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBox_Db_Lateral_Step_Up_28752da874%2FBox_Db_Lateral_Step_Up_28752da874.png?alt=media&token=24bb1f0d-b635-40a9-aff9-977d84cb8a2f"
+                      }
+                    },
+                    {
+                      "id": 1,
+                      "title": "Glute kick back asdasd ",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 452,
+                      "repeats_by_sets": 452,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_6d174abfc5%2FBox_Db_Lateral_Step_Up_6d174abfc5.mp4?alt=media&token=f56a7279-f88b-4f6c-b03e-9eb735a2999e",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBox_Db_Lateral_Step_Up_2_1cfc592b64%2FBox_Db_Lateral_Step_Up_2_1cfc592b64.mp4?alt=media&token=6326bc6b-98b4-4059-b734-9337b5c4c90b",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBox_Db_Lateral_Step_Up_28752da874%2FBox_Db_Lateral_Step_Up_28752da874.png?alt=media&token=24bb1f0d-b635-40a9-aff9-977d84cb8a2f"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Leg abduction",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 20,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FHigh_Knees_2_057eb0b0fd%2FHigh_Knees_2_057eb0b0fd.mp4?alt=media&token=7a0b7749-25c7-4304-b97f-a9ffcd5318e0",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FHigh_Knees_9c6d9d61a2%2FHigh_Knees_9c6d9d61a2.mp4?alt=media&token=d4d01d41-295e-47aa-bc84-24d778a0186d",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FHigh_Knees_776f3ea619%2FHigh_Knees_776f3ea619.png?alt=media&token=fc91638e-a560-41c9-9632-d12f44483fdd"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 90,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Leg Extension",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FJumping_Jacks_2_28ac7c5958%2FJumping_Jacks_2_28ac7c5958.mp4?alt=media&token=0ed1631c-69b8-4783-954e-a6485f7d6fd1",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FJumping_Jacks_25688e664c%2FJumping_Jacks_25688e664c.mp4?alt=media&token=5ad16478-baba-4760-b4a6-88a1ee2afd22",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FJumping_Jacks_a959e98952%2FJumping_Jacks_a959e98952.png?alt=media&token=0355eb1b-cd15-40a1-863f-8e0609302453"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "title": "Leg Extension v2",
+                      "type": "repeat",
+                      "is_selected": false,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 15,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FJumping_Jacks_2_28ac7c5958%2FJumping_Jacks_2_28ac7c5958.mp4?alt=media&token=0ed1631c-69b8-4783-954e-a6485f7d6fd1",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FJumping_Jacks_25688e664c%2FJumping_Jacks_25688e664c.mp4?alt=media&token=5ad16478-baba-4760-b4a6-88a1ee2afd22",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FJumping_Jacks_a959e98952%2FJumping_Jacks_a959e98952.png?alt=media&token=0355eb1b-cd15-40a1-863f-8e0609302453"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 90,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Step up",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 8,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FCocoons_2_8efda7f432%2FCocoons_2_8efda7f432.mp4?alt=media&token=f9f2a0ee-9b37-477a-b841-c5e152eb87a3",
+                        "video_thumbnail": "",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCocoons_5efb1c60ff%2FCocoons_5efb1c60ff.png?alt=media&token=4c7add9b-e955-4390-bef9-f9ab3d4a955d"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "title": "Step up v2",
+                      "type": "repeat",
+                      "is_selected": false,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 10,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FCocoons_2_8efda7f432%2FCocoons_2_8efda7f432.mp4?alt=media&token=f9f2a0ee-9b37-477a-b841-c5e152eb87a3",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FCocoons_fdf4bc2bca%2FCocoons_fdf4bc2bca.mp4?alt=media&token=14b9ebe8-80f7-4c93-bc9b-ab396422d285",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCocoons_5efb1c60ff%2FCocoons_5efb1c60ff.png?alt=media&token=4c7add9b-e955-4390-bef9-f9ab3d4a955d"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 90,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Step up",
+                      "type": "repeat",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 8,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBurpees_2_45cbd451c9%2FBurpees_2_45cbd451c9.mp4?alt=media&token=b722ad14-8ced-42fd-9f6f-dfde2055de06",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FBurpees_2c5d2e34e0%2FBurpees_2c5d2e34e0.mp4?alt=media&token=3ef0bd5b-a9c1-40dc-9076-fdf65f22d42a",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBurpees_062086c3c9%2FBurpees_062086c3c9.png?alt=media&token=bd72cf03-6d02-4a40-8ca8-e0f1c2483f5b"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 90,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Crunch",
+                      "type": "time",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 45,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FCrunches_2_469989bf12%2FCrunches_2_469989bf12.mp4?alt=media&token=027851bd-fe3a-43f1-84d1-71d707ecbca5",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FCrunches_4d8732a59f%2FCrunches_4d8732a59f.mp4?alt=media&token=eacb9c88-7c6e-45f1-aa01-10bf41b4f194",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCrunches_3728ff7235%2FCrunches_3728ff7235.png?alt=media&token=0800985f-36c2-4c98-be3c-ca05c1c0b3df"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": 2,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Russian twist",
+                      "type": "time",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 45,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FRussian_Twist_2_59e306cf85%2FRussian_Twist_2_59e306cf85.mp4?alt=media&token=ce58abde-d2db-4f4b-aaf1-e3d88024e4df",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FRussian_Twist_d985743efa%2FRussian_Twist_d985743efa.mp4?alt=media&token=aba2c30e-54cc-4480-9d5c-83e22e5aec84",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FRussian_Twist_ca23281458%2FRussian_Twist_ca23281458.png?alt=media&token=051446c6-f18c-4807-850b-0afe86660f64"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": 3,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Plank",
+                      "type": "time",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 45,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FPlank_Hold_2_0b2e30a37c%2FPlank_Hold_2_0b2e30a37c.mp4?alt=media&token=2c0bfbf9-e177-4d3e-be2f-1b5e60ee6b46",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FPlank_Hold_6525b96e94%2FPlank_Hold_6525b96e94.mp4?alt=media&token=e1c648bc-7604-4538-a2ae-c2fb800b9a45",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FPlank_Hold_0fbe7de487%2FPlank_Hold_0fbe7de487.png?alt=media&token=6742112e-5b6c-453c-8578-91ccea3f72b7"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "sets": 4,
+              "sets_done": 0,
+              "rest_sets": 0,
+              "rest_round": 60,
+              "rest_final_round": 0,
+              "exercises": [
+                {
+                  "id": 1,
+                  "is_done": false,
+                  "alternative": [
+                    {
+                      "id": 1,
+                      "title": "Assault bike",
+                      "type": "time",
+                      "is_selected": true,
+                      "info": "",
+                      "time_by_sets": 45,
+                      "repeats_by_sets": 12,
+                      "resource": {
+                        "video": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FAssault_Bike_2_c7a5dc5270%2FAssault_Bike_2_c7a5dc5270.mp4?alt=media&token=9b226627-c51b-48f8-8979-0a1f6cfd9826",
+                        "video_thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Video%2FAssault_Bike_f7bda697be%2FAssault_Bike_f7bda697be.mp4?alt=media&token=f1ca1859-31ab-419a-ae30-fa0c55eb0845",
+                        "thumbnail": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FAssault_Bike_d3183bfc63%2FAssault_Bike_d3183bfc63.png?alt=media&token=d794242d-30f9-4171-8274-2e86db944ace"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "equipments": [
+        {
+          "id": 1,
+          "title": "Banco",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FBanco_61742f93cb%2FBanco_61742f93cb.webp?alt=media&token=b95cce4b-639c-40d0-ae16-86c0757d5307"
+        },
+        {
+          "id": 2,
+          "title": "Corda",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FCorda_dbadeb79b3%2FCorda_dbadeb79b3.webp?alt=media&token=f4fd5df5-1cf7-4a2a-8938-57401495377e"
+        },
+        {
+          "id": 3,
+          "title": "Discos",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FDiscos_eda64bcde0%2FDiscos_eda64bcde0.webp?alt=media&token=fe7b1f2d-0331-49d3-8948-a305ea4aeb7f"
+        },
+        {
+          "id": 4,
+          "title": "Escadas",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FEscadas_efe4447f15%2FEscadas_efe4447f15.webp?alt=media&token=aad438de-10a6-4c12-b213-1166d6a92004"
+        },
+        {
+          "id": 5,
+          "title": "Halteres",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FHalteres_f646fef10f%2FHalteres_f646fef10f.webp?alt=media&token=29ac5491-8dc2-41e1-bbf4-8a774d442860"
+        },
+        {
+          "id": 6,
+          "title": "Ski",
+          "image": "https://firebasestorage.googleapis.com/v0/b/evolui-446c3/o/Image%2FSki_de2115f023%2FSki_de2115f023.webp?alt=media&token=9e751686-59f4-4e6f-ac76-ee56db192280"
+        }
+      ],
+      "muscles": [
+        {
+          "id": 1,
+          "name": "Hamstrings"
+        },
+        {
+          "id": 2,
+          "name": "Quadriceps Femoris"
+        },
+        {
+          "id": 3,
+          "name": "Calves"
+        },
+        {
+          "id": 4,
+          "name": "Tibialis Anterior"
+        },
+        {
+          "id": 5,
+          "name": "Quadriceps Femoris"
+        },
+        {
+          "id": 6,
+          "name": "Adductors"
+        }
+      ],
+      "created_at": "2024-04-01",
+      "modified_at": "2024-04-23"
+    }
+  ]
+}

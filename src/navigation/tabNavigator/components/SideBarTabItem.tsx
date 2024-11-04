@@ -1,5 +1,5 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { Icon } from '@Evolui/design-system'
+import { Icon, switchColor } from '@Evolui/design-system'
 import cssStyles from '@Evolui/styles'
 import { IconNames } from '@Evolui/types/icon'
 import { Text } from '@bacons/react-views'
@@ -7,8 +7,9 @@ import { Platform, StyleSheet, View } from 'react-native'
 
 import { TabBarItemWrapper } from './TabBarItemWrapper'
 import { useWidth } from '../hooks'
-import { TabColors, TabColorsStrings } from '../navigation-config'
 import { cns } from '../utils'
+import { IconAtomName } from '@Evolui/components/atoms/icon/type'
+import { IconAtom } from '@Evolui/components/atoms'
 
 export function SideBarTabItem({
   children,
@@ -17,14 +18,14 @@ export function SideBarTabItem({
   name,
   onPress,
   params,
-}: {
+}: Readonly<{
   children: string
-  icon: IconNames
-  iconFocused: IconNames
+  icon: IconAtomName
+  iconFocused: IconAtomName
   name: string
   onPress?(): void
   params?: Record<string, string>
-}) {
+}>) {
   const isLarge = useWidth(1264)
   const { colorScheme } = useColorScheme()
 
@@ -35,7 +36,7 @@ export function SideBarTabItem({
           style={[
             jsStyles.sidebarItemContainer,
             hovered && {
-              backgroundColor: TabColorsStrings.lightGray50,
+              backgroundColor: switchColor(colorScheme, 'btn_secondary_bg'),
             },
           ]}
         >
@@ -47,11 +48,24 @@ export function SideBarTabItem({
               },
             ]}
           >
-            <Icon
+            <IconAtom
               name={focused ? iconFocused : icon}
-              size={30}
-              color={colorScheme === 'light' ? TabColors.tabIconDark : TabColors.tabIconLight}
+              size={24}
+              color={
+                focused
+                  ? switchColor(colorScheme, 'body_primary_icon')
+                  : switchColor(colorScheme, 'body_secondary_icon')
+              }
             />
+            {/* <Icon
+              name={focused ? iconFocused : icon}
+              size={24}
+              color={
+                focused
+                  ? switchColor(colorScheme, 'body_primary_icon')
+                  : switchColor(colorScheme, 'body_secondary_icon')
+              }
+            /> */}
           </View>
 
           <Text
@@ -64,10 +78,7 @@ export function SideBarTabItem({
                 web: cns(cssStyles.sideBarTabItemText),
               }),
               {
-                color:
-                  colorScheme === 'light'
-                    ? TabColorsStrings.tabTextDark
-                    : TabColorsStrings.tabTextLight,
+                color: switchColor(colorScheme, 'btn_secondary_text'),
               },
               focused && jsStyles.fontBold,
             ]}

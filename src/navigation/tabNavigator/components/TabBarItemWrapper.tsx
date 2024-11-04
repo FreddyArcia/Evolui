@@ -1,9 +1,9 @@
 import { Pressable } from '@bacons/react-views'
-import { Link } from 'expo-router'
 import { PressableStateCallbackType, ViewStyle } from 'react-native'
 
 import { useIsTabSelected } from '../hooks'
 import { TabbedNavigator } from '../tab-slot'
+import { useNavigateTo } from '@Evolui/hooks/useNavigateTo'
 
 export function TabBarItemWrapper({
   children,
@@ -23,21 +23,31 @@ export function TabBarItemWrapper({
   style?: ViewStyle
 }) {
   const focused = useIsTabSelected(id)
+  const { goToHomeViews, goToFitnessViews, goToNutritionViews, goToProgressViews } = useNavigateTo() // Desestructura las funciones de navegación
+
+  const handleNavigation = () => {
+    // Lógica para determinar qué vista navegar
+    if (name === 'home') {
+      goToHomeViews({ subView: 'home', params })
+    } else if (name === 'fitness') {
+      goToFitnessViews({ subView: 'fitness', params })
+    } else if (name === 'nutrition') {
+      goToNutritionViews({ subView: 'nutrition', params })
+    } else if (name === 'progress') {
+      goToProgressViews({ subView: 'progress', params })
+    } else {
+      // Si el nombre no coincide con los principales, puedes agregar más casos o una navegación genérica
+      console.warn(`Navigation for ${name} is not implemented`)
+    }
+  }
 
   if (onPress) {
     return <Pressable onPress={onPress}>{(props) => children?.({ ...props, focused })}</Pressable>
   }
 
-  if (name.startsWith('/') || name.startsWith('.')) {
-    return (
-      <Link href={{ pathname: name, params }} asChild style={style}>
-        <Pressable>{(props) => children?.({ ...props, focused })}</Pressable>
-      </Link>
-    )
-  }
   return (
-    <TabbedNavigator.Link name={id} asChild style={style}>
-      <Pressable>{(props) => children?.({ ...props, focused })}</Pressable>
-    </TabbedNavigator.Link>
+    <Pressable onPress={handleNavigation} style={[{ padding: 14 }]}>
+      {(props) => children?.({ ...props, focused })}
+    </Pressable>
   )
 }

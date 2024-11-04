@@ -12,6 +12,7 @@ import { Touchable } from './Touchables/Touchable'
 import { SelectKey, SelectItemProps, SelectProps } from './types'
 import { BottomSheet } from '../bottomSheets/BottomSheet'
 import { BottomSheetFlatList } from '../bottomSheets/BottomSheetFlatList'
+import { themeColors } from '../config'
 
 const ITEM_HEIGHT = 56
 const BOTTOM_SHEET_CONTENT_HEIGHT = Dimensions.get('screen').height / 1.5
@@ -32,7 +33,7 @@ const SelectItem = <T extends SelectKey>({
   disabled: boolean
 }) => {
   const selected = value?.includes(item.value)
-  const { colors } = useTheme()
+
 
   const onItemSelect = useCallback(() => {
     if (maxSelectedItems === 1) {
@@ -54,8 +55,8 @@ const SelectItem = <T extends SelectKey>({
   }, [closeDropdown, item.value, maxSelectedItems, setValue, value])
 
   const color = useMemo(
-    () => (disabled && !selected ? colors.bg.brand.primary : colors.bg.active),
-    [disabled, selected, colors]
+    () => (disabled && !selected ? themeColors.gray[100] : themeColors.gray[100]),
+    [disabled, selected, themeColors]
   )
 
   return (
@@ -99,7 +100,6 @@ export const Select = <T extends SelectKey>({
   isError = false,
 }: SelectProps<T>) => {
   const ref = useRef<BottomSheetModal>(null)
-  const { colors } = useTheme()
 
   const showDropdown = useCallback(() => {
     onOpen && onOpen()
@@ -155,10 +155,6 @@ export const Select = <T extends SelectKey>({
     []
   )
 
-  const inputColor = useMemo(() => {
-    return isError ? 'text.error.primary' : dropdownDisabled ? 'utility.gray.500' : 'text.primary'
-  }, [dropdownDisabled, isError])
-
   return (
     <>
       <Touchable disabled={dropdownDisabled} onPress={showDropdown} justifyContent="center">
@@ -167,14 +163,13 @@ export const Select = <T extends SelectKey>({
           style={[
             styles.textInput,
             isError
-              ? { borderColor: colors.text.error.primary }
-              : { borderColor: colors.border.brand },
+              ? { borderColor: themeColors.gray[100] }
+              : { borderColor: themeColors.gray[100] },
           ]}
-          color={inputColor}
         >
           {label}
         </Text>
-        <Icon color={inputColor} size={22} name="arrow-down-s-line" style={styles.icon} />
+        <Icon size={22} name="arrow-down-s-line" style={styles.icon} />
       </Touchable>
       <BottomSheet title={label} bottomSheetRef={ref}>
         <Box pb={6} px={4}>

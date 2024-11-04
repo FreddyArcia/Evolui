@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native'
+import { switchColor, themeColors } from './colors'
 
 type ButtonVariant = 'Primary' | 'Secondary' | 'Outline' | 'Ghost' | 'Link'
 type VariantStyle = {
@@ -22,81 +23,88 @@ type VariantStyle = {
   }
 }
 
-export const buttonVariants: { [key in ButtonVariant]: VariantStyle } = {
-  Primary: {
-    pressedStyle: {
-      backgroundColor: 'button.primary.bg',
-      color: 'button.primary.fg',
+export const buttonVariants = (
+  modo: 'light' | 'dark',
+  variant: ButtonVariant
+) => {
+  const variants: { [key in ButtonVariant]: VariantStyle } = {
+    Primary: {
+      pressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_primary_bg'),
+        color: switchColor(modo, 'btn_primary_text'),
+      },
+      notPressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_primary_bg'),
+        color: switchColor(modo, 'btn_primary_text'),
+      },
+      disabledStyle: {
+        backgroundColor: themeColors.black,
+        color: themeColors.white,
+      },
     },
-    notPressedStyle: {
-      backgroundColor: 'button.primary.bg',
-      color: 'button.primary.fg',
+    Secondary: {
+      pressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_secondary_bg'),
+        color: switchColor(modo, 'btn_secondary_text'),
+      },
+      notPressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_secondary_bg'),
+        color: switchColor(modo, 'btn_secondary_text'),
+      },
+      disabledStyle: {
+        backgroundColor: themeColors.black,
+        color: themeColors.white,
+      },
     },
-    disabledStyle: {
-      backgroundColor: 'toggle.button.fg_disabled',
-      color: 'text.white',
+    Outline: {
+      pressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_outline_bg'),
+        color: switchColor(modo, 'btn_outline_text'),
+        borderColor: switchColor(modo, 'btn_outline_border'),
+        borderWidth: StyleSheet.hairlineWidth,
+      },
+      notPressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_outline_bg'),
+        color: switchColor(modo, 'btn_outline_text'),
+        borderColor: switchColor(modo, 'btn_outline_border'),
+        borderWidth: StyleSheet.hairlineWidth,
+      },
+      disabledStyle: {
+        backgroundColor: 'transparent',
+        borderColor: themeColors.black,
+        borderWidth: StyleSheet.hairlineWidth,
+        color: themeColors.white,
+      },
     },
-  },
-  Secondary: {
-    pressedStyle: {
-      backgroundColor: 'button.secondary.bg',
-      color: 'text.brand.tertiary',
+    Ghost: {
+      pressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_ghost_bg'),
+        color: switchColor(modo, 'btn_ghost_text'),
+      },
+      notPressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_ghost_bg'),
+        color: switchColor(modo, 'btn_ghost_text'),
+      },
+      disabledStyle: {
+        backgroundColor: themeColors.black,
+        color: themeColors.white,
+      },
     },
-    notPressedStyle: {
-      backgroundColor: 'button.secondary.bg',
-      color: 'text.brand.tertiary',
+    Link: {
+      pressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_link_bg'),
+        color: switchColor(modo, 'btn_link_text'),
+      },
+      notPressedStyle: {
+        backgroundColor: switchColor(modo, 'btn_link_bg'),
+        color: switchColor(modo, 'btn_link_text'),
+      },
+      disabledStyle: {
+        backgroundColor: 'transparent',
+        color: themeColors.black,
+      },
     },
-    disabledStyle: {
-      backgroundColor: 'toggle.button.fg_disabled',
-      color: 'text.brand.secondary',
-    },
-  },
-  Outline: {
-    pressedStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      borderColor: 'border.primary',
-      borderWidth: StyleSheet.hairlineWidth,
-      color: 'text.brand.primary',
-    },
-    notPressedStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      borderColor: 'border.primary',
-      borderWidth: StyleSheet.hairlineWidth,
-      color: 'text.brand.secondary',
-    },
-    disabledStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      borderColor: 'border.disabled',
-      borderWidth: StyleSheet.hairlineWidth,
-      color: 'text.disabled',
-    },
-  },
-  Ghost: {
-    pressedStyle: {
-      backgroundColor: 'button.primary.bg',
-      color: 'text.primary',
-    },
-    notPressedStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      color: 'text.primary',
-    },
-    disabledStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      color: 'text.brand.secondary',
-    },
-  },
-  Link: {
-    pressedStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      color: 'text.brand.primary',
-    },
-    notPressedStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      color: 'text.brand.secondary',
-    },
-    disabledStyle: {
-      backgroundColor: 'button.tertiary.fg',
-      color: 'text.disabled',
-    },
-  },
+  }
+
+  return variants[variant]
 }

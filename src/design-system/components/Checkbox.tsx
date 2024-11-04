@@ -6,6 +6,7 @@ import { Box } from './Box'
 import { Icon } from './Icon'
 import { Text } from './Text'
 import { CheckboxProps } from './types'
+import { themeColors } from '../config'
 
 export const Checkbox = forwardRef<View, CheckboxProps>(
   (
@@ -22,34 +23,12 @@ export const Checkbox = forwardRef<View, CheckboxProps>(
     },
     ref
   ) => {
-    const { colors } = useTheme()
     const handleValueChange = useCallback(() => {
       return checkboxes ? onChange(value) : onChange(!value)
     }, [onChange, value, checkboxes])
 
-    const iconColor = useMemo(() => {
-      if (disabled && value) {
-        return 'icon.fg.brand'
-      }
+    
 
-      return 'text.primary'
-    }, [disabled, value])
-
-    const bgColor = useMemo(() => {
-      if (!value) {
-        return colors.text.white
-      }
-      if (disabled) {
-        return colors.text.placeholder
-      }
-
-      return colors.alpha.black[10]
-    }, [disabled, value, colors])
-
-    const borderColor = useMemo(
-      () => (isError ? 'border.error' : disabled ? 'border.disabled' : 'border.primary'),
-      [isError, disabled]
-    )
 
     return (
       <Pressable
@@ -68,15 +47,13 @@ export const Checkbox = forwardRef<View, CheckboxProps>(
             style={[
               styles.checkbox,
               {
-                backgroundColor: bgColor,
                 height: size,
                 width: size,
               },
             ]}
-            borderColor={borderColor}
             {...props}
           >
-            {isChecked ? <Icon color={iconColor} name="check-line" size={18} /> : null}
+            {isChecked ? <Icon color={themeColors.black} name="check-line" size={18} /> : null}
           </Box>
           <Text>{checkboxText}</Text>
         </View>

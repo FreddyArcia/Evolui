@@ -1,19 +1,43 @@
 import { LandingScreen } from '@Evolui/screens/LandingScreen'
-import { isSignedInAtom } from '@Evolui/store/auth'
+import { AppStore } from '@Evolui/store'
+
 import { Redirect } from 'expo-router'
-import { useAtomValue } from 'jotai'
+import { useEffect, useState } from 'react'
 import { Platform } from 'react-native'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 
 export default function Root() {
-  const isSignedIn = useAtomValue(isSignedInAtom)
+  const [isSignedIn, setIsSignedIn] = useState<boolean | null>(null)
 
-  if (isSignedIn === true) {
-    return <Redirect href="/home" />
+  useEffect(() => {
+    const checkSignIn = async () => {
+      try {
+        const storedValue = await AsyncStorage.getItem('appStore');
+        if (storedValue) {
+          const asyncStorageData: AppStore = JSON.parse(storedValue);
+          setIsSignedIn(asyncStorageData?.user?.is_signed_in!);
+        } else {
+          setIsSignedIn(false); // Asumir no firmado si no hay datos
+        }
+      } catch (error) {
+        logErrorToFirestore('Failed to fetch or parse AsyncStorage data', error);
+        setIsSignedIn(false); // Manejar como no firmado en caso de error
+      }
+    };
+    checkSignIn();
+  }, []);
+
+
+  if (!isSignedIn) {
+    return <Redirect href="/sign-in" />
   }
 
   if (Platform.OS === 'web') {
     return <LandingScreen />
   }
 
-  return <Redirect href="/sign-in" />
+  return <Redirect href="/home" />
+
+  // return <Redirect href={'/training'} />
 }

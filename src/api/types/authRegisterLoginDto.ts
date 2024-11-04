@@ -9,11 +9,11 @@
 
 export interface AuthRegisterLoginDto {
   email: string
-  firstName: string
-  lastName: string
+  first_name: string
+  last_name: string
   /** IETF language tags (e.g., en-US). */
   locale: string
   password: string
-  privacyPolicyAccepted: boolean
-  termsAccepted: boolean
+  accepted_privacy_policy: boolean
+  accepted_terms: boolean
 }

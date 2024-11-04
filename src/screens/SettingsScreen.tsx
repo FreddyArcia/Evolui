@@ -31,9 +31,9 @@ export const SettingsScreen = (): JSX.Element => {
           const isSelected = scheme === colorSchemeSetting
 
           return (
-            <Button size="lg" key={scheme} mb={2} onPress={handleColorSchemeSettingChange(scheme)}>
+            <Button.Primary size="lg" key={scheme} mb={2} onPress={handleColorSchemeSettingChange(scheme)}>
               {scheme + (isSelected ? ' - selected' : '')}
-            </Button>
+            </Button.Primary>
           )
         })}
 

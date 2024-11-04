@@ -1,5 +1,4 @@
 import { useColorScheme } from '@Evolui/contexts'
-import { getColorValue } from '@Evolui/utils'
 import {
   useMemo,
   memo,
@@ -20,7 +19,7 @@ import {
   View,
 } from 'react-native'
 
-import { buttonVariants, theme } from '../../config'
+import { buttonVariants, switchColor } from '../../config'
 import { generateStyledComponent } from '../../utils'
 import { Box } from '../Box'
 import { Loader } from '../Loader'
@@ -43,14 +42,13 @@ export type ButtonProps = StyledProps &
 const styles = StyleSheet.create({
   baseButton: {
     alignItems: 'center',
-    borderRadius: 4,
+    borderRadius: 40,
     flexDirection: 'row',
     justifyContent: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 16,
   },
   baseText: {
-    color: theme.light.colors.text.primary,
     fontStyle: 'normal',
     fontWeight: '400',
     letterSpacing: 0,
@@ -77,105 +75,64 @@ const RawButton = memo(
       ref
     ) => {
       const { colorScheme } = useColorScheme()
+      
       const { pressedStyle, notPressedStyle, disabledStyle } = useMemo(
-        () => buttonVariants[variant],
-        [variant]
+        () => buttonVariants(colorScheme, variant),
+        [variant, colorScheme]
       )
 
       const pressedStyles = useMemo<ViewStyle>(
         () => ({
-          backgroundColor: getColorValue({
-            color: pressedStyle.backgroundColor,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
-          borderColor: getColorValue({
-            color: pressedStyle.borderColor!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
+          backgroundColor: pressedStyle.backgroundColor,
+          borderColor: pressedStyle.borderColor,
           borderWidth: pressedStyle.borderWidth,
         }),
-        [
-          colorScheme,
-          pressedStyle.backgroundColor,
-          pressedStyle.borderColor,
-          pressedStyle.borderWidth,
-        ]
+        [colorScheme]
       )
 
       const pressedColorStyle = useMemo<TextStyle>(
         () => ({
-          color: getColorValue({
-            color: pressedStyle.color!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
+          color: pressedStyle.color,
         }),
-        [colorScheme, pressedStyle.color]
+        [colorScheme, pressedStyle]
       )
 
       const notPressedStyles = useMemo<ViewStyle>(
         () => ({
-          backgroundColor: getColorValue({
-            color: notPressedStyle.backgroundColor,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
-          borderColor: getColorValue({
-            color: notPressedStyle.borderColor!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
+          backgroundColor: notPressedStyle.backgroundColor,
+          borderColor: notPressedStyle.borderColor,
           borderWidth: notPressedStyle.borderWidth,
         }),
-        [
-          colorScheme,
-          notPressedStyle.backgroundColor,
-          notPressedStyle.borderColor,
-          notPressedStyle.borderWidth,
-        ]
+        [colorScheme, notPressedStyle]
       )
 
       const notPressedColorStyle = useMemo<TextStyle>(
         () => ({
-          color: getColorValue({
-            color: notPressedStyle.color!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
+          color: notPressedStyle.color,
         }),
-        [colorScheme, notPressedStyle.color]
+        [colorScheme, notPressedStyle]
       )
 
       const disabledStyles = useMemo<ViewStyle>(
         () => ({
-          backgroundColor: getColorValue({
-            color: disabledStyle.backgroundColor,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
-          borderColor: getColorValue({
-            color: disabledStyle.borderColor!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
+          backgroundColor: disabledStyle.backgroundColor,
+          borderColor: disabledStyle.borderColor,
           borderWidth: disabledStyle.borderWidth,
         }),
-        [
-          colorScheme,
-          disabledStyle.backgroundColor,
-          disabledStyle.borderColor,
-          disabledStyle.borderWidth,
-        ]
+        [colorScheme, disabledStyle]
       )
 
       const disabledColorStyle = useMemo<TextStyle>(
         () => ({
-          color: getColorValue({
-            color: disabledStyle.color!,
-            colors: colorScheme === 'light' ? theme.light.colors : theme.dark.colors,
-          }),
+          color: disabledStyle.color,
         }),
-        [colorScheme, disabledStyle.color]
+        [colorScheme, disabledStyle]
       )
 
       const buttonSizeStyle = useMemo<ViewStyle>(
         () => ({
-          paddingHorizontal: size === 'sm' ? 12 : size === 'md' ? 24 : 48,
-          minWidth: size === 'sm' ? 64 : size === 'md' ? 128 : 256,
+          paddingHorizontal: size === 'sm' ? 16 : size === 'md' ? 16 : 16,
+          minWidth: size === 'sm' ? 40 : size === 'md' ? 128 : 256,
         }),
         [size]
       )

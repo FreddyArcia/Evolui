@@ -1,9 +1,8 @@
-/**
- * @see https://remixicon.com/
- * You can find visually all icons that you need
- */
-
 export type IconNames =
+  | 'home-test-evolui'
+  | 'bell-notification-evolui'
+  | 'weights-line'
+  | 'weights-fill'
   | 'layout-right-2-line'
   | 'drag-drop-line'
   | 'layout-bottom-line'

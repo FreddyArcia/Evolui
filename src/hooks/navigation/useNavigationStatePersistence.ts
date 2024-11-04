@@ -1,9 +1,9 @@
 import { ASYNC_STORAGE_KEYS, isProduction } from '@Evolui/constants'
+import { isWeb } from '@Evolui/design-system/utils/PlatformUtil'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { InitialState, NavigationState } from '@react-navigation/native'
 import { getInitialURL } from 'expo-linking'
 import { useCallback, useEffect, useState } from 'react'
-import { Platform } from 'react-native'
 
 const EXPO_LINK_REGEXP = /^exp:\/\/\d+\.\d+\.\d+\.\d+:\d*$/
 
@@ -29,7 +29,7 @@ export const useNavigationStatePersistence = (): NavigationStatePersistenceRetur
       try {
         const initialUrl = await getInitialURL()
 
-        if (Platform.OS !== 'web' && checkInitialURL(initialUrl)) {
+        if (isWeb && checkInitialURL(initialUrl)) {
           // Only restore state if there's no deep link and we're not on web
           const savedStateString = await AsyncStorage.getItem(NAVIGATION_STATE)
           const state = savedStateString ? JSON.parse(savedStateString) : undefined

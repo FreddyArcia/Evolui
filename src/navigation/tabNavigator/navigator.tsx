@@ -32,7 +32,7 @@ export function ResponsiveNavigator() {
           </View>
         </View>
 
-        <BottomBar visible={!isRowLayout} />
+        {/* <BottomBar visible={!isRowLayout} /> */}
       </View>
     </TabbedNavigator>
   )

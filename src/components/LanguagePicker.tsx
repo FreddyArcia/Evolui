@@ -28,7 +28,6 @@ export const LanguagePicker: React.FC = () => {
     icon: { height: size['8'], justifyContent: 'center' },
   })
 
-  const iconColor = 'text.brand.primary'
 
   const renderTrigger = useCallback(
     (
@@ -47,13 +46,13 @@ export const LanguagePicker: React.FC = () => {
               {languages?.[language]?.emoji}
             </Text>
             <Animated.View style={[animatedIconStyle, styles.icon]}>
-              <Icon size={24} name="arrow-down-s-line" color={iconColor} />
+              <Icon size={24} name="arrow-down-s-line" />
             </Animated.View>
           </Row>
         </Touchable>
       )
     },
-    [animatedIconStyle, isOpen, language, styles.icon, iconColor]
+    [animatedIconStyle, isOpen, language, styles.icon]
   )
 
   const handleItemPress = useCallback(

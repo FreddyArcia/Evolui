@@ -1,0 +1,229 @@
+{
+  "common": {
+    "add": "Adicionar",
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "email_label": "E-mail",
+    "email_placeholder": "joao@exemplo.com",
+    "empty_list": "A lista está vazia",
+    "go_back": "Voltar atrás",
+    "log_in": "Iniciar sessão",
+    "phone_label": "Telefone",
+    "remove": "Remover",
+    "save": "Guardar",
+    "search": "Pesquisar",
+    "send_again": "Enviar novamente",
+    "show_on_map": "Mostrar no mapa",
+    "sign_in": "Entrar",
+    "sign_in_google": "Google",
+    "sign_up": "Registar",
+    "try_again_later": "Por favor, tente novamente mais tarde",
+    "try_again": "Tentar novamente",
+    "user_label": "Utilizador",
+    "user_placeholder": "utilizador"
+  },
+  "errors": {
+    "screen_not_found": "Ecrã não encontrado",
+    "something_went_wrong": "Algo correu mal!!",
+    "token_expired": "Token expirado",
+    "missing_auth": "Autenticação em falta"
+  },
+  "form": {
+    "invalid_email_format": "Endereço de e-mail incorreto",
+    "invalid_password_format": "A senha deve ter pelo menos 8 caracteres, conter pelo menos uma letra maiúscula, uma letra minúscula, um número e um carácter especial",
+    "invalid_password": "Senha incorreta",
+    "required": "Este campo é obrigatório",
+    "invalid_mail_or_password": "Correio ou palavra-passe inválidos"
+  },
+  "navigation": {
+    "prevent_go_back_alert": {
+      "title": "Descartar alterações?",
+      "description": "Tem alterações não guardadas. Tem a certeza de que deseja descartá-las e sair do ecrã?",
+      "do_not_leave": "Não sair",
+      "discard": "Descartar"
+    },
+    "screen_titles": {
+      "application_info": "Informações da Aplicação",
+      "colors": "Cores",
+      "components": "Componentes",
+      "data_from_be_screen_example": "Dados do BE",
+      "details": "Detalhes",
+      "examples_stack": "Exemplos",
+      "examples": "Exemplos",
+      "home_stack": "Início",
+      "home": "Início",
+      "main_tab": "Tab Principal",
+      "not_found": "Não Encontrado",
+      "settings": "Definições",
+      "sign_in": "Entrar",
+      "sign_up": "Registar",
+      "typography": "Tipografia",
+      "test_form": "Formulário de Teste",
+      "blog": "Blogue"
+    }
+  },
+  "update": {
+    "alert_title": "Nova versão disponível",
+    "alert_message": "Terá de reiniciar a aplicação para ter uma melhor experiência ao utilizá-la",
+    "restart": "Reiniciar"
+  },
+  "examples_component": {
+    "example": "Exemplo"
+  },
+  "landing_screen": {
+    "go_to_blog": "Abrir blogue",
+    "go_to_form": "Abrir formulário em tela cheia",
+    "login_cta": "Iniciar sessão",
+    "logout_cta": "Terminar sessão",
+    "sign_up": "Registar"
+  },
+  "application_info_screen": {
+    "navigation_info": "Quando tentar voltar atrás, será perguntado duas vezes se realmente deseja sair\n"
+  },
+  "colors_screen": {
+    "colors_label": "Cores"
+  },
+  "components_screen": {
+    "test_notification": "Testar notificação",
+    "typography": {
+      "label": "Tipografia",
+      "xs": "xs",
+      "sm": "sm",
+      "md": "md",
+      "lg": "lg",
+      "xl": "xl",
+      "2xl": "2xl",
+      "3xl": "3xl",
+      "4xl": "4xl"
+    },
+    "button_variants": {
+      "disabled": "Botão desativado",
+      "ghost": "Botão fantasma",
+      "header": "Variantes de botão",
+      "link": "Botão link",
+      "loading": "Botão a carregar",
+      "outline": "Botão contorno",
+      "primary": "Botão primário",
+      "secondary": "Botão secundário",
+      "with_icons": "Botão com ícones"
+    },
+    "loader_variants": {
+      "bricks": "Carregador de tijolos",
+      "bubbles": "Carregador de bolhas",
+      "circle": "Carregador circular",
+      "default": "Carregador padrão",
+      "disk": "Carregador de disco",
+      "header": "Variantes de carregador"
+    },
+    "notification": {
+      "description": "por react-native-notificated 🎉",
+      "title": "Exemplo de notificação na aplicação"
+    }
+  },
+  "details_screen": {
+    "awesome": "Incrível 🎉",
+    "open_bottom_sheet": "Abrir BottomSheetModal",
+    "screen_params": "Parâmetros do ecrã: {{params}}",
+    "title": "Este é o ecrã de detalhes"
+  },
+  "examples_screen": {
+    "go_to_application_info": "Ir para Informações da Aplicação",
+    "go_to_colors": "Ir para Cores",
+    "go_to_components": "Ir para Componentes",
+    "go_to_home_stack_details": "Ir para Detalhes do Início",
+    "go_to_screen_test_form": "Ir para o formulário de teste",
+    "go_to_screen_with_BEdata": "Ir para o ecrã com dados do BE",
+    "go_to_settings": "Ir para Definições",
+    "go_to_typography": "Ir para Tipografia",
+    "header": "Este é o ecrã de Exemplos"
+  },
+  "home_screen": {
+    "details": "Detalhes"
+  },
+  "settings_screen": {
+    "copy_push_token": "Copiar token de push",
+    "current_theme": "Tema atual: {{theme}}",
+    "sign_out": "Terminar sessão!",
+    "selected": " - selecionado"
+  },
+  "sign_in_screen": {
+    "do_not_have_an_account": "Não tem uma conta?",
+    "email_helper_text": "O e-mail deve estar aqui",
+    "forgot_password": "Esqueceu a sua senha?",
+    "or_pass": "ou insira:",
+    "password_helper_text": "A senha deve estar aqui",
+    "password_label": "Senha",
+    "password_placeholder": "senha",
+    "remember_me": "Lembrar-me",
+    "sign_in": "Entrar",
+    "sign_up": "Registar",
+    "sign_in_google": "Google"
+  },
+  "sign_up_screen": {
+    "created_new_account": "Uma nova conta foi criada. Um e-mail com um link de ativação foi enviado para {{userEmail}}.",
+    "email_label": "E-mail",
+    "email_placeholder": "Insira o seu e-mail",
+    "first_name_label": "Nome",
+    "first_name_placeholder": "Insira o seu nome",
+    "last_name_label": "Apelido",
+    "last_name_placeholder": "Insira o seu apelido",
+    "newsletter_label": "Subscrever a nossa newsletter",
+    "password_placeholder": "Criar uma senha",
+    "password_label": "Senha",
+    "privacy_policy_label": "Li e aceito a Política de Privacidade",
+    "sign_up": "Registar",
+    "trail_descirption": "Comece a sua experiência gratuita de 30 dias.",
+    "terms_accepted_label": "Concordo com os Termos e Condições"
+  },
+  "test_form": {
+    "additional_comment": "Comentário adicional",
+    "age": "Idade",
+    "city_placeholder": "Cidade",
+    "classic_music": "Música clássica",
+    "comment": "Comentário",
+    "contact_data": "Dados de contacto",
+    "cooking": "Cozinhar",
+    "dancing": "Dançar",
+    "education": "Educação",
+    "email_placeholder": "E-mail",
+    "errors": {
+      "age": "A idade é obrigatória",
+      "city": "A cidade é obrigatória",
+      "education": "A educação é obrigatória",
+      "email": "O e-mail é obrigatório",
+      "interests": "É necessária pelo menos 1 interesse",
+      "music": "É necessária pelo menos 1 música",
+      "name": "O nome é obrigatório",
+      "phone_format": "O número de telefone deve estar no formato 000-000-000",
+      "phone": "O telefone é obrigatório",
+      "postalCode_format": "O código postal deve estar no formato 00-000",
+      "postalCode": "O código postal é obrigatório",
+      "sex": "O sexo é obrigatório",
+      "shoeSize": "O tamanho do sapato é obrigatório",
+      "surname": "O apelido é obrigatório"
+    },
+    "female": "Feminino",
+    "games": "Jogos",
+    "interests": "Interesses",
+    "male": "Masculino",
+    "middle": "Médio",
+    "name_placeholder": "Nome",
+    "phone_placeholder": "Número de telefone",
+    "postalCode_placeholder": "Código postal",
+    "postsecondary": "Pós-secundário",
+    "primary": "Primário",
+    "secondary": "Secundário",
+    "sex": "Sexo",
+    "shoe_size": "Tamanho do sapato",
+    "submit": "Submeter",
+    "surname_placeholder": "Apelido",
+    "which_music": "Que tipo de música você ouve?"
+  },
+  "typography_screen": {
+    "heading_size": "Tamanho do cabeçalho: ",
+    "text_font_size": "Tamanho da fonte do texto: "
+  },
+  "hello": "Olá",
+  "thanks": "Obrigado por usar o melhor template para aplicações expo",
+  "app_information": "Agite o seu dispositivo para abrir o menu de desenvolvedor"
+}

@@ -1,28 +1,30 @@
-import { useAuthControllerRegister } from '@Evolui/api/query/auth/auth'
+import { createPerson } from '@Evolui/api/firestore/persons'
 import { AuthRegisterLoginDto } from '@Evolui/api/types'
-import { hapticImpact } from '@Evolui/utils'
-import { handleFormError } from '@Evolui/utils/handleFormErrors'
-import { isError } from '@tanstack/react-query'
+import { auth } from '@Evolui/firebase/config'
+import { AppStore, appStoreAtom } from '@Evolui/store'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { useAtom } from 'jotai'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { notify } from 'react-native-notificated'
+
 
 const defaultValues: AuthRegisterLoginDto = {
-  email: '',
-  password: '',
-  firstName: '',
-  lastName: '',
+  email: 'admin@evolui.com',
+  password: 'Arepa.3000!',
+  first_name: 'Freddy',
+  last_name: 'Arcia',
   // FIXME: hardcoded locale
-  locale: 'en-US',
-  termsAccepted: false,
-  privacyPolicyAccepted: false,
+  locale: 'pt-PT',
+  accepted_terms: true,
+  accepted_privacy_policy: true,
 }
 
 export const useSignUpForm = () => {
+  const [appStore, setAppStore] = useAtom<AppStore | null>(appStoreAtom)
+
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const { mutateAsync } = useAuthControllerRegister()
   const { t } = useTranslation()
 
   const {
@@ -35,37 +37,29 @@ export const useSignUpForm = () => {
     mode: 'onTouched',
     defaultValues,
   })
-
   const onSubmit = async (data: AuthRegisterLoginDto) => {
-    try {
-      setIsSubmitting(true)
-      setError('')
-
-      await mutateAsync({ data })
-      notify('success', {
-        params: {
-          style: { multiline: 100 },
-          title: 'SUCCESS',
-          description: t('sign_up_screen.created_new_account', { userEmail: data.email }),
-        },
-      })
-    } catch (e) {
-      if (isError(e)) {
-        setError(e.message)
-      } else {
-        setError(t('errors.something_went_wrong'))
-      }
-
-      handleFormError<keyof AuthRegisterLoginDto>(
-        e as keyof AuthRegisterLoginDto,
-        ({ field, description }) => {
-          setFormError(field as keyof AuthRegisterLoginDto, { message: description })
+    if (data.email && data.password) {
+      createUserWithEmailAndPassword(auth, data.email, data.password).then((responseUser) => {
+        console.log('[createUserWithEmailAndPassword]', data, responseUser)
+        const user_data = {
+          ...data,
         }
-      )
-
-      hapticImpact()
-    } finally {
-      setIsSubmitting(false)
+        console.log('[PREV] [onSubmit]', user_data)
+        createPerson(user_data, responseUser.user.uid).then((response) => {
+          if (response) {
+            console.log('[response] [onSubmit]', response)
+            setAppStore({
+              ...appStore,
+              user: {
+                user_uuid: responseUser.user.uid,
+                email: responseUser.user.email!,
+                is_signed_in: true,
+                person: { ...data, },
+              },
+            })
+          }
+        })
+      })
     }
   }
 

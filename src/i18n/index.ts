@@ -5,6 +5,7 @@ import languageDetector from './languageDetector'
 
 // Add more resources here
 const RESOURCES = {
+  pt: require('./translations/pt.json'),
   en: require('./translations/en.json'),
   pl: require('./translations/pl.json'),
 }
@@ -24,7 +25,7 @@ i18n
     // to see the differences between v4 and v3.
     compatibilityJSON: 'v3',
     resources,
-    fallbackLng: 'en',
+    fallbackLng: 'pt',
     react: {
       useSuspense: false,
     },

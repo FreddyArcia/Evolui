@@ -1,8 +1,9 @@
 import { useTheme } from '@Evolui/hooks'
-import React, { forwardRef, ComponentType } from 'react'
+import React, { forwardRef, ComponentType, FunctionComponent } from 'react'
 
 import { generateStyledSystem } from './generateStyledSystem'
 import { StyledProps } from '../components/types'
+import { themeColors } from '../config'
 
 type StylePropKeys = 'style' | 'contentContainerStyle'
 
@@ -34,9 +35,9 @@ export const generateStyledComponent = <P extends StyledProps, R>(
   styleProp: StylePropKeys = 'style'
 ) =>
   forwardRef<R, P>((props, ref) => {
-    const { colors } = useTheme()
 
-    const style = generateStyledSystem(props, colors)
+
+    const style = generateStyledSystem(props, themeColors)
     return React.createElement(component, {
       ...props,
       ref,

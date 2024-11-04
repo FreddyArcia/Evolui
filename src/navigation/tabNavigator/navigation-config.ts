@@ -1,53 +1,47 @@
-import { palette } from '@Evolui/design-system'
-import { IconNames } from '@Evolui/types/icon'
+import { IconAtomName } from '@Evolui/components/atoms/icon/type'
+import { switchColor, themeColors } from '@Evolui/design-system'
 import { hex2rgba } from '@Evolui/utils'
+
 
 type Tab = {
   displayedName: string
-  icon: IconNames
-  iconFocused: IconNames
+  icon: IconAtomName
+  iconFocused: IconAtomName
   id: string
   name: string
   params?: Record<string, string>
 }
 type Tabs = Tab[]
 
-// name with '/' at the begging will not be resolved as 'bottom tab', will be as usual screen
+// NAVIGATOR name with '/' at the begging will not be resolved as 'bottom tab', will be as usual screen
 export const upperSideTabs: Tabs = [
   {
-    displayedName: 'Home',
-    icon: 'home-3-line',
-    iconFocused: 'home-3-fill',
+    displayedName: 'Início',
+    icon: 'home-evolui',
+    iconFocused: 'home-evolui',
     id: 'home',
     name: 'home',
   },
   {
-    displayedName: 'Categories',
-    icon: 'stack-line',
-    iconFocused: 'stack-fill',
-    id: 'categories',
-    name: 'categories',
+    displayedName: 'Fitness',
+    icon: 'dumbbells-evolui',
+    iconFocused: 'dumbbells-evolui',
+    id: 'fitness',
+    name: 'fitness',
   },
   {
-    displayedName: 'Example',
-    icon: 'aliens-line',
-    iconFocused: 'aliens-fill',
-    id: 'example',
-    name: 'example',
+    displayedName: 'Nutrition',
+    icon: 'apple-evolui',
+    iconFocused: 'apple-evolui',
+    id: 'nutrition',
+    name: 'nutrition',
   },
   {
-    displayedName: 'Settings',
-    icon: 'settings-2-line',
-    iconFocused: 'settings-2-fill',
-    id: 'settings',
-    name: 'settings',
-  },
-  {
-    displayedName: 'Profile',
-    icon: 'user-3-line',
-    iconFocused: 'user-3-fill',
-    id: 'profile',
-    name: 'profile',
+    displayedName: 'Progress',
+    icon: 'dashboard-evolui',
+    iconFocused: 'dashboard-evolui',
+    id: 'progress',
+    name: 'progress',
   },
 
   // In case you want to navigate to screen with params you can do this like this
@@ -66,14 +60,16 @@ export const bottomSideTabs: Tabs = []
 export const bottomTabs: Tabs = [...upperSideTabs]
 
 export const TabColors: Record<string, ColorNames> = {
-  tabIconDark: 'text.brand.tertiary',
-  tabIconLight: 'text.success.primary',
+  tabIconDark: switchColor('dark', 'btn_primary_text'),
+  tabIconLight: switchColor('light', 'btn_primary_text'),
 } as const
 
 export const TabColorsStrings = {
-  lightGray: palette.gray['300'],
-  lightGray50: hex2rgba(palette.gray['50'], 0.5),
-  tabTextDark: palette.gray['700'],
-  tabTextLight: palette.gray['300'],
+  backgroundColor: themeColors.white,
+  lightGray: themeColors.transparent,
+  lightGray50: hex2rgba(themeColors.gray['400'], 0.5),
+  tabTextDark: themeColors.gray['100'],
+  tabTextLight: themeColors.gray['400'],
   transparent: 'transparent',
+  elevation: 20,
 } as const

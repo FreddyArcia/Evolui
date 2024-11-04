@@ -15,6 +15,7 @@
     "send_again": "Send again",
     "show_on_map": "Show on map",
     "sign_in": "Sign in",
+    "sign_in_google": "Google",
     "sign_up": "Register",
     "try_again_later": "Please try again later",
     "try_again": "Try again",
@@ -23,7 +24,7 @@
   },
   "errors": {
     "screen_not_found": "NotFound screen",
-    "something_went_wrong": "Something went wrong",
+    "something_went_wrong": "Something went wrong!!",
     "token_expired": "Token expired",
     "missing_auth": "Missing auth"
   },
@@ -31,7 +32,8 @@
     "invalid_email_format": "Incorrect e-mail address",
     "invalid_password_format": "Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character",
     "invalid_password": "Incorrect password",
-    "required": "This field is required"
+    "required": "This field is required",
+    "invalid_mail_or_password": "Invalid mail or password"
   },
   "navigation": {
     "prevent_go_back_alert": {
@@ -72,6 +74,7 @@
     "go_to_blog": "Open blog",
     "go_to_form": "Open full screen form",
     "login_cta": "Log in",
+    "logout_cta": "Log out",
     "sign_up": "Sign up"
   },
   "application_info_screen": {
@@ -153,7 +156,8 @@
     "password_placeholder": "password",
     "remember_me": "Remember me",
     "sign_in": "Sign in",
-    "sign_up": "Sign up"
+    "sign_up": "Sign up",
+    "sign_in_google": "Google"
   },
   "sign_up_screen": {
     "created_new_account": "A new account has been created. An email with an activation link was sent to {{userEmail}}.",

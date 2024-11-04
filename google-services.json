@@ -1,0 +1,151 @@
+{
+  "project_info": {
+    "project_number": "12419751937",
+    "firebase_url": "https://evolui-446c3-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "evolui-446c3",
+    "storage_bucket": "evolui-446c3.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12419751937:android:54606b09cdb3b1120c2000",
+        "android_client_info": {
+          "package_name": "com.evolui.fitness"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12419751937-69v757dv5bvjqfuaa1bhckgvaf73d7ae.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.evolui.fitness",
+            "certificate_hash": "a143dc803f74dfd2b26a12962814fea520dadd4e"
+          }
+        },
+        {
+          "client_id": "12419751937-a2o6un3uvt86vqn7oi10a22rsvnqmaji.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.evolui.fitness",
+            "certificate_hash": "4ac5d8898a72276040a67fe5adccf96ce06fcc99"
+          }
+        },
+        {
+          "client_id": "12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiN_RtLysUQ_GjMFa-jSPpVpa3WATS85o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "12419751937-52nrqenirdf54qltujgmp3bqt8ap9pc2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.evolui.fitness"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12419751937:android:1a1ceb5d5e998b840c2000",
+        "android_client_info": {
+          "package_name": "com.evolui.fitness.qa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12419751937-88epqtgut39hmo56l0nirvpm7qbnq490.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.evolui.fitness.qa",
+            "certificate_hash": "a143dc803f74dfd2b26a12962814fea520dadd4e"
+          }
+        },
+        {
+          "client_id": "12419751937-fv63bt8jfs4vm4s3dfag2s5sj3a8m978.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.evolui.fitness.qa",
+            "certificate_hash": "4ac5d8898a72276040a67fe5adccf96ce06fcc99"
+          }
+        },
+        {
+          "client_id": "12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiN_RtLysUQ_GjMFa-jSPpVpa3WATS85o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "12419751937-52nrqenirdf54qltujgmp3bqt8ap9pc2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.evolui.fitness"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12419751937:android:3edf36c985abe4ef0c2000",
+        "android_client_info": {
+          "package_name": "com.evolui.fitness.staging"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiN_RtLysUQ_GjMFa-jSPpVpa3WATS85o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12419751937-kmj1ga5sor81832s5bjmrj0ss9k52ci0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "12419751937-52nrqenirdf54qltujgmp3bqt8ap9pc2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.evolui.fitness"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

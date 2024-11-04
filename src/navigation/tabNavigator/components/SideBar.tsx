@@ -10,7 +10,7 @@ import { cns } from '../utils'
 
 const NAV_MEDIUM_WIDTH = 244
 
-export function SideBar({ visible }: { visible: boolean }) {
+export function SideBar({ visible }: Readonly<{ visible: boolean }>) {
   const isLarge = useWidth(1264)
 
   return (
@@ -75,7 +75,7 @@ export function SideBar({ visible }: { visible: boolean }) {
           <View>
             <SideBarTabItem
               icon="logout-box-line"
-              iconFocused="logout-box-fill"
+              iconFocused="logout-box-line"
               name="/sign-in"
               onPress={signOut}
               // eslint-disable-next-line react-native/no-raw-text

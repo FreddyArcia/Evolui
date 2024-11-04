@@ -1,4 +1,5 @@
 import { TestFormValues } from '@Evolui/types/testForm'
+import { logErrorToFirestore } from '@Evolui/utils/logError'
 import { isError } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FieldPath, useForm } from 'react-hook-form'
@@ -32,14 +33,14 @@ export const useTestForm = () => {
     phone: {
       required: t('test_form.errors.phone'),
       pattern: {
-        value: /[0-9]{3}-[0-9]{3}-[0-9]{3}/,
+        value: /\d{3}-\d{3}-\d{3}/,
         message: t('test_form.errors.phone_format'),
       },
     },
     postalCode: {
       required: t('test_form.errors.postalCode'),
       pattern: {
-        value: /[0-9]{2}-[0-9]{3}/,
+        value: /\d{2}-\d{3}/,
         message: t('test_form.errors.postalCode_format'),
       },
     },
@@ -70,12 +71,15 @@ export const useTestForm = () => {
       setIsSubmitting(true)
       setError('')
       console.log(data)
-    } catch (e) {
-      console.log(e)
-      if (isError(e)) {
-        setError(e.message)
+    } catch (error) {
+      logErrorToFirestore('[useTestForm onSubmit]', error)
+      console.log('[useTestForm onSubmit]', error)
+      if (isError(error)) {
+        logErrorToFirestore('[useTestForm onSubmit isError(error)]', error)
+        setError(error.message)
       } else {
-        setError(t('errors.something_went_wrong'))
+        logErrorToFirestore('[useTestForm onSubmit !isError(error)]', 'useTestForm onSubmit unexpected')
+        setError('useTestForm onSubmit unexpected')
       }
     } finally {
       setIsSubmitting(false)

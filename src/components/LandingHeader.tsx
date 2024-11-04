@@ -1,20 +1,34 @@
-import { lightBinarLogo, darkBinarLogo } from '@Evolui/constants'
 import { useColorScheme } from '@Evolui/contexts'
-import { Box, Button, Icon, Pressable, Spacer } from '@Evolui/design-system'
+import { Box, Column, Icon, Pressable, Row, switchColor } from '@Evolui/design-system'
 import { useCallback, useTranslation } from '@Evolui/hooks'
-import { TabColorsStrings } from '@Evolui/navigation/tabNavigator/navigation-config'
-import { isSignedInAtom } from '@Evolui/store/auth'
+import { AppStore, appStoreAtom } from '@Evolui/store'
 import { useRouter } from 'expo-router'
-import { useAtomValue } from 'jotai'
-import { Image, StyleSheet, Platform, View } from 'react-native'
+import { useAtom } from 'jotai'
+import { StyleSheet, Platform, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-export function LandingHeader() {
-  const { colorScheme } = useColorScheme()
+
+export function LandingHeader({
+  isHome,
+  tools,
+  leftTools,
+  title,
+  customCallBack,
+  bkIcon = true,
+}: Readonly<{
+  tools?: JSX.Element
+  leftTools?: JSX.Element
+  title?: JSX.Element
+  isHome?: boolean
+  bkIcon?: boolean
+  customCallBack?: () => void
+}>) {
   const { top } = useSafeAreaInsets()
   const { t } = useTranslation()
   const { push, canGoBack, back } = useRouter()
+  const [appStore] = useAtom<AppStore | null>(appStoreAtom)
+  const { colorScheme } = useColorScheme()
 
-  const isSignedIn = useAtomValue(isSignedInAtom)
+  const isSignedIn = appStore?.user?.is_signed_in
 
   const navigateToLogin = useCallback(() => push('/sign-in'), [push])
   const navigateToSignUp = useCallback(() => push('/sign-up'), [push])
@@ -23,32 +37,53 @@ export function LandingHeader() {
   return (
     <View
       style={[
-        { height, paddingTop: top },
+        {
+          height,
+          paddingTop: top + 10,
+          alignItems: 'center',
+          display: 'flex',
+          justifyContent: 'center',
+          flexDirection: 'column',
+        },
         jsStyles.appHeader,
         Platform.select({ default: {}, web: { display: 'flex' } }),
       ]}
     >
-      {canGoBack() ? (
-        <Pressable onPress={back}>
-          <Icon name="arrow-left-line" size={20} />
-        </Pressable>
-      ) : (
-        <Image
-          resizeMethod="resize"
-          resizeMode="contain"
-          source={colorScheme === 'light' ? darkBinarLogo : lightBinarLogo}
-          style={jsStyles.logoWide}
-        />
-      )}
-      {!isSignedIn ? (
-        <View style={jsStyles.rowContainer}>
-          <Button onPress={navigateToLogin}>{t('landing_screen.login_cta')}</Button>
-          <Spacer x="4" />
-          <Button onPress={navigateToSignUp}>{t('landing_screen.sign_up')}</Button>
-        </View>
-      ) : (
-        <Box />
-      )}
+      <Row alignItems="center" justifyContent="space-between" style={{width: '100%'}}>
+        {leftTools ? (
+          <Column p={0} minW={40} minH={30}>
+            {leftTools}
+          </Column>
+        ) : (
+          <Column>
+            {canGoBack() && !isHome && (
+              <Pressable onPress={() => (customCallBack ? customCallBack() : back())}>
+                <Box
+                  p={8}
+                  borderRadius={60}
+                  backgroundColor={
+                    bkIcon ? switchColor(colorScheme, 'btn_secondary_bg') : undefined
+                  }
+                >
+                  <Icon
+                    name="arrow-left-s-line"
+                    size={24}
+                    color={switchColor(colorScheme, 'btn_secondary_text')}
+                  />
+                </Box>
+              </Pressable>
+            )}
+          </Column>
+        )}
+        {title && (
+          <Column flex={1} p={0} alignItems="center">
+            {title}
+          </Column>
+        )}
+        <Column p={0} minW={40} minH={30}>
+          {tools}
+        </Column>
+      </Row>
     </View>
   )
 }
@@ -56,8 +91,8 @@ export function LandingHeader() {
 const jsStyles = StyleSheet.create({
   appHeader: {
     alignItems: 'center',
-    borderBottomColor: TabColorsStrings.lightGray,
-    borderBottomWidth: 1,
+    borderBottomColor: '#000000', // aqui themecolor
+    borderBottomWidth: 0,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 16,

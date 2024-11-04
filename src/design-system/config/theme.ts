@@ -1,93 +1,6 @@
 import type { Theme } from '@react-navigation/native'
 
-import { themeColors } from './colors'
-
-export const palette = {
-  black: '#000000',
-  white: '#ffffff',
-  transparent: 'transparent',
-  red: {
-    50: '#fff1f2',
-    100: '#ffe4e6',
-    200: '#fecdd3',
-    300: '#fda4af',
-    400: '#fb7185',
-    500: '#f43f5e',
-    600: '#e11d48',
-    700: '#be123c',
-    800: '#9f1239',
-    900: '#881337',
-  },
-  green: {
-    50: '#e1ffe1',
-    100: '#b1ffb1',
-    200: '#7fff7f',
-    300: '#4cff4c',
-    400: '#1aff1a',
-    500: '#00e600',
-    600: '#00b400',
-    700: '#008200',
-    800: '#005000',
-    900: '#002100',
-  },
-  blue: {
-    50: '#eff6ff',
-    100: '#dbeafe',
-    200: '#bfdbfe',
-    300: '#93c5fd',
-    400: '#60a5fa',
-    500: '#3b82f6',
-    600: '#2563eb',
-    700: '#1d4ed8',
-    800: '#1e40af',
-    900: '#1e3a8a',
-  },
-  yellow: {
-    50: '#fffde1',
-    100: '#fffbb1',
-    200: '#fff87f',
-    300: '#fff54c',
-    400: '#fff21a',
-    500: '#ffe900',
-    600: '#b4b400',
-    700: '#828200',
-    800: '#505000',
-    900: '#1a1a00',
-  },
-  gray: {
-    50: '#f2f2f2',
-    100: '#e6e6e6',
-    200: '#cccccc',
-    300: '#b3b3b3',
-    400: '#999999',
-    500: '#808080',
-    600: '#666666',
-    700: '#4d4d4d',
-    800: '#333333',
-    900: '#1a1a1a',
-  },
-}
-
-export const colors = {
-  primary: palette.blue['500'],
-  primaryLight: palette.blue['300'],
-  primaryDark: palette.blue['700'],
-  secondary: palette.red['500'],
-  secondaryLight: palette.red['300'],
-  secondaryDark: palette.red['700'],
-  tertiary: palette.green['500'],
-  tertiaryLight: palette.green['100'],
-  tertiaryDark: palette.green['900'],
-  success: palette.green['400'],
-  warning: palette.yellow['500'],
-  danger: palette.red['500'],
-  info: palette.blue['100'],
-  light: palette.gray['50'],
-  dark: palette.black,
-  white: palette.white,
-  black: palette.black,
-  transparent: 'transparent',
-}
+import { addAlphaToColor, switchColor, themeColors } from './colors'
 
 export const ProjectColors = {
   //CONFIG: Add your project specific colors here
@@ -124,15 +37,15 @@ export const letterSpacings = {
 
 export const lineHeights = {
   '2xs': '1em',
-  xs: '1.125em',
-  sm: '1.25em',
-  md: '1.375em',
-  lg: '1.5em',
-  xl: '1.75em',
-  '2xl': '2em',
-  '3xl': '2.5em',
-  '4xl': '3em',
-  '5xl': '4em',
+  xs: 16,
+  sm: 18,
+  md: 24,
+  lg: 24,
+  xl: 26,
+  '2xl': 28,
+  '3xl': 34,
+  '4xl': 40,
+  '5xl': 52,
 } as const
 
 export const fontWeights = {
@@ -148,89 +61,114 @@ export const fontWeights = {
 } as const
 
 export const fonts = {
-  thin: 'Lato_100Thin',
-  light: 'Lato_300Light',
-  regular: 'Lato_400Regular',
-  bold: 'Lato_700Bold',
-  black: 'Lato_900Black',
+  thin: 'Poppins_100',
+  light: 'Poppins_200',
+  regular: 'Poppins_400',
+  bold: 'Poppins_600',
+  black: 'Poppins_700',
 } as const
 
 export const size = {
-  '0': 0,
-  '0.5': 0.125 * scale,
-  '1': 0.25 * scale,
-  '1.5': 6,
   '1/2': '50%',
   '1/3': '33.333%',
   '1/4': '25%',
   '1/5': '20%',
   '1/6': '16.666%',
-  '10': 2.5 * scale,
-  '12': 3 * scale,
-  '16': 4 * scale,
-  '2': 0.5 * scale,
-  '2.5': 10,
+  '1/7': '14.285%',
+  '1/8': '12.5%',
+  '1/9': '11.111%',
+  '1/10': '10%',
+  '1/11': '9.091%',
+  '1/12': '8.333%',
   '2/3': '66.666%',
   '2/4': '50%',
   '2/5': '40%',
   '2/6': '33.333%',
-  '20': 5 * scale,
-  '24': 6 * scale,
-  '3': 0.75 * scale,
-  '3.5': 14,
+  '2/7': '28.57%',
+  '2/8': '25%',
+  '2/9': '22.222%',
+  '2/10': '20%',
+  '2/11': '18.182%',
+  '2/12': '16.666%',
   '3/4': '75%',
   '3/5': '60%',
   '3/6': '50%',
-  '32': 8 * scale,
-  '4': scale,
+  '3/7': '42.857%',
+  '3/8': '37.5%',
+  '3/9': '33.333%',
+  '3/10': '30%',
+  '3/11': '27.273%',
+  '3/12': '25%',
   '4/5': '80%',
   '4/6': '66.666%',
-  '40': 10 * scale,
-  '48': 12 * scale,
-  '5': 1.25 * scale,
+  '4/7': '57.14%',
+  '4/8': '50%',
+  '4/9': '44.444%',
+  '4/10': '40%',
+  '4/11': '36.364%',
+  '4/12': '33.333%',
   '5/6': '83.333%',
-  '56': 14 * scale,
-  '6': 1.5 * scale,
-  '64': 16 * scale,
-  '7': 1.75 * scale,
-  '72': 18 * scale,
-  '8': 2 * scale,
-  '80': 20 * scale,
-  '9': 2.25 * scale,
-  '96': 24 * scale,
+  '5/7': '71.429%',
+  '5/8': '62.5%',
+  '5/9': '55.555%',
+  '5/10': '50%',
+  '5/11': '45.455%',
+  '5/12': '41.666%',
+  '6/7': '85.714%',
+  '6/8': '75%',
+  '6/9': '66.666%',
+  '6/10': '60%',
+  '6/11': '54.545%',
+  '6/12': '50%',
+  '7/8': '87.5%',
+  '7/9': '77.777%',
+  '7/10': '70%',
+  '7/11': '63.636%',
+  '7/12': '58.333%',
+  '8/9': '88.888%',
+  '8/10': '80%',
+  '8/11': '72.727%',
+  '8/12': '66.666%',
+  '9/10': '90%',
+  '9/11': '81.818%',
+  '9/12': '75%',
+  '10/11': '90.909%',
+  '10/12': '83.333%',
+  '11/12': '91.666%',
   full: '100%',
-  px: 1,
-} as const
+} as const;
+
 
 export const breakpoints = {
   mobile: 0,
   tablet: 568,
   desktop: 1024,
 }
+// box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.10);
 
 export const shadows = {
   '0': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 1,
     },
-    shadowOpacity: 0.18,
-    shadowRadius: 1,
+    shadowOpacity: 0.1,
+    shadowRadius: 0,
     elevation: 1,
   },
   '1': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 1,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 1.41,
-    elevation: 2,
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   '2': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 1,
@@ -240,7 +178,7 @@ export const shadows = {
     elevation: 3,
   },
   '3': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 2,
@@ -250,7 +188,7 @@ export const shadows = {
     elevation: 4,
   },
   '4': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 2,
@@ -260,7 +198,7 @@ export const shadows = {
     elevation: 5,
   },
   '5': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 60),
     shadowOffset: {
       width: 0,
       height: 3,
@@ -270,7 +208,7 @@ export const shadows = {
     elevation: 6,
   },
   '6': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 3,
@@ -280,7 +218,7 @@ export const shadows = {
     elevation: 7,
   },
   '7': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 20),
     shadowOffset: {
       width: 0,
       height: 4,
@@ -290,22 +228,22 @@ export const shadows = {
     elevation: 8,
   },
   '8': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 50),
     shadowOffset: {
       width: 0,
       height: 4,
     },
-    shadowOpacity: 0.32,
+    shadowOpacity: 0.5,
     shadowRadius: 5.46,
     elevation: 9,
   },
   '9': {
-    shadowColor: '#000000',
+    shadowColor: addAlphaToColor(themeColors.black, 50),
     shadowOffset: {
       width: 0,
       height: 5,
     },
-    shadowOpacity: 0.34,
+    shadowOpacity: 0.9,
     shadowRadius: 6.27,
     elevation: 10,
   },
@@ -321,7 +259,7 @@ export const shadows = {
   },
   inputShadow: {
     shadowOffset: { width: 0, height: 2 },
-    shadowColor: colors.primary,
+    shadowColor: themeColors.black,
     shadowOpacity: 0.16,
     elevation: 3,
   },
@@ -345,34 +283,34 @@ export const _appTheme = {
 export const theme = {
   light: {
     ..._appTheme,
-    colors: themeColors.lightMode,
+    colors: themeColors,
   },
   dark: {
     ..._appTheme,
-    colors: themeColors.darkMode,
+    colors: themeColors,
   },
 }
 
 export const lightNavigationTheme: Theme = {
   colors: {
-    background: themeColors.lightMode.bg.primary,
+    background: switchColor('light', 'body_primary_bg'),
     border: 'transparent',
-    card: themeColors.lightMode.bg.primary,
-    text: themeColors.lightMode.alpha.black[70],
-    notification: themeColors.lightMode.avatar.bg,
-    primary: themeColors.lightMode.utility.purple[500],
+    card: switchColor('light', 'body_secondary_bg'),
+    text: switchColor('light', 'body_secondary_text'),
+    notification: switchColor('light', 'body_primary_bg'),
+    primary: switchColor('light', 'body_secondary_text'),
   },
   dark: false,
 }
 
 export const darkNavigationTheme: Theme = {
   colors: {
-    background: themeColors.darkMode.bg.primary,
+    background: switchColor('dark', 'body_primary_bg'),
     border: 'transparent',
-    card: themeColors.darkMode.bg.primary,
-    text: themeColors.darkMode.alpha.black[70],
-    notification: themeColors.darkMode.avatar.bg,
-    primary: themeColors.darkMode.utility.purple[500],
+    card: switchColor('dark', 'body_secondary_bg'),
+    text: switchColor('dark', 'body_primary_text'),
+    notification: switchColor('dark', 'body_primary_bg'),
+    primary: switchColor('dark', 'body_primary_text'),
   },
   dark: true,
 }

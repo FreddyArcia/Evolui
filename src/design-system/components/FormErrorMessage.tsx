@@ -1,12 +1,12 @@
 import { useTheme } from '@Evolui/hooks'
 import React from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { themeColors } from '../config'
 
 export const FormErrorMessage = ({ errorMessage }: { errorMessage?: string }) => {
-  const { colors } = useTheme()
   return (
     errorMessage && (
-      <Text style={[styles.text, { color: colors.text.error.primary }]}>{errorMessage}</Text>
+      <Text style={[styles.text, { color: themeColors.gray[100]}]}>{errorMessage}</Text>
     )
   )
 }
